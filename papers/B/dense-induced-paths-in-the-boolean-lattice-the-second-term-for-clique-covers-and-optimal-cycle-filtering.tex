@@ -22,7 +22,7 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\newcommand{\PaperTitle}{Dense induced paths in the Boolean lattice, clique covers and optimal cycle filtering}
+\newcommand{\PaperTitle}{Dense induced paths in the Boolean lattice, the second term for clique covers and optimal cycle filtering}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{17}{21}\selectfont \PaperTitle}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -40,26 +40,28 @@
 \vspace{-1em}
 
 \begin{abstract}
-An induced cycle between levels $k$ and $k+1$ of the Boolean lattice
-on $d$ points can visit a positive fraction of the $k$-sets whenever
-$k/d$ stays away from zero and one. We obtain every count of lower vertices from three
-up to this bound by reusing coordinates that encode transitions
-between parts of a path. This answers two questions of Ning. A constant
-increase of the ground set suffices in his disjointness problem,
-and the edge clique cover numbers of the complements of both
-$N$-vertex paths and $N$-vertex cycles are
-$\log_2 N+\tfrac12\log_2\log_2 N+O(1)$.
+The edge clique cover numbers of the complements of $N$-vertex paths
+and cycles are $\log_2 N+\tfrac12\log_2\log_2 N+O(1)$. This settles
+the second term asked for by Ning. We also answer his disjointness
+question, with a level increase of $180$ for all $k$ and $171$ for
+$k\ge1250$. The construction gives induced cycles between Boolean
+levels $k,k+1$ on $d$ points visiting any number of $k$-sets from
+three up to a positive fraction of the level when $k/d$ stays away
+from zero and one. Counting maximal chains bounds the fraction by $(d-k)/(d-1)$.
 
-The choice of level also controls the weight of a cycle. Two observers
-see opposite ends of independent samples from a positive law on a three-edge path
-with pendant masses $x,y$. They use independent private randomness. For a uniform $2n$-cycle
-on original word labels, the best joint acceptance probability is
-$\Theta(n^{1-1/\rho}(\log n)^{-1/(2\rho)})$, where $x^\rho+y^\rho=1$.
-We determine it up to constant factors under logarithmic sample
-budgets, including a square-root window at a binding constraint.
-For any finite nonempty family of observers, optimal filtering to
-a fixed law has a least concave majorant description in each marginal
-and multiplies under independent products.
+Two observers see opposite ends of independent samples from a positive
+law on a three-edge path with pendant masses $x,y$. They accept or
+reject their words using independent private randomness. To select a
+uniform $2n$-cycle on the original words they can succeed with optimal
+probability $\Theta(n^{1-1/\rho}(\log n)^{-1/(2\rho)})$,
+where $x^\rho+y^\rho=1$. We obtain matching bounds also under
+logarithmic sample budgets. After normalization the optimum drops
+by a fixed factor infinitely often if $\log x/\log y$ is rational
+or the budget strictly reduces the exponent. When all three edges are
+equiprobable, the upper limit is at least three times the positive
+lower limit.
+For any finite nonempty family of observers we compute a least
+majorant for filtering to a fixed target and prove an exact product law.
 \end{abstract}
 
 \section{How much of one level can an induced cycle visit?}\label{sec:intro}
@@ -90,9 +92,12 @@ an induced path in the bipartite graph joining disjoint $s$-sets
 and $(s-1)$-sets of $[2s]$.
 
 \begin{theorem}[Disjointness and clique covers]\label{thm:ning}
-There is an absolute integer $C\ge0$ such that
-$w(k+C)\ge\binom{2k}k$ for every $k\ge1$, and
-$w(s)=\Theta(\binom{2s}s)$. For $G_N=P_N$ or $C_N$,
+The disjointness problem admits the bounds
+\begin{equation}\label{eq:level-shift}
+ w(k+180)\ge\binom{2k}k\quad(k\ge0),\qquad
+ w(k+171)\ge\binom{2k}k\quad(k\ge1250).
+\end{equation}
+Moreover, $w(s)=\Theta(\binom{2s}s)$. For $G_N=P_N$ or $C_N$,
 \begin{equation}\label{eq:cc}
  \operatorname{cc}(\overline{G_N})=
  \log_2 N+\tfrac12\log_2\log_2 N+O(1).
@@ -111,7 +116,15 @@ We use his criterion~\cite[Lemma~3.2]{ning} in
 Section~\ref{sec:odd}. The upper vertices become disjointness
 labels on taking complements.
 
-\paragraph{Why prescribe a level?}
+\paragraph{Part I. Set families and clique covers.}
+Sections~\ref{sec:recursion}--\ref{sec:count} prove
+Theorem~\ref{thm:dense}. A block of positions identifies a transition
+between two recursive calls and becomes available for data again
+inside each call. Section~\ref{sec:odd} sharpens the count near the
+middle to prove~\eqref{eq:level-shift}. Sections~\ref{sec:crowns}
+and~\ref{sec:covers} prove~\eqref{eq:cc} using only set families.
+
+\paragraph{Part II. Why prescribe a level?}
 A height-two crown has lower elements $S_i$, upper elements $T_j$
 and just the comparisons in~\eqref{eq:clean}. The minimum dimension
 of a Boolean lattice containing this order has been studied even
@@ -125,13 +138,21 @@ exactly when the surviving support is a cycle.
 At adjacent levels $k,k+1$ every edge of a crown on $d$ positions
 has probability $x^k y^{d-k-1}z$.
 
-Section~\ref{sec:cycles} computes the optimal probability even for
-fixed lists of varying weights. Section~\ref{sec:rates} optimizes
-over the lists and the number of samples. The minimum sample count
-is within two of $\operatorname{cc}(\overline{C_{2n}})$ by
-Section~\ref{sec:covers}, so its order of correction already follows
-from Ning's work. We use the sharper estimate for sample counts
-to finish the proof of~\eqref{eq:cc}.
+Section~\ref{sec:cycles} computes the optimum on fixed lists of
+varying weights. Section~\ref{sec:rates} optimizes over lists and
+sample counts. The least feasible count is precisely the
+$2$-dimension estimated in Section~\ref{sec:crowns}.
+
+\paragraph{Can a leading constant exist?}
+The answer depends on more than the order of growth. In
+Section~\ref{sec:peaks} we show that a rational ratio of the two
+pendant log masses rules out a leading constant, with or without a
+logarithmic budget above the feasibility threshold. A budget that
+strictly reduces the exponent has the same effect even for irrational
+ratios. The reason is that the optimal log mass per edge can only
+decrease by discrete steps, whereas the change in the logarithm of
+the normalizing factor tends to zero.
+
 Sections~\ref{sec:setup}--\ref{sec:observers} ask how the optimal
 probability behaves for general fixed targets. The appendices give
 smaller-scale constructions with explicit parameters.
@@ -260,13 +281,16 @@ Every record whose depth bit differs from $i$ comes from a child
 and contains at least two points of $B$. Apply this observation at
 a child, where the depth parity is $1-i$ and the first block is $N$.
 If a record from that visit carries the parent's depth bit $i$, it
-therefore contains at least two points of $N$. We can now recognize
-the local records, those from the parent's own runs. They alone have
-depth bit $i$ and fewer than two points of $N$, since those runs
-avoid $N$. A local record is a state exactly when its size has the
-parity given by the weight bit. For all other records remove $B$
-and apply the child's test. At a terminal node the parity test
-alone works.
+therefore contains at least two points of $N$. Each record from the parent's own runs
+carries depth bit $i$ and avoids $N$.
+
+A record is local precisely when it has depth bit $i$ and uses fewer
+than two points of $N$.
+A local record is a state exactly when its size
+modulo two equals the marker's weight bit. No initial weight or
+earlier prefix is needed. A singleton passes this local
+test too, so the test need not detect termination. For every nonlocal
+record remove $B$ and apply the child's test.
 
 Suppose now that the data $V$ of a state lie in a record $W$ of
 the same marker, within a traversal of weight $k$. At most one
@@ -401,9 +425,79 @@ Thus for some $a>0$ and all $s$ above a fixed threshold,
 \]
 The upper bound counts the available $s$-sets.
 The central binomial coefficient at least doubles at every increment
-of $s$, by the ratio $2(2s+1)/(s+1)$. Choose $C$ above the threshold
-with $a2^C\ge1$. This works simultaneously for all $k$.
+of $s$, by the ratio $2(2s+1)/(s+1)$. This proves the existence of
+a constant shift. We next give explicit values.
 \end{proof}
+
+\subsection{A numerical shift}
+
+For the middle level we can make the increase in $s$ much smaller
+than a direct substitution into~\eqref{eq:potential} would suggest.
+The key is that, at densities near $1/2$, prefixes of size zero or
+one are exponentially rare in the block size.
+
+\begin{lemma}\label{lem:central}
+Take $h=10$ in~\eqref{eq:rec} and replace the parameters
+in~\eqref{eq:potential} by
+\[
+ \tau_d=\frac{249}{1000}-\frac1d,\qquad M=2^{301},
+ \qquad g(d,k)=\frac{J_d(k)-\tau_d B_d(k)}M
+\]
+with $\tau_0=249/1000$. Then~\eqref{eq:rec} holds.
+\end{lemma}
+\begin{proof}
+If $g(d,k)>1$, then $d>300$ since the numerator is at most
+$2^{d+1}$. Write $b=\lfloor d/10\rfloor$ and $t=d-b$.
+Here $b\ge30$, $d\le11b$, and $J_d(k)/B_d(k)>\tau_d\ge49/200$.
+Consequently $2d/5\le k\le3d/5$. Indeed, outside this interval the
+ratio in~\eqref{eq:ratio} is at most $(6/25)d/(d-1)<49/200$.
+This gives the two room conditions of~\eqref{eq:rec}.
+
+In~\eqref{eq:split} the omitted weight is again at most
+$W=B_t(k)+b B_t(k-1)$ because $\tau_t\ge0$. For $j=k,k-1$ each
+step from $B_{d-1}(j)$ down to $B_t(j)$ costs a factor at most
+$5/8$, since $B_{u-1}(j)/B_u(j)=1-j/u$ and $j\ge3d/8$.
+Both initial coefficients are at most $B_d(k)$. Hence
+\begin{equation}\label{eq:exponential}
+ W\le 2b(5/8)^{b-1}B_d(k)\le\frac{B_d(k)}{121b}
+ \le(\tau_d-\tau_t)B_d(k).
+\end{equation}
+The middle inequality holds at $b=30$ and persists because
+$b^2(5/8)^{b-1}$ decreases thereafter. The last uses
+$\tau_d-\tau_t=b/(dt)$. Thus the same subtraction proves the claim.
+\end{proof}
+
+\begin{proof}[The numerical bounds in Theorem~\ref{thm:ning}]
+For $s\ge180$ use $d=2s-27$, $j=s-2$, so $2j=d+23$.
+Since $d\ge333$,
+\[
+ \frac{J_d(j)}{B_d(j)}
+ =\frac{d^2-23^2}{4d(d-1)}\ge\frac{249}{1000}+2^{-11}.
+\]
+Thus $g(d,j)\ge2^{-312}B_d(j)$. As $j+2\lfloor d/10\rfloor\le d$,
+apply Lemmas~\ref{lem:traversal} and~\ref{lem:central} and close a
+prefix as before. Writing $U_s=\binom{2s}s$, we obtain an induced
+cycle on the middle two levels of $[2s]$ for every lower count
+\begin{equation}\label{eq:central}
+ 3\le n\le 2^{-312}p^{27}U_s,\qquad 0<p\le\frac{s-25}{2s}.
+\end{equation}
+Here $d-j=s-25$ justifies the same $27$ removals as in the proof
+of Theorem~\ref{thm:dense}. Cutting the cycle and taking complements
+gives $w(s)\ge n$.
+
+For all $k\ge0$, $U_{k+180}\ge U_k U_{180}$ by choosing half
+of each of two disjoint blocks. Also $U_{180}\ge 2^{352}$ by
+$4^m<mU_m$ at $m=180$. This inequality for $m\ge4$
+follows by induction from $4^4<4U_4$ and the central ratio.
+Use~\eqref{eq:central} with $p=2/5$ and $n=4U_k$, since
+$2^{352-312}(2/5)^{27}\ge4$.
+
+For $k\ge1250$ each successive central ratio is at least $399/100$.
+Take $s=k+171$, $p=49/100$ and $n=U_k$ in~\eqref{eq:central},
+using $(399/100)^{171}(49/100)^{27}\ge2^{312}$.
+\end{proof}
+
+Section~\ref{sec:covers} completes Theorem~\ref{thm:ning} by proving~\eqref{eq:cc}.
 
 \begin{corollary}\label{cor:odd}
 For an absolute $b_0>0$ and all sufficiently large $r$, the odd
@@ -418,6 +512,215 @@ points to the right sets. This preserves all cross-disjointness
 and prevents any same-side edge. The order comparison
 $\binom{2r+1}r\le8\binom{2r-2}{r-1}$ follows by Pascal's identity
 and the same central ratio, which is at most four.
+\end{proof}
+
+\section{Crowns in the Boolean lattice}\label{sec:crowns}
+
+Allow the sizes of all sets to vary. For $n\ge3$, call two lists
+of subsets $S_i,T_j$ of $[t]$ a crown if, with cyclic indices,
+\begin{equation}\label{eq:incidence}
+ S_i\subseteq T_j\quad\Longleftrightarrow\quad i\in\{j,j+1\}.
+\end{equation}
+Write $t_*(n)$ for the least possible $t$. The singletons and
+their consecutive unions give $t_*(n)\le n$.
+This is the $2$-dimension of a height-two
+crown, since the other comparisons are impossible as we now show.
+Trotter~\cite[\S8, p.~269]{trotter} surveys work of Stahl and
+Schumacher on this minimum, including corrections to an earlier formula.
+
+\begin{proposition}[Two antichains and a joint bound]\label{prop:sperner}
+For any crown as in~\eqref{eq:incidence},
+\begin{equation}\label{eq:sperner}
+ n\le \binom{t}{\lfloor t/2\rfloor},\qquad
+ 2n\le\binom{t+1}{\lfloor(t+1)/2\rfloor}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:incidence}, $S_j\cup S_{j+1}$ contains no third $S_i$, the cover-free
+condition for each edge of the cycle~\cite[Def.~4.1]{pm}.
+If $S_i\subseteq S_h$, then $T_h$ and $T_{h-1}$ both contain $S_i$.
+Since $n\ge3$, this forces $i=h$. The same argument on neighbourhoods
+shows that the $T_j$ also form an antichain.
+Moreover, $T_j\subseteq S_i$ would put both $S_j,S_{j+1}$ in $S_i$,
+which is impossible. Adjoin a new element to every $S_i$ alone.
+The resulting $2n$ sets form a single antichain on $t+1$ positions.
+Apply Sperner's theorem~\cite[Thm.~2.2]{pm} to the original left
+family and to the enlarged family.
+\end{proof}
+
+\subsection{Counting chains through a crown}
+
+The two antichains compete for the same maximal chains. This gives
+a sharper obstruction, even with unrestricted set sizes.
+We use the random-chain approach to comparable pairs of Noel,
+Scott and Sudakov~\cite[Lemma~2.2 and \S3]{nss}, keeping both
+conditional counts at each incidence. For the connection with
+Kleitman's supersaturation theorem see also~\cite[Thm.~3.1]{nss}.
+
+\begin{proposition}[Chain bound]\label{prop:chain}
+For every crown satisfying~\eqref{eq:incidence} on $t$ points, $n\ge3$,
+\begin{equation}\label{eq:chain}
+ n\le\frac{\lceil t/2\rceil}{t-1}\binom t{\lfloor t/2\rfloor}.
+ \qquad
+ \text{At levels $k,k+1$,}\quad n\le\frac{t-k}{t-1}\binom tk .
+\end{equation}
+Thus if $k/t\to p$ as $t\to\infty$, the upper limit of the fraction
+of the lower level visited by such cycles is at most $1-p$.
+\end{proposition}
+\begin{proof}
+Every lower set is nonempty and every upper set is proper by
+incomparability within each side. All incidences are strict,
+so $t\ge3$. Take the chain of initial segments of a uniformly
+random permutation. Write $p_U=1/\binom t{|U|}$ for the probability
+of hitting $U$ and $p_{ST}$ for that of hitting both $S$ and $T$.
+For an incidence $S\subsetneq T$,
+\[
+ |T|p_{ST}\le p_T,\qquad (t-|S|)p_{ST}\le p_S.
+\]
+Indeed, relabelling within $T$ gives equally many permutations
+hitting $T$ and each of its $\binom{|T|}{|S|}\ge |T|$ subsets of
+size $|S|$. These events are disjoint. Reverse the order and
+take complements for the second bound.
+
+Add the two inequalities to get $(t+1)p_{ST}\le p_S+p_T$.
+A chain hits at most one set on each side, and a double hit
+requires an incidence. Since each set has two neighbours,
+\begin{equation}\label{eq:hit}
+ 1\ge\sum_U p_U-\sum_{S\subsetneq T}p_{ST}
+ \ge\frac{t-1}{t+1}\sum_U p_U ,
+\end{equation}
+where $U$ runs over the $2n$ sets. Group them in diagonal pairs
+$S_i,T_i$. At levels $k,k+1$ each pair contributes
+\[
+ \binom tk^{-1}+\binom t{k+1}^{-1}
+ =\frac{t+1}{(t-k)\binom tk}
+\]
+to the last sum before multiplication by $(t-1)/(t+1)$.
+Without prescribed levels the two sizes are still distinct.
+Binomial symmetry and unimodality give at least the same contribution
+with $k=\lfloor t/2\rfloor$, since these two levels are largest.
+Substitute in~\eqref{eq:hit}. The fraction bound follows on dividing
+by $\binom tk$.
+\end{proof}
+
+\begin{corollary}\label{cor:overhead}
+Write $\lg=\log_2$. Every crown on $t$ points with $n\ge3$ satisfies
+\begin{equation}\label{eq:overhead}
+ t-\lg n-\tfrac12\lg\lg n
+ \ \ge\ \tfrac12\lg(2\pi)-\tfrac32\lg\left(1+\frac2{t-1}\right).
+\end{equation}
+In particular the lower limit of the left side for $t=t_*(n)$
+is at least $\tfrac12\lg(2\pi)$.
+\end{corollary}
+\begin{proof}
+For $m\ge1$, Stirling's ratio
+$m!/(\sqrt{2m}\,(m/e)^m)$ is nonincreasing with limit $\sqrt\pi$.
+Comparing it at $2m$ and $m$ gives $\binom{2m}m\le 4^m/\sqrt{\pi m}$.
+For $t=2m+1$, Pascal's identity gives at most twice this bound
+for $\binom tm$. Thus with $m=\lfloor t/2\rfloor$ the first
+bound in~\eqref{eq:chain} yields
+\[
+ n\le\frac{t+1}{2(t-1)}\frac{2^t}{\sqrt{\pi m}} .
+\]
+Use $2m\ge t-1$ and $\lg n\le t+1$
+from~\eqref{eq:sperner}. Taking logarithms gives~\eqref{eq:overhead},
+and $t_*(n)\to\infty$ gives the limit bound.
+\end{proof}
+
+\subsection{The size of the least embedding}
+
+\begin{corollary}\label{cor:dimension}
+As $n\to\infty$,
+\begin{equation}\label{eq:dimension}
+ t_*(n)=\lg n+\tfrac12\lg\lg n+O(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:overhead} gives the lower bound. For the upper
+bound take $t=\lceil(\log n+\tfrac12\log\log n+B)/\log 2\rceil$
+with natural logarithms. By Stirling's bounds there is $a>0$ with
+$\binom{t}{\lfloor t/2\rfloor}\ge a2^t/\sqrt{t}$ for all large $t$.
+For any fixed $B$, eventually $t\le(2/\log 2+1)\log n$. Thus
+\[
+ c_{1/4}\binom{t}{\lfloor t/2\rfloor}
+ \ \ge\ \frac{c_{1/4}a e^B n}{\sqrt{2/\log 2+1}} .
+\]
+Choose $B$ large enough for this to exceed $n$. Apply
+Theorem~\ref{thm:dense} at $k=\lfloor t/2\rfloor$ to realize
+exactly $n$ lower sets. Conversion to binary logarithms changes
+the expression by a bounded amount.
+\end{proof}
+
+\section{Passing between clique covers and crowns}\label{sec:covers}
+
+For any finite simple graph $G$, covering the edges of $\overline G$
+with $t$ cliques amounts to choosing labels $A_v\subseteq[t]$ with
+\begin{equation}\label{eq:cliques}
+ A_v\cap A_w=\varnothing\quad\Longleftrightarrow\quad
+ vw\in E(G)\qquad(v\ne w).
+\end{equation}
+Give each vertex the indices of the cliques containing it. Conversely,
+each index gives a clique, possibly empty, of the complement
+\cite[p.~108, (3) and Thm.~3]{egp}.
+
+\begin{proposition}\label{prop:compare}
+For every $n\ge3$,
+\[
+ t_*(n)\ \le\ \operatorname{cc}(\overline{C_{2n}})\
+ \le\ t_*(n)+2 .
+\]
+\end{proposition}
+\begin{proof}
+On the even vertices of $C_{2n}$ take the labels of~\eqref{eq:cliques}
+as $S_i$, and on the odd vertices take the complements of the labels
+as $T_j$. Equation~\eqref{eq:incidence} follows.
+For the reverse direction, assign $S_i$ and $[t]\setminus T_j$
+to the two sides. Add a common point on each side, different for
+the two sides, to rule out disjointness within a side.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:ning}]
+Take consecutive labels from $C_{2N}$ for $P_N$. For $C_N$, close
+$P_{N-1}$ at cost two, as in the bound of de Caen, Gregory and
+Pullman quoted in~\cite[(8)]{ning}. Keep both endpoints unchanged.
+Introduce two fresh coordinates. Give the internal
+vertices one fresh coordinate each, alternating along the path.
+Add a new vertex carrying just the two fresh coordinates.
+As Figure~\ref{fig:close} shows, consecutive vertices stay disjoint
+while the new vertex meets every internal vertex. Thus the only
+new disjoint pairs join the new vertex to the two endpoints.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,line width=.55pt]
+\foreach \x/\n in {0/0,2/1,4/2,6/3,8/4,10/5}{
+ \node[draw,rounded corners=2pt,minimum width=1.5cm,minimum height=.75cm] (v\n) at (\x,0) {};
+}
+\foreach \x/\lab in {0/A_0,2/{A_1u},4/{A_2v},6/{A_3u},8/{A_4v},10/A_5}
+ \node at (\x,0) {$\lab$};
+\foreach \x/\y in {0/1,1/2,2/3,3/4,4/5}
+ \draw (v\x)--(v\y);
+\node[draw,rounded corners=2pt,minimum width=1.55cm,minimum height=.75cm] (q) at (5,1.5) {$\{u,v\}$};
+\draw (v0.north) to[out=80,in=180] (q.west);
+\draw (q.east) to[out=0,in=100] (v5.north);
+\end{tikzpicture}
+\caption{Closing a six-vertex path. A line means disjointness.
+Here $A_i u$ adds the fresh point $u$ to $A_i$. The internal
+vertices use $u,v$ alternately so no path edge is lost.}
+\label{fig:close}
+\end{figure}
+
+Consequently $t_*(N)+4$ coordinates suffice for either graph.
+Conversely let $m=\lfloor N/2\rfloor$ and restrict the labels for
+either graph to the path on the first $2m-1$ vertices. Closing it
+costs two coordinates, so
+\[
+ t_*(m)-2 \le \operatorname{cc}(\overline{G_N}) \le t_*(N)+4
+ \qquad(N\ge6).
+\]
+By~\eqref{eq:dimension}, $t_*(n)=\log_2 n+\tfrac12\log_2\log_2 n+O(1)$.
+For $N\ge18$, $N\le3m$ and $\log N\le 2\log m$.
+These bounds give~\eqref{eq:cc} and the stated limits.
 \end{proof}
 
 \section{Uniform cycles from path samples}\label{sec:cycles}
@@ -443,9 +746,9 @@ The labels may be chosen with knowledge of $P$. Each observer keeps
 or rejects the entire word, without decoding it to another alphabet.
 Each test uses only the observer's word and independent private
 randomness. A pair of words survives if both tests accept.
-Write $t_*(n)$ for the smallest $t$ permitting positive success and
-$s_*(n)$ for the supremum of the success probability over all
-sample counts, labels and tests.
+Write $s_*(n)$ for the supremum of the success probability over
+all sample counts, labels and tests. We will see that $t_*(n)$
+is exactly the smallest number of samples permitting positive success.
 A one-mark construction in Appendix~\ref{sec:blocks} works at $t=n$.
 For $128$ edges the minimum can be determined exactly.
 
@@ -461,38 +764,12 @@ In particular, for
 the global optimum is $128\ph^{-19}\approx 1.36913\%$.
 \end{theorem}
 
-\begin{proposition}[Two antichains and a joint bound]\label{prop:sperner}
-Suppose that within the product of the two word lists the mass
-after testing is positive exactly on the prescribed cycle. The tests
-may be randomized and mass outside the product is unrestricted. Then
-\begin{equation}\label{eq:sperner}
- n\le \binom{t}{\lfloor t/2\rfloor},\qquad
- 2n\le\binom{t+1}{\lfloor(t+1)/2\rfloor}.
-\end{equation}
-\end{proposition}
-\begin{proof}
 Write $S_i$ for the marks of $L_i$ and $T_j$ for the holes of $R_j$.
-All listed words pass their own test with positive probability, so
-\begin{equation}\label{eq:incidence}
- S_i\subseteq T_j\quad\Longleftrightarrow\quad i\in\{j,j+1\}.
-\end{equation}
-Thus $S_j\cup S_{j+1}$ contains no third $S_i$, the cover-free
-condition for each edge of the cycle~\cite[Def.~4.1]{pm}.
-If $S_i\subseteq S_h$, then $T_h$ and $T_{h-1}$ both contain $S_i$.
-Since $n\ge3$, this forces $i=h$. The same argument on neighbourhoods
-shows that the $T_j$ also form an antichain.
-Moreover, $T_j\subseteq S_i$ would put both $S_j,S_{j+1}$ in $S_i$,
-which is impossible. Adjoin a new element to every $S_i$ alone.
-The resulting $2n$ sets form a single antichain on $t+1$ positions.
-Apply Sperner's theorem~\cite[Thm.~2.2]{pm} to the original left
-family and to the enlarged family.
-\end{proof}
-
-Equation~\eqref{eq:incidence} gives an induced embedding of a
-height-two crown in the Boolean lattice. Trotter~\cite[\S8, p.~269]{trotter}
-surveys work of Stahl and Schumacher on the minimum dimension,
-including corrections to an earlier formula. Here it matters how
-the two levels are placed.
+Even if mass outside the product of the lists is unrestricted,
+positive tested mass on precisely the designated pairs within the
+product forces~\eqref{eq:incidence}. Every listed word passes its own
+test with positive probability. Thus any positive raw mass on the
+lists must survive, and~\eqref{eq:sperner} applies.
 
 \begin{proposition}[Scaling a fixed crown]\label{prop:scale}
 For $n\ge3$, two lists of distinct words admit positive success
@@ -506,7 +783,7 @@ The optimal probability for these lists is
 \end{equation}
 \end{proposition}
 \begin{proof}
-Necessity was proved above. On each listed edge the raw mass
+The preceding observation proves necessity. On each listed edge the raw mass
 is $z^t a_i b_j$. Reject unlisted words, and accept the listed words
 with probabilities $\min a/a_i$ and $\min b/b_j$ on the two sides.
 This gives~\eqref{eq:scaled}. Conversely, multiply $a_i,b_j$ by the
@@ -682,7 +959,7 @@ sufficiently large fixed $B$ gives~\eqref{eq:packed}. We obtain
 \begin{equation}\label{eq:achieve}
  tH(p)=L+\tfrac12 R+O_p(1),\qquad \log s=L+t \omega(p)+O(1).
 \end{equation}
-Take $p=1/2$ for the sample upper bound. For success use $p=p_\rho$
+At $p=1/2$ this recovers the upper bound in~\eqref{eq:dimension}. For success use $p=p_\rho$
 and the identity
 \[
  H(p_r)+r \omega(p_r)=\log Z(r),
@@ -697,7 +974,7 @@ therefore gives, at every fixed $p\in(0,1)$,
 \begin{equation}\label{eq:converse}
  a\log p+b\log(1-p)\le -L-\tfrac12R+O_p(1).
 \end{equation}
-Take $p=1/2$ for the sample lower bound. More generally, for
+At $p=1/2$ this recovers the sample lower bound. More generally, for
 $0<r\le\rho$ take $p=p_r$. Since $\log Z(r)\ge0$ and $z<1$,
 the mass bound in~\eqref{eq:witness} gives
 \begin{equation}\label{eq:tilt-upper}
@@ -827,86 +1104,160 @@ $t\log Z(r)$ by at most $\log Z(r)$, which proves~\eqref{eq:budget-sharp}.
 Taking logarithms gives~\eqref{eq:budget}.
 \end{proof}
 
-\section{Passing between clique covers and crowns}\label{sec:covers}
+\section{Oscillations in the optimal probability}\label{sec:peaks}
 
-For any finite simple graph $G$, covering the edges of $\overline G$
-with $t$ cliques amounts to choosing labels $A_v\subseteq[t]$ with
-\begin{equation}\label{eq:cliques}
- A_v\cap A_w=\varnothing\quad\Longleftrightarrow\quad
- vw\in E(G)\qquad(v\ne w).
+Can the constant-factor estimates be replaced by asymptotic
+equivalences? For the unrestricted optimum and the optimum with
+a fixed budget coefficient $c>1/\log 2$, respectively, write
+\begin{equation}\label{eq:normal}
+ A_*(n)=\frac{s_*(n)}{n^{1-1/\rho} L^{-1/(2\rho)}},\qquad
+ A_c(n)=\frac{s_c(n)}{n^{F_c} L^{-1/(2r)}} ,
 \end{equation}
-Give each vertex the indices of the cliques containing it. Conversely,
-each index gives a clique, possibly empty, of the complement
-\cite[p.~108, (3) and Thm.~3]{egp}.
+where $r$ is chosen as in Theorem~\ref{thm:budget}. Both sequences
+stay bounded above and away from zero. We show that in several
+regimes even the change from $n$ to $n+1$ precludes convergence.
 
-\begin{proposition}\label{prop:compare}
-For every $n\ge3$,
+\begin{theorem}[Recurrent drops]\label{thm:osc}
+Let $A$ denote either sequence in~\eqref{eq:normal}.
+If $\log x/\log y$ is rational, then for some $h>0$ and every
+$\epsilon>0$,
+\begin{equation}\label{eq:drop}
+ A(n)>e^{h-\epsilon}A(n+1)\quad\text{for infinitely many }n.
+\end{equation}
+For $A_c$ the same conclusion holds for every positive path law
+with $H(p_\rho)<1/c$, regardless of the log ratio.
+In either case $A$ has no limit and
 \[
- t_*(n)\ \le\ \operatorname{cc}(\overline{C_{2n}})\
- \le\ t_*(n)+2 .
+ \frac{\limsup A(n)}{\liminf A(n)}\ge e^h .
 \]
-\end{proposition}
+If $\log x,\log y,\log z\in h\mathbb Z$ for a given $h>0$, this
+very $h$ works for both sequences and every $c>1/\log 2$.
+The resulting ratio bound is $3$ for the equiprobable law and
+$\ph$ for~\eqref{eq:law}.
+\end{theorem}
+
+\paragraph{The exact optimum.}
+Write $s(n)$ for the optimum being considered.
+Whenever positive success is possible the supremum is attained.
+Indeed a success probability with $t$ samples is at most
+$2n\max(x,y,z)^t$ by a single diagonal edge. Only finitely many
+lengths can match or improve on any positive trial. Each length
+allows finitely many lists and Proposition~\ref{prop:scale} attains
+the optimum on each feasible pair. In particular this works for
+$s_*(n)$ at every $n\ge3$ and for $s_c(n)$ at all large $n$.
+
+For optimal lists let $a,b$ be the exponents attaining the two
+minima in~\eqref{eq:scaled}. The logarithm of the selected mass
+per edge is
+\begin{equation}\label{eq:edge-log}
+ D_n=\log s(n)-\log 2-L=a\log x+b\log y+j\log z,\qquad j=t-a-b.
+\end{equation}
+The minima may come from different edges. We treat $j$ as a signed
+integer. If all three logs lie in $h\mathbb Z$, then every strict
+decrease of $D_n$ has size at least $h$. For the other cases we need
+control of $j$.
+
+\begin{lemma}\label{lem:penalty}
+For either optimum the exponents can be chosen so that $|j|=O(1)$.
+Under a strictly binding budget, $H(p_\rho)<1/c$, each optimal
+length also satisfies $cL-t=O(1)$.
+\end{lemma}
 \begin{proof}
-On the even vertices of $C_{2n}$ take the labels of~\eqref{eq:cliques}
-as $S_i$, and on the odd vertices take the complements of the labels
-as $T_j$. Equation~\eqref{eq:incidence} follows.
-For the reverse direction, assign $S_i$ and $[t]\setminus T_j$
-to the two sides. Add a common point on each side, different for
-the two sides, to rule out disjointness within a side. Now apply
-Proposition~\ref{prop:scale}.
+Take the diagonal edge in Lemma~\ref{lem:orders}, writing its counts
+as $u,v,j_0=t-u-v$. The difference between its raw and accepted
+log masses is
+\[
+ E=(u-a)\log(x/z)+(v-b)\log(y/z).
+\]
+Both terms are nonnegative by the separate minima. When $x=z$ we
+may take $a=u$, and when $y=z$ take $b=v$.
+
+Use $r=\rho$ and $B=0$ for unrestricted success. Under a budget
+use $r$ from Theorem~\ref{thm:budget} and $B=cL$.
+Substituting $p=p_r$ in~\eqref{eq:converse} gives
+\[
+ r(u\log x+v\log y)\le -L-\tfrac12 R+(t-j_0)\log Z(r)+O(1).
+\]
+Use $D_n=u\log x+v\log y+j_0\log z-E$ and retain the losses
+discarded in~\eqref{eq:tilt-upper}. We get
+\begin{equation}\label{eq:penalty}
+ \begin{aligned}
+ r\log s(n)\le{}&(r-1)L-\tfrac12 R+B\log Z(r)+O(1)\\
+ &-(B-t)\log Z(r)-j_0\bigl(\log Z(r)-r\log z\bigr)-rE .
+ \end{aligned}
+\end{equation}
+The first line matches the lower bound up to a constant by
+\eqref{eq:success} or~\eqref{eq:budget-sharp}.
+All three subtracted terms are nonnegative. The factor $\log Z(r)-r\log z$
+is positive, so $j_0,E=O(1)$. The two individual penalties
+then give $|u-a|,|v-b|=O(1)$, including the ties handled above.
+This bounds $|j|$. Under a strictly binding budget $r<\rho$,
+so $\log Z(r)>0$ also bounds $B-t$.
 \end{proof}
 
-\begin{proof}[Completion of Theorem~\ref{thm:ning}]
-Take consecutive labels from $C_{2N}$ for $P_N$. For $C_N$, close
-$P_{N-1}$ at cost two, as in the bound of de Caen, Gregory and
-Pullman quoted in~\cite[(8)]{ning}. Keep both endpoints unchanged.
-Introduce two fresh coordinates. Give the internal
-vertices one fresh coordinate each, alternating along the path.
-Add a new vertex carrying just the two fresh coordinates.
-As Figure~\ref{fig:close} shows, consecutive vertices stay disjoint
-while the new vertex meets every internal vertex. Thus the only
-new disjoint pairs join the new vertex to the two endpoints.
+\begin{proof}[Proof of Theorem~\ref{thm:osc}]
+We first find $h>0$ such that every positive difference $D_n-D_{n+1}$
+for large $n$ is at least $h$.
+The common-lattice case follows from~\eqref{eq:edge-log}.
+For the two examples the logs are all $-\log 3$, or are
+$-2\log\ph$ and $-3\log\ph$, respectively.
+
+For a rational log ratio choose $d>0$ with $\log x,\log y\in d\mathbb Z$,
+by clearing denominators. By Lemma~\ref{lem:penalty} the differences
+lie in finitely many translates of $d\mathbb Z$, since
+$j_n-j_{n+1}$ is a bounded integer.
+For a strictly binding budget we may instead write
+\[
+ D_n=t\log y+a\log(x/y)+j\log(z/y).
+\]
+Here $d=|\log(x/y)|>0$, since $x=y$ would give $p_\rho=1/2$.
+The difference of successive optimal lengths is bounded by
+Lemma~\ref{lem:penalty} and $\log(n+1)-\log n\to0$.
+Thus the differences again lie in finitely many translates of
+$d\mathbb Z$. Each translate $d\mathbb Z+w$ has a smallest positive
+member $d(\lfloor-w/d\rfloor+1)+w$. Take the least of these as $h$.
+
+There are infinitely many strict decreases, since $s(n)\le1$
+implies $D_n\le-\log 2-L\to-\infty$. With $(F,r)=(1-1/\rho,\rho)$ or $(F_c,r)$
+as in~\eqref{eq:normal},
+\[
+ \log A(n)=D_n+\log 2+(1-F)L+R/(2r).
+\]
+The added terms change by $o(1)$ in a single step, since both
+$\log n$ and $\log\log n$ do. Figure~\ref{fig:jump} illustrates
+why the decreases persist. This proves~\eqref{eq:drop}. Comparing
+its two sides with eventual upper and lower bounds arbitrarily close
+to the upper and lower limits and letting $\epsilon$ decrease to zero
+gives the ratio bound. The lower limit is positive, so convergence
+is impossible.
+\end{proof}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,line width=.55pt]
-\foreach \x/\n in {0/0,2/1,4/2,6/3,8/4,10/5}{
- \node[draw,rounded corners=2pt,minimum width=1.5cm,minimum height=.75cm] (v\n) at (\x,0) {};
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\txt in {0/{Per-edge log mass},7.6/{Normalized log probability}}{
+ \node at (\x+2.15,1.15) {\txt};
 }
-\foreach \x/\lab in {0/A_0,2/{A_1u},4/{A_2v},6/{A_3u},8/{A_4v},10/A_5}
- \node at (\x,0) {$\lab$};
-\foreach \x/\y in {0/1,1/2,2/3,3/4,4/5}
- \draw (v\x)--(v\y);
-\node[draw,rounded corners=2pt,minimum width=1.55cm,minimum height=.75cm] (q) at (5,1.5) {$\{u,v\}$};
-\draw (v0.north) to[out=80,in=180] (q.west);
-\draw (q.east) to[out=0,in=100] (v5.north);
+\node (a) at (0,.4) {$D_n$};
+\node (b) at (4.3,-.9) {$D_{n+1}$};
+\node (c) at (7.6,.4) {$\log A(n)$};
+\node (d) at (11.9,-.7) {$\log A(n+1)$};
+\draw[thick,->] (a)--node[above,sloped] {drop $\ge h$} (b);
+\draw[thick,->] (c)--node[above,sloped] {drop $>h-\epsilon$} (d);
+\draw[->] (4.8,.4)--node[above]{normalize} (6.6,.4);
 \end{tikzpicture}
-\caption{Closing a six-vertex path. A line means disjointness.
-Here $A_i u$ adds the fresh point $u$ to $A_i$. The internal
-vertices use $u,v$ alternately so no path edge is lost.}
-\label{fig:close}
+\caption{A strict decrease at a sufficiently large index.
+Sloping arrows advance the index by one. Normalization adds a function of the
+index whose increment has magnitude below $\epsilon$.}
+\label{fig:jump}
 \end{figure}
-
-Consequently $t_*(N)+4$ coordinates suffice for either graph.
-Conversely let $m=\lfloor N/2\rfloor$ and restrict the labels for
-either graph to the path on the first $2m-1$ vertices. Closing it
-costs two coordinates, so
-\[
- t_*(m)-2 \le \operatorname{cc}(\overline{G_N}) \le t_*(N)+4
- \qquad(N\ge6).
-\]
-By~\eqref{eq:sample}, $t_*(n)=\log_2 n+\tfrac12\log_2\log_2 n+O(1)$.
-For $N\ge18$, $N\le3m$ and $\log N\le 2\log m$.
-These bounds give~\eqref{eq:cc} and the stated limits.
-\end{proof}
 
 \section{Which laws can two endpoints select?}\label{sec:setup}
 
-So far we have chosen cycle labels and found their optimal
-success probability. We now fix the entire target law.
-A uniform cycle is one example. The minimum in
-Theorem~\ref{thm:value} below explains why all feasible probabilities
-also give lower bounds for a class of functions on distributions.
+In~\eqref{eq:scaled} we optimized the two tests for a fixed labelled cycle.
+What is the best success probability for an arbitrary target law on
+a finite edge set? Theorem~\ref{thm:value} expresses it as a minimum
+over functions on distributions.
 
 Let $E$ be a nonempty finite set of edges, with maps $L:E\to I$
 and $R:E\to J$ giving the left and right endpoints in finite sets.
@@ -960,9 +1311,7 @@ the pointwise least member of $\mathcal F$ majorizing the reward
 $\mathbf 1_{\{q\}}$.
 \end{theorem}
 
-One might hope to improve on a single pair of tests by first
-splitting $p$ into compatible laws and using different tests on each
-branch. Corollary~\ref{cor:tree} shows that allowing all finite binary trees of
+Could different tests on compatible branches improve on a single pair? Corollary~\ref{cor:tree} shows that allowing all finite binary trees of
 such splits leaves the feasible set unchanged. Every leaf
 with positive success must itself yield $q$. Pooling different
 conditional laws to obtain $q$ lies outside this statement.
@@ -1151,9 +1500,9 @@ $p=\sum_b\lambda_b p^b$ and $s=\sum_b\lambda_b s_b$.
 
 If $s=0$ reject everything. Otherwise give branch $b$ weight
 $\alpha_b=\lambda_b s_b/s$, its share of the accepted mass.
-Each observer $j\ne i$ takes the weighted geometric mean of the two
-local tests. Multiplying these means gives the same weighted geometric
-mean of the two products. Put
+To combine the other observers' products using local observations
+alone, we use weighted geometric means. They commute with products,
+so each $j\ne i$ can work separately. Put
 \begin{equation}\label{eq:geometric}
   a_j(x)=\prod_b a_j^b(x)^{\alpha_b},\qquad
   B_e^b=\prod_{j\ne i}a_j^b(L_j(e)),\qquad
@@ -1236,8 +1585,8 @@ exceed $V_q(p)$.
 
 On the subspace $K$ of vectors constant on $D$, evaluation at any
 point of $D$ is thus nonnegative on $K\cap C$. Here $K\subseteq P$
-since a single observer can supply a constant. Also $K+C=P$,
-as adding the same sufficiently large constant to every entry of
+since a single observer can supply a constant. We also have $K+C=P$.
+Adding the same sufficiently large constant to every entry of
 $w$ makes all entries nonnegative and changes $Aw$ by a constant.
 The M.~Riesz extension theorem gives a linear functional on $P$
 nonnegative on $C$ and agreeing with the evaluation on $K$.
@@ -1288,26 +1637,21 @@ Apply Theorem~\ref{thm:product} with $p'=q'=\rho$ and use $V_\rho(\rho)=1$.
 
 \section{Scope and further questions}\label{sec:scope}
 
-The estimates in Theorems~\ref{thm:ning} and~\ref{thm:rates}
-depend on how much of a level can be used. The construction
-makes no attempt to maximize the fraction $c_\delta$. Can one
-determine the largest asymptotic fraction for each limiting density?
-For weighted crowns, even the leading multiplicative constant
-in~\eqref{eq:success} would require finer estimates.
+For $k/t\to p\in(0,1)$, can induced cycles visit a fraction
+approaching $1-p$ of the lower level? Is the lower limit bound
+in Corollary~\ref{cor:overhead} sharp? When $\log x/\log y$ is
+irrational, can $A_*$ converge, or $A_c$ for $H(p_\rho)\ge1/c$?
+Where Theorem~\ref{thm:osc} rules out convergence, can we determine
+the upper and lower limits?
 
 \paragraph{Formalization and AI use.}
-At \url{https://github.com/ixixi/atg-papers}, use the revision
-matching this preprint. Compare the TeX and PDF in \texttt{papers/B},
-then follow \texttt{FORMALIZATION.md} to the Lean declarations.
-The commands in the repository README build the library and print
-the statements, proofs and axiom dependencies. The library also
-retains separate results on entropy-maximizing graph laws,
-selection of a prescribed induced path and conditional comparisons
-over primes. The latter require additional inequalities and play
-no role in the results here. AI systems contributed candidate
-constructions, proofs, drafting, Lean formalization and checks.
+Use tag \texttt{v1.0.0} at \url{https://github.com/ixixi/atg-papers}
+for this paper and its Lean sources. Use \texttt{FORMALIZATION.md} and the README
+to locate and check Lean proofs and axiom dependencies. Separate
+library results on maximizing graph entropy, filtering a fixed three-edge path and conditional
+prime comparisons play no role here. AI systems contributed
+constructions, proofs, drafting, formalization and checks.
 
-\clearpage
 \appendix
 
 \section{Prescribing the proportions of the three letters}\label{sec:tags}
@@ -1417,7 +1761,6 @@ and the second bound of Lemma~\ref{lem:atoms} gives
 $\log\binom mk\ge L$. Also $mp,m(1-p)\ge1$ eventually. Since $r\le1+\log_2 m$,
 the count estimates follow from~\eqref{eq:counts}.
 \end{proof}
-
 
 
 \section{Short explicit labels and transfer coefficients}\label{sec:blocks}
@@ -1664,7 +2007,6 @@ mass and every surviving pair has mass $x^m z y^{t-m-1}$.
 Summing gives~\eqref{eq:mixed}. Apply Corollary~\ref{cor:det}.
 \end{proof}
 
-\clearpage
 \begin{thebibliography}{99}
 \bibitem{al}
 B. Alspach and G. Liu.
@@ -1675,7 +2017,6 @@ Graphs and Combinatorics 5 (1989), 207--211.
 B. Bollob\'as.
 \href{https://doi.org/10.1007/BF01904851}{\emph{On generalized graphs}}.
 Acta Mathematica Academiae Scientiarum Hungaricae 16 (1965), 447--452.
-
 
 \bibitem{bollobasbook}
 B. Bollob\'as.
@@ -1727,6 +2068,11 @@ N. Ma and P. Ishwar.
 B. Ning.
 \emph{Kohayakawa's conjecture and clique coverings of complements of paths and cycles}.
 \href{https://arxiv.org/abs/2608.11132v1}{arXiv:2608.11132v1}, 2026.
+
+\bibitem{nss}
+J. A. Noel, A. Scott and B. Sudakov.
+\href{https://people.maths.ox.ac.uk/scott/Papers/supersaturation.pdf}{\emph{Supersaturation in posets and applications involving the container method}}.
+Author manuscript, Lemma~2.2 and Theorem~3.1.
 
 \bibitem{pm}
 P. Parida and L. Moura.

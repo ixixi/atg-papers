@@ -38,6 +38,21 @@ import all ATG.A.Density
 import all ATG.A.Minimum
 import all ATG.A.Recovery
 import all ATG.A.Quiver
+import all ATG.A.Probes
+import all ATG.A.ProbeData
+import all ATG.A.BlockLists
+import all ATG.A.ProbePolynomial
+import all ATG.A.RationalCollision
+import all ATG.A.SizeRule
+import all ATG.A.SizeCollision
+import all ATG.A.RadicalNorm
+import all ATG.A.RadicalTrace
+import all ATG.A.SmallRatio
+import all ATG.A.Threshold
+import all ATG.A.ProbeSeries
+import all ATG.A.ExplicitProbe
+import all ATG.A.UniversalProbe
+import all ATG.A.SharpRecovery
 import all ATG.Types.Entropy
 import all ATG.Types.Selection
 import all ATG.B.Components
@@ -68,16 +83,26 @@ import all ATG.B.ObserversMix
 import all ATG.B.ObserversBranches
 import all ATG.B.ObserversDual
 import all ATG.B.ObserversProduct
+import all ATG.B.Attainment
+import all ATG.B.Central
+import all ATG.B.Chain
+import all ATG.B.ChainBound
+import all ATG.B.ChainLimit
 import all ATG.B.Complete
 import all ATG.B.Covers
+import all ATG.B.Decay
 import all ATG.B.Dense
 import all ATG.B.Density
+import all ATG.B.Dimension
 import all ATG.B.Disjointness
 import all ATG.B.Fold
 import all ATG.B.Itinerary
+import all ATG.B.Leading
 import all ATG.B.Mass
 import all ATG.B.Odd
+import all ATG.B.Oscillation
 import all ATG.B.PathBound
+import all ATG.B.Penalty
 import all ATG.B.Portals
 import all ATG.B.Potential
 import all ATG.B.Scaling
@@ -88,6 +113,8 @@ import all ATG.B.SharpLower
 import all ATG.B.SharpOptimum
 import all ATG.B.SharpSamples
 import all ATG.B.SharpTilt
+import all ATG.B.Shift
+import all ATG.B.Spacing
 import all ATG.B.Transit
 import all ATG.B.Visits
 import all ATG.B.Weights
@@ -135,6 +162,18 @@ import all ATG.E.Scheduling
 import all ATG.E.Stationary
 import all ATG.E.StaticBalance
 import all ATG.E.GridFamily
+import all ATG.E.SmallBatch
+import all ATG.E.Small2
+import all ATG.E.Small3
+import all ATG.E.AllLabels
+import all ATG.E.LossFlow
+import all ATG.E.IntegralMatching
+import all ATG.E.IntegralFlow
+import all ATG.E.GridFlow
+import all ATG.E.SmallFlow
+import all ATG.E.FixedInput
+import all ATG.E.LabelCounts
+import all ATG.E.Coverability
 
 #check ATG.Triple
 #print ATG.Triple
@@ -1615,6 +1654,422 @@ import all ATG.E.GridFamily
 #check ATG.A.semistable_level
 #print ATG.A.semistable_level
 #print axioms ATG.A.semistable_level
+
+#check ATG.A.interlace_zeros
+#print ATG.A.interlace_zeros
+#print axioms ATG.A.interlace_zeros
+
+#check ATG.A.distinct_zeros
+#print ATG.A.distinct_zeros
+#print axioms ATG.A.distinct_zeros
+
+#check ATG.A.probe
+#print ATG.A.probe
+#print axioms ATG.A.probe
+
+#check ATG.A.probe_sum
+#print ATG.A.probe_sum
+#print axioms ATG.A.probe_sum
+
+#check ATG.A.probe_continuous
+#print ATG.A.probe_continuous
+#print axioms ATG.A.probe_continuous
+
+#check ATG.A.probe_value
+#print ATG.A.probe_value
+#print axioms ATG.A.probe_value
+
+#check ATG.A.probe_zero
+#print ATG.A.probe_zero
+#print axioms ATG.A.probe_zero
+
+#check ATG.A.probe_one
+#print ATG.A.probe_one
+#print axioms ATG.A.probe_one
+
+#check ATG.A.SameProfile
+#print ATG.A.SameProfile
+#print axioms ATG.A.SameProfile
+
+#check ATG.A.sizeDiff
+#print ATG.A.sizeDiff
+#print axioms ATG.A.sizeDiff
+
+#check ATG.A.disagreements
+#print ATG.A.disagreements
+#print axioms ATG.A.disagreements
+
+#check ATG.A.disagreement_iff
+#print ATG.A.disagreement_iff
+#print axioms ATG.A.disagreement_iff
+
+#check ATG.A.level_bounds
+#print ATG.A.level_bounds
+#print axioms ATG.A.level_bounds
+
+#check ATG.A.disagreement_data
+#print ATG.A.disagreement_data
+#print axioms ATG.A.disagreement_data
+
+#check ATG.A.probe_difference
+#print ATG.A.probe_difference
+#print axioms ATG.A.probe_difference
+
+#check ATG.A.arbitrary_recovery
+#print ATG.A.arbitrary_recovery
+#print axioms ATG.A.arbitrary_recovery
+
+#check ATG.A.any_sample_count
+#print ATG.A.any_sample_count
+#print axioms ATG.A.any_sample_count
+
+#check ATG.A.rational_uniform
+#print ATG.A.rational_uniform
+#print axioms ATG.A.rational_uniform
+
+#check ATG.A.read_uniform
+#print ATG.A.read_uniform
+#print axioms ATG.A.read_uniform
+
+#check ATG.A.Labels
+#print ATG.A.Labels
+#print axioms ATG.A.Labels
+
+#check ATG.A.part
+#print ATG.A.part
+#print axioms ATG.A.part
+
+#check ATG.A.sum_parts
+#print ATG.A.sum_parts
+#print axioms ATG.A.sum_parts
+
+#check ATG.A.part_bound
+#print ATG.A.part_bound
+#print axioms ATG.A.part_bound
+
+#check ATG.A.read_parts
+#print ATG.A.read_parts
+#print axioms ATG.A.read_parts
+
+#check ATG.A.basis_parts
+#print ATG.A.basis_parts
+#print axioms ATG.A.basis_parts
+
+#check ATG.A.block_exchange
+#print ATG.A.block_exchange
+#print axioms ATG.A.block_exchange
+
+#check ATG.A.block_load
+#print ATG.A.block_load
+#print axioms ATG.A.block_load
+
+#check ATG.A.realize_blocks
+#print ATG.A.realize_blocks
+#print axioms ATG.A.realize_blocks
+
+#check ATG.A.probeCoeff
+#print ATG.A.probeCoeff
+#print axioms ATG.A.probeCoeff
+
+#check ATG.A.probeCoeff_zero
+#print ATG.A.probeCoeff_zero
+#print axioms ATG.A.probeCoeff_zero
+
+#check ATG.A.probeCoeff_range
+#print ATG.A.probeCoeff_range
+#print axioms ATG.A.probeCoeff_range
+
+#check ATG.A.probe_product
+#print ATG.A.probe_product
+#print axioms ATG.A.probe_product
+
+#check ATG.A.parity_sum
+#print ATG.A.parity_sum
+#print axioms ATG.A.parity_sum
+
+#check ATG.A.common_denominator
+#print ATG.A.common_denominator
+#print axioms ATG.A.common_denominator
+
+#check ATG.A.prescribed_polynomial
+#print ATG.A.prescribed_polynomial
+#print axioms ATG.A.prescribed_polynomial
+
+#check ATG.A.realize_levels
+#print ATG.A.realize_levels
+#print axioms ATG.A.realize_levels
+
+#check ATG.A.geometric_blocks
+#print ATG.A.geometric_blocks
+#print axioms ATG.A.geometric_blocks
+
+#check ATG.A.rational_collision
+#print ATG.A.rational_collision
+#print axioms ATG.A.rational_collision
+
+#check ATG.A.loopless_probe
+#print ATG.A.loopless_probe
+#print axioms ATG.A.loopless_probe
+
+#check ATG.A.collision_endpoints
+#print ATG.A.collision_endpoints
+#print axioms ATG.A.collision_endpoints
+
+#check ATG.A.roundUp
+#print ATG.A.roundUp
+#print axioms ATG.A.roundUp
+
+#check ATG.A.roundUp_le
+#print ATG.A.roundUp_le
+#print axioms ATG.A.roundUp_le
+
+#check ATG.A.le_mul_roundUp
+#print ATG.A.le_mul_roundUp
+#print axioms ATG.A.le_mul_roundUp
+
+#check ATG.A.sizeThreshold
+#print ATG.A.sizeThreshold
+#print axioms ATG.A.sizeThreshold
+
+#check ATG.A.third_threshold
+#print ATG.A.third_threshold
+#print axioms ATG.A.third_threshold
+
+#check ATG.A.padded_block
+#print ATG.A.padded_block
+#print axioms ATG.A.padded_block
+
+#check ATG.A.matching_powers
+#print ATG.A.matching_powers
+#print axioms ATG.A.matching_powers
+
+#check ATG.A.threshold_pairs
+#print ATG.A.threshold_pairs
+#print axioms ATG.A.threshold_pairs
+
+#check ATG.A.threshold_collision
+#print ATG.A.threshold_collision
+#print axioms ATG.A.threshold_collision
+
+#check ATG.A.eight_columns
+#print ATG.A.eight_columns
+#print axioms ATG.A.eight_columns
+
+#check ATG.A.radical_field
+#print ATG.A.radical_field
+#print axioms ATG.A.radical_field
+
+#check ATG.A.integral_norm_floor
+#print ATG.A.integral_norm_floor
+#print axioms ATG.A.integral_norm_floor
+
+#check ATG.A.norm_product_floor
+#print ATG.A.norm_product_floor
+#print axioms ATG.A.norm_product_floor
+
+#check ATG.A.radical_norm_bound
+#print ATG.A.radical_norm_bound
+#print axioms ATG.A.radical_norm_bound
+
+#check ATG.A.rational_norm_bound
+#print ATG.A.rational_norm_bound
+#print axioms ATG.A.rational_norm_bound
+
+#check ATG.A.rational_radical_power
+#print ATG.A.rational_radical_power
+#print axioms ATG.A.rational_radical_power
+
+#check ATG.A.irrational_radical_trace
+#print ATG.A.irrational_radical_trace
+#print axioms ATG.A.irrational_radical_trace
+
+#check ATG.A.radical_cancel
+#print ATG.A.radical_cancel
+#print axioms ATG.A.radical_cancel
+
+#check ATG.A.LevelData
+#print ATG.A.LevelData
+#print axioms ATG.A.LevelData
+
+#check ATG.A.natAbs_real
+#print ATG.A.natAbs_real
+#print axioms ATG.A.natAbs_real
+
+#check ATG.A.level_fraction
+#print ATG.A.level_fraction
+#print axioms ATG.A.level_fraction
+
+#check ATG.A.reduced_ratio
+#print ATG.A.reduced_ratio
+#print axioms ATG.A.reduced_ratio
+
+#check ATG.A.small_ratio
+#print ATG.A.small_ratio
+#print axioms ATG.A.small_ratio
+
+#check ATG.A.cancelling_pair
+#print ATG.A.cancelling_pair
+#print axioms ATG.A.cancelling_pair
+
+#check ATG.A.no_small_group
+#print ATG.A.no_small_group
+#print axioms ATG.A.no_small_group
+
+#check ATG.A.bounded_probe
+#print ATG.A.bounded_probe
+#print axioms ATG.A.bounded_probe
+
+#check ATG.A.bounded_recovery
+#print ATG.A.bounded_recovery
+#print axioms ATG.A.bounded_recovery
+
+#check ATG.A.probeDen
+#print ATG.A.probeDen
+#print axioms ATG.A.probeDen
+
+#check ATG.A.probeTerm
+#print ATG.A.probeTerm
+#print axioms ATG.A.probeTerm
+
+#check ATG.A.probePartial
+#print ATG.A.probePartial
+#print axioms ATG.A.probePartial
+
+#check ATG.A.explicitProbe
+#print ATG.A.explicitProbe
+#print axioms ATG.A.explicitProbe
+
+#check ATG.A.probe_den_pos
+#print ATG.A.probe_den_pos
+#print axioms ATG.A.probe_den_pos
+
+#check ATG.A.probe_den_dvd
+#print ATG.A.probe_den_dvd
+#print axioms ATG.A.probe_den_dvd
+
+#check ATG.A.probe_den_growth
+#print ATG.A.probe_den_growth
+#print axioms ATG.A.probe_den_growth
+
+#check ATG.A.probe_den_mono
+#print ATG.A.probe_den_mono
+#print axioms ATG.A.probe_den_mono
+
+#check ATG.A.probe_term_pos
+#print ATG.A.probe_term_pos
+#print axioms ATG.A.probe_term_pos
+
+#check ATG.A.probe_term_half
+#print ATG.A.probe_term_half
+#print axioms ATG.A.probe_term_half
+
+#check ATG.A.probe_summable
+#print ATG.A.probe_summable
+#print axioms ATG.A.probe_summable
+
+#check ATG.A.probe_tail
+#print ATG.A.probe_tail
+#print axioms ATG.A.probe_tail
+
+#check ATG.A.explicit_probe_mem
+#print ATG.A.explicit_probe_mem
+#print axioms ATG.A.explicit_probe_mem
+
+#check ATG.A.partial_bounds
+#print ATG.A.partial_bounds
+#print axioms ATG.A.partial_bounds
+
+#check ATG.A.partial_mono
+#print ATG.A.partial_mono
+#print axioms ATG.A.partial_mono
+
+#check ATG.A.partial_numerator
+#print ATG.A.partial_numerator
+#print axioms ATG.A.partial_numerator
+
+#check ATG.A.probe_lipschitz
+#print ATG.A.probe_lipschitz
+#print axioms ATG.A.probe_lipschitz
+
+#check ATG.A.exponential_dominates
+#print ATG.A.exponential_dominates
+#print axioms ATG.A.exponential_dominates
+
+#check ATG.A.explicit_probe
+#print ATG.A.explicit_probe
+#print axioms ATG.A.explicit_probe
+
+#check ATG.A.separatesProfiles
+#print ATG.A.separatesProfiles
+#print axioms ATG.A.separatesProfiles
+
+#check ATG.A.exceptional_probes
+#print ATG.A.exceptional_probes
+#print axioms ATG.A.exceptional_probes
+
+#check ATG.A.ae_separates
+#print ATG.A.ae_separates
+#print axioms ATG.A.ae_separates
+
+#check ATG.A.universal_recovery
+#print ATG.A.universal_recovery
+#print axioms ATG.A.universal_recovery
+
+#check ATG.A.explicit_recovery
+#print ATG.A.explicit_recovery
+#print axioms ATG.A.explicit_recovery
+
+#check ATG.A.profile_levels
+#print ATG.A.profile_levels
+#print axioms ATG.A.profile_levels
+
+#check ATG.A.explicit_irrational
+#print ATG.A.explicit_irrational
+#print axioms ATG.A.explicit_irrational
+
+#check ATG.A.Identifies
+#print ATG.A.Identifies
+#print axioms ATG.A.Identifies
+
+#check ATG.A.real_positions
+#print ATG.A.real_positions
+#print axioms ATG.A.real_positions
+
+#check ATG.A.rational_positions
+#print ATG.A.rational_positions
+#print axioms ATG.A.rational_positions
+
+#check ATG.A.real_endpoints
+#print ATG.A.real_endpoints
+#print axioms ATG.A.real_endpoints
+
+#check ATG.A.rational_endpoints
+#print ATG.A.rational_endpoints
+#print axioms ATG.A.rational_endpoints
+
+#check ATG.A.sharp_size
+#print ATG.A.sharp_size
+#print axioms ATG.A.sharp_size
+
+#check ATG.A.third_probe
+#print ATG.A.third_probe
+#print axioms ATG.A.third_probe
+
+#check ATG.A.single_position
+#print ATG.A.single_position
+#print axioms ATG.A.single_position
+
+#check ATG.A.exact_tensor_samples
+#print ATG.A.exact_tensor_samples
+#print axioms ATG.A.exact_tensor_samples
+
+#check ATG.A.uniform_bases
+#print ATG.A.uniform_bases
+#print axioms ATG.A.uniform_bases
+
+#check ATG.A.uniform_curves
+#print ATG.A.uniform_curves
+#print axioms ATG.A.uniform_curves
 
 #check ATG.Types.laws
 #print ATG.Types.laws
@@ -3448,6 +3903,142 @@ import all ATG.E.GridFamily
 #print ATG.B.Observers.catalyst
 #print axioms ATG.B.Observers.catalyst
 
+#check ATG.B.Peaks.decay
+#print ATG.B.Peaks.decay
+#print axioms ATG.B.Peaks.decay
+
+#check ATG.B.Peaks.attained
+#print ATG.B.Peaks.attained
+#print axioms ATG.B.Peaks.attained
+
+#check ATG.B.Peaks.maximum
+#print ATG.B.Peaks.maximum
+#print axioms ATG.B.Peaks.maximum
+
+#check ATG.B.Peaks.optimal
+#print ATG.B.Peaks.optimal
+#print axioms ATG.B.Peaks.optimal
+
+#check ATG.B.Dense.Central.paid
+#print ATG.B.Dense.Central.paid
+#print axioms ATG.B.Dense.Central.paid
+
+#check ATG.B.Dense.Central.recurrence
+#print ATG.B.Dense.Central.recurrence
+#print axioms ATG.B.Dense.Central.recurrence
+
+#check ATG.B.Dense.Central.middle_reward
+#print ATG.B.Dense.Central.middle_reward
+#print axioms ATG.B.Dense.Central.middle_reward
+
+#check ATG.B.Dense.Central.middle
+#print ATG.B.Dense.Central.middle
+#print axioms ATG.B.Dense.Central.middle
+
+#check ATG.B.Chain.hit
+#print ATG.B.Chain.hit
+#print axioms ATG.B.Chain.hit
+
+#check ATG.B.Chain.nested
+#print ATG.B.Chain.nested
+#print axioms ATG.B.Chain.nested
+
+#check ATG.B.Chain.compare_hits
+#print ATG.B.Chain.compare_hits
+#print axioms ATG.B.Chain.compare_hits
+
+#check ATG.B.Chain.conditional
+#print ATG.B.Chain.conditional
+#print axioms ATG.B.Chain.conditional
+
+#check ATG.B.Chain.hit_count
+#print ATG.B.Chain.hit_count
+#print axioms ATG.B.Chain.hit_count
+
+#check ATG.B.Chain.reverse_hits
+#print ATG.B.Chain.reverse_hits
+#print axioms ATG.B.Chain.reverse_hits
+
+#check ATG.B.Chain.increasing
+#print ATG.B.Chain.increasing
+#print axioms ATG.B.Chain.increasing
+
+#check ATG.B.Chain.interior
+#print ATG.B.Chain.interior
+#print axioms ATG.B.Chain.interior
+
+#check ATG.B.Chain.overlap
+#print ATG.B.Chain.overlap
+#print axioms ATG.B.Chain.overlap
+
+#check ATG.B.Chain.ends
+#print ATG.B.Chain.ends
+#print axioms ATG.B.Chain.ends
+
+#check ATG.B.Chain.disjoint_hits
+#print ATG.B.Chain.disjoint_hits
+#print axioms ATG.B.Chain.disjoint_hits
+
+#check ATG.B.Chain.joint
+#print ATG.B.Chain.joint
+#print axioms ATG.B.Chain.joint
+
+#check ATG.B.Chain.level
+#print ATG.B.Chain.level
+#print axioms ATG.B.Chain.level
+
+#check ATG.B.Chain.counting
+#print ATG.B.Chain.counting
+#print axioms ATG.B.Chain.counting
+
+#check ATG.B.Chain.unrestricted
+#print ATG.B.Chain.unrestricted
+#print axioms ATG.B.Chain.unrestricted
+
+#check ATG.B.Chain.adjacent
+#print ATG.B.Chain.adjacent
+#print axioms ATG.B.Chain.adjacent
+
+#check ATG.B.Chain.even
+#print ATG.B.Chain.even
+#print axioms ATG.B.Chain.even
+
+#check ATG.B.Chain.middle
+#print ATG.B.Chain.middle
+#print axioms ATG.B.Chain.middle
+
+#check ATG.B.Chain.crowns
+#print ATG.B.Chain.crowns
+#print axioms ATG.B.Chain.crowns
+
+#check ATG.B.Chain.dimension
+#print ATG.B.Chain.dimension
+#print axioms ATG.B.Chain.dimension
+
+#check ATG.B.Chain.least_dimension
+#print ATG.B.Chain.least_dimension
+#print axioms ATG.B.Chain.least_dimension
+
+#check ATG.B.Chain.dimension_eq
+#print ATG.B.Chain.dimension_eq
+#print axioms ATG.B.Chain.dimension_eq
+
+#check ATG.B.Chain.levels
+#print ATG.B.Chain.levels
+#print axioms ATG.B.Chain.levels
+
+#check ATG.B.Chain.sample_floor
+#print ATG.B.Chain.sample_floor
+#print axioms ATG.B.Chain.sample_floor
+
+#check ATG.B.Chain.overhead
+#print ATG.B.Chain.overhead
+#print axioms ATG.B.Chain.overhead
+
+#check ATG.B.Chain.density
+#print ATG.B.Chain.density
+#print axioms ATG.B.Chain.density
+
 #check ATG.B.Covers.shorten
 #print ATG.B.Covers.shorten
 #print axioms ATG.B.Covers.shorten
@@ -3512,6 +4103,38 @@ import all ATG.E.GridFamily
 #print ATG.B.Covers.compare
 #print axioms ATG.B.Covers.compare
 
+#check ATG.B.Dense.Central.avoid
+#print ATG.B.Dense.Central.avoid
+#print axioms ATG.B.Dense.Central.avoid
+
+#check ATG.B.Dense.Central.exponential
+#print ATG.B.Dense.Central.exponential
+#print axioms ATG.B.Dense.Central.exponential
+
+#check ATG.B.Dense.Central.omitted
+#print ATG.B.Dense.Central.omitted
+#print axioms ATG.B.Dense.Central.omitted
+
+#check ATG.B.Dense.Central.charge
+#print ATG.B.Dense.Central.charge
+#print axioms ATG.B.Dense.Central.charge
+
+#check ATG.B.Dense.Central.value
+#print ATG.B.Dense.Central.value
+#print axioms ATG.B.Dense.Central.value
+
+#check ATG.B.Dense.Central.reward
+#print ATG.B.Dense.Central.reward
+#print axioms ATG.B.Dense.Central.reward
+
+#check ATG.B.Dense.Central.large
+#print ATG.B.Dense.Central.large
+#print axioms ATG.B.Dense.Central.large
+
+#check ATG.B.Dense.Central.active
+#print ATG.B.Dense.Central.active
+#print axioms ATG.B.Dense.Central.active
+
 #check ATG.B.Dense.Layers
 #print ATG.B.Dense.Layers
 #print axioms ATG.B.Dense.Layers
@@ -3527,6 +4150,34 @@ import all ATG.E.GridFamily
 #check ATG.B.Dense.layers
 #print ATG.B.Dense.layers
 #print axioms ATG.B.Dense.layers
+
+#check ATG.B.Chain.extract
+#print ATG.B.Chain.extract
+#print axioms ATG.B.Chain.extract
+
+#check ATG.B.Chain.compare
+#print ATG.B.Chain.compare
+#print axioms ATG.B.Chain.compare
+
+#check ATG.B.Chain.compare_all
+#print ATG.B.Chain.compare_all
+#print axioms ATG.B.Chain.compare_all
+
+#check ATG.B.Chain.dimension_log
+#print ATG.B.Chain.dimension_log
+#print axioms ATG.B.Chain.dimension_log
+
+#check ATG.B.Chain.dimension_bits
+#print ATG.B.Chain.dimension_bits
+#print axioms ATG.B.Chain.dimension_bits
+
+#check ATG.B.Chain.clique_counts
+#print ATG.B.Chain.clique_counts
+#print axioms ATG.B.Chain.clique_counts
+
+#check ATG.B.Chain.dimension_liminf
+#print ATG.B.Chain.dimension_liminf
+#print axioms ATG.B.Chain.dimension_liminf
 
 #check ATG.B.Dense.Arc
 #print ATG.B.Dense.Arc
@@ -3664,6 +4315,50 @@ import all ATG.E.GridFamily
 #print ATG.B.Dense.tour
 #print axioms ATG.B.Dense.tour
 
+#check ATG.B.Peaks.free
+#print ATG.B.Peaks.free
+#print axioms ATG.B.Peaks.free
+
+#check ATG.B.Peaks.budgeted
+#print ATG.B.Peaks.budgeted
+#print axioms ATG.B.Peaks.budgeted
+
+#check ATG.B.Peaks.free_gap
+#print ATG.B.Peaks.free_gap
+#print axioms ATG.B.Peaks.free_gap
+
+#check ATG.B.Peaks.capped_gap
+#print ATG.B.Peaks.capped_gap
+#print axioms ATG.B.Peaks.capped_gap
+
+#check ATG.B.Peaks.rational_free
+#print ATG.B.Peaks.rational_free
+#print axioms ATG.B.Peaks.rational_free
+
+#check ATG.B.Peaks.rational_budget
+#print ATG.B.Peaks.rational_budget
+#print axioms ATG.B.Peaks.rational_budget
+
+#check ATG.B.Peaks.binding
+#print ATG.B.Peaks.binding
+#print axioms ATG.B.Peaks.binding
+
+#check ATG.B.Peaks.mesh
+#print ATG.B.Peaks.mesh
+#print axioms ATG.B.Peaks.mesh
+
+#check ATG.B.Peaks.lattice_law
+#print ATG.B.Peaks.lattice_law
+#print axioms ATG.B.Peaks.lattice_law
+
+#check ATG.B.Peaks.equal
+#print ATG.B.Peaks.equal
+#print axioms ATG.B.Peaks.equal
+
+#check ATG.B.Peaks.examples
+#print ATG.B.Peaks.examples
+#print axioms ATG.B.Peaks.examples
+
 #check ATG.B.Dense.sum_pair
 #print ATG.B.Dense.sum_pair
 #print axioms ATG.B.Dense.sum_pair
@@ -3700,9 +4395,69 @@ import all ATG.E.GridFamily
 #print ATG.B.Dense.odd_cycles
 #print axioms ATG.B.Dense.odd_cycles
 
+#check ATG.B.Peaks.normalized
+#print ATG.B.Peaks.normalized
+#print axioms ATG.B.Peaks.normalized
+
+#check ATG.B.Peaks.oscillates
+#print ATG.B.Peaks.oscillates
+#print axioms ATG.B.Peaks.oscillates
+
+#check ATG.B.Peaks.falling
+#print ATG.B.Peaks.falling
+#print axioms ATG.B.Peaks.falling
+
+#check ATG.B.Peaks.log_normalized
+#print ATG.B.Peaks.log_normalized
+#print axioms ATG.B.Peaks.log_normalized
+
+#check ATG.B.Peaks.jumps
+#print ATG.B.Peaks.jumps
+#print axioms ATG.B.Peaks.jumps
+
+#check ATG.B.Peaks.spread
+#print ATG.B.Peaks.spread
+#print axioms ATG.B.Peaks.spread
+
+#check ATG.B.Peaks.recurrent
+#print ATG.B.Peaks.recurrent
+#print axioms ATG.B.Peaks.recurrent
+
 #check ATG.B.Dense.path_bound
 #print ATG.B.Dense.path_bound
 #print axioms ATG.B.Dense.path_bound
+
+#check ATG.B.Peaks.match_factor
+#print ATG.B.Peaks.match_factor
+#print axioms ATG.B.Peaks.match_factor
+
+#check ATG.B.Peaks.penalty
+#print ATG.B.Peaks.penalty
+#print axioms ATG.B.Peaks.penalty
+
+#check ATG.B.Peaks.radius
+#print ATG.B.Peaks.radius
+#print axioms ATG.B.Peaks.radius
+
+#check ATG.B.Peaks.code
+#print ATG.B.Peaks.code
+#print axioms ATG.B.Peaks.code
+
+#check ATG.B.Peaks.encoded
+#print ATG.B.Peaks.encoded
+#print axioms ATG.B.Peaks.encoded
+
+#check ATG.B.Peaks.bounded_shift
+#print ATG.B.Peaks.bounded_shift
+#print axioms ATG.B.Peaks.bounded_shift
+
+#check ATG.B.Peaks.free_codes
+#print ATG.B.Peaks.free_codes
+#print axioms ATG.B.Peaks.free_codes
+
+#check ATG.B.Peaks.capped_codes
+#print ATG.B.Peaks.capped_codes
+#print axioms ATG.B.Peaks.capped_codes
 
 #check ATG.B.Dense.Good
 #print ATG.B.Dense.Good
@@ -4071,6 +4826,62 @@ import all ATG.E.GridFamily
 #check ATG.B.Sharp.moved
 #print ATG.B.Sharp.moved
 #print axioms ATG.B.Sharp.moved
+
+#check ATG.B.Dense.Central.combine_le
+#print ATG.B.Dense.Central.combine_le
+#print axioms ATG.B.Dense.Central.combine_le
+
+#check ATG.B.Dense.Central.combine
+#print ATG.B.Dense.Central.combine
+#print axioms ATG.B.Dense.Central.combine
+
+#check ATG.B.Dense.Central.big_ratio
+#print ATG.B.Dense.Central.big_ratio
+#print axioms ATG.B.Dense.Central.big_ratio
+
+#check ATG.B.Dense.Central.numeric_shift
+#print ATG.B.Dense.Central.numeric_shift
+#print axioms ATG.B.Dense.Central.numeric_shift
+
+#check ATG.B.Dense.Central.eventual_shift
+#print ATG.B.Dense.Central.eventual_shift
+#print axioms ATG.B.Dense.Central.eventual_shift
+
+#check ATG.B.Peaks.gap
+#print ATG.B.Peaks.gap
+#print axioms ATG.B.Peaks.gap
+
+#check ATG.B.Peaks.spaced
+#print ATG.B.Peaks.spaced
+#print axioms ATG.B.Peaks.spaced
+
+#check ATG.B.Peaks.shifts
+#print ATG.B.Peaks.shifts
+#print axioms ATG.B.Peaks.shifts
+
+#check ATG.B.Peaks.deltaL
+#print ATG.B.Peaks.deltaL
+#print axioms ATG.B.Peaks.deltaL
+
+#check ATG.B.Peaks.deltaR
+#print ATG.B.Peaks.deltaR
+#print axioms ATG.B.Peaks.deltaR
+
+#check ATG.B.Peaks.commensurable
+#print ATG.B.Peaks.commensurable
+#print axioms ATG.B.Peaks.commensurable
+
+#check ATG.B.Peaks.lattice
+#print ATG.B.Peaks.lattice
+#print axioms ATG.B.Peaks.lattice
+
+#check ATG.B.Peaks.rational_gap
+#print ATG.B.Peaks.rational_gap
+#print axioms ATG.B.Peaks.rational_gap
+
+#check ATG.B.Peaks.binding_gap
+#print ATG.B.Peaks.binding_gap
+#print axioms ATG.B.Peaks.binding_gap
 
 #check ATG.B.Dense.portal
 #print ATG.B.Dense.portal
@@ -6599,3 +7410,467 @@ import all ATG.E.GridFamily
 #check ATG.Projective.grid_iff
 #print ATG.Projective.grid_iff
 #print axioms ATG.Projective.grid_iff
+
+#check ATG.Projective.FourTables
+#print ATG.Projective.FourTables
+#print axioms ATG.Projective.FourTables
+
+#check ATG.Projective.perAxis
+#print ATG.Projective.perAxis
+#print axioms ATG.Projective.perAxis
+
+#check ATG.Projective.rowLoss
+#print ATG.Projective.rowLoss
+#print axioms ATG.Projective.rowLoss
+
+#check ATG.Projective.lineTotal
+#print ATG.Projective.lineTotal
+#print axioms ATG.Projective.lineTotal
+
+#check ATG.Projective.checksBatch
+#print ATG.Projective.checksBatch
+#print axioms ATG.Projective.checksBatch
+
+#check ATG.Projective.checksBatchDec
+#print ATG.Projective.checksBatchDec
+#print axioms ATG.Projective.checksBatchDec
+
+#check ATG.Projective.perAxis_layer
+#print ATG.Projective.perAxis_layer
+#print axioms ATG.Projective.perAxis_layer
+
+#check ATG.Projective.readLoss
+#print ATG.Projective.readLoss
+#print axioms ATG.Projective.readLoss
+
+#check ATG.Projective.checksLoss
+#print ATG.Projective.checksLoss
+#print axioms ATG.Projective.checksLoss
+
+#check ATG.Projective.checksLossDec
+#print ATG.Projective.checksLossDec
+#print axioms ATG.Projective.checksLossDec
+
+#check ATG.Projective.small2Batch1
+#print ATG.Projective.small2Batch1
+#print axioms ATG.Projective.small2Batch1
+
+#check ATG.Projective.small2State1
+#print ATG.Projective.small2State1
+#print axioms ATG.Projective.small2State1
+
+#check ATG.Projective.small2Stage1
+#print ATG.Projective.small2Stage1
+#print axioms ATG.Projective.small2Stage1
+
+#check ATG.Projective.small2Batch2
+#print ATG.Projective.small2Batch2
+#print axioms ATG.Projective.small2Batch2
+
+#check ATG.Projective.small2State2
+#print ATG.Projective.small2State2
+#print axioms ATG.Projective.small2State2
+
+#check ATG.Projective.small2Stage2
+#print ATG.Projective.small2Stage2
+#print axioms ATG.Projective.small2Stage2
+
+#check ATG.Projective.small2Batch3
+#print ATG.Projective.small2Batch3
+#print axioms ATG.Projective.small2Batch3
+
+#check ATG.Projective.small2State3
+#print ATG.Projective.small2State3
+#print axioms ATG.Projective.small2State3
+
+#check ATG.Projective.small2Stage3
+#print ATG.Projective.small2Stage3
+#print axioms ATG.Projective.small2Stage3
+
+#check ATG.Projective.small2Batch4
+#print ATG.Projective.small2Batch4
+#print axioms ATG.Projective.small2Batch4
+
+#check ATG.Projective.small2State4
+#print ATG.Projective.small2State4
+#print axioms ATG.Projective.small2State4
+
+#check ATG.Projective.small2Stage4
+#print ATG.Projective.small2Stage4
+#print axioms ATG.Projective.small2Stage4
+
+#check ATG.Projective.small2Batch5
+#print ATG.Projective.small2Batch5
+#print axioms ATG.Projective.small2Batch5
+
+#check ATG.Projective.small2State5
+#print ATG.Projective.small2State5
+#print axioms ATG.Projective.small2State5
+
+#check ATG.Projective.small2Stage5
+#print ATG.Projective.small2Stage5
+#print axioms ATG.Projective.small2Stage5
+
+#check ATG.Projective.small2Batch6
+#print ATG.Projective.small2Batch6
+#print axioms ATG.Projective.small2Batch6
+
+#check ATG.Projective.small2State6
+#print ATG.Projective.small2State6
+#print axioms ATG.Projective.small2State6
+
+#check ATG.Projective.small2Stage6
+#print ATG.Projective.small2Stage6
+#print axioms ATG.Projective.small2Stage6
+
+#check ATG.Projective.small2Batch7
+#print ATG.Projective.small2Batch7
+#print axioms ATG.Projective.small2Batch7
+
+#check ATG.Projective.small2Stage7
+#print ATG.Projective.small2Stage7
+#print axioms ATG.Projective.small2Stage7
+
+#check ATG.Projective.small2Loss
+#print ATG.Projective.small2Loss
+#print axioms ATG.Projective.small2Loss
+
+#check ATG.Projective.small2Rows
+#print ATG.Projective.small2Rows
+#print axioms ATG.Projective.small2Rows
+
+#check ATG.Projective.small2Depth
+#print ATG.Projective.small2Depth
+#print axioms ATG.Projective.small2Depth
+
+#check ATG.Projective.small3Batch1
+#print ATG.Projective.small3Batch1
+#print axioms ATG.Projective.small3Batch1
+
+#check ATG.Projective.small3State1
+#print ATG.Projective.small3State1
+#print axioms ATG.Projective.small3State1
+
+#check ATG.Projective.small3Stage1
+#print ATG.Projective.small3Stage1
+#print axioms ATG.Projective.small3Stage1
+
+#check ATG.Projective.small3Batch2
+#print ATG.Projective.small3Batch2
+#print axioms ATG.Projective.small3Batch2
+
+#check ATG.Projective.small3State2
+#print ATG.Projective.small3State2
+#print axioms ATG.Projective.small3State2
+
+#check ATG.Projective.small3Stage2
+#print ATG.Projective.small3Stage2
+#print axioms ATG.Projective.small3Stage2
+
+#check ATG.Projective.small3Batch3
+#print ATG.Projective.small3Batch3
+#print axioms ATG.Projective.small3Batch3
+
+#check ATG.Projective.small3State3
+#print ATG.Projective.small3State3
+#print axioms ATG.Projective.small3State3
+
+#check ATG.Projective.small3Stage3
+#print ATG.Projective.small3Stage3
+#print axioms ATG.Projective.small3Stage3
+
+#check ATG.Projective.small3Batch4
+#print ATG.Projective.small3Batch4
+#print axioms ATG.Projective.small3Batch4
+
+#check ATG.Projective.small3State4
+#print ATG.Projective.small3State4
+#print axioms ATG.Projective.small3State4
+
+#check ATG.Projective.small3Stage4
+#print ATG.Projective.small3Stage4
+#print axioms ATG.Projective.small3Stage4
+
+#check ATG.Projective.small3Batch5
+#print ATG.Projective.small3Batch5
+#print axioms ATG.Projective.small3Batch5
+
+#check ATG.Projective.small3Stage5
+#print ATG.Projective.small3Stage5
+#print axioms ATG.Projective.small3Stage5
+
+#check ATG.Projective.small3Loss
+#print ATG.Projective.small3Loss
+#print axioms ATG.Projective.small3Loss
+
+#check ATG.Projective.small3Rows
+#print ATG.Projective.small3Rows
+#print axioms ATG.Projective.small3Rows
+
+#check ATG.Projective.small3Depth
+#print ATG.Projective.small3Depth
+#print axioms ATG.Projective.small3Depth
+
+#check ATG.Projective.Depth.parallel
+#print ATG.Projective.Depth.parallel
+#print axioms ATG.Projective.Depth.parallel
+
+#check ATG.Projective.add_labels
+#print ATG.Projective.add_labels
+#print axioms ATG.Projective.add_labels
+
+#check ATG.Projective.all_depth
+#print ATG.Projective.all_depth
+#print axioms ATG.Projective.all_depth
+
+#check ATG.Projective.all_exact
+#print ATG.Projective.all_exact
+#print axioms ATG.Projective.all_exact
+
+#check ATG.Projective.all_return
+#print ATG.Projective.all_return
+#print axioms ATG.Projective.all_return
+
+#check ATG.Projective.gathered
+#print ATG.Projective.gathered
+#print axioms ATG.Projective.gathered
+
+#check ATG.Projective.Spread
+#print ATG.Projective.Spread
+#print axioms ATG.Projective.Spread
+
+#check ATG.Projective.LineFlow
+#print ATG.Projective.LineFlow
+#print axioms ATG.Projective.LineFlow
+
+#check ATG.Projective.HasFlow
+#print ATG.Projective.HasFlow
+#print axioms ATG.Projective.HasFlow
+
+#check ATG.Projective.gathered_add
+#print ATG.Projective.gathered_add
+#print axioms ATG.Projective.gathered_add
+
+#check ATG.Projective.HasFlow.add
+#print ATG.Projective.HasFlow.add
+#print axioms ATG.Projective.HasFlow.add
+
+#check ATG.Projective.flow_zero
+#print ATG.Projective.flow_zero
+#print axioms ATG.Projective.flow_zero
+
+#check ATG.Projective.flow_sum
+#print ATG.Projective.flow_sum
+#print axioms ATG.Projective.flow_sum
+
+#check ATG.Projective.flow_single
+#print ATG.Projective.flow_single
+#print axioms ATG.Projective.flow_single
+
+#check ATG.Projective.bundle_flow
+#print ATG.Projective.bundle_flow
+#print axioms ATG.Projective.bundle_flow
+
+#check ATG.Projective.drop_flow
+#print ATG.Projective.drop_flow
+#print axioms ATG.Projective.drop_flow
+
+#check ATG.Projective.Balanced.flow
+#print ATG.Projective.Balanced.flow
+#print axioms ATG.Projective.Balanced.flow
+
+#check ATG.Projective.LineFlow.balance
+#print ATG.Projective.LineFlow.balance
+#print axioms ATG.Projective.LineFlow.balance
+
+#check ATG.Projective.flow_iff
+#print ATG.Projective.flow_iff
+#print axioms ATG.Projective.flow_iff
+
+#check ATG.Projective.UnitsOf
+#print ATG.Projective.UnitsOf
+#print axioms ATG.Projective.UnitsOf
+
+#check ATG.Projective.units_count
+#print ATG.Projective.units_count
+#print axioms ATG.Projective.units_count
+
+#check ATG.Projective.match_units
+#print ATG.Projective.match_units
+#print axioms ATG.Projective.match_units
+
+#check ATG.Projective.integral_allocation
+#print ATG.Projective.integral_allocation
+#print axioms ATG.Projective.integral_allocation
+
+#check ATG.Projective.Filled
+#print ATG.Projective.Filled
+#print axioms ATG.Projective.Filled
+
+#check ATG.Projective.LineFlow.filled
+#print ATG.Projective.LineFlow.filled
+#print axioms ATG.Projective.LineFlow.filled
+
+#check ATG.Projective.Filled.integral
+#print ATG.Projective.Filled.integral
+#print axioms ATG.Projective.Filled.integral
+
+#check ATG.Projective.filled_iff
+#print ATG.Projective.filled_iff
+#print axioms ATG.Projective.filled_iff
+
+#check ATG.Projective.gathered_total
+#print ATG.Projective.gathered_total
+#print axioms ATG.Projective.gathered_total
+
+#check ATG.Projective.LineFlow.total
+#print ATG.Projective.LineFlow.total
+#print axioms ATG.Projective.LineFlow.total
+
+#check ATG.Projective.entry4
+#print ATG.Projective.entry4
+#print axioms ATG.Projective.entry4
+
+#check ATG.Projective.gathered_grid
+#print ATG.Projective.gathered_grid
+#print axioms ATG.Projective.gathered_grid
+
+#check ATG.Projective.readFlow
+#print ATG.Projective.readFlow
+#print axioms ATG.Projective.readFlow
+
+#check ATG.Projective.gridCheck
+#print ATG.Projective.gridCheck
+#print axioms ATG.Projective.gridCheck
+
+#check ATG.Projective.gridCheckDec
+#print ATG.Projective.gridCheckDec
+#print axioms ATG.Projective.gridCheckDec
+
+#check ATG.Projective.gridCheck.flow
+#print ATG.Projective.gridCheck.flow
+#print axioms ATG.Projective.gridCheck.flow
+
+#check ATG.Projective.gridFlow_iff
+#print ATG.Projective.gridFlow_iff
+#print axioms ATG.Projective.gridFlow_iff
+
+#check ATG.Projective.grid_totals
+#print ATG.Projective.grid_totals
+#print axioms ATG.Projective.grid_totals
+
+#check ATG.Projective.gridCheck.total
+#print ATG.Projective.gridCheck.total
+#print axioms ATG.Projective.gridCheck.total
+
+#check ATG.Projective.small2Flow
+#print ATG.Projective.small2Flow
+#print axioms ATG.Projective.small2Flow
+
+#check ATG.Projective.small2Check
+#print ATG.Projective.small2Check
+#print axioms ATG.Projective.small2Check
+
+#check ATG.Projective.small3Flow
+#print ATG.Projective.small3Flow
+#print axioms ATG.Projective.small3Flow
+
+#check ATG.Projective.small3Check
+#print ATG.Projective.small3Check
+#print axioms ATG.Projective.small3Check
+
+#check ATG.Projective.grid_size
+#print ATG.Projective.grid_size
+#print axioms ATG.Projective.grid_size
+
+#check ATG.Projective.RepeatsAt
+#print ATG.Projective.RepeatsAt
+#print axioms ATG.Projective.RepeatsAt
+
+#check ATG.Projective.stops_falling
+#print ATG.Projective.stops_falling
+#print axioms ATG.Projective.stops_falling
+
+#check ATG.Projective.translation
+#print ATG.Projective.translation
+#print axioms ATG.Projective.translation
+
+#check ATG.Projective.Exec.parallel
+#print ATG.Projective.Exec.parallel
+#print axioms ATG.Projective.Exec.parallel
+
+#check ATG.Projective.Exec.pad
+#print ATG.Projective.Exec.pad
+#print axioms ATG.Projective.Exec.pad
+
+#check ATG.Projective.fixed_input
+#print ATG.Projective.fixed_input
+#print axioms ATG.Projective.fixed_input
+
+#check ATG.Projective.free_input
+#print ATG.Projective.free_input
+#print axioms ATG.Projective.free_input
+
+#check ATG.Projective.lineReach
+#print ATG.Projective.lineReach
+#print axioms ATG.Projective.lineReach
+
+#check ATG.Projective.grid_translation
+#print ATG.Projective.grid_translation
+#print axioms ATG.Projective.grid_translation
+
+#check ATG.Projective.repeat_gain
+#print ATG.Projective.repeat_gain
+#print axioms ATG.Projective.repeat_gain
+
+#check ATG.Projective.retained
+#print ATG.Projective.retained
+#print axioms ATG.Projective.retained
+
+#check ATG.Projective.remainder_depth
+#print ATG.Projective.remainder_depth
+#print axioms ATG.Projective.remainder_depth
+
+#check ATG.Projective.count_depth
+#print ATG.Projective.count_depth
+#print axioms ATG.Projective.count_depth
+
+#check ATG.Projective.label_bound
+#print ATG.Projective.label_bound
+#print axioms ATG.Projective.label_bound
+
+#check ATG.Projective.count_exact
+#print ATG.Projective.count_exact
+#print axioms ATG.Projective.count_exact
+
+#check ATG.Projective.count_ordinary
+#print ATG.Projective.count_ordinary
+#print axioms ATG.Projective.count_ordinary
+
+#check ATG.Projective.Coverable
+#print ATG.Projective.Coverable
+#print axioms ATG.Projective.Coverable
+
+#check ATG.Projective.Coverable.carry
+#print ATG.Projective.Coverable.carry
+#print axioms ATG.Projective.Coverable.carry
+
+#check ATG.Projective.Coverable.trim
+#print ATG.Projective.Coverable.trim
+#print axioms ATG.Projective.Coverable.trim
+
+#check ATG.Projective.Coverable.chain
+#print ATG.Projective.Coverable.chain
+#print axioms ATG.Projective.Coverable.chain
+
+#check ATG.Projective.cover_rule
+#print ATG.Projective.cover_rule
+#print axioms ATG.Projective.cover_rule
+
+#check ATG.Projective.cover_iff_balance
+#print ATG.Projective.cover_iff_balance
+#print axioms ATG.Projective.cover_iff_balance
+
+#check ATG.Projective.cover_iff
+#print ATG.Projective.cover_iff
+#print axioms ATG.Projective.cover_iff

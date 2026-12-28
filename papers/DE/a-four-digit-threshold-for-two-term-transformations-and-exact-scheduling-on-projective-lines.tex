@@ -42,38 +42,38 @@
 
 
 \begin{abstract}
-For two inequivalent four-point configurations on a projective
-line over any field, how many digits can a sum of two linear
-images transform exactly? The point map in each term acts
-separately on the digits, while both label maps may mix entire
-words. The maximum length is four when the two label legs may
-borrow a finite shared index and return it unchanged. Eight labels
-per word suffice. A common contraction rules out five or more digits
-even with a nonzero finite catalyst acting separately on the third
-leg. Lengths one through three need no catalyst.
+For inequivalent four-point configurations on a projective line,
+a sum of two linear images can transform four digits exactly if the two
+label legs may borrow and return a shared index. Two shared labels
+suffice, and every dimension $q\ge2$ works. Over any field, each
+term acts separately on the digits but can mix entire words on
+both label legs. Five or more digits are impossible even with a
+nonzero finite catalyst acting separately on the third leg.
+Lengths one through three need no catalyst.
 
-Our construction leads to a scheduling problem on lines. For any
-finite family of lines, we prove that an integral balance of
-elementary moves suffices for execution at the prescribed
-multiplicities. When every move is blocked, we shorten moves around
-a dependency cycle. Sorting the input and output weights on each
-line gives an exact dual test. The best rate is rational and
-attained at finite multiplicity, both at each fixed depth and
-with no depth bound. For the two specified alignments on our
-six-letter grid, unit rate first occurs at depth three and the
-best line rate $721/715$ at depth five. The gain strengthens
+We schedule operations on lines by shortening blocked moves around
+a dependency cycle. An integer balance suffices at the prescribed
+multiplicities. On a finite family covering the sites, choosing one
+integer loss per line leaves only a flow problem. Sorting two
+weights per letter gives a dual test. With or without a depth bound,
+some pair of counts $(B,A)$ attains the best rate and the largest
+output satisfies $M(q+B)=M(q)+A$ for all large $q$. On our
+six-direction grid, unit rate first occurs at depth three and
+the best line rate $721/715$ at depth five. The gain strengthens
 every common one-copy matrix rank test.
 \end{abstract}
 
 \section{How many digits can two terms handle?}\label{sec:model}
-An invertible map of the plane can align the first three lines
-of two four-point configurations. For inequivalent configurations
-this alignment sends the fourth line outside the target. We ask how
-far one can get by adding the results of two
-different alignments. We keep the maps on the point coordinates
-separate across positions to retain the geometry of the individual
-digits. Both label maps can combine entire words. The challenge
-is to recover every target word on its own pair of matching labels.
+This problem grew out of the study of shared indices in
+\emph{Arithmetic tensor geometry} (ATG) \cite[Section~1.1]{ATG}.
+Here we ask a finite question about the number of local images
+needed for exact conversion. This question uses no prices.
+One image fails even with a catalyst (Corollary~\ref{cor:one}),
+so two is the first case to try. An invertible map can align three
+of the four points, leaving the fourth outside the target. Keeping
+the point maps separate across digits preserves this constraint
+at every position. Can two different alignments together recover
+every target word if both label maps may mix entire words?
 
 Let $X=(x_a)_{a\in[m]}$ be nonzero vectors in $\K^2$ on distinct
 lines, where $\K$ is any field and $[m]=\{0,\ldots,m-1\}$. We call $X$
@@ -111,9 +111,10 @@ denote the left side minus the right side.
 \begin{theorem}[Length threshold]\label{thm:main}
 Let $X,Y$ be inequivalent four-point configurations.
 \begin{enumerate}\setlength\itemsep{1pt}
-\item At $n=4$ two terms suffice with $p=q=8$ in the ordinary
-version. One may also take $p=q=1$ and return
-$R_8=\sum_{h\in[8]}e_h\otimes e_h\otimes 1$.
+\item At $n=4$ two terms suffice with $p=q$ for every $q\ge2$
+in the ordinary version. We can also take one copy and
+return $R_q=\sum_{h\in[q]}e_h\otimes e_h\otimes 1$ with the
+identity on its third leg.
 \item For $n\ge5$ and $p=q\ge1$ two terms are impossible, with or
 without any catalyst allowed in~\eqref{eq:action}.
 \item At $n=1,2,3$ two terms suffice with $p=q=1$ and no catalyst.
@@ -124,18 +125,16 @@ a single term is impossible for $p=q\ge1$.
 \end{theorem}
 
 Identify $e_{h,a}$ with $e_a\otimes e_h$ on each label leg.
-The third leg of $R_8$ is a scalar, so acting on it by the identity
-turns the eight-copy construction into the stated return of $R_8$.
-Thus four is the largest length admitting two terms with some
-finite shared label returned unchanged. Eight is a sufficient label
-dimension. The least such dimension remains open, including whether
-one suffices.
+The scalar third leg of $R_q$ lets us view copies as a returned
+shared index. Thus four is the largest length admitting two terms
+with a finite shared index. Only dimension one remains unsettled
+at that length. The key is to construct schedules for two and three
+copies using the same pair of alignments, then run these in parallel.
 
-The one-copy question motivates a second construction. In a rank
-test that sums the same quantity over all words, eight identical
-copies simply multiply both sides by eight. Cancellation therefore
-shows that our alignments pass every one-copy test of the
-form~\eqref{eq:test} with zero error. Can the target side even be
+Can a matrix rank test rule out one copy? Repetitions multiply
+both sides of~\eqref{eq:test} by the same factor. Cancellation
+shows that our alignments pass every such one-copy test with zero
+error. Can the target side even be
 increased? We construct a transformation with $q=34320$ and
 $p=34608$, giving a uniform factor $721/715$ on that side
 (Corollary~\ref{cor:barrier}).
@@ -143,7 +142,8 @@ $p=34608$, giving a uniform factor $721/715$ on that side
 How many parallel stages does this gain cost? Fix the six directions
 of the two alignments. A stage runs exact operations in parallel on coordinate lines,
 possibly along different axes, with disjoint input labels. Theorem~\ref{thm:gain} gives the sharp rate at
-each depth. The eight-copy construction takes four stages. With more
+each depth. We use seven stages at two copies, five at three and
+four at eight. With more
 copies, three stages already allow a gain, and the maximum requires
 five. These depth bounds concern only the specified line operations.
 
@@ -152,12 +152,16 @@ lines use different alphabets. Theorem~\ref{thm:balance} turns an
 integer balance directly into a schedule. It does so by changing
 the individual operations whenever a dependency cycle prevents
 them from starting. Thus no stock of intermediate words has to
-be borrowed. For a fixed depth we instead record the time when
+be borrowed. When all sites lie on lines, Theorem~\ref{thm:flow}
+reduces the search to choosing the loss on each line and filling
+a flow network. For a fixed depth we record the time when
 each word is available. In both settings, sorting two weights per
 letter gives a complete test on a line
 (Theorem~\ref{thm:sort}). The resulting dual formulas
 (Theorem~\ref{thm:dual}) have integer witnesses and yield
-attaining schedules, even without a depth bound.
+attaining schedules, even without a depth bound. We also ask for
+the largest output given the number of inputs. See
+Corollaries~\ref{cor:translation} and~\ref{cor:counts}.
 
 \subsection*{Context and scope}\label{sec:scope}
 A single digit gives a diagonal matrix pencil upon contraction.
@@ -173,11 +177,11 @@ We give explicit label matrices and a decomposition that permits
 shortening individual moves (Lemmas~\ref{lem:general}
 and~\ref{lem:split}).
 
-For comparison, Murata \cite[Theorem~16]{Murata} gives a reachability
-test by an integer state equation for acyclic Petri nets. Our
-moves may have cyclic dependencies. The key here is closure under
-deleting any input and any output from one move. This permits
-replacement of the blocked moves while preserving the balance.
+Murata \cite[Theorem~16]{Murata} gives an integer state equation
+for reachability in acyclic Petri nets. Free disposal makes our
+question one of coverability. Our moves may have cyclic
+dependencies. Closure under deleting one input and one output
+lets us replace blocked moves while preserving the balance.
 
 Chen et al.\ \cite[Theorem~10]{Chen} obtain a catalyst from stochastic
 local convertibility between tensor powers of the same order.
@@ -811,6 +815,92 @@ under deleting one arbitrary input and one arbitrary output when
 both are present. In that generality a balance with $N$ moves still
 takes at most $N$ stages. The further bound by $|s|-|t|$ uses unit loss.
 
+In Petri net terminology, $s\to_*t$ is equivalent to
+\emph{coverability} of marking $t$ from $s$
+\cite[Section~IV.E]{Murata}.\label{par:cover}
+Use sites as places and all unit-loss moves as transitions.
+Firing $u\to v$ replaces $u+r$ by $v+r$. We ask whether such
+firings reach some marking at least $t$. Indeed, the construction
+above makes one firing at a time until the final discard.
+Conversely, summing the changes of any covering sequence
+gives~\eqref{eq:balance}.
+
+\subsection*{One integer per line}
+To search for a schedule we need not choose a multiset of moves.
+Let $A_i$ be the alphabet of line $i$, $m_i=|A_i|$, and let $x(i,a)$
+be the site of letter $a\in A_i$. Call $(i,a)$ an incidence. In a sum
+over incidences at a site, count letters separately even when they
+belong to the same line.
+
+\begin{theorem}[Flow test]\label{thm:flow}
+Suppose every site has an incidence. Then $s\to_* t$ if and only if
+there are nonnegative integers $L_i$ and real numbers $f_{ia}$ with
+\[
+ \begin{aligned}
+ 0\le f_{ia}\le 2L_i,\qquad &\sum_{a\in A_i} f_{ia}=(m_i+1)L_i,\\
+ &\sum_{x(i,a)=x} f_{ia}
+      =s_x-t_x+\sum_{x(i,a)=x} L_i \quad(x\in X).
+ \end{aligned}
+\]
+We have $\sum_i L_i=|s|-|t|$. At fixed feasible losses there is an integral flow.
+\end{theorem}
+
+The two sums prescribe the flow out of each line and into each site
+in Figure~\ref{fig:flow}. Reject a negative site demand. For fixed
+losses only a capacitated flow problem remains. Integrality is
+classical \cite[pp.~212--213]{FF}. We include a matching proof
+to make the treatment of repeated incidences explicit.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw,rounded corners=1pt,inner sep=5pt}]
+\node[box] (s) at (0,0) {source};
+\node[box] (i) at (4,0) {line $i$};
+\node[box] (x) at (8,0) {site $x$};
+\node[box] (t) at (12,0) {sink};
+\draw[->] (s) -- node[above] {$(m_i+1)L_i$} (i);
+\draw[->] (i) to[bend left=16] node[above] {$f_{ia}\le 2L_i$} (x);
+\draw[->] (i) to[bend right=16] node[below] {$f_{ib}\le 2L_i$} (x);
+\draw[->] (x) -- node[above] {$s_x-t_x+\sum L_j$} (t);
+\end{tikzpicture}
+\caption{Two letters $a,b$ on line $i$ assigned to site $x$.
+Middle arrows carry flow separately. The outer arrows must be
+saturated. The last sum includes one $L_j$ for every incidence
+at $x$, including both incidences shown.}
+\label{fig:flow}
+\end{figure}
+
+\begin{proof}
+Take a balance from Theorem~\ref{thm:balance}. Charge each unit of
+slack at a site to any incident line as a one-letter discard.
+Let $L_i$ count the moves on line $i$ and let $d_{ia}$ count
+consumption minus production of letter $a$ there. Then
+$\sum_a d_{ia}=L_i$ and $|d_{ia}|\le L_i$. At each site the signed
+counts sum to $s_x-t_x$. Thus $f_{ia}=d_{ia}+L_i$ works. Summing
+the two margins of any feasible flow gives the stated total loss.
+
+Conversely, an integral flow specifies inputs $f_{ia}$ and outputs
+$L_i$ at every letter of line $i$. Their total difference is $L_i$
+and each individual difference lies between $-L_i$ and $L_i$.
+Lemma~\ref{lem:split} supplies unit moves and pass-throughs.
+Cancelling pass-throughs gives equality in~\eqref{eq:balance} by
+the site margins. Theorem~\ref{thm:balance} now applies.
+
+For integrality, give each incidence $2L_i$ units to distribute
+between its line and its site. A real flow allocates $f_{ia}$
+to the site and the rest to the line. Each site receives its
+integer demand and line $i$ receives $(m_i-1)L_i$ units.
+Make this many slots at each recipient. Match each unit to a
+slot at either of its two recipients. For any subset of units
+take the incidences represented in it. The total supply of these
+incidences bounds the subset size and fits, by the real allocation,
+in the total demand of their neighbors. This is Hall's condition
+\cite[Theorem~1]{Hall}. The matching fills all slots since total
+supply equals total demand. Counting units matched to site slots
+gives the required integral flow.
+\end{proof}
+
 \section{Optimal rates from sorted weights}\label{sec:dual}
 Fix two inventories $S,T$ on the same finite family, with $T\ne0$.
 For $h\ge0$ or $h=*$ consider the rates $p/q$ with $qS\to_h pT$,
@@ -904,7 +994,7 @@ and a multiset of the pairs such that
 \]
 \end{lemma}
 \begin{proof}
-Build a finite set of valid weights with the following property.
+We build one finite set of valid weights for all inventories $s,t$.
 If $w\cdot t\le w\cdot s$ for every listed weight, then for some
 integer $k>0$ the inventories $ks,kt$ have a balance of
 the form~\eqref{eq:balance} with these pairs. For no pairs take
@@ -953,6 +1043,29 @@ site says that the next inputs there are covered by the preceding
 outputs. Thus the chosen moves can run in parallel at each step.
 Discard all excess. At $h=0$ the balance simply says $pT\le qS$.
 In all cases the rate meets the corresponding weight bound.
+\end{proof}
+
+\subsection*{How many outputs for a given input?}
+Fix a depth bound $h$ or allow all finite depths. Write $M(q)$
+for the largest integer $p$ with $qS\to_h pT$ or, respectively,
+$qS\to_* pT$. We keep $T\ne0$. The following consequence of
+attainment parallels the periodicity of one-dimensional knapsack
+functions \cite[Theorem~6]{GG}.
+
+\begin{corollary}\label{cor:translation}
+If $B>0$ inputs and $A$ outputs attain the best rate, then
+$M(q+B)\ge M(q)+A$ for all $q\ge0$, with equality for all
+sufficiently large $q$.
+\end{corollary}
+\begin{proof}
+Zero output is feasible and $Bp\le Aq$ bounds every feasible $p$.
+This also holds at $q=0$ by the weight bound in Theorem~\ref{thm:dual}.
+Run a maximizing schedule alongside the attaining schedule, padding
+the shorter one by identities. This proves the inequality.
+On each residue class modulo $B$ the nonnegative integers
+$Aq-BM(q)$ therefore decrease weakly. Once the least value in that
+class has been reached they stay constant. There are only $B$
+classes, so beyond a common threshold we have equality.
 \end{proof}
 
 \section{Two images on six directions}\label{sec:frames}
@@ -1081,11 +1194,10 @@ the stated multiplicities.
 The pairs certify existence. We make no minimality claim for $q$.
 Only the rate bounds require the restriction to lines.
 The length obstruction in Theorem~\ref{thm:main} allows arbitrary
-label matrices. We first give two schedules that also serve the
-one-copy rank tests, then prove the rate bounds and give the
-shorter schedules in Sections~\ref{sec:optimal} and~\ref{sec:time}.
+label matrices. We first treat small numbers of copies, then
+give the schedules and weight bounds for optimal rates.
 
-\subsection*{Two schedules}
+\subsection*{Checking a schedule}
 Our schedules use the moves of Lemma~\ref{lem:interp}, identities
 and free discards. Lemma~\ref{lem:split} shows why these suffice
 on every six-letter line. For each stage $t$, count
@@ -1098,6 +1210,111 @@ With $M_0=q(P^4+Q^4)$, check
 The check forbids using labels created in the same stage.
 Carry $M_{t-1}-U_t$ forward and execute the operations in
 parallel by Lemma~\ref{lem:moves}.
+
+\subsection*{Two and three copies}
+Repeating a schedule for $q$ copies in parallel handles multiples of $q$.
+To reach every $q\ge2$ we solve two small instances.
+
+\begin{proposition}\label{prop:small}
+For any six distinct directions, $q(P^4+Q^4)\to_7 qS^4$ for
+every integer $q\ge2$. At $q=3$ five stages suffice.
+\end{proposition}
+\begin{proof}
+Take $s=q(P^4+Q^4)$ and $t=qS^4$. There are $864$ lines and
+$1296$ sites. Theorem~\ref{thm:flow} requires total loss $256q$
+and flow $7\cdot256q$. Table~\ref{tab:loss} gives the losses.
+The following counts record one integral flow and one execution
+for each case. An active line has positive loss.
+\[
+\begin{array}{c@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\qquad}l}
+ q &\text{active lines}&\text{loss}&\text{flow}&\text{stages}
+ &\text{unit moves in successive stages}\\
+\midrule
+ 2&432&512&3584&7&239,\ 112,\ 79,\ 46,\ 20,\ 14,\ 2\\
+ 3&532&768&5376&5&395,\ 189,\ 137,\ 33,\ 14
+\end{array}
+\]
+
+\begin{table}[htbp]
+\centering\footnotesize\ttfamily
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$q$&$a$&$*abc$&$abc*$\\
+\midrule
+2 & 0 & 111111002200112010110201111010110101 & 111100112222111010110101011010010101 \\
+2 & 1 & 131111111111111101111110110101111010 & 111111111100211010210101201010200101 \\
+2 & 2 & 111101112010222000001100001100000000 & 121010111010112020000000112020000000 \\
+2 & 3 & 111110110201001100220200000000001100 & 120101110101000000110202000000110202 \\
+2 & 4 & 110101111010001100000000000002000000 & 021010101010112020000000112040000000 \\
+2 & 5 & 111010110101000000001100000000000020 & 020101100101000000110202000000110204 \\
+\midrule
+3 & 0 & 112211112211113210112301220110221001 & 332211332211221021220112111010110101 \\
+3 & 1 & 112211112211113210112301220110221001 & 332211332211221021220112111010110101 \\
+3 & 2 & 221001221001333020001101001110110000 & 221010221010113100001110220010110100 \\
+3 & 3 & 220110220110001110330302110000001101 & 220101220101001101111300111000220001 \\
+3 & 4 & 003011003011112010000000111010000110 & 112110112110110110000000111000000000 \\
+3 & 5 & 000311000311000000110201001001110101 & 111201111201000000111001000000110100 \\
+\bottomrule
+\end{tabular}
+\caption{Line losses for two and three copies. Read each string
+in lexicographic order of $(b,c)$ from $00$ to $55$. A digit for
+$*abc$ applies also to $ab*c$ and $b*ac$. A digit for $abc*$
+applies only to that line. For example, take $q=2$ and $a=1$.
+The second digit of each string corresponds to $(b,c)=(0,1)$.
+On the left, $3$ is the loss on each of $*101$, $10*1$ and $0*11$.
+On the right, $1$ is the loss on $101*$.}
+\label{tab:loss}
+\end{table}
+
+The Python verifier on page~\pageref{sec:verify} computes
+$f_{ia}=L_i+d_{ia}$ from signed move counts. To check the flows in
+\texttt{SmallFlow.lean} directly, read six decimal digits per line
+from right to left, starting with letter $0$ and padding with zeros.
+Check that each lies in $[0,2L_i]$ and their sum is $7L_i$.
+At each word $x$, the four incident flows must sum to $s_x-t_x$
+plus the four losses.
+
+For the depth check use the moves in \texttt{Small2.lean} and
+\texttt{Small3.lean}. Both the flow table and each stage have four
+arrays indexed by the position of the star. Read the three fixed
+letters cyclically starting just after the star. Each move row gives
+input and output sets with repetition counts.
+Check the unit loss, distinct letters on each side, and
+\eqref{eq:inventory} at every stage. Summing repetitions on each
+line recovers Table~\ref{tab:loss}. The last inventory equals $t$
+on all words.
+
+To obtain such lists from a flow, apply the remainder procedure in
+Lemma~\ref{lem:split} to the differences $f_{ia}-L_i$, reading
+letters in increasing order. Scan pending moves by lexicographic
+line order with the star first, keeping their extraction order on
+each line. Reserve available inputs immediately and release the
+outputs at the end of the stage. The recorded schedules need no
+cycle shortening. Theorem~\ref{thm:balance} allows shortening if
+other flows or orders lead to a blocked stage.
+
+Finally, subtract two repeatedly until two or three copies remain.
+Run the corresponding schedules on disjoint labels in parallel,
+padding shorter schedules by identities. This takes at most seven
+stages.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 1]
+Use the directions of Lemma~\ref{lem:six} and the schedule of
+Proposition~\ref{prop:small}. Since the two alignments are the
+same in every block of copies, the column split of
+Section~\ref{sec:frames} still gives just two terms. The index $h$
+on the two label legs is precisely the shared index of $R_q$.
+Its slice in~\eqref{eq:slice} is $\omega I_q$. With $H_i$ the
+identity the same label matrices therefore return $R_q$.
+\end{proof}
+
+\subsection*{Four stages at eight copies}
+It is possible to shorten the schedule by increasing the number
+of shared labels. Figure~\ref{fig:four} traces a four-stage
+construction with $q=8$. The same notation for specifying many
+moves at once will also give our best rates.
 
 \begin{figure}[htbp]
 \centering
@@ -1149,7 +1366,7 @@ symmetry.
 Equivalently, for each of the four possible positions of the star,
 read the other three letters cyclically starting just after the star.
 Keep their order in Table~\ref{tab:eight} and allow any reordering
-elsewhere. To match a fixed triple, try the identity and the
+in Tables~\ref{tab:gain} and~\ref{tab:short}. To match a fixed triple, try the identity and the
 simultaneous swap $(2\ 3)(4\ 5)$, treating $0,1$ as interchangeable.
 In Table~\ref{tab:eight}, if all three fixed letters belong to
 $\{0,1\}$, their required swaps determine the swap at the star.
@@ -1158,7 +1375,7 @@ row requires a second swap at the star, changing $045\to23$ to
 $145\to23$. If a fixed letter lies outside $\{0,1\}$, swapping
 $0,1$ at that position can adjust
 the parity without changing any letter. Keep both choices at the
-star in this case and throughout the other schedules. Remove
+star in this case and throughout the other two tables. Remove
 duplicates after sorting each input and output set.
 
 \begin{table}[htbp]
@@ -1196,7 +1413,7 @@ $t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
 \end{table}
 
 \Needspace{18\baselineskip}
-\begin{proof}[Proof of Theorem~\ref{thm:main}, part 1]
+\begin{proof}[Checking the four-stage construction]
 For Table~\ref{tab:eight}, computation by~\eqref{eq:inventory}
 gives the lists of sizes in Figure~\ref{fig:four} and final
 multiplicity $8$ at each word of $S^4$, zero elsewhere.
@@ -1282,7 +1499,7 @@ throughout. Every such $M$ satisfies
 \]
 \end{corollary}
 \begin{proof}
-Apply Lemma~\ref{lem:test} to either construction. Each word
+Apply Lemma~\ref{lem:test} to any of these constructions. Each word
 contributes its rank once per copy, giving
 \[
  pL_M(y)\le q\big(L_M(v_1)+L_M(v_2)\big).
@@ -1293,6 +1510,32 @@ and dividing by their common factor gives the stronger bound.
 \end{proof}
 Thus the necessary test inequality for one copy always holds for
 this pair. The corollary gives no label matrices for one copy.
+
+\subsection*{How close to the rate bound at fixed input?}
+Let $M(q)$ be the largest output multiplicity with $q$ inputs per
+word in each list at unrestricted depth on this grid. By
+Corollary~\ref{cor:translation} and Theorem~\ref{thm:gain},
+$M(q+34320)=M(q)+34608$ for all sufficiently large $q$.
+We can already give exact values on a set of residue classes
+starting with their smallest members.
+
+\begin{corollary}\label{cor:counts}
+Write $q=34320k+r$, $0\le r<34320$, and put $r'=0$ if
+$r=1$ and $r'=r$ otherwise. Then
+\[
+ 34608k+r'\le M(q)\le 34608k+r+\lfloor6r/715\rfloor.
+\]
+The lower count takes at most seven stages. The two bounds differ
+by at most $287$ and agree for $r=0$ and $2\le r\le119$.
+\end{corollary}
+\begin{proof}
+Use $k$ copies of Table~\ref{tab:gain} in parallel. For the
+remainder apply Proposition~\ref{prop:small} if $r\ge2$ and
+discard the remainder otherwise. Section~\ref{sec:frames} gives
+the two-term transformation at these counts. The upper bound
+follows from $715M(q)\le721q$ by integer division. At $r=1$
+the two bounds are $34608k$ and $34608k+1$, giving $0$ and $1$ at $q=1$.
+\end{proof}
 
 \section{A stationary weight for the six-letter grid}\label{sec:optimal}
 \begin{proof}[Bound at arbitrary depth in Theorem~\ref{thm:gain}]
@@ -1537,27 +1780,40 @@ The remaining question at four digits is whether the shared label
 can be removed. Theorem~\ref{thm:quant} already forces every digit
 map in a one-copy solution to be invertible. For our two alignments,
 Corollary~\ref{cor:barrier} rules out an obstruction by
-the common rank inequality~\eqref{eq:test}. Theorem~\ref{thm:balance}
-reduces reachability at fixed multiplicities to an integer
-balance for line operations. Theorem~\ref{thm:dual} optimizes
-over multiplicities. Neither result settles unrestricted label
-mixing at four digits. At five digits the
+the common rank inequality~\eqref{eq:test}. For line operations,
+Theorem~\ref{thm:flow} leaves just one integer per line to
+choose. Even a negative answer for these schedules would leave
+open the possibility of more general label maps. At five digits the
 largest partial list attainable under invertible digit maps with one
 copy is also undetermined here. We have only the upper bound $1008$.
 
 \clearpage
 \section*{Verification and AI assistance}\label{sec:verify}
-The project repository is \url{https://github.com/ixixi/atg-papers}.
-To identify the corresponding revision, compare the PDF in
-\texttt{papers/DE/} byte for byte with this file. Use
-\texttt{FORMALIZATION.md} and \texttt{checks/Verify.lean} from
-that same revision. The former links the labelled statements to
-their Lean declarations. The latter prints types, proofs and
-axiom dependencies. In \texttt{ATG/E/}, start with
+{\raggedright\setlength{\parskip}{3pt}
+Use tag \texttt{v1.0.0} of \url{https://github.com/ixixi/atg-papers}.
+From the root, run \mbox{\texttt{python3 checks/DE/verify.py}} with
+Python 3.10 or later. It checks all seven tables using
+\texttt{checks/DE/certificates.json} and the standard library.
+It reconstructs flows, checks inventory before each stage,
+and verifies the stationary and timed weight bounds.
+
+For the general proofs, \texttt{FORMALIZATION.md} links statements
+to Lean declarations. \texttt{checks/Verify.lean} prints types,
+proofs and axiom dependencies. In \texttt{ATG/E/}, start with
 \texttt{static\_iff} in \texttt{StaticBalance.lean} for
 Theorem~\ref{thm:balance} and \texttt{rate\_dual} and
 \texttt{stationary\_dual} in \texttt{RateDual.lean} and
 \texttt{Stationary.lean} for Theorem~\ref{thm:dual}.
+
+For Theorem~\ref{thm:flow} see \texttt{filled\_iff} in
+\texttt{IntegralFlow.lean}. The matching proof uses Hall's theorem
+in Mathlib. \texttt{SmallFlow.lean} checks the two flows of
+Table~\ref{tab:loss}. The checks in \texttt{Small2.lean} and
+\texttt{Small3.lean} verify the stage lists independently of any
+flow algorithm. \texttt{all\_return} in \texttt{AllLabels.lean}
+gives the shared index for every $q\ge2$.
+See \texttt{FixedInput.lean} and \texttt{LabelCounts.lean} for the
+recurrence and bounds at fixed input.
 
 The expanded rows of Tables~\ref{tab:eight}, \ref{tab:gain}
 and~\ref{tab:short} can be read without running Lean. In
@@ -1574,11 +1830,12 @@ positions. Pool the counts by stage in~\eqref{eq:inventory}.
 The theorem \texttt{sharp\_rates} in \texttt{LineRates.lean}
 combines the schedules with the weight bounds.
 
+\par}
 AI systems contributed candidate results and proofs, manuscript
 drafting, Lean formalization, and checks of the arguments and tables.
 
-\begin{thebibliography}{9}
-\small
+\begin{thebibliography}{12}
+\small\setlength{\itemsep}{2pt}
 \bibitem{Bara} I.~Baraga\~na. Interlacing inequalities for regular
 pencils. \href{https://doi.org/10.1016/0024-3795(89)90720-9}{\emph{Linear
 Algebra Appl.} \textbf{121} (1989), 521--535}.
@@ -1597,8 +1854,19 @@ M.~Dodig, \href{https://journals.uwyo.edu/index.php/ela/article/download/5215/50
 \bibitem{EGOW} K.~Efremenko, A.~Garg, R.~Oliveira and A.~Wigderson.
 Barriers for rank methods in arithmetic complexity.
 \href{https://arxiv.org/abs/1710.09502v1}{arXiv:1710.09502v1} (2017).
+\bibitem{FF} L.~R.~Ford, Jr.\ and D.~R.~Fulkerson.
+A simple algorithm for finding maximal network flows and an application to the Hitchcock problem.
+\href{https://doi.org/10.4153/CJM-1957-024-0}{\emph{Canad. J. Math.} \textbf{9} (1957), 210--218}.
+\bibitem{GG} P.~C.~Gilmore and R.~E.~Gomory.
+The theory and computation of knapsack functions.
+\href{https://doi.org/10.1287/opre.14.6.1045}{\emph{Oper. Res.} \textbf{14} (1966), 1045--1074}.
+\bibitem{Hall} P.~Hall. On representatives of subsets.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30}.
 \bibitem{Murata} T.~Murata. Petri nets: Properties, analysis and applications.
 \href{https://doi.org/10.1109/5.24143}{\emph{Proc. IEEE} \textbf{77} (1989), 541--580}.
+\bibitem{ATG} OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+Manuscript dated 9 December 2026.
 \bibitem{Schrijver} A.~Schrijver. \emph{Theory of Linear and Integer Programming}.
 Wiley, 1986.
 \bibitem{Steffan} V.~Steffan.

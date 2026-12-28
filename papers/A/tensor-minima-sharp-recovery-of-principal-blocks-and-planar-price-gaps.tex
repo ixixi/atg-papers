@@ -22,9 +22,9 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\newcommand{\PaperTitle}{Tensor minima, principal partitions and planar price gaps for labelled columns}
+\newcommand{\PaperTitle}{Tensor minima, sharp recovery of principal blocks and planar price gaps}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
-\title{\bfseries\fontsize{16}{20}\selectfont Tensor minima, principal partitions and\\planar price gaps for labelled columns}
+\title{\bfseries\fontsize{16}{20}\selectfont Tensor minima, sharp recovery of principal blocks\\and planar price gaps}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 \newcommand{\Q}{\mathbb{Q}}
@@ -41,36 +41,39 @@
 \maketitle
 \begin{abstract}
 Record each column of a complex matrix on one tensor factor and
-its label on two others. What does the minimum tensor value tell
-us about the columns? For multiplicative local evaluations with
-wire exponent $0<\alpha<1$, the minimum is
+its label on two others. For multiplicative local evaluations with
+wire exponent $0<\alpha<1$, the minimum value is
 $\max_{u\in B(M)}\sum_j u_j^{1-\alpha}$ on the matroid base polytope.
-Every singleton quantum functional with total label weight $\alpha$
-attains it. For at most $k$ positive principal blocks, the values
-at $\alpha=1-id$, $1\le i\le 2k$, determine their sizes and rank
-increments whenever $d>0$ and $2kd<1$. We prove the local lower
-bound by interpolation and copying. Attainment uses the quantum
-functional theorems of Christandl, Vrana and Zuiddam.
+For nonempty lists without zero columns, work of Alman, Li and
+Pratt and of Sakabe, Do\u{g}an and Walter gives the quantum value
+when one label weight vanishes. Our lower bound holds for every
+local evaluation in the class. Using results of Christandl, Vrana and
+Zuiddam, we show that singleton quantum functionals attain it
+for every split of the label weight.
 
-For a unit equilateral triangle we then require compatibility
-with the whole plane. Using the existence theorem and Gaussian cut
-formula of \emph{Arithmetic tensor geometry} as external inputs, we
-separate arbitrarily close rational realizations of the same uniform
-oriented matroid. At $r=2^{64a}$ rows and $m=2^{65a}$ columns,
-$a\ge39$ integral, the infimum planar price after perturbation exceeds the
-supremum local price before it by more than $0.15a-5.8$ and at most
-$a/2$ bits.
+For at most $k$ positive principal blocks, any $2k$ distinct exact
+samples of the minimum recover their sizes and rank increments.
+This count is sharp for fixed rational positions. We determine the
+exact column limit for each single rational position. At
+$\alpha=2/3$ it is seven. One explicit irrational position suffices
+for all finite lists.
+
+Using the existence theorem and Gaussian cut formula of
+\emph{Arithmetic tensor geometry} as external inputs, we construct
+arbitrarily close rational realizations of the same uniform oriented
+matroid. At $2^{64a}$ rows and $2^{65a}$ columns, $a\ge39$ integral,
+the infimum planar price after perturbation exceeds the supremum
+local price before it by more than $0.15a-5.8$ and at most $a/2$ bits.
 \end{abstract}
 
 \section{What the matroid determines}\label{sec:setup}
 
-A column list can carry two kinds of information. The sets of
-independent columns give its matroid. Their coordinates specify
-a realization. We ask how much of each kind of information survives
-when the list is assigned a tensor value. First we minimize over
-evaluations on three factors and vary the value of a shared label.
-We then fix that value and require the evaluation to extend to
-other configurations of points in the plane.
+Independent sets of columns give a matroid. The coordinates specify
+a realization. How much of each survives in a tensor value?
+We first minimize over local evaluations and ask how many values
+of the resulting curve determine the numerical principal block data.
+We then fix the wire value and ask what changes when the evaluation
+must extend to the whole plane.
 
 \subsection{Local evaluations}\label{sec:prices}
 For a finite list $Z=(z_j)_{j\in E}$ of complex columns, including
@@ -83,8 +86,8 @@ For $0<\alpha<1$, consider real-valued evaluations $f$ on finite
 complex three-way arrays satisfying the following rules.
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item Independent linear maps on the three factors cannot increase $f$.
-\item For the direct sum $X\oplus Y$, with disjoint coordinates on
-\emph{each} of the three factors, $f(X\oplus Y)=f(X)+f(Y)$.
+\item For direct sums on disjoint coordinates in each factor,
+$f(X\oplus Y)=f(X)+f(Y)$.
 \item For a finite label set $I$, let
 $E_I=\sum_{i\in I}e_i\otimes e_i\otimes 1$ have a one-dimensional third
 factor. Then $f(E_I)=|I|^\alpha$, including $I=\varnothing$.
@@ -125,24 +128,51 @@ bound every $f\in\mathcal L_\alpha^\times$ from below and obtain
 equality for every split of the label weight.
 A single triangular support from a random basis serves both
 the lower bound by copying and the upper bound by entropy.
-Our proofs of the minimum and recovery theorems use only the
-external spectral results of \cite{CVZ}.
+The proof uses the spectral results of \cite{CVZ}. The recovery
+argument below uses the numerical formula and is independent of
+the planar results.
 
-\begin{theorem}[Finite recovery]\label{thm:recovery}
-Suppose $Z$ and $Y$ each have at most $k$ positive blocks. For
-$d>0$ with $2kd<1$, the following are equivalent.
-\begin{enumerate}\setlength{\itemsep}{1pt}
-\item $F_Z(1-id)=F_Y(1-id)$ for $i=1,\ldots,2k$.
-\item The positive blocks have the same sizes and rank increments
-in order of decreasing density.
-\item $F_Z(\alpha)=F_Y(\alpha)$ for every $0<\alpha<1$.
+For $0<s<1$ call $G_Z(s)=F_Z(1-s)$ the sample at position $s$.
+We use exact values throughout. The data to recover are the pairs
+of sizes and rank increments, ordered by decreasing density.
+The formula records neither label names nor the number of zero
+columns. We include the continuous endpoint values of $G_Z$
+when specified.
+
+\begin{theorem}[Sharp recovery]\label{thm:recovery}
+\leavevmode
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\setlength{\itemsep}{3pt}
+\item For at most $k$ positive blocks, any $2k$ distinct sample
+positions in $[0,1]$ determine the data. For any smaller set of
+fixed rational positions, two rational lists with exactly $k$
+positive blocks each and different data agree there.
+\item Fix coprime integers $0<h<q$. Among lists of at most $M$
+columns each, with no restriction on the number of blocks, the
+single sample at $h/q$ determines the data if and only if
+\[
+   M<M_{h,q}:=\min\!\left\{2^q,\,
+   3^h\left\lceil\frac{3^{q-h}}{2^h}\right\rceil\right\}.
+\]
+\item Outside a countable exceptional set, a single position in
+$(0,1)$ works simultaneously for all finite lists. One such position is
+\[
+   s_*=\sum_{j\ge0}\frac1{q_j},\qquad
+   q_0=4,\qquad q_{j+1}=2^{2^{q_j}} .
+\]
 \end{enumerate}
 \end{theorem}
 
-This identifies numerical block data. The formula uses neither
-the names of the labels in a block nor the number of zero columns.
-The identification uses exact samples.
+Part~(i) counts fixed positions with no bound on the number of columns.
+Part~(ii) fixes one position and asks how many columns we can allow.
+At $s=1/3$, corresponding to $\alpha=2/3$, the sample determines the
+data for lists of up to seven columns. The first collision occurs at
+eight. Part~(iii) bounds neither the number of blocks nor the number
+of columns. The proof in Section~\ref{sec:recovery} uses integrality
+of both parameters of a block to control coincidences between curves.
+No stability under errors in the samples is asserted.
 
+\newpage
 \subsection{Prices on the plane}\label{sec:planar}
 Fix a unit equilateral triangle in the Euclidean plane, with the
 column at one vertex and its two labels at the others. Let $\mathcal H$
@@ -231,8 +261,9 @@ Here $L=a$, so the gap grows linearly in the logarithm of the aspect ratio.
 
 The dimensions are large even at $a=39$. Our aim is the order
 of growth in $L$, with one choice of matrices working for all the
-evaluations. The local minimum agrees at the two rational
-realizations.
+evaluations. Every $r$-subset of labels is a basis at both rational
+realizations, so Theorem~\ref{thm:minimum} gives identical
+local minimum curves.
 
 \paragraph{How the gap arises.}
 The Walsh comparison of Section~\ref{sec:walsh} gives a gain of more
@@ -488,7 +519,9 @@ Appending $h$ as a basis index in the third factor gives $X'$ with
 \end{equation}
 \end{lemma}
 \begin{proof}
-Append fresh indices $v,w,g$ in the same range to the three
+We aim to produce $X'$ together with an independent $q$-valued
+wire. Its value $q^\alpha$ will offset part of the interpolation
+cost. Append fresh indices $v,w,g$ in the same range to the three
 factors, respectively, repeating every coefficient for every
 choice. These are local maps. To copy $h$ while retaining a
 second independent label at the first two factors, first keep
@@ -667,30 +700,269 @@ one of the second give $3^\alpha+1$ by direct sum. In general,
 two lists with the same labelled bases have the same minimum,
 even in different ambient dimensions.
 
-\subsection{Recovering the block data}\label{sec:recovery}
-\begin{proof}[Proof of Theorem~\ref{thm:recovery}]
-Write $m_Z(t)$ for the number of labels at level $t$, taking
-zero at missing levels. The same levels work for every exponent.
-Let $S$ be the union of the two sets of positive levels.
-By \eqref{eq:level},
+\section{How many values determine the principal blocks?}\label{sec:recovery}
+
+\subsection{The sample curve and its zeros}\label{sec:zeros}
+Write $m_Z(t)$ for the number of labels at positive level $t$,
+taking zero at missing levels. The same loads work for every exponent.
+By \eqref{eq:level}, the rank increment is $m_Z(t)t$. Thus
 \begin{equation}\label{eq:curve}
- F_Z(1-id)=\sum_{t\in S}m_Z(t)(t^d)^i .
+ G_Z(s)=\sum_{t>0}m_Z(t)t^s,\qquad
+ G_Z(s)=F_Z(1-s)\quad (0<s<1),
 \end{equation}
-Thus the sampling question is a finite moment problem, as in
-Prony's method \cite[Section~2]{PT}. We need only uniqueness.
-In fact, $N$ samples suffice whenever $|S|\le N$ and $Nd<1$.
-If the samples agree, subtraction gives
-\[
- \sum_{t\in S} \bigl(m_Z(t)-m_Y(t)\bigr)t^d(t^d)^j=0,
- \qquad 0\le j<|S|.
-\]
-The nodes $t^d$ are distinct and nonzero. The Vandermonde matrix
-is invertible, giving equal sizes and hence equal rank increments
-$m_Z(t)t=m_Y(t)t$. This also covers $S=\varnothing$.
-Now $|S|\le 2k$. Conversely equal block data give equal values
-throughout $(0,1)$ by \eqref{eq:minimum}, and in particular at
-all the stated samples.
+where only the finitely many positive levels enter the sum.
+It extends continuously to all real $s$. At $s=0$ it counts the
+nonzero columns, since zero load characterizes a zero column.
+At $s=1$ it is the rank by saturation of the entire list.
+These endpoint observations require no definition of a spectral
+minimum at a boundary weight.
+
+For two lists subtract the curves and omit all zero coefficients.
+The remaining terms have the form
+\begin{equation}\label{eq:diff}
+ D(s)=\sum_{t\in S} c_t t^s,\qquad
+ c_t=m_Z(t)-m_Y(t)\in\mathbb Z\setminus\{0\},
+ \qquad c_t t\in\mathbb Z,\quad 0<t\le1 .
+\end{equation}
+The second integrality condition comes from the rank increments.
+It will matter in both of our one-sample arguments.
+
+\begin{lemma}[Zero count]\label{lem:zeros}
+If $S$ is nonempty, $D$ has fewer than $|S|$ distinct real zeros.
+Here the coefficients may be arbitrary nonzero real numbers.
+\end{lemma}
+\begin{proof}
+This classical bound for exponentials is Theorem~1 of Tossavainen
+\cite{Tossavainen} for at least two terms. A single term has no
+zeros. For the induction step divide by $a^s$ for any $a\in S$
+and differentiate. The term at $a$ disappears and the coefficient
+of $(t/a)^s$ becomes $c_t(\ln t-\ln a)\ne0$ for each $t\ne a$.
+Rolle's theorem gives a distinct derivative zero between consecutive
+zeros. Multiplying the derivative by $a^s$ restores the original
+bases of the remaining terms, so induction proves the assertion.
 \end{proof}
+
+Consequently agreement at $|S|$ distinct positions already forces
+the positive block data to coincide. In particular $2k$ positions
+suffice for two lists with at most $k$ positive blocks each. The
+converse for all positions follows from \eqref{eq:curve}.
+For the special choice $s=id$, $1\le i\le N$, $d>0$ and $Nd<1$,
+one can instead use the moment formulation of Prony's method
+\cite[Section~2]{PT}. The equations at the distinct nonzero nodes
+$t^d$ are $\sum_t c_t t^d(t^d)^j=0$ for $0\le j<N$.
+When $N$ bounds the union of the two sets of positive levels,
+Vandermonde inversion gives the same conclusion.
+
+\subsection{Sharpness at prescribed rational positions}\label{sec:sharp}
+To prove necessity we must produce two \emph{actual lists} with
+different blocks. A real linear dependence at the selected positions
+would leave the integrality conditions in \eqref{eq:diff} unresolved.
+
+\begin{lemma}[Rational realization]\label{lem:blocks}
+Given finitely many integer pairs $(m_i,r_i)$ with $1\le r_i\le m_i$,
+there is a rational column list with $m_i$ labels at load $r_i/m_i$
+for each $i$, adding multiplicities at coincident levels.
+One may also append any number of zero columns.
+\end{lemma}
+\begin{proof}
+For each $i$ take a uniform rational $r_i\times m_i$ matrix on a
+separate row space. Such matrices follow from the elementary
+specialization in Lemma~\ref{lem:specialize} with all $r_i$ rows
+allowed at each label. This uses no planar input. In the direct sum
+a basis selects exactly $r_i$ labels from block $i$, and all such
+selections work. Indeed, restrictions of coordinate functionals
+give the upper bounds $r_i$, and inverses of the selected minors
+give the functionals for any full selection.
+
+If two loads in a block differed, some active basis would contain
+the higher label and omit the lower one. A swap gives another basis, so the mass
+transfer in Lemma~\ref{lem:triangular} contradicts optimality. Hence all loads there coincide and
+sum to $r_i$, as each active basis selects $r_i$ labels. A summand
+with zero rows contributes only zero columns and selects no labels.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:recovery}(i)]
+Fix fewer than $2k$ nonnegative rational positions, including any
+prescribed endpoints. We work with the sum in \eqref{eq:curve}. Pad to $2k-1$ entries $s_j$ by repetitions
+of zero. Choose an integer $D_0\ge1$ with every $D_0s_j$ integral.
+Form the polynomial
+\begin{equation}\label{eq:poly}
+ P(X)=\prod_{j=1}^{2k-1}(1-2^{D_0s_j}X)
+     =\sum_{i=0}^{2k-1}(-1)^i a_i X^i .
+\end{equation}
+Every $a_i$ is a positive integer. Multiplying by a new factor
+$1-bX$ replaces $a_i$ by $a_i+b a_{i-1}$, with missing coefficients
+read as zero. Put $N=D_0(2k-1)$ and set
+\[
+   t_i=2^{-D_0i},\qquad m_i=2^N a_i,\qquad r_i=2^{N-D_0i}a_i .
+\]
+All pairs satisfy Lemma~\ref{lem:blocks}. Assign the even $i$ to $Z$
+and the odd $i$ to $Y$, as in Figure~\ref{fig:polynomial}.
+The levels are distinct. Each list has exactly $k$
+positive blocks and no zero columns, and only $Z$ has level one.
+Yet
+\[
+  G_Z(s)-G_Y(s)=2^N P(2^{-D_0s})
+\]
+vanishes at every prescribed position.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+  box/.style={draw,rounded corners=1.3pt,inner sep=5pt,align=center}]
+  \node[box] (p) at (0,0) {factor for each $s_j$\\$1-2^{D_0s_j}X$};
+  \node[box] (a) at (5.15,0) {coefficient of $X^i$\\$(-1)^i a_i$};
+  \node[box] (z) at (10.8,0.75) {$Z$ at $t_i$\\$2^N a_i$ labels};
+  \node[box] (y) at (10.8,-0.75) {$Y$ at $t_i$\\$2^N a_i$ labels};
+  \draw[->] (p)--node[above]{multiply}(a);
+  \draw[->] (a.east)--node[above,sloped]{even $i$}(z.west);
+  \draw[->] (a.east)--node[below,sloped]{odd $i$}(y.west);
+\end{tikzpicture}
+\caption{Turning prescribed zeros into two lists. The arrows split
+the coefficients by sign and scale their magnitudes by $2^N$.
+The same scale clears all rank denominators since $D_0 i\le N$.}
+\label{fig:polynomial}
+\end{figure}
+
+\begin{corollary}[Endpoint information]\label{cor:endpoints}
+Suppose each list has at most $k$ positive blocks. Given the values
+at $e\le 2k$ distinct endpoints, $2k-e$ distinct interior samples suffice.
+Any smaller set of fixed rational positions can fail. For $k\ge2$,
+$2k-3$ prescribed rational interior samples can fail even for
+loopless lists of equal size and rank.
+\end{corollary}
+\begin{proof}
+Count the known endpoints among the distinct positions for
+sufficiency and insert them in \eqref{eq:poly} for necessity.
+\end{proof}
+
+\subsection{One rational position under a size bound}\label{sec:size}
+Write $s=h/q$ in lowest terms with $0<h<q$.
+The first obstruction at this position already occurs between
+two single blocks. We show why additional blocks cannot lower
+the critical size.
+
+\begin{lemma}[Cancellation by rational ratios]\label{lem:trace}
+Suppose $x_i>0$ and $x_i^q\in\Q$ for a common positive integer $q$.
+In a finite relation $\sum_i c_i x_i=0$ with integer coefficients,
+terms cancel separately within each class of rational ratios $x_i/x_j$.
+\end{lemma}
+\begin{proof}
+The assertion also follows from the real-root independence theorem
+of Carr and O'Sullivan \cite[Theorem~1.1]{CO} applied to one
+representative per class. Distinct representatives cannot be rational
+multiples. Here is a direct trace proof.
+
+Divide the relation by a fixed $x_j$ and take the trace to $\Q$
+from the field generated by the quotients. This field is finite
+over $\Q$, since each quotient $y$ satisfies $y^q\in\Q$.
+For $d=[\Q(y):\Q]$, the norm $v$ of $y$ from this simple
+extension satisfies $v^q=(y^q)^d$. Hence $y^d=|v|\in\Q$ and the
+minimal polynomial is $X^d-y^d$ by degree. If $y$ is irrational,
+$d>1$ and the coefficient of $X^{d-1}$ is zero. Its trace vanishes
+in the simple extension and hence also in the full field.
+The rational quotients contribute their values times the field
+degree, leaving exactly the relation in the class of $x_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recovery}(ii)]
+Let $M$ bound the number of columns in each list and suppose
+$M<M_{h,q}$. In \eqref{eq:diff} we have $|c_t|\le M$. Write
+$t=r/m$ with $m=|c_t|$ and $r=|c_t t|$, so $1\le r\le m\le M$.
+If $S$ is nonempty and $D(h/q)=0$, apply Lemma~\ref{lem:trace}
+to $x_t=t^{h/q}$, whose $q$th power is $t^h$. Each class must
+contain at least two terms.
+
+For two levels $t>u$ in the same class, $(t/u)^{h/q}$ and $t/u$
+are rational. B\'ezout's identity for $h,q$ gives
+$(t/u)^{1/q}=a/b$ with coprime integers $a>b\ge1$.
+Writing $u=v/n$ as above gives
+\[
+   \frac{a^q}{b^q}=\frac{rn}{vm},\qquad
+   a^q\le rn\le M^2<4^q,\qquad
+   (a/b)^q=t/u\le M<2^q .
+\]
+The first inequality uses coprimality. Thus $a\le3$ and $a<2b$,
+leaving only $a/b=3/2$. A class has at most two levels, since its
+least level determines every larger one uniquely.
+
+For the resulting cancelling pair we have
+$n/m=(3/2)^h$ and $r/v=(3/2)^{q-h}$. Consequently
+$m=2^h L$ and $n=3^h L$ for an integer $L\ge1$, and
+$3^{q-h}\le r\le 2^h L$. This forces
+\[
+   M\ge n\ge 3^h\left\lceil\frac{3^{q-h}}{2^h}\right\rceil ,
+\]
+a contradiction.
+
+For the reverse direction take either $(a,b)=(2,1)$ or $(3,2)$.
+Put $L=\lceil a^{q-h}/b^h\rceil$. Use Lemma~\ref{lem:blocks}
+with one block on each side, with respective size and rank
+\begin{equation}\label{eq:pair}
+    (b^h L,a^{q-h})\qquad\text{and}\qquad (a^h L,b^{q-h}).
+\end{equation}
+The choice of $L$ makes both ranks feasible. The levels have ratio
+$(a/b)^q$, so their powers at $h/q$ exactly offset the inverse
+size ratio. The two choices give larger sizes $2^q$ and
+$3^h\lceil 3^{q-h}/2^h\rceil$, respectively. Choose the smaller
+and, if desired, add zero columns to equalize the total sizes.
+\end{proof}
+
+For $s=1/3$, so that the wire exponent is $2/3$, the threshold
+is eight. Four independent columns and eight parallel nonzero columns
+both give four at this position.
+
+\subsection{One real position without a size bound}\label{sec:explicit}
+\begin{proof}[Proof of Theorem~\ref{thm:recovery}(iii)]
+There are only countably many possible nonempty differences
+\eqref{eq:diff}, since their levels are rational and the
+coefficients integral. By Lemma~\ref{lem:zeros} they exclude
+only countably many positions altogether. Thus almost every
+position works for all lists simultaneously.
+
+To verify the specified position, set $q_0=4$,
+$q_{j+1}=2^{2^{q_j}}$ and $s_*=\sum_{j\ge0}1/q_j$.
+These powers of two satisfy $q_j\mid q_{j+1}$ and
+$q_{j+1}\ge2q_j$, so $0<s_*<1$. Each partial sum through index $j$
+has the form $s_j=p/q$, where $q=q_j$, $0\le p\le q$, and
+\[
+  0\le s_*-s_j\le 2/q_{j+1}.
+\]
+Suppose a nonempty difference $D$ vanishes at $s_*$.
+By the mean value theorem,
+\[
+ |D(s_j)|\le A/q_{j+1},\qquad
+ A=2\sum_{t\in S}|c_t\ln t| .
+\]
+
+The integrality in \eqref{eq:diff} removes the need for any common
+denominator. Each summand $y_t=c_t t^{p/q}$ is an algebraic integer,
+since
+\[
+ y_t^q=c_t^{q-p}(c_t t)^p\in\mathbb Z.
+\]
+The field generated by these summands has degree at most $q^{|S|}$,
+by adjoining them one at a time. Every conjugate of $y_t$ has
+absolute value $|y_t|\le |c_t|$. Set $C=1+\sum_t|c_t|$.
+If $D(s_j)\ne0$, the absolute value of its field norm is at least
+one. Keeping the original embedding and bounding all other factors
+by $C$ gives
+\begin{equation}\label{eq:norm}
+  1\le |D(s_j)|C^{q^{|S|}-1}
+    \le \frac{A C^{q^{|S|}-1}}{2^{2^q}} .
+\end{equation}
+Choose an integer $d$ with $2^d>\max(A,C)$. The numerator is at
+most $2^{d q^{|S|}}$, and $d q^{|S|}<2^q$ for all sufficiently
+large $q$. Hence every sufficiently late partial sum is a zero.
+They are strictly increasing, contradicting Lemma~\ref{lem:zeros}.
+The position $s_*$ is irrational by part~(i) with $k=1$.
+\end{proof}
+
+At a fixed rational position exact recovery therefore has a finite
+size limit. The next section keeps the position $1/3$ and asks a
+different question. Even when the whole local curve agrees, how
+much can planar prices vary?
 
 \section{A universal lower bound and the quantum price}\label{sec:benchmark}
 
@@ -867,7 +1139,8 @@ left factor at the same time and to respect separate restrictions on
 each variable.
 
 \begin{lemma}\label{lem:specialize}
-Let $s_j\subseteq[R]$ satisfy \eqref{eq:hall}. For any choice of the
+Allow any auxiliary dimension $R$. Let $s_j\subseteq[R]$ satisfy
+\eqref{eq:hall}. For any choice of the
 infinite sets in Theorem~\ref{thm:low}, there exist $P,S$ respecting
 the prescribed entries and support for which $PS$ is uniform.
 \end{lemma}
@@ -1413,8 +1686,11 @@ Consequently
 by \eqref{eq:variation}. Only $A$ needs to be uniform.
 \end{proof}
 
-Theorem~\ref{thm:recovery} identifies exactly the numerical
-principal block data encoded in the local minima. Between the rational
+The minimum curve determines precisely the numerical data of
+the positive principal blocks. A single exact real sample can
+carry all this information. If the sample positions must be
+rational and list sizes are unrestricted, the optimal fixed
+sample count grows with the number of blocks. Between the rational
 endpoints of Theorem~\ref{thm:main}, the equal-weight quantum price
 stays fixed while every planar price increases by more than
 $0.15a-5.8$ bits. Thus the three local rules and multiplicativity
@@ -1424,14 +1700,17 @@ alone cannot force this increase.
 The Lean proofs derive the local lower bound, including copying,
 directly from the evaluation rules. For attainment they use the
 cited quantum spectral properties, scalar-marginal values and
-support bound as inputs. For planar separation they assume the
+support bound as inputs. The recovery proofs for the numerical
+curve include the construction of rational lists, the trace
+argument and the norm bound. For planar separation they assume the
 spectral laws and the calibrated Gaussian cut formula and work with
 any nonempty family satisfying them. Lean does not prove the cited
 existence theorems.
 
 The project is at \url{https://github.com/ixixi/atg-papers}.
-Use the revision containing this TeX file and its accompanying
-\texttt{FORMALIZATION.md} to match paper labels to declarations
+The version identifier for the accompanying Lean sources is the
+tag \texttt{v1.0.0}. Use \texttt{FORMALIZATION.md} at that tag
+to match paper labels to declarations
 and external inputs. From its root run \texttt{lake build ATG},
 then \texttt{lake env lean checks/Verify.lean} for the types,
 proof terms and axiom dependencies.
@@ -1514,5 +1793,13 @@ arXiv:2604.01386v2 (2026).
 K.~Sakabe, M.~L.~Do\u{g}an and M.~Walter.
 \href{https://arxiv.org/abs/2601.21553v2}{Strassen's support functionals coincide with the quantum functionals}.
 arXiv:2601.21553v2 (2026).
+\bibitem{Tossavainen}
+T.~Tossavainen.
+\href{https://www.austms.org.au/wp-content/uploads/Gazette/2006/Mar06/tossavainen.pdf}{On the zeros of finite sums of exponential functions}.
+\emph{Gaz. Aust. Math. Soc.} \textbf{33} (2006), 47--50.
+\bibitem{CO}
+R.~Carr and C.~O'Sullivan.
+\href{https://arxiv.org/abs/math/0703522v2}{On the linear independence of roots}.
+arXiv:math/0703522v2 (2007).
 \end{thebibliography}
 \end{document}
