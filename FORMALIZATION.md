@@ -63,7 +63,7 @@ This part of the manuscript concerns the entropy benchmark and the acceptance pr
 
 ## DE. Two-term transformations of four projective points in three and five digits
 
-[Manuscript](papers/DE/main.tex) · [PDF](papers/DE/main.pdf). All results concern exact equality or the displayed rank of an error. No convergence or asymptotic claim is used. A catalyst can be rectangular and singular. Its third map acts separately from the product of the digit maps. The matrix pencil, multipartite catalysis and rank-method references in Section 4 give context only.
+[Manuscript](papers/DE/two-term-transformations-of-four-projective-points-in-three-and-five-digits.tex) · [PDF](papers/DE/two-term-transformations-of-four-projective-points-in-three-and-five-digits.pdf). All results concern exact equality or the displayed rank of an error. No convergence or asymptotic claim is used. A catalyst can be rectangular and singular. Its third map acts separately from the product of the digit maps. The matrix pencil, multipartite catalysis and rank-method references in Section 4 give context only.
 
 **`sec:rank`, `lem:test`, `eq:test`**  Section 2, Lemma 2.1. Over any field, lists on finite input and output label sets, arbitrary rectangular label matrices and one common linear matrix test give (2), including the error rank. The exact version drops that term. The test indices precede the labels.
 
