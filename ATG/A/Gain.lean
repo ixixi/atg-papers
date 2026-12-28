@@ -29,30 +29,39 @@ theorem single_copy_shortfall {k : ℕ} (hk : 0 < k) :
   · push_cast
     linarith [Real.logb_nonneg (by norm_num : (1:ℝ) < 2) (by norm_num : (1:ℝ) ≤ 3)]
 
-theorem draws_bound (a : ℕ) : (draws a:ℝ) < (a + 10:ℝ) / 3 := by
-  unfold draws
-  push_cast
-  linarith [Nat.ceil_lt_add_one (by positivity : 0 ≤ ((a:ℝ) + 4) / 3)]
+theorem draws_bound (a : ℕ) : (draws a:ℝ) ≤ (a + 9:ℝ) / 3 := by
+  have h : (3:ℝ) * draws a < (a:ℝ) + 10 := by
+    unfold draws
+    push_cast
+    linarith [Nat.ceil_lt_add_one (by positivity : 0 ≤ ((a:ℝ) + 4) / 3)]
+  have h' : 3 * draws a < a + 10 := by exact_mod_cast h
+  have he : (3:ℝ) * draws a ≤ (a:ℝ) + 9 := by exact_mod_cast (by omega : 3 * draws a ≤ a + 9)
+  linarith
 
-theorem gain_bound (a : ℕ) : 0.13 * (a:ℝ) - 6 < gain a := by
+theorem gain_bound (a : ℕ) (ha : 39 ≤ a) : 0.15 * (a:ℝ) - 4.3 < gain a := by
   have hd : 0 < (draws a:ℝ) := by unfold draws; positivity
-  have hb : Real.logb 2 ((draws a:ℝ) / 16) ≤ (draws a:ℝ) / 8 := by
+  have hn : (39:ℝ) ≤ a := by exact_mod_cast ha
+  have hb : Real.logb 2 ((draws a:ℝ) / 16) ≤ ((a:ℝ) - 39) / 33 := by
     rw [Real.logb, div_le_iff₀ (Real.log_pos (by norm_num : (1:ℝ) < 2))]
-    nlinarith [Real.log_le_sub_one_of_pos (by positivity : 0 < (draws a:ℝ) / 16),
-      Real.log_two_gt_d9]
+    have hw : (33:ℝ) / 48 ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
+    linarith [Real.log_le_sub_one_of_pos (by positivity : 0 < (draws a:ℝ) / 16),
+      draws_bound a,mul_le_mul_of_nonneg_left hw (sub_nonneg.mpr hn)]
   rw [Real.logb_div hd.ne' (by norm_num), show (16:ℝ) = 2 ^ (4:ℕ) by norm_num,
     Real.logb_pow, Real.logb_self_eq_one (by norm_num)] at hb
   push_cast at hb
   unfold gain
-  linarith [draws_bound a, Nat.cast_nonneg (α := ℝ) a]
+  linarith
 
 theorem gain_unbounded (K : ℝ) : ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a →
     3 / 2 < gain a ∧ K < jump (gain a) := by
   obtain ⟨n, hn⟩ := exists_nat_gt (100 * (|K| + 8))
   refine ⟨n, fun a ha => ?_⟩
   have hx : 100 * (|K| + 8) < (a : ℝ) := hn.trans_le (by exact_mod_cast ha)
-  have hg : 3 / 2 < gain a := by linarith [gain_bound a, abs_nonneg K]
-  exact ⟨hg, by linarith [gain_bound a, jump_lower hg.le, le_abs_self K, abs_nonneg K]⟩
+  have h39 : 39 ≤ a := by
+    have : (39:ℝ) ≤ a := by linarith [abs_nonneg K]
+    exact_mod_cast this
+  have hg : 3 / 2 < gain a := by linarith [gain_bound a h39, abs_nonneg K]
+  exact ⟨hg, by linarith [gain_bound a h39, jump_lower hg.le, le_abs_self K, abs_nonneg K]⟩
 
 theorem draws64 : draws 64 = 24 := by
   have h : ⌈(((64:ℕ):ℝ) + 4) / 3⌉₊ = 23 := (Nat.ceil_eq_iff (by decide)).mpr (by norm_num)

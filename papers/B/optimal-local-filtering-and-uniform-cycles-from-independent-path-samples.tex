@@ -1,0 +1,1498 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\PaperTitle}{Optimal local filtering and uniform cycles from independent path samples}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{17}{21}\selectfont \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+\newcommand{\ph}{\varphi}
+\newcommand{\DG}{\mathcal D(G)}
+\newcommand{\law}{\mathcal P}
+\newcommand{\starP}{P_{\!*}}
+\newcommand{\tbest}{\theta_{\max}}
+\newcommand{\tbase}{\theta_0}
+\newcommand{\RR}{\mathbb R}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Each member of a finite, nonempty set of observers tests a sample
+using a local observation and independent private randomness.
+We characterize the maximum
+probability of unanimous acceptance with a prescribed conditional
+law. It is the least nonnegative majorant of the target indicator
+that is concave under changes of each marginal separately. This
+probability multiplies under independent products, even when each
+observer can test both observations jointly.
+
+For two observers we optimize the choice of target labels. They see
+opposite endpoints of independent edges on a three-edge path
+with positive probabilities $z,x,y$, where $z$ belongs to the middle edge.
+For $n\ge3$ the goal is a uniform $2n$-cycle with distinct word labels on each side. The minimum sample count is
+$\log_2 n+\Theta(\log\log n)$. Over all sample counts and labels
+the optimal success probability is $n^{1-1/\rho+o(1)}$, where
+$x^\rho+y^\rho=1$. We determine the exponent also under a logarithmic
+sample budget. For $128$ edges nine samples are necessary and
+sufficient. When $x=y\ge z$, the same construction attains the
+global optimum $128x^8z$.
+\end{abstract}
+
+\section{Which laws can two endpoints select?}\label{sec:setup}
+
+Let $E$ be a nonempty finite set of edges, with maps $L:E\to I$
+and $R:E\to J$ giving the left and right endpoints in finite sets.
+This notation allows different edges to have the same endpoints.
+Write $\law(E)$ for the probability laws on $E$. For an edge $e$
+drawn from $p\in\law(E)$, the left observer sees only $L(e)$ and
+accepts with probability $a_{L(e)}$. The right observer sees only
+$R(e)$ and accepts with probability $b_{R(e)}$. Each uses private
+randomness, independent of the edge and of the other observer's
+randomness. Both must accept for the edge to be kept. The edge keeps its original label.
+
+Fix a target $q\in\law(E)$ in advance. A success probability $s\in[0,1]$
+is \emph{feasible} if some $a\in[0,1]^I$, $b\in[0,1]^J$ satisfy
+\begin{equation}\label{eq:filters}
+ p_e a_{L(e)} b_{R(e)}=s q_e \qquad(e\in E).
+\end{equation}
+The left side is the probability of drawing $e$ and both accepting.
+Summing gives $s$, and division by $s>0$ gives the conditional law $q$.
+Zero is always feasible. The constraints cut out a closed subset of
+a compact cube, so the largest feasible $s$ exists. Denote it by $V_q(p)$.
+
+Call each fibre of $L$ a row. A left test changes row masses while preserving the conditional law in each surviving row.
+
+\begin{definition}\label{def:marginal}
+Call $p,r\in\law(E)$ \emph{compatible on the left} if
+$p_e r_d=p_d r_e$ whenever $L(e)=L(d)$.
+Thus the conditional edge laws agree on every row given positive mass
+by both laws. Indeed, summing in $d$ over such a row and dividing by
+the two row masses gives equality of conditional probabilities.
+Conversely, that equality gives the cross products, and a zero row
+makes both products zero. Define right compatibility using $R$.
+Let $\mathcal F$ consist of the nonnegative functions
+$F:\law(E)\to\RR$ satisfying
+\[
+ F(\lambda p+(1-\lambda)r)\ \ge\ \lambda F(p)+(1-\lambda)F(r)
+ \qquad(0\le\lambda\le1)
+\]
+whenever the pair is compatible on the left or on the right.
+We call this property separate marginal concavity.
+\end{definition}
+
+\begin{theorem}[Optimal endpoint filtering]\label{thm:value}
+For every $p,q\in\law(E)$,
+\begin{equation}\label{eq:min}
+ V_q(p)=\min\{F(p): F\in\mathcal F,\ F(q)=1\}.
+\end{equation}
+For fixed $q$ the same function $V_q$ attains the minimum for all $p$.
+In particular, $V_q(p)$ is the largest coefficient $c$ such that
+$F(p)\ge cF(q)$ for every $F\in\mathcal F$. Equivalently, $V_q$ is
+the pointwise least member of $\mathcal F$ majorizing the reward
+$\mathbf 1_{\{q\}}$.
+\end{theorem}
+
+One might hope to improve on a single pair of tests by first
+splitting $p$ into compatible laws and using different tests on each
+branch. Corollary~\ref{cor:tree} shows that allowing all finite binary trees of
+such splits leaves the feasible set unchanged. Every leaf
+with positive success must itself yield $q$. Pooling different
+conditional laws to obtain $q$ lies outside this statement.
+Section~\ref{sec:observers} extends the result to any positive finite
+number of observers and permits finite branching at each node.
+Its dual formula explains why joint tests on independent instances
+cannot increase the product of the two optima.
+
+\paragraph{Choosing the target labels.}
+A deterministic test pair that succeeds with positive probability
+is already optimal for its labelled target (Corollary~\ref{cor:det}).
+If we prescribe only the support graph and its edge probabilities,
+how should we label the vertices? For independent samples on a three-edge path,
+Section~\ref{sec:cycles} treats a uniform cycle and gives a finite
+certificate for $128$ edges. The key constraint is that acceptance
+of both words keeps \emph{every} positive source entry between them.
+This forces an incidence pattern between sets of positions.
+Section~\ref{sec:tags} realizes that pattern while controlling the
+number of occurrences of each path edge. Section~\ref{sec:rates}
+uses a single diagonal entry to bound the success of any competing
+tests, regardless of how their labels are distributed across levels
+of the Boolean lattice.
+
+A selection transfers lower bounds from the target back to the source.
+Section~\ref{sec:blocks} uses explicit cycle labels to illustrate
+how the coefficient changes with the word space. Sections~\ref{sec:score}
+and~\ref{sec:path} evaluate the exact cost of selecting a prescribed
+path law from a graph law maximizing an entropy score.
+Appendix~\ref{sec:primes} records a conditional application to
+comparisons over cycle lengths.
+
+\paragraph{Related work.}
+Liu, Cuff and Verd\'u~\cite[Defs.~3--6, Remark~4 and Prop.~1]{lcv}
+study product changes of measure and alternating marginal concave
+envelopes. They describe how successive one-sided changes reduce
+to two factors, and how to obtain the envelope of a general reward
+by iteration. Here we compute the envelope for a single target.
+We combine tests for the same $q$ on compatible branches without losing success probability.
+
+Ma and Ishwar~\cite[Def.~3 and Thm.~1]{mi} use marginal perturbations
+to characterize a limiting rate reduction by a least majorant.
+For independent sources at several terminals they characterize rate
+reduction by separate concavity in the source marginals~\cite[Thm.~1]{mic}.
+Filmus, Hatami, Li and You~\cite[Lemma~2 and \S4]{fhly} study local
+concavity under messages in information complexity.
+For the cycle problem, Parida and Moura~\cite[\S6]{pm} construct
+cover-free families from mixed-radix Gray codes. We use their
+transversals in Section~\ref{sec:blocks}. Our asymptotic construction
+instead uses a cycle of constant-weight sets with binary tags.
+For earlier work on the order embedding problem see~\cite[\S8]{trotter}. The optimization here includes the
+masses of the edges, which depend on the locations and sizes of
+the sets.
+
+\section{Combining tests without revealing a mixture component}\label{sec:mix}
+
+\begin{lemma}[Transfer]\label{lem:two}
+If $F\in\mathcal F$ and $s$ is feasible in~\eqref{eq:filters}, then
+$F(p)\ge s F(q)$.
+\end{lemma}
+\begin{proof}
+The case $s=0$ follows from nonnegativity. First take a left test alone,
+$p_e a_{L(e)}=s q_e$, with $s>0$. Then $s q_e\le p_e$. If $s=1$,
+equality of total masses gives $p=q$. Otherwise the rejected edges
+have conditional law $r=(p-sq)/(1-s)$. For $L(e)=L(d)$ the acceptance
+equations give $q_ep_d=q_dp_e$, hence $q_er_d=q_dr_e$.
+Apply Definition~\ref{def:marginal} to $p=sq+(1-s)r$ and drop
+the nonnegative term $(1-s)F(r)$.
+
+For two tests let $t=\sum_e p_e a_{L(e)}\ge s>0$ and
+$z_e=p_e a_{L(e)}/t$. The left test gives $F(p)\ge t F(z)$.
+Since $z_e b_{R(e)}=(s/t)q_e$, the right test gives
+$F(z)\ge(s/t)F(q)$.
+\end{proof}
+
+\begin{lemma}[A common right test]\label{lem:mix}
+Suppose $p^1,p^2$ are compatible on the left and each can select $q$
+with probability $s_1,s_2$, respectively. For $0\le\lambda\le1$ put
+\[
+ p=\lambda p^1+(1-\lambda)p^2,\qquad
+ s=\lambda s_1+(1-\lambda)s_2.
+\]
+Then $s$ is feasible from $p$.
+\end{lemma}
+\begin{proof}
+Choose tests $a^h,b^h$ for $p^h$ for $h=1,2$, taking $b^h=0$
+when $s_h=0$. Write $i=L(e)$ and $j=R(e)$ when referring to edge $e$.
+Figure~\ref{fig:mix} shows how a common right test leaves enough
+mass for the target, with any surplus removed row by row on the left.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.6pt]
+\node (p) at (0,0) {$p=\lambda p^1+(1-\lambda)p^2$};
+\node (w) at (5.5,0) {$p_e b_{R(e)}$};
+\node (q) at (10,0) {$s q_e$};
+\draw[->] (p)--node[above=2pt] {$b_j=\max\{b^1_j,b^2_j\}$} (w);
+\draw[->] (w)--node[above=2pt] {$a_i$} (q);
+\node at (5.5,-.55) {Proportional to $q$ on each positive target row};
+\end{tikzpicture}
+\caption{For a left-compatible mixture the arrows multiply each mass by the right and left
+acceptance probabilities. Independent private coins give success
+$s=\lambda s_1+(1-\lambda)s_2$.}
+\label{fig:mix}
+\end{figure}
+
+\begin{samepage}
+First fix $h$. On each row of positive $q$-mass the vector
+$(p_e b^h_j)_e$ is proportional to $q$ on that row, with zero allowed
+as a multiplier. This is immediate for $s_h=0$. Otherwise choose an
+edge $d$ in the row with $q_d>0$. The equation at $d$ gives
+$p^h_d>0$ and $a^h_i>0$. By linearity, left compatibility of $p^1,p^2$
+gives $p_e p_d^h=p_d p_e^h$ for their mixture and either component.
+Thus
+$p_e=(p_d/p^h_d)p^h_e$ throughout the row, so
+\[
+ p_e b^h_j=\frac{p_d}{p^h_d}\frac{s_h}{a^h_i}\,q_e .
+\]
+This includes zero entries of $q$.
+\end{samepage}
+
+Now take $b_j=\max\{b^1_j,b^2_j\}$. On each such row the vector
+$(p_e b_j)_e$ remains proportional to $q$, since it is the pointwise
+maximum of two nonnegative multiples of that row. Moreover,
+\begin{equation}\label{eq:dominate}
+ p_e b_j\ge\lambda p^1_e b^1_j+(1-\lambda)p^2_e b^2_j
+            \ge s q_e .
+\end{equation}
+For $s>0$ choose $a_i=sq_d/(p_d b_{R(d)})$ using any $d$ as above.
+By~\eqref{eq:dominate} the denominator is positive and the ratio belongs to $[0,1]$ and proportionality gives
+\eqref{eq:filters} across the row. Set $a_i=0$ on all remaining rows.
+For $s=0$ simply reject everything.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:value}]
+Use optimal tests in Lemma~\ref{lem:mix} to obtain left marginal
+concavity of $V_q$. Interchanging the endpoints gives right marginal
+concavity. Also $V_q\ge0$, and accepting everything gives $V_q(q)=1$.
+Lemma~\ref{lem:two} gives $F(p)\ge V_q(p)F(q)$ for all $F\in\mathcal F$.
+For $F(q)\ge1$ this bounds $F(p)$ below by $V_q(p)$. Taking
+$F=V_q$ gives equality in~\eqref{eq:min} and rules out any larger
+coefficient.
+\end{proof}
+
+\begin{corollary}\label{cor:tree}
+Allow a finite binary tree of splits of a source law into mixtures
+of two compatible laws, choosing the side separately at each node.
+At each leaf use a pair of tests for the same target $q$. Over all such trees, the attainable weighted averages of leaf
+success probabilities are exactly the values feasible in~\eqref{eq:filters}.
+\end{corollary}
+\begin{proof}
+Collapse each pair of sibling leaves by Lemma~\ref{lem:mix} or its
+right counterpart, and repeat up to the root. Conversely, a tree
+consisting of a single leaf permits any feasible pair.
+\end{proof}
+
+\begin{corollary}\label{cor:det}
+Whenever two deterministic tests select $q$ with positive probability
+$s$, that probability is optimal for the given labels.
+\end{corollary}
+\begin{proof}
+Choose $e$ with $q_e>0$. Both tests must accept there, so $p_e=s q_e$.
+Any competing probability $s'$ has $s'q_e\le p_e$.
+\end{proof}
+
+\section{Several observers and independent products}\label{sec:observers}
+
+Can observers do better on two independent instances by testing both
+observations together? We allow a nonempty finite set $H$ of observers.
+Observer $i$ sees $L_i(e)\in I_i$ for a map $L_i:E\to I_i$ between
+finite sets. Each uses independent private randomness as before. The
+value $V_q(p)$ now maximizes $s\in[0,1]$ over tests $a_i:I_i\to[0,1]$
+subject to
+\begin{equation}\label{eq:observers}
+  p_e\prod_{i\in H} a_i(L_i(e))=s q_e\qquad(e\in E).
+\end{equation}
+Again zero is feasible, compactness gives attainment, and summing
+gives total success $s$. Use Definition~\ref{def:marginal} with $L_i$
+to define compatibility at $i$. Write $\mathcal F_H$ for the nonnegative
+functions on $\law(E)$ concave along compatible mixtures at each $i$.
+
+\begin{theorem}\label{thm:observers}
+For fixed $q$, the function $V_q$ is the least member of $\mathcal F_H$
+majorizing $\mathbf 1_{\{q\}}$. For every $p$,
+\[
+ V_q(p)=\min\{F(p): F\in\mathcal F_H,\ F(q)=1\}.
+\]
+It is the largest coefficient in $F(p)\ge V_q(p) F(q)$ valid for
+the whole class. Allowing finite trees of splits leaves the feasible set unchanged
+if each node mixes laws pairwise compatible at one observer and
+every leaf uses tests for the same $q$. The observer and the finite
+branching degree may vary with the node.
+\end{theorem}
+
+\begin{proof}
+For a feasible $s$, the argument with one test in Lemma~\ref{lem:two}
+gives $F(p)\ge sF(q)$ by applying the tests successively.
+Indeed, if $s>0$, the first test has success $t\ge s$ and the remaining
+tests succeed with probability $s/t$ on its normalized survivors.
+For $s=0$ use nonnegativity.
+
+To combine two branches, index them by $b=1,2$. Suppose $p^1,p^2$
+are compatible at $i$, with tests $a_j^b$ attaining successes $s_b$.
+Let $\lambda_b\ge0$ sum to one and set
+$p=\sum_b\lambda_b p^b$, $s=\sum_b\lambda_b s_b$. If $s=0$ reject
+everything. Otherwise weight each branch by its share
+$\alpha_b=\lambda_b s_b/s$ of the accepted mass. Geometric averaging
+respects the product over observers. For $j\ne i$ put
+\begin{equation}\label{eq:geometric}
+  a_j(x)=\prod_b a_j^b(x)^{\alpha_b},\qquad
+  B_e^b=\prod_{j\ne i}a_j^b(L_j(e)),\qquad
+  B_e=\prod_b (B_e^b)^{\alpha_b}.
+\end{equation}
+Omit factors of weight zero. Then $B_e$ is the product of the new
+tests other than $i$.
+
+We check both the proportions and the mass left for observer $i$.
+For $L_i(e)=L_i(d)$ and $\alpha_b>0$,
+\[
+ p_e B_e^b q_d=p_d B_d^b q_e .
+\]
+Indeed, multiply by $s_b$, substitute the two branch equations,
+and use $p_e p_d^b=p_d p_e^b$. Taking weighted geometric means gives
+$p_e B_e q_d=p_d B_d q_e$, including zero target entries.
+Also $q_e\le (p_e^b/s_b)B_e^b$ on every such branch. Hence
+\[
+ q_e\le B_e\prod_{\alpha_b>0}(p_e^b/s_b)^{\alpha_b}
+ \le B_e\sum_{\alpha_b>0}\alpha_b p_e^b/s_b
+ \le B_e p_e/s .
+\]
+The middle inequality is weighted AM--GM. As in Lemma~\ref{lem:mix},
+on a fibre containing $q_d>0$ set $a_i(L_i(d))=s q_d/(p_d B_d)$,
+and reject on the other fibres.
+
+For a split with more children, separate one child from the normalized
+mixture of the rest, ignoring groups of weight zero. Compatibility
+with that mixture follows by summing the cross products. Repetition
+reduces the split to binary ones. Collapse the tree upwards, and use
+a single leaf for the converse. Combining optimal tests proves that
+$V_q\in\mathcal F_H$. Accepting everything gives $V_q(q)=1$, so the
+transfer inequality and the choice $F=V_q$ finish the proof as in
+Theorem~\ref{thm:value}.
+\end{proof}
+
+\subsection{A dual formula for positive success}
+
+The logarithmic constraints below only see $D=\{e:q_e>0\}$.
+We require positive success so that tests can also enforce the zeros
+off $D$. Then $p_e>0$ on $D$. Put $r_e=\log q_e-\log p_e$ there
+and extend $r$ arbitrarily off $D$.
+For real functions $v_i$ on $I_i$ let
+$(Av)_e=\sum_i v_i(L_i(e))$.
+Call a linear functional $\Phi$ on $\RR^E$ admissible if
+\begin{equation}\label{eq:dual}
+ \begin{aligned}
+  \Phi(z)&=c &&\text{if $z_e=c$ on $D$},\\
+  \Phi(f\circ L_i)&\ge0 &&\text{for each $i$ and every $f:I_i\to[0,\infty)$}.
+ \end{aligned}
+\end{equation}
+Equivalently $\Phi(z)=\sum_e\mu_e z_e$ for signed weights
+supported on $D$, of sum one, with every marginal $(L_i)_*\mu$
+nonnegative. Test the coordinate vectors and individual fibres
+for necessity, and sum over fibres for sufficiency.
+
+\begin{lemma}\label{lem:dual}
+If $V_q(p)>0$, then
+\[
+ -\log V_q(p)=
+ \min\{t:\exists v\ge0,\ r+Av=t\text{ on }D\}
+ =\max_{\Phi\ \mathrm{admissible}}\Phi(r).
+\]
+\end{lemma}
+\begin{proof}
+A test family with success $s>0$ gives $r+Av=-\log s$ on $D$
+by taking $v_i=-\log a_i$ at positive entries and zero elsewhere.
+For any feasible $(t,v)$ in the minimum, applying $\Phi$ gives
+$\Phi(r)\le t$ since $\Phi(Av)\ge0$.
+
+Fix optimal tests $a$. We construct $\Phi$ attaining the bound.
+Consider the subspace $P$ of vectors agreeing on $D$ with some $Aw$.
+Let $C\subseteq P$ be the convex cone obtained by requiring in addition
+that $w_i(x)\ge0$ whenever $a_i(x)=1$. If $Aw=c$ on $D$ with this
+sign condition, then $c\ge0$. Indeed, for small $\delta>0$ change
+each entry to $a_i(x)\exp(-\delta w_i(x))$. This preserves zeros
+and stays in $[0,1]$ by the sign condition at one, continuity elsewhere
+and finiteness. The new success $V_q(p)\exp(-\delta c)$ cannot
+exceed $V_q(p)$.
+
+On the subspace $K$ of vectors constant on $D$, evaluation at any
+point of $D$ is thus nonnegative on $K\cap C$. Here $K\subseteq P$
+since a single observer can supply a constant. Also $K+C=P$,
+as adding the same sufficiently large constant to every entry of
+$w$ makes all entries nonnegative and changes $Aw$ by a constant.
+The M.~Riesz extension theorem gives a linear functional on $P$
+nonnegative on $C$ and agreeing with the evaluation on $K$.
+Extend it linearly to $\RR^E$. The result is admissible because
+$f\circ L_i\in C$ for $f\ge0$. For the logarithmic costs $v$ of
+the optimal tests, both $Av$ and $-Av$ belong to $C$ since $v$
+vanishes at all entries where $a_i(x)=1$. Thus $\Phi(Av)=0$,
+giving the asserted equality and attainment.
+\end{proof}
+
+\begin{theorem}[Independent products]\label{thm:product}
+Take two instances with the same observer set, on $E$ and $E'$
+with maps $L_i$ and $L'_i$. Even with an arbitrary joint test on
+$(L_i(e),L'_i(e'))$ for each observer $i$,
+\[
+ V_{q\otimes q'}(p\otimes p')=V_q(p)V_{q'}(p').
+\]
+\end{theorem}
+\begin{proof}
+Multiplying optimal tests gives the lower bound. Suppose a joint
+test family succeeds with probability $s>0$. Freeze $e'$ with
+$q'_{e'}>0$. Then $p'_{e'}>0$ and the resulting tests on $E$
+succeed with probability $s q'_{e'}/p'_{e'}$. Freezing in the other
+direction also gives positive success.
+
+For maximizers in Lemma~\ref{lem:dual} set
+$\Psi(z)=\Phi\bigl(e\mapsto\Phi'(e'\mapsto z(e,e'))\bigr)$.
+A constant on $D\times D'$ passes through both evaluations unchanged.
+For a nonnegative function of $(L_i(e),L'_i(e'))$, the inner evaluation
+gives a nonnegative function of $L_i(e)$, so the outer evaluation
+is also nonnegative. Thus $\Psi$ is admissible. The product log ratio
+equals $r_e+r'_{e'}$ on $D\times D'$, hence
+\[
+ -\log s\ge\Psi\bigl((e,e')\mapsto r_e+r'_{e'}\bigr)
+ =\Phi(r)+\Phi'(r')=-\log\bigl(V_q(p)V_{q'}(p')\bigr).
+\]
+This gives the upper bound, which is automatic for zero success.
+\end{proof}
+
+\begin{corollary}\label{cor:catalyst}
+An independent auxiliary law $\rho$ required back unchanged and
+independent of the target gives
+$V_{q\otimes\rho}(p\otimes\rho)=V_q(p)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:product} with $p'=q'=\rho$ and use $V_\rho(\rho)=1$.
+\end{proof}
+
+\section{Uniform cycles from path samples}\label{sec:cycles}
+
+Take a positive law $(z,x,y)$ on the path in the order $(00,10,01)$.
+For $t$ independent samples the two observers see binary words $u,v$
+of length $t$. Their law $Q_t$ on the full set of word pairs is
+\[
+ Q_t(u,v)=\prod_{r=1}^t P(u_r,v_r),\qquad
+ (P(00),P(10),P(01),P(11))=(z,x,y,0).
+\]
+A left mark (a one in $u$) must fall in a right hole (a zero in $v$)
+for a pair to have positive mass. This is also sufficient, since
+$z,x,y>0$.
+
+Fix $n\ge3$. The goal is to keep $n$ distinct words $L_i$ on the left
+and $n$ distinct words $R_j$ on the right so that the conditional law is
+uniform on the pairs $(L_j,R_j),(L_{j+1},R_j)$, indices modulo $n$.
+These are the edges of a single cycle, traversed in the order
+$L_0,R_0,L_1,R_1,\ldots,L_{n-1},R_{n-1},L_0$.
+
+The labels may be chosen with knowledge of $P$. Each observer keeps
+or rejects the entire word, without decoding it to another alphabet.
+Write $t_*(n)$ for the smallest $t$ permitting positive success and
+$s_*(n)$ for the supremum of the success probability over all
+sample counts, labels and tests.
+A one-mark construction in Section~\ref{sec:blocks} works at $t=n$.
+For $128$ edges the minimum can be determined exactly.
+
+\begin{theorem}[A cycle with 128 edges]\label{thm:nine}
+For every positive law on the three edges, $t_*(64)=9$.
+Deterministic tests with nine samples attain $128x^4y^4z$.
+If $x=y\ge z$, this probability equals $s_*(64)$.
+In particular, for
+\begin{equation}\label{eq:law}
+ \ph=\frac{1+\sqrt 5}{2},\qquad
+ \starP=(\ph^{-3},\ph^{-2},\ph^{-2}),
+\end{equation}
+the global optimum is $128\ph^{-19}\approx 1.36913\%$.
+\end{theorem}
+
+\begin{proposition}[Two antichains and a joint bound]\label{prop:sperner}
+Suppose that within the product of the two word lists the mass
+after testing is positive exactly on the prescribed cycle. The tests
+may be randomized and mass outside the product is unrestricted. Then
+\begin{equation}\label{eq:sperner}
+ n\le \binom{t}{\lfloor t/2\rfloor},\qquad
+ 2n\le\binom{t+1}{\lfloor(t+1)/2\rfloor}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $S_i$ for the marks of $L_i$ and $T_j$ for the holes of $R_j$.
+All listed words pass their own test with positive probability, so
+\begin{equation}\label{eq:incidence}
+ S_i\subseteq T_j\quad\Longleftrightarrow\quad i\in\{j,j+1\}.
+\end{equation}
+Thus $S_j\cup S_{j+1}$ contains no third $S_i$, the cover-free
+condition for each edge of the cycle~\cite[Def.~4.1]{pm}.
+If $S_i\subseteq S_h$, then $T_h$ and $T_{h-1}$ both contain $S_i$.
+Since $n\ge3$, this forces $i=h$. The same argument on neighbourhoods
+shows that the $T_j$ also form an antichain.
+Moreover, $T_j\subseteq S_i$ would put both $S_j,S_{j+1}$ in $S_i$,
+which is impossible. Adjoin a new element to every $S_i$ alone.
+The resulting $2n$ sets form a single antichain on $t+1$ positions.
+Apply Sperner's theorem~\cite[Thm.~2.2]{pm} to the original left
+family and to the enlarged family.
+\end{proof}
+
+Equation~\eqref{eq:incidence} gives an induced embedding of a
+height-two crown in the Boolean lattice. Trotter~\cite[\S8, p.~269]{trotter}
+surveys work of Stahl and Schumacher on the minimum dimension,
+including corrections to an earlier formula. Here it matters how
+the two levels are placed. If $|S_i|=a$ and $t-|T_j|=b$ throughout,
+every listed edge has $a$ entries $10$, $b$ entries $01$ and
+$t-a-b$ entries $00$. Accepting just the listed words gives success
+\begin{equation}\label{eq:flat}
+ 2n x^a y^b z^{t-a-b}.
+\end{equation}
+The antichain argument guarantees distinct labels on each side.
+The common mass gives uniformity and Corollary~\ref{cor:det} gives
+optimality for these labels.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nine}]
+For $t\le8$ the second binomial in~\eqref{eq:sperner} is strictly less than
+$128$. For the matching construction, encode a subset of
+$\{0,\dots,8\}$ as the sum of $2^i$ over its elements. The seeds are
+\[
+ (15,29,89,90,216,156,396,424,184,58,57,281,282,278,277,308).
+\]
+Let $g$ shift positions $0,\ldots,7$ by two modulo eight and fix
+position eight. For $0\le h<4$, $0\le i<16$ take $S_{16h+i}$ to
+be the image under $g^h$ of the set encoded by seed $i$, numbering from zero.
+Put $T_j=S_j\cup S_{j+1}$. The following finite check is included
+to make the certificate reproducible. Write $u_i$ for the mask of
+$S_i$ and $v_j$ for the bitwise OR of $u_j,u_{j+1}$. Count the set
+bits of each $u_i$ and $v_j$, obtaining four and five respectively.
+For each of the $4096$ pairs, bitwise AND of $u_i$ with $v_j$
+equals $u_i$ exactly for $i=j,j+1$ modulo $64$. These checks are
+also performed by the Lean kernel. Thus~\eqref{eq:flat} gives the
+claimed success.
+
+For any $n\ge3$, each diagonal edge must retain mass $s/(2n)$
+when success is $s>0$. Since $S_i\subsetneq T_i$, the edge has at
+least one $00$. Thus $x=y\ge z$ implies $s\le 2nzx^{t-1}$.
+At $n=64$ we have $t\ge9$, so $s\le128zx^8$.
+Substitute~\eqref{eq:law} for $\starP$.
+\end{proof}
+
+\section{Prescribing the proportions of the three letters}\label{sec:tags}
+
+Write $H(p)=-p\log p-(1-p)\log(1-p)$, with natural logarithms.
+For $n$ large we can use almost all positions to encode a
+constant-weight subset. The remaining positions distinguish it
+from other subsets of a union. The density $p$ will later control
+the success exponent.
+
+\begin{theorem}[Deterministic labels]\label{thm:tags}
+Let $k,m,n,r$ be integers with $1\le k<m$, $3\le n\le\binom mk$ and
+$r\ge\lceil\log_2 m\rceil$. With $t=m+6r$ samples there are
+deterministic tests selecting a uniform $2n$-cycle. Every surviving
+edge has counts
+\begin{equation}\label{eq:counts}
+ \begin{array}{c|ccc}
+ &10&01&00\\\hline
+ \text{count}& k+r&m-k-1+4r&1+r .
+ \end{array}
+\end{equation}
+For any fixed $0<p<1$ take $r=\lceil\log_2 m\rceil$.
+For all sufficiently large $n$ we may use
+\begin{equation}\label{eq:length}
+ L=\log n,\qquad R=\log L,\qquad
+ m=\left\lceil\frac{L+R}{H(p)}\right\rceil,\qquad k=\lfloor mp\rfloor.
+\end{equation}
+The three counts are then $mp+O_p(R)$, $m(1-p)+O_p(R)$ and
+$O_p(R)$, respectively.
+\end{theorem}
+
+We first give the path fact underlying the construction. For $k\ge2$ this is
+the uniform matroid case of edge-pancyclicity of matroid base
+graphs~\cite{al}. The proof keeps track of both endpoints.
+
+\begin{lemma}\label{lem:johnson}
+Let $A,B$ be distinct $k$-subsets of an $m$-set with
+$|A\cup B|=k+1$. For $2\le n\le\binom mk$ there is a list of $n$
+distinct $k$-subsets starting with $A$ and ending with $B$, with
+one exchange between successive sets.
+\end{lemma}
+\begin{proof}
+Induct on $m$. If $k=1$ or $m-1$, every pair is adjacent and we
+can choose any $n-2$ intermediate sets. Otherwise take
+$c\in A\cap B$, $d\notin A\cup B$ and $a\in A\setminus B$.
+If $n\le\binom{m-1}k$, avoid $d$. If $n\le\binom{m-1}{k-1}$,
+retain $c$ throughout. In each case apply induction on the
+remaining ground set.
+
+Otherwise split by membership of $a$. Each layer has at least
+three vertices, $n$ exceeds both sizes and does not exceed their
+sum. Split $n=i+j$ with both parts at least two and fitting the
+respective layers, for example by taking $i=\max(2,n-\binom{m-1}k)$.
+In the layer containing $a$, go from $A$ to $A-c+d$ on $i$ vertices,
+where the notation indicates one exchange. In the other layer go
+from $B-c+d$ to $B$ on $j$ vertices. Induction supplies both paths,
+and the two middle sets differ by the same exchange as $A,B$.
+\end{proof}
+
+\begin{proof}[Construction in Theorem~\ref{thm:tags}]
+Close the list in Lemma~\ref{lem:johnson} to get cyclically ordered
+sets $A_i$ on $[m]$. As in Graham and Sloane~\cite[(1)]{gs}, set
+$\chi(A)=\sum_{a\in A}a\bmod m$. The $k$-subsets of a $(k+1)$-set
+have distinct residues because they omit different elements.
+Encode each residue in $r$ bits.
+
+Color the indices $0,\ldots,n-2$ alternately with colors zero and
+one, and give $n-1$ color two. Adjacent indices have different colors.
+Use three disjoint blocks of $2r$ additional positions, one per
+color. Within its own block a tag $B_i$ chooses one position per
+pair according to the bits of $\chi(A_i)$. Set
+\[
+ S_i=A_i\sqcup B_i,\qquad T_j=S_j\cup S_{j+1}.
+\]
+As Figure~\ref{fig:tags} illustrates, a tag contained in $T_j$
+must match one of the two entire bit strings. The corresponding
+residue then identifies its main set inside $A_j\cup A_{j+1}$.
+This proves~\eqref{eq:incidence}. The left size is $k+r$ and the
+right hole size is $k+1+2r$, proving~\eqref{eq:counts} by
+\eqref{eq:flat}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+\foreach \x/\lab in {0/{A_j\cup A_{j+1}},4/{B_j},6.9/{B_{j+1}},9.8/{\varnothing}}{
+  \draw (\x,0) rectangle +(2.7,.85);
+  \node at (\x+1.35,.425) {$\lab$};
+}
+\node at (1.35,1.28) {Main positions};
+\node at (8.25,1.28) {Three color blocks};
+\node at (1.35,-.45) {$k+1$ holes};
+\node at (5.35,-.45) {$r$ holes};
+\node at (8.25,-.45) {$r$ holes};
+\node at (11.15,-.45) {No holes};
+\draw[->] (6.8,-.85) to[out=-150,in=-30] node[below] {Residue fixes the omitted element} (1.35,-.85);
+\end{tikzpicture}
+\caption{The holes of $R_j$, with color blocks permuted for display.
+A passing left word needs $r$ tag positions in a single block.
+It uses all holes of one occupied block. The arrow gives the
+resulting restriction on the main positions.}\label{fig:tags}
+\end{figure}
+
+\begin{lemma}[Binomial estimates]\label{lem:atoms}
+For fixed $0<p<1$ and integers $a,b\ge0$, $d=a+b>0$,
+\[
+ \log\binom da+a\log p+b\log(1-p)\le C_p-\tfrac12\log d.
+\]
+For $k=\lfloor mp\rfloor$ and all large $m$,
+$\log\binom mk\ge m H(p)-\tfrac12\log m-C'_p$.
+\end{lemma}
+\begin{proof}
+Write $q=1-p$. Stirling's bounds give
+$\log j!=(j+\tfrac12)\log j-j+O(1)$ for $j\ge1$.
+Applying the lower bound to $(a+1)!$ and subtracting $\log(a+1)$
+gives
+\[
+ \log a!\ge (a+\tfrac12)\log(a+\tfrac12)-a-O(1),
+\]
+also at $a=0$. Use the same estimate for $b!$.
+The inequality $v\log(w/v)\le w-v$ at
+$(v,w)=(a+\tfrac12,dp),(b+\tfrac12,dq)$ bounds the two
+denominator contributions. In the resulting expression the
+coefficient of $\log d$ is $(d+\tfrac12)-(d+1)=-\tfrac12$.
+The two terms $-\tfrac12\log p$ and $-\tfrac12\log q$ enter $C_p$.
+
+For the other direction put $a=k,b=m-k$. For $v=mp,mq$ and
+the respective $j=a,b$, one has $v\ge1$ and $1\le j\le v+1$
+for large $m$. Then $j\log(j/v)\le2$ by $\log u\le u-1$.
+Using $\log j\le\log m$ in the half-log terms of the two
+factorials gives the second bound, since each rounding error
+in $a\log p+b\log q$ is bounded by a constant depending on $p$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:tags}]
+In~\eqref{eq:length}, $mH(p)\ge L+R$ and
+$m\le (2/H(p)+1)L$ for large $n$. Thus $\log m\le R+O_p(1)$,
+and the second bound of Lemma~\ref{lem:atoms} gives
+$\log\binom mk\ge L$. Also $mp,m(1-p)\ge1$ eventually. Since $r\le1+\log_2 m$,
+the count estimates follow from~\eqref{eq:counts}.
+\end{proof}
+
+\newpage
+\section{Optimal success over all labels}\label{sec:rates}
+
+Write $L=\log n$, $R=\log L$ as above. Let $\rho$ be the unique
+number in $(0,1)$ with $x^\rho+y^\rho=1$. Indeed
+$Z(r)=x^r+y^r$ decreases continuously from $2$ to $1-z$ as
+$r$ runs from zero to one. For $0<p<1$ put $w(p)=p\log x+(1-p)\log y$
+and $f(p)=1+w(p)/H(p)$.
+
+\begin{theorem}[Sample count and success]\label{thm:rates}
+For a fixed positive path law, there are constants $A,B,C,K$
+with $B,C,K>0$ such that, for all sufficiently large $n$,
+\begin{align}
+ \frac{L+\tfrac12 R-A}{\log 2}
+     &\le t_*(n)\le \frac L{\log 2}+B R, \label{eq:sample}\\
+ n^{1-1/\rho}L^{-K}
+     &\le s_*(n)\le C n^{1-1/\rho} L^{-1/(2\rho)}. \label{eq:success}
+\end{align}
+In particular the additive overhead above $\log_2 n$ has order
+$\log\log n$, and
+$\lim_{n\to\infty}\log s_*(n)/\log n=1-1/\rho$.
+For $x=y$ the exponent is $1+\log x/\log 2$, giving
+$1-2\log\ph/\log 2$ for~\eqref{eq:law}.
+\end{theorem}
+
+\begin{lemma}[A diagonal edge]\label{lem:orders}
+For any tests and labels achieving $s>0$ with $t$ samples,
+some diagonal edge has $a$ entries $10$ and $b$ entries $01$ with
+\begin{equation}\label{eq:witness}
+ d=a+b<t,\qquad \binom da\ge\lfloor n/2\rfloor,\qquad
+ s\le 2n x^a y^b z^{t-d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the permutation proof~\cite[Thm.~3.1.2]{bollobasbook} of
+the Bollob\'as set-pairs inequality~\cite[p.~448]{bollobas}. Choose
+$J=\{2j:0\le j<\lfloor n/2\rfloor\}$. No two indices of $J$
+are consecutive, even across the closing edge.
+Write $B_i=[t]\setminus T_i$. In a uniformly random permutation
+of the positions let $E_i$ be the event that every member of
+$S_i$ precedes every member of $B_i$. For distinct $i,j\in J$,
+both $S_i\cap B_j$ and $S_j\cap B_i$ are nonempty by
+\eqref{eq:incidence}. The events would order a pair of elements
+from the two intersections in opposite ways.
+Thus the events indexed by $J$ are disjoint.
+
+Choose $i$ minimizing $\Pr(E_i)$ over all $n$ indices. The minimum
+is at most the average over $J$, hence at most $1/|J|$. Put $a=|S_i|$,
+$b=|B_i|$ and $d=a+b$.
+We have $\Pr(E_i)\ge1/\binom da$, since the possible sets of the first
+$a$ elements of $S_i\cup B_i$ cover all permutations and have
+equal probabilities by relabelling within that union. Here
+$S_i\cap B_i=\varnothing$. Strict inclusion $S_i\subsetneq T_i$
+gives $d<t$. Before testing the edge has mass $x^ay^bz^{t-d}$,
+so after testing its mass $s/(2n)$ cannot be larger.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Apply Theorem~\ref{thm:tags}. Since $r=O_p(R)$, its exact counts give,
+for some constants $B_p,K_p>0$,
+\begin{equation}\label{eq:achieve}
+ t\le L/H(p)+B_p R,\qquad \log s\ge f(p)L-K_p R .
+\end{equation}
+Indeed the log mass of each surviving edge is $m w(p)$ up to
+a rounding error bounded by $|\log x|+|\log y|$ and a contribution
+of order $r+1$ from the additional positions and the exchange.
+Use $p=1/2$ for the sample upper bound. For success take
+$p=x^\rho$, so $1-p=y^\rho$ and $H(p)=-\rho w(p)$.
+
+For the converse, use Lemma~\ref{lem:orders}.
+Since $\binom da\le 2^d$, we have $L-\log 3\le d\log 2$, and
+$\log d\ge R-\log(2\log 2)$ for $n\ge9$. Hence the first bound of
+Lemma~\ref{lem:atoms} gives
+\begin{equation}\label{eq:converse}
+ a\log p+b\log(1-p)\le -L-\tfrac12 R+O_p(1)
+\end{equation}
+for every fixed $p\in(0,1)$. At $p=1/2$ this bounds $d$ below and
+gives~\eqref{eq:sample}. At $p=x^\rho$ the left side is at least
+$\rho\log(s/(2n))$ by~\eqref{eq:witness}. Exponentiating and taking
+the supremum proves~\eqref{eq:success}. Since $R/L\to0$, the
+limit follows. When $x=y$, $x^\rho=1/2$, giving the stated
+specialization.
+\end{proof}
+
+\newpage
+Since $R/L\to0$, the bound in~\eqref{eq:achieve} gives $t\le cL$ for all
+large $n$ whenever $p$ is fixed and $1/H(p)<c$. The next theorem
+also treats the boundary $1/H(p)=c$.
+
+\begin{theorem}[A budget on the number of samples]\label{thm:budget}
+If $c\le1/\log 2$, eventually no positive success is possible
+under $t\le c\log n$. For $c>1/\log 2$, let $s_c(n)$ be the supremum restricted to
+$t\le c\log n$. It is eventually positive, and
+\begin{equation}\label{eq:budget}
+ \lim_{n\to\infty}\frac{\log s_c(n)}{\log n}
+ =\max_{\substack{0<p<1\\H(p)\ge1/c}} f(p).
+\end{equation}
+An optimizer is $p_r=x^r/Z(r)$, where $r=\rho$ if
+$H(p_\rho)\ge1/c$. Otherwise one may take any $r\in(0,\rho)$
+with $H(p_r)=1/c$. The value is
+$1+(-1+c\log Z(r))/r$.
+\end{theorem}
+\begin{proof}
+The first assertion follows from~\eqref{eq:sample}. Above the threshold,
+such an $r$ exists by continuity and $H(p_0)=\log 2>1/c$.
+We have $Z(r)\ge1$. Substitution of $p_r$ into~\eqref{eq:converse}
+and use of $d\le t\le cL$ give
+\[
+ r\log(s/(2n))\le -L-\tfrac12 R+cL\log Z(r)+O_r(1).
+\]
+This gives the claimed upper exponent even for randomized tests.
+Also $H(p)+r w(p)\le\log Z(r)$, by applying
+$v\log(w/v)\le w-v$ to $(p,p_r)$ and $(1-p,1-p_r)$.
+When $H(p)\ge1/c$, division by $H(p)$ gives the same upper bound
+on $f(p)$. Equality holds at $p_r$, since then the tangent bounds
+are exact and either $\log Z(r)=0$ or $H(p_r)=1/c$.
+
+For $H(p)>1/c$ the tests in~\eqref{eq:achieve} meet the budget for
+all large $n$. This also proves eventual positivity by taking
+$p=1/2$. If $H(p_r)=1/c$, approach $p_r$ from the side of $1/2$.
+Binary entropy increases strictly towards $1/2$ and $f$ is
+continuous on $(0,1)$, giving every strict lower bound on $f(p_r)$
+eventually. This proves~\eqref{eq:budget}.
+\end{proof}
+
+\section{Short explicit labels and transfer coefficients}\label{sec:blocks}
+
+The preceding rates optimize over labels. We now compare several
+specific choices. Their exact probabilities also determine the
+transfer constants for the corresponding word spaces.
+
+\begin{theorem}[Logarithmic sample count]\label{thm:blocks}
+Let $k=\lceil\log_3 n\rceil$. With $t=3k$ samples, a deterministic
+test on each word selects a uniform $2n$-cycle with probability
+\begin{equation}\label{eq:blocks}
+ \sigma_n=2n x^k z y^{2k-1}.
+\end{equation}
+Distinct left labels alone require $2^t\ge n$, hence $t\ge\lceil\log_2 n\rceil$.
+\end{theorem}
+
+\subsection*{One mark and two holes}
+
+First use $t=n$ positions indexed cyclically and put
+\begin{equation}\label{eq:words}
+ L_i(r)=\mathbf 1_{r=i},\qquad R_j(r)=\mathbf 1_{r\notin\{j,j+1\}}.
+\end{equation}
+Accept exactly these left and right words. Figure~\ref{fig:cycle}
+shows why an asymmetric path law can produce a uniform cycle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, line width=.7pt]
+  \node at (1.8,2.4) {Accepted words};
+  \node at (8.25,2.4) {Coordinate pairs};
+  \foreach \y/\index in {1.65/{j},.15/{j+1}} {
+     \fill (1,\y) circle (2.2pt) node[left=4pt] {$L_{\index}$};
+     \draw (1,\y)--(2.8,.9);
+  }
+  \fill (2.8,.9) circle (2.2pt) node[right=4pt] {$R_j$};
+  \node at (8.25,.85) {\renewcommand{\arraystretch}{1.35}$\begin{array}{c|ccc|c}
+       &j&j+1&\text{other }r&\text{mass}\\ \hline
+     (L_j,R_j)&10&00&01&xz\,y^{n-2}\\
+     (L_{j+1},R_j)&00&10&01&zx\,y^{n-2}
+   \end{array}$};
+\end{tikzpicture}
+\caption{Entries give $(u_r,v_r)$, with $(00,10,01)$ of masses $(z,x,y)$. At $R_j$ the left mark must occupy one of the two holes.
+The two choices swap the factors $x$ and $z$. Every remaining
+coordinate contributes $y$.}
+\label{fig:cycle}
+\end{figure}
+\begin{proposition}\label{prop:cycle}
+The tests in~\eqref{eq:words} select a uniform cycle law $U_n$
+with probability
+\begin{equation}\label{eq:cycle}
+ \tau_n=2n z x y^{n-2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Left labels are distinct. Equality of two hole sets with $i\ne j$
+would force $i=j+1$ and $j=i+1$, impossible since $n\ge3$.
+At $R_j$ only marks at $j,j+1$ avoid a forbidden $11$.
+The two allowed pairs have one $10$, one $00$ and $n-2$ copies
+of $01$. Summing their common mass over the $2n$ distinct pairs gives
+\eqref{eq:cycle}. Division by $\tau_n$ gives uniformity.
+\end{proof}
+
+\subsection*{Several blocks with only one choice to make}
+
+We use the transversal sets of Parida and Moura
+\cite[(10), Construction~6.7 and Lemma~6.8]{pm}, first with blocks
+of size three. Their Theorems~6.9 and~6.12 give cycle constructions
+with mixed block sizes. We include the combinatorial argument to track
+the probability of each surviving pair.
+
+The single mark of~\eqref{eq:words} takes $n$ positions to encode $n$
+possibilities. Instead give the left word one mark in each block of
+three positions. We can leave just two choices for the entire left word
+by offering a choice in only one block. This suggests
+using consecutive ternary labels that differ in one coordinate.
+
+\begin{lemma}\label{lem:ternary}
+For $3\le n\le3^k$ there are distinct words
+$w_0,\ldots,w_{n-1}\in\{0,1,2\}^k$ such that $w_j$ and $w_{j+1}$
+differ in exactly one position, including across the closing edge.
+\end{lemma}
+
+This is a special case of edge-pancyclicity of the ternary cube
+\cite{cube}. We give a direct construction to specify how the
+labels may be chosen.
+\begin{proof}
+For every $2\le n\le 3^k$ we construct a simple path on $n$ vertices
+from $a0\cdots0$ to $b0\cdots0$ for any two different first symbols.
+Joining its ends gives the claim for $n\ge3$.
+For $n=2,3$ use a single edge or go through the third symbol, always
+keeping the tail zero. This also handles $k=1$.
+
+Induct on $k$, with $k\ge2$ and $m=3^{k-1}$. Each first symbol
+specifies a layer of size $m$. Abbreviate the three tails
+$00\cdots0,10\cdots0,20\cdots0$ by $A,B,C$.
+For $4\le n\le2m$ split $n=i+j$ as evenly as possible, so
+$2\le i,j\le m$. By induction take a path of $i$ vertices
+from tail $A$ to $B$ in layer $a$, then one of $j$ vertices
+from $B$ to $A$ in layer $b$. The join changes only the first symbol.
+
+For $2m<n\le3m$, split $n-m=i+j$ in the same manner,
+since $4\le m+1\le n-m\le2m$. Use layers $a$, the third symbol, and $b$
+in order, with paths on $i,j,m$ vertices and respective tail
+transitions $A$ to $B$, $B$ to $C$, and $C$ to $A$.
+Each layer is used once, so the paths concatenate without repetitions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+Choose the labels of Lemma~\ref{lem:ternary}. Let $L_i$ mark
+position $w_i(r)$ in each block $r$ of three bits. Let $R_j$
+have holes precisely at the union of the marks of $L_j$ and $L_{j+1}$.
+Each observer accepts exactly the listed words on that side.
+Figure~\ref{fig:blocks} illustrates the construction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line width=.6pt]
+\node at (0,1.9) {A common symbol};
+\node at (6,1.9) {The changed symbol};
+\foreach \x/\a/\b/\c in {0/100/100/011,6/100/010/001}{
+  \foreach \y/\lab/\bits in {1.35/{L_j}/\a,.8/{L_{j+1}}/\b,.05/{R_j}/\c}{
+    \node[anchor=east] at (\x-1,\y) {$\lab$};
+    \node at (\x,\y) {\large\ttfamily\bits};
+  }
+  \draw (\x-2,.45)--(\x+1.5,.45);
+}
+\node at (0,-.55) {One hole, factor $xy^2$};
+\node at (6,-.55) {Two holes, factor $xzy$};
+\end{tikzpicture}
+\caption{Blocks up to a permutation of positions.
+A left word passing its test has one mark per block.
+To fit the holes of $R_j$, its mark is forced in each common block
+and has two choices in the changed block. The right word has ones at all remaining positions.}
+\label{fig:blocks}
+\end{figure}
+
+Every word passing the left test has one mark per block.
+To fit the holes of $R_j$, it must agree with both labels in each
+common block and with one label in the changed block.
+\par This leaves exactly $L_j$ and $L_{j+1}$. Left labels are distinct by construction.
+If $R_i=R_j$ with $i\ne j$, their neighbours would give the same
+unordered pair of indices, impossible by the argument in
+Proposition~\ref{prop:cycle}.
+Each of the $2n$ surviving pairs has $k$ coordinates $10$, one $00$,
+and $2k-1$ coordinates $01$. Their common mass gives~\eqref{eq:blocks}
+and conditional uniformity. Finally, $n$ distinct left words require
+at least $n$ of the $2^t$ binary labels.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{cor:cycle}
+Write $W_n$ for the cycle law of Theorem~\ref{thm:blocks} for a fixed
+choice of labels. For each $t$ let $F_t\in\mathcal F$ on the laws
+of pairs of length-$t$ words, with the two word projections as
+endpoint maps. Then
+\[
+ F_n(Q_n)\ge\tau_n F_n(U_n),\qquad
+ F_{3k}(Q_{3k})\ge\sigma_n F_{3k}(W_n).
+\]
+Each coefficient is optimal for its own labelled target.
+For the path law~\eqref{eq:law},
+\begin{equation}\label{eq:cycle-gold}
+ \tau_n=2n\ph^{-(2n+1)},\qquad
+ \sigma_n=2n\ph^{-(6k+1)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:det} to each deterministic pair and
+Theorem~\ref{thm:value} on its word space. Substitute $z=\ph^{-3}$
+and $x=y=\ph^{-2}$ into the two probabilities.
+\end{proof}
+\end{samepage}
+
+For $128$ edges, put $n=64$, so the ternary construction uses
+$k=4$. Compare both constructions with the certificate in
+Theorem~\ref{thm:nine} at $\starP$.
+\begin{equation}\label{eq:numeric}
+\begin{array}{lcc}
+\toprule
+ &\text{Samples}&\text{Success probability}\\
+\midrule
+\text{One mark}&64&128\ph^{-129}\ \approx 1.41\cdot10^{-25}\\
+\text{Ternary blocks}&12&128\ph^{-25}\ \approx 7.63\cdot10^{-4}\\
+\text{Nine positions}&9&128\ph^{-19}\ \approx 0.01369130\\
+\bottomrule
+\end{array}
+\end{equation}
+The identity $(\ph^{-1})^2+\ph^{-1}=1$ gives
+$0.6180339887<\ph^{-1}<0.6180339888$.
+Raising these bounds to the indicated powers verifies the roundings.
+In particular $0.013691295<128\ph^{-19}<0.013691305$.
+The last probability exceeds the second by a factor
+$\ph^6$ between $17.94$ and $17.95$.
+
+\begin{remark}[Comparing different word spaces]\label{rem:units}
+Suppose all three labelled cycles have a common function value $v$,
+as happens if the family is invariant under injective endpoint
+relabelling and extension by unused labels. If $F_t(Q_t)\le tD_0$
+for these sample counts, a success probability $s$ gives
+$D_0\ge(s/t)v$. Relative to the one-mark coefficient,
+the coefficients $s/t$ for the second and third rows of
+\eqref{eq:numeric} are larger by factors
+$\tfrac{16}{3}\ph^{104}$ and $\tfrac{64}{9}\ph^{110}$, respectively.
+Separate concavity is imposed on each word space individually.
+Both the common value and the bound involving $D_0$ are extra
+hypotheses.
+\end{remark}
+
+\subsection*{When two positions suffice in some blocks}
+
+\begin{proposition}[Mixed blocks]\label{prop:mixed}
+Let $n\ge3$, $b\ge0$ and $k\ge1$ be integers with
+$2^{b+1}\le n\le 2^b3^k$. For $t=2b+3k$ and $m=b+k$,
+deterministic tests select a uniform $2n$-cycle with probability
+\begin{equation}\label{eq:mixed}
+ 2n x^m z y^{t-m-1}.
+\end{equation}
+This is optimal for the resulting labels. For example, the block
+sizes in~\cite[Example~6.14]{pm} give $b=k=2$ and $n=36$.
+They use ten samples with probability $72x^4zy^5$, while the
+all-ternary construction uses twelve.
+\end{proposition}
+\begin{proof}
+Use $b$ binary symbols followed by $k$ ternary symbols. As in
+Lemma~\ref{lem:ternary}, construct a simple path on $n$ vertices
+from the all-zero word to the word with just its first symbol
+changed to one. Intermediate paths may have just two vertices.
+For $b=0$ use the path construction in that lemma.
+For $b>0$ split $n$ as evenly as
+possible. Both parts lie between $2^b=2^{(b-1)+1}$ and $2^{b-1}3^k$. Use the
+two layers with first symbols zero and one. In the first layer
+take the path given by induction on the tails. In the second,
+reverse the path of the other size, interchanging its tail endpoints.
+The join and the closing edge each change only the leading symbol.
+
+Use the preceding three-position construction on these $m$ symbols.
+In the first $b$ blocks the third position is always $01$ on the
+listed pairs. Deleting those positions preserves distinctness on
+each side. The mass of any listed pair before deletion is $y^b$
+times its mass afterwards. Thus forbidden pairs still have zero
+mass and every surviving pair has mass $x^m z y^{t-m-1}$.
+Summing gives~\eqref{eq:mixed}. Apply Corollary~\ref{cor:det}.
+\end{proof}
+
+\section{An entropy score and its maximizer}\label{sec:score}
+
+To evaluate the filtering probability on a graph, we need a source
+whose edge masses can be cancelled by endpoint factors. The entropy
+maximizer below has this property. For a law $p$ write its marginals as
+$u_i=(L_*p)_i=\sum_{e:L(e)=i}p_e$ and
+$v_j=(R_*p)_j=\sum_{e:R(e)=j}p_e$. With natural logarithms put
+$S(p)=-\sum_e p_e\log p_e$, omitting terms of zero mass.
+Define the \emph{entropy score}
+\begin{equation}\label{eq:score}
+ D(p)=\tfrac12\bigl(S(p)+S(u)+S(v)\bigr).
+\end{equation}
+One motivation comes from tensor functionals
+\cite[Thm.~1.1]{atg}, \cite[Thm.~4.20]{cvz}. In the tensor
+$\sum_{e\in E}\mathbf e_{L(e)}\otimes\mathbf e_{R(e)}\otimes\mathbf e_e$
+the third label records the edge. Under $p$, the three label laws
+are $u,v,p$. Thus $D$ is $3/2$ times their mean entropy.
+We use only the label entropies, with no spectral formula assumed
+for this tensor. Our transfer results for an
+additional term $F$ require the conditions of Definition~\ref{def:marginal}.
+
+The endpoint maps enter only through fibre sums. For each $e\in E$ set
+\[
+ w_e(p)=p_e u_{L(e)}v_{R(e)} .
+\]
+\begin{theorem}\label{thm:certificate}
+There is a unique maximizer. A law $p$ maximizes $D$ if and only if
+$w_e(p)$ is a positive constant $\kappa$ on all of $E$. In this case the
+maximum is $-\tfrac12\log \kappa$.
+\end{theorem}
+
+\begin{samepage}
+\begin{lemma}\label{lem:existence}
+The maximum is attained.
+\end{lemma}
+\begin{proof}
+A point mass witnesses nonemptiness. The simplex is a closed subset
+of the finite unit cube, hence compact. Marginalization is continuous
+by finite summation. The continuous extension of $-x\log x$ at zero
+gives continuity of the entropy and hence of $D$.
+\end{proof}
+\end{samepage}
+
+\begin{lemma}\label{lem:cross}
+For laws $p,q$ on a finite set with $q_e=0\Rightarrow p_e=0$,
+\[
+ S(p)\le -\sum_e p_e\log q_e .
+\]
+Terms with zero coefficient are omitted. The inequality is strict when
+$q$ is positive everywhere and $p\ne q$.
+\end{lemma}
+\begin{proof}
+For $x\ge0$, $y>0$, applying $z\log z\ge z-1$ at $z=x/y$ gives
+$-x\log x\le y-x-x\log y$, strictly for $x\ne y$.
+A coordinate with $x=y=0$ contributes zero. Sum with
+$x=p_e$, $y=q_e$.
+\end{proof}
+
+Summing the three entropy terms by fibres gives
+\[
+ \sum_{e:p_e>0} p_e\log w_e(p)=-2D(p).
+\]
+If $q$ is positive on every edge, its only zero marginal entries are
+on empty fibres. Thus for $p\ne q$ three applications of
+Lemma~\ref{lem:cross}, strict on the edge alphabet, give
+$\sum_e p_e\log w_e(q)<-2D(p)$.
+If $w_e(q)=\kappa>0$ for every $e$, these formulas give
+$D(p)<-\tfrac12\log\kappa=D(q)$ for every $p\ne q$.
+This proves sufficiency and strictness.
+
+How can we prove necessity before we know that a maximizer has full
+support? We test the maximizer against a law with a small amount of
+extra mass at a single edge. The resulting estimate involves the
+product itself, which remains continuous even at zero.
+
+\begin{lemma}\label{lem:insert}
+Let $p$ maximize $D$. For any edge $e$ and any $t>0$, form
+$q=(p+t\delta_e)/(1+t)$. Then
+$w_e(q)\ge\exp(-2D(p))$.
+\end{lemma}
+\begin{proof}
+Every edge with positive $p$-mass has positive $q$-mass. Applying Lemma~\ref{lem:cross} and substituting
+$p=(1+t)q-t\delta_e$ on its right side gives
+\[
+ S(p)\le (1+t)S(q)+t\log q_e.
+\]
+Marginalization commutes with the insertion, with the point mass
+moving to the corresponding endpoint. Adding the three inequalities
+yields
+\[
+ 2D(p)\le 2(1+t)D(q)+t\log w_e(q)
+         \le 2(1+t)D(p)+t\log w_e(q).
+\]
+The three factors at $e$ are positive. Rearranging proves the result.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:certificate}]
+Let $t$ decrease to zero in the product inequality of
+Lemma~\ref{lem:insert}. Each factor is continuous in this limit, so
+$w_e(p)\ge\exp(-2D(p))>0$. In particular every $p_e$ is positive.
+Now $\log w_e(p)\ge-2D(p)$ and its $p$-average equals $-2D(p)$.
+There must be equality at every edge. Existence and the strict bound
+above give uniqueness.
+\end{proof}
+
+\section{The exact cost of selecting an induced path}\label{sec:path}
+
+Now take a simple bipartite graph $G=(I,J,E)$ with
+$E\subseteq I\times J$, writing $ij$ for the edge $(i,j)$.
+An induced three-edge path consists of two vertices on each side,
+labelled locally $0,1$ so that $00,10,01\in E$ and $11\notin E$.
+This path occurs in every graph outside a familiar class from
+bicluster editing~\cite[\S3]{bicluster}.
+
+\begin{samepage}
+\begin{lemma}\label{lem:components}
+A bipartite graph contains an induced three-edge path exactly when
+some component with an edge is not complete bipartite. Isolated vertices
+are harmless, and this statement also holds for infinite graphs.
+\end{lemma}
+\begin{proof}
+The path connects its two nonadjacent leaves. Conversely, in the
+absence of such a path, $ij,kj,i\ell\in E$ force $k\ell\in E$.
+Start a walk at a left vertex $k$. We show by induction on the
+length of the walk that if the walk ends on the left, all neighbours of its
+endpoint are neighbours of $k$. If it ends on the right, the endpoint
+itself is a neighbour of $k$. The first assertion holds at length zero and
+implies the second on a step to the right. On a step back from
+$j$ to $i$, use the three-edge implication for every neighbour
+$\ell$ of $i$. Thus any two opposite vertices of a component
+are adjacent.
+\end{proof}
+\end{samepage}
+
+Return now to a finite graph and fix one such path.
+List its edges in the order $(00,10,01)$, the central
+edge followed by the pendant edges incident to the left and right
+leaves, respectively. Use the law $\starP$ of~\eqref{eq:law} in this order.
+
+\begin{corollary}\label{cor:gold}
+On the path alone $\starP$ uniquely maximizes the entropy score, with
+value $\tfrac52\log\ph$.
+\end{corollary}
+\begin{proof}
+From $\ph^2=\ph+1$ we get $\ph^{-3}+\ph^{-2}=\ph^{-1}$ and
+$\ph^{-1}+\ph^{-2}=1$. Thus $\starP$ is a law and both marginals
+are $(\ph^{-1},\ph^{-2})$. Every local product equals $\ph^{-5}$.
+Apply Theorem~\ref{thm:certificate}.
+\end{proof}
+
+Fix the labelled path before sampling and extend $\starP$ by zero
+to all other edges of $G$. Let $p$ maximize $D$ on the full edge set
+and write $\DG=D(p)$. Its marginals $u,v$ on $G$ satisfy
+\begin{equation}\label{eq:weight}
+ p_{ij}u_i v_j=\kappa:=\exp(-2\DG)>0\qquad(ij\in E)
+\end{equation}
+by Theorem~\ref{thm:certificate}.
+
+\begin{theorem}\label{thm:selection}
+Using the marginal masses of $p$ at the four chosen vertices, set
+\begin{equation}\label{eq:peak}
+ M=\max\{u_0/\ph,u_1\},\quad N=\max\{v_0/\ph,v_1\},\quad
+ \tbase=\ph\exp(-2\DG).
+\end{equation}
+Then the optimal success probability satisfies
+\[
+ 0<\tbase<\tbest:=V_{\starP}(p)=\frac{\tbase}{MN}\le 1 .
+\]
+\end{theorem}
+
+Multiplying each edge mass by both marginal masses removes its
+dependence on the edge. To recover the desired ratios, discount the
+two central vertices by a factor of $\ph$ each. Figure~\ref{fig:selection}
+shows how to increase success while preserving those ratios.
+
+\begin{lemma}\label{lem:gates}
+Take left acceptance probabilities $(A_0,A_1)=(u_0/\ph,u_1)$ and
+right acceptance probabilities $(B_0,B_1)=(v_0/\ph,v_1)$,
+setting all others to zero. Then $0<M,N<1$ and
+\begin{equation}\label{eq:base}
+ p_{ij}A_iB_j=\tbase\starP(ij)\qquad(ij\in E).
+\end{equation}
+The tests $A_i/M$ and $B_j/N$ attain $\tbase/(MN)$.
+\end{lemma}
+\begin{proof}
+The two specified vertices on each side have positive masses by
+\eqref{eq:weight} and their masses sum to at most one. This gives
+the strict bounds on $M,N$. Only the three path edges can survive.
+By~\eqref{eq:weight} their unnormalized masses are
+$\kappa(\ph^{-2},\ph^{-1},\ph^{-1})=\tbase\starP$.
+The rescalings multiply all three masses by $1/(MN)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, line width=.65pt, >=Stealth]
+  \node at (0,1.7) {Induced path};
+  \foreach \x/\y/\name in {-1/1/i,-1/0/k,1/1/j,1/0/l}
+    \coordinate (\name) at (\x,\y);
+  \draw (k)--(j)--(i)--(l);
+  \foreach \name/\side/\lab in {i/left/{0},k/left/{1},j/right/{0},l/right/{1}}{
+    \fill (\name) circle (2pt) node[\side=2pt] {$\lab$};}
+  \node at (0,-.55) {$11$ absent};
+  \draw[->] (1.6,.5)--node[above] {$A_i B_j$} (3.15,.5);
+  \node at (5.15,1.7) {Accepted edge masses};
+  \node at (5.15,.5) {$\kappa\begin{pmatrix}\ph^{-2}&\ph^{-1}\\[2pt]\ph^{-1}&0\end{pmatrix}$};
+  \node at (5.15,-.55) {Total $\tbase$};
+  \draw[->] (7.1,.5)--node[above] {$1/(MN)$} (9,.5);
+  \node at (10.65,1.7) {Masses after rescaling};
+  \node at (10.65,.5) {$\displaystyle\tbest\begin{pmatrix}\ph^{-3}&\ph^{-2}\\[2pt]\ph^{-2}&0\end{pmatrix}$};
+  \node at (10.65,-.55) {Total $\tbest$};
+\end{tikzpicture}
+\caption{The central vertices have label $0$ and the leaves label $1$.
+Rows and columns use this order. The first arrow multiplies the
+maximizing edge masses by the test products. The second compares
+these masses with those obtained by rescaling each test by its
+own maximum. Both pairs of tests act on the original sample.}
+\label{fig:selection}
+\end{figure}
+
+The missing pair $11$ imposes no equation in~\eqref{eq:filters}.
+The product form of the tests nevertheless fixes the same ratio
+there as on the three edges.
+
+\begin{samepage}
+\begin{lemma}\label{lem:fourth}
+If $a_i,b_j$ select $\starP$ with probability $\theta>0$, then
+$\theta A_iB_j=\tbase a_i b_j$ at all four selected pairs.
+\end{lemma}
+\begin{proof}
+On the three edges compare~\eqref{eq:filters} with~\eqref{eq:base}
+and cancel the positive edge mass. Multiply the identities at $10$
+and $01$ and divide by the positive identity at $00$.
+\end{proof}
+\end{samepage}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Choose $i$ and $j$ attaining $M$ and $N$ separately.
+Even if $ij=11$, Lemma~\ref{lem:fourth} gives
+$\theta MN=\tbase a_i b_j\le\tbase$. Lemma~\ref{lem:gates}
+attains the bound and $MN<1$ makes the improvement strict.
+\end{proof}
+
+To bound a score with an added term, we can now evaluate both terms
+at the same law, the original maximizer of $D$.
+
+\begin{corollary}\label{cor:transfer}
+For $F\in\mathcal F$ on the graph's edge laws,
+$F(p)\ge\tbest F(\starP)$, and the coefficient is best possible.
+If $F(\starP)>0$, the score with added term $F$, evaluated at the
+original maximizer, satisfies
+\[
+ D(p)+F(p)>\DG+\tbase F(\starP).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:value} with $q=\starP$ and use
+$D(p)=\DG$ and $\tbest>\tbase$.
+\end{proof}
+
+
+\appendix
+\section{From aggregate comparisons to positivity}\label{sec:primes}
+
+The comparison below gives information about $F_r(U_r)$, with
+the one-mark labels at word length $r$ for a cycle of length $2r$.
+It supplies no values for the shorter block labels. We first show
+how a fixed cost in comparisons over finite sets controls all the
+positive discrepancies together.
+
+\begin{theorem}\label{thm:large}
+Let $A\subseteq\mathbb N$, $C\ge0$, and let $e_i,d_i$ be real
+sequences. If
+\begin{equation}\label{eq:comparison}
+ \sum_{i\in S}e_i\le C+\sum_{i\in S}d_i
+ \qquad\text{for every nonempty finite }S\subseteq A,
+\end{equation}
+then $\sum_{i\in A}(e_i-d_i)_+\le C$, where $x_+=\max\{x,0\}$.
+If also $\varepsilon\le e_i+\ell(i)$ for $i\in A$ with
+$\ell(i)\to0$ as $i\to\infty$, then for every $\delta<\varepsilon$
+one has $d_i>\delta$ for all sufficiently large $i\in A$.
+\end{theorem}
+\begin{proof}
+In any finite subset retain just the indices with $e_i>d_i$.
+Apply~\eqref{eq:comparison} to these indices, using $C\ge0$ if none
+remain. This bounds every finite sum of the positive parts by $C$.
+The resulting nonnegative series converges, so its terms, extended
+by zero off $A$, tend to zero. For $i\in A$ use
+$\varepsilon\le d_i+(e_i-d_i)_++\ell(i)$.
+\end{proof}
+
+For an example with unbounded indices, take $A$ to be the odd primes.
+The comparisons are hypotheses. We use the parameters
+\begin{equation}\label{eq:loss}
+ C=\tfrac32,\qquad
+ \ell(r)=\frac{C\cdot4\log_2 r}{r-1}=\frac{6\log_2 r}{r-1}.
+\end{equation}
+The argument uses only a uniform cost
+and a loss tending to zero. The logarithm in the loss is in base two,
+whereas the entropy score~\eqref{eq:score} uses natural logarithms.
+
+\begin{lemma}\label{lem:loss}
+The loss in~\eqref{eq:loss} tends to zero. Above any cutoff there
+are arbitrarily many distinct odd primes.
+\end{lemma}
+\begin{proof}
+Write $\ell(r)=(6/\log 2)(\log r/r)/(1-1/r)$ and use
+$\log r/r\to0$. Remove the finitely many integers up to the larger
+of the cutoff and two from the infinite set of primes.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+Use $\starP$ for the path samples and $F_t$ as in
+Corollary~\ref{cor:cycle}. Fix a real sequence $e_r$ and a constant
+$\varepsilon>0$. Assume~\eqref{eq:comparison} and
+$\varepsilon\le e_r+\ell(r)$ on the odd primes with parameters
+\eqref{eq:loss} and $d_r=F_r(U_r)$. Then for each $\delta<\varepsilon$,
+\[
+ F_r(Q_r)>\tau_r\delta
+ \qquad\text{for all sufficiently large odd primes }r .
+\]
+In particular $F_r(Q_r)$ is eventually positive on those primes.
+The factor $\tau_r$ depends on $r$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:large} and use $F_r(Q_r)\ge\tau_r d_r$
+with $\tau_r>0$. Take $\delta=0$ for positivity.
+\end{proof}
+
+\begin{corollary}\label{cor:bridge}
+Under the preceding hypotheses, fix a graph, its maximizing law $p$
+and a labelled path as in Theorem~\ref{thm:selection}. If
+$H\in\mathcal F$ on the graph's edge laws satisfies
+\[
+ F_r(Q_r)\le r H(\starP)\qquad\text{for every odd prime }r,
+\]
+then $H(\starP)>0$ and $H(p)>0$.
+\end{corollary}
+\begin{proof}
+Choose one odd prime beyond the threshold of
+Corollary~\ref{cor:positive}. The assumed bound gives $H(\starP)>0$,
+and Corollary~\ref{cor:transfer} gives $H(p)\ge\tbest H(\starP)>0$.
+\end{proof}
+
+The additional inequality in Corollary~\ref{cor:bridge} connects
+different alphabets. Within a single alphabet the exact transfer
+coefficient is already determined by Theorem~\ref{thm:value}.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{al}
+B. Alspach and G. Liu.
+\href{https://doi.org/10.1007/BF01788672}{\emph{Paths and cycles in matroid base graphs}}.
+Graphs and Combinatorics 5 (1989), 207--211.
+
+\bibitem{bollobas}
+B. Bollob\'as.
+\href{https://doi.org/10.1007/BF01904851}{\emph{On generalized graphs}}.
+Acta Mathematica Academiae Scientiarum Hungaricae 16 (1965), 447--452.
+
+
+\bibitem{bollobasbook}
+B. Bollob\'as.
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Bollobas/Bollobas.pdf}{\emph{Extremal graph theory}}.
+In \emph{Handbook of Combinatorics}, Ch.~23, Elsevier, 1995.
+
+\bibitem{cvz}
+M. Christandl, P. Vrana and J. Zuiddam.
+\emph{Universal points in the asymptotic spectrum of tensors}.
+\href{https://arxiv.org/abs/1709.07851v3}{arXiv:1709.07851v3}, 2018.
+
+\bibitem{fhly}
+Y. Filmus, H. Hatami, Y. Li and S. You.
+\emph{Information complexity of the AND function in the two-party,
+and multiparty settings}.
+\href{https://arxiv.org/abs/1703.07833v1}{arXiv:1703.07833v1}, 2017.
+
+\bibitem{gs}
+R. L. Graham and N. J. A. Sloane.
+\href{https://fanchunggraham.ucsd.edu/ron/papers/80_05_constant_weight.pdf}{\emph{Lower bounds for constant weight codes}}.
+IEEE Transactions on Information Theory 26 (1980), 37--43.
+
+\bibitem{bicluster}
+J. Guo, F. H\"uffner, C. Komusiewicz and Y. Zhang.
+\href{https://www.hueffner.de/falk/bicluster-editing-tamc08.pdf}{\emph{Improved algorithms for bicluster editing}}.
+TAMC 2008, Lecture Notes in Computer Science 4978, 445--456, 2008.
+
+\bibitem{cube}
+S.-Y. Hsieh, T.-J. Lin and H.-L. Huang.
+\href{https://doi.org/10.1007/s11227-007-0133-5}{\emph{Panconnectivity and edge-pancyclicity of 3-ary $n$-cubes}}.
+Journal of Supercomputing 42 (2007), 225--233.
+
+\bibitem{lcv}
+J. Liu, P. Cuff and S. Verd\'u.
+\emph{Secret key generation with limited interaction}.
+\href{https://arxiv.org/abs/1601.00899v3}{arXiv:1601.00899v3}, 2017.
+
+\bibitem{mi}
+N. Ma and P. Ishwar.
+\emph{The infinite-message limit of two-terminal interactive source coding}.
+\href{https://arxiv.org/abs/0908.3512v4}{arXiv:0908.3512v4}, 2012.
+
+\bibitem{mic}
+N. Ma and P. Ishwar.
+\emph{Infinite-message interactive function computation in collocated networks}.
+\href{https://arxiv.org/abs/1001.1763v2}{arXiv:1001.1763v2}, 2010.
+
+\bibitem{atg}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+Preprint dated 9 December 2026. Public archive at
+\url{https://mathcommunity.github.io/oai-math-revised/}.
+
+\bibitem{pm}
+P. Parida and L. Moura.
+\emph{Cover-free families on graphs}.
+\href{https://arxiv.org/abs/2605.12634v3}{arXiv:2605.12634v3}, 2026.
+
+\bibitem{trotter}
+W. T. Trotter.
+\href{https://trotter.math.gatech.edu/papers/100.pdf}{\emph{Graphs and partially ordered sets:
+recent results and new directions}}.
+Congressus Numerantium 116 (1996), 253--278.
+\end{thebibliography}
+
+\end{document}

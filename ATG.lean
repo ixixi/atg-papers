@@ -23,6 +23,16 @@ public import ATG.A.Plane
 public import ATG.A.Gain
 public import ATG.A.Separation
 public import ATG.A.Bridge
+public import ATG.A.ColumnBasis
+public import ATG.A.Principal
+public import ATG.A.Flag
+public import ATG.A.Weighted
+public import ATG.A.Graded
+public import ATG.A.Cover
+public import ATG.A.Lower
+public import ATG.A.Entropy
+public import ATG.A.Density
+public import ATG.A.Minimum
 public import ATG.Types.Entropy
 public import ATG.Types.Selection
 public import ATG.B.Components
@@ -37,6 +47,22 @@ public import ATG.B.Value
 public import ATG.B.Antichain
 public import ATG.B.Consequences
 public import ATG.B.Mixed
+public import ATG.B.Crown
+public import ATG.B.Nine
+public import ATG.B.Johnson
+public import ATG.B.Tags
+public import ATG.B.Orders
+public import ATG.B.Atoms
+public import ATG.B.Lengths
+public import ATG.B.Achieve
+public import ATG.B.Success
+public import ATG.B.Budget
+public import ATG.B.Refinements
+public import ATG.B.Observers
+public import ATG.B.ObserversMix
+public import ATG.B.ObserversBranches
+public import ATG.B.ObserversDual
+public import ATG.B.ObserversProduct
 public import ATG.D.RankTest
 public import ATG.D.Catalyst
 public import ATG.D.Bilinear
@@ -58,5 +84,15 @@ public import ATG.E.LineValue
 public import ATG.E.FourWords
 public import ATG.E.Boundary
 public import ATG.E.Patterns
+public import ATG.E.Depth
+public import ATG.E.LineSplit
+public import ATG.E.Short2
+public import ATG.E.Short3
+public import ATG.E.Short4
+public import ATG.E.StageWeight
+public import ATG.E.Time2
+public import ATG.E.Time3
+public import ATG.E.Time4
+public import ATG.E.LineRates
 
 /-! Shared library for tensor evaluations, finite graphs and projective configurations. -/

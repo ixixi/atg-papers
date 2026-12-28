@@ -181,16 +181,16 @@ theorem log_aspect (k a : ℕ) :
   push_cast
   ring
 
-theorem linear_gain (a : ℕ) (ha : 58 ≤ a) :
-    0 < 0.13 * (a:ℝ) - 7.5 ∧ 0.13 * (a:ℝ) - 7.5 < gain a - 3 / 2 ∧
+theorem linear_gain (a : ℕ) (ha : 39 ≤ a) :
+    0 < 0.15 * (a:ℝ) - 5.8 ∧ 0.15 * (a:ℝ) - 5.8 < gain a - 3 / 2 ∧
       gain a - 3 / 2 ≤ jump (gain a) := by
-  have h : (58:ℝ) ≤ a := by exact_mod_cast ha
-  refine ⟨by linarith, by linarith [gain_bound a], jump_lower ?_⟩
-  linarith [gain_bound a]
+  have h : (39:ℝ) ≤ a := by exact_mod_cast ha
+  refine ⟨by linarith, by linarith [gain_bound a ha], jump_lower ?_⟩
+  linarith [gain_bound a ha]
 
 /-- Quantitative comparison for both extrema, uniformly on the punctured
 complex line, with the same sign-preserving real segment. -/
-theorem amplified_band (hs : SpectralCopying) (a : ℕ) (ha : 58 ≤ a) :
+theorem amplified_band (hs : SpectralCopying) (a : ℕ) (ha : 39 ≤ a) :
     ∃ A V : Matrix (Fin (2 ^ (64*a))) (Fin (2 ^ (65*a))) ℚ,
       Uniform A ∧ ClosePencil A V ∧
       ∀ t : ℂ, t ≠ 0 → ∀ P : Evaluation → Prop, (∃ f : Evaluation, P f) →

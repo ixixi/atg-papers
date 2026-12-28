@@ -22,9 +22,9 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\newcommand{\PaperTitle}{Tensor price gaps between nearby realizations of uniform oriented matroids}
+\newcommand{\PaperTitle}{Matroid minima and gaps between realizations for tensor prices of labelled columns}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
-\title{\bfseries\fontsize{16}{20}\selectfont Tensor price gaps between nearby realizations\\of uniform oriented matroids}
+\title{\bfseries\fontsize{16}{20}\selectfont Matroid minima and gaps between realizations\\for tensor prices of labelled columns}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 \newcommand{\Q}{\mathbb{Q}}
@@ -40,28 +40,32 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much can a tensor price change between nearby realizations of a
-uniform oriented matroid? For $r=2^{64a}$, $m=2^{65a}$ and every
-integer $a\ge58$, we construct arbitrarily close rational $r\times m$
-matrices whose maximal minors keep their strict signs along the
-joining segment. On a unit equilateral triangle, the price gap for
-their tensors of labelled columns is greater than $0.13a-7.5$ bits
-and at most $a/2$ bits, where $a=\log_2(m/r)$. We compare the
-infimum over compatible ordinary complex spectral systems on the
-plane at the perturbed matrix with the supremum over all evaluations
-satisfying three local rules at the starting matrix. The estimates
-hold along the entire punctured complex line. We take tensor powers
-of a pair of bases to obtain the direction and build a new sparse
-factorization at each size to obtain the starting matrix.
-The equal-weight quantum functional satisfies the local rules and
-gives the same price to every uniform matrix of a given size.
+What part of a tensor price is determined by the column matroid?
+For a complex column list with each label recorded twice, we
+minimize the tensor value over multiplicative local evaluations
+with wire exponent $0<\alpha<1$. The minimum equals the maximum of
+$\sum_j u_j^{1-\alpha}$ on the matroid base polytope. Every
+singleton quantum functional with total label weight $\alpha$
+attains it. We give a formula in terms of principal rank increments.
+At $\alpha=2/3$ we also exhibit arbitrarily close rational
+realizations of a uniform oriented matroid whose prices on a unit
+equilateral triangle differ by more than $0.15a-5.8$ and at most
+$a/2$ bits. Here $r=2^{64a}$, $m=2^{65a}$ and $a\ge39$ is an
+integer. We compare the infimum over compatible spectral systems
+on the plane after perturbation with the supremum over all local
+evaluations before it. The bounds hold on a punctured complex line.
+Every maximal minor keeps its strict sign on a short real segment.
 \end{abstract}
 
-\section{Prices within one realization space}\label{sec:setup}
+\section{What the matroid determines}\label{sec:setup}
 
-A matrix records more than which sets of columns are bases. Can a
-tensor price distinguish two configurations even if their bases have
-the same orientations and the matrices are arbitrarily close?
+A column list determines a tensor by putting a copy of each label
+at two sites and its vector at a third. We ask two questions.
+How cheaply can the tensor be valued by a multiplicative evaluation
+on those sites? How much can the price change if the evaluation
+must also work at every other point of the plane? The first answer
+depends only on which sets of columns are bases. For the second,
+fixing the signs still allows unbounded gaps as dimensions grow.
 
 Fix integers $1\le r\le m$. Call an $r\times m$ matrix $Z$ \emph{uniform}
 if $\det Z_e\ne0$ for every injection $e:[r]\hookrightarrow[m]$, where
@@ -123,12 +127,12 @@ The wire exponent $2/3$ gives the bit price $\log_2|I|$ for a
 nonempty unit wire. All logarithms below are binary except $\ln$.
 
 \begin{theorem}[Uniform separation]\label{thm:main}
-For each integer $a\ge58$ put $r=2^{64a}$ and $m=2^{65a}$.
+For each integer $a\ge39$ put $r=2^{64a}$ and $m=2^{65a}$.
 There are rational $r\times m$ matrices $A,V$, with $A$ uniform,
 such that for every $t\in\C^\times$ and every nonempty subfamily
 $\mathcal P\subseteq\mathcal H$,
 \begin{equation}\label{eq:separate}
-  0.13a-7.5 <
+  0.15a-5.8 <
   \inf_{H\in\mathcal P} h_H(A+tV) -
   \sup_{f\in\mathcal L} h_f(A)\le a/2 .
 \end{equation}
@@ -141,8 +145,9 @@ uniform realization $B=A+tV$ with the entire segment inside this
 neighborhood.
 \end{theorem}
 
-In particular we can take $\mathcal P=\mathcal H$. Even the family
-in the infimum may depend on $t$. The supremum also includes local
+The lower bound holds in particular for the price increase in
+any single planar system. We may take $\mathcal P=\mathcal H$ or
+let $\mathcal P$ depend on $t$. The supremum includes local
 evaluations with no planar extension.
 Write $L=\log_2(m/r)$ and $R=8r$. We use the quantities
 \begin{equation}\label{eq:params}
@@ -175,6 +180,47 @@ flattening ranks. Wang \cite[Propositions~2.1 and~2.3, Theorem~2.4]{counting}
 also matches pairwise marginals for a pair of counting tensors.
 Here we impose the column form \eqref{eq:tensor} and keep every sign
 in \eqref{eq:sign} along a short real segment.
+
+\subsection{The local minimum for arbitrary lists}\label{sec:statement}
+Now allow any finite complex column list $Z=(z_j)_{j\in E}$,
+including zero and parallel columns. Its column matroid $M$ has as
+bases the index sets of bases of the column span. Write $B(M)$ for
+the convex hull of their indicators. For $0<\alpha<1$ let
+$\mathcal L_\alpha^\times$ impose multiplicativity in addition to
+the three rules of Section~\ref{sec:prices}, with the wire value
+changed to $|I|^\alpha$. This gives the multiplicative members of
+$\mathcal L$ at $\alpha=2/3$.
+
+\begin{theorem}[Matroid minimum]\label{thm:minimum}
+Put $\beta=1-\alpha$. For any $x,y\ge0$ with $x+y=\alpha$, the
+singleton quantum functional $Q_\theta$ of \cite{CVZ} with
+$\theta=(x,y,\beta)$ belongs to $\mathcal L_\alpha^\times$ and satisfies
+\begin{equation}\label{eq:minimum}
+ \min_{f\in\mathcal L_\alpha^\times} f(\colt(Z))
+ = Q_\theta(\colt(Z))
+ = \max_{u\in B(M)}\sum_{j\in E} u_j^\beta
+ = \sum_h m_h^\alpha r_h^\beta .
+\end{equation}
+Here $m_h$ and $r_h$ are the sizes and rank increments in the
+principal partition after removing the zero columns. If all
+columns are zero the sum is empty. For $\alpha=2/3$ and a nonzero
+list, the minimum bit price is $c$ times the binary logarithm of
+\eqref{eq:minimum}.
+\end{theorem}
+
+For the principal partition, take the largest set of nonzero
+columns of maximum density (size divided by rank), then repeat on
+the remaining columns modulo its span. We derive the blocks from
+an optimal mixture of bases in Section~\ref{sec:flag}. Section~\ref{sec:decode}
+uses the same mixture twice, to obtain a lower bound by copying
+basis indices and an upper bound by entropy. The cyclic construction
+in Section~\ref{sec:benchmark} gives a direct proof for the uniform
+case needed in Theorem~\ref{thm:main}.
+
+The choice of family is essential. At $\alpha=2/3$ the minimum in
+\eqref{eq:minimum} is unchanged at our two rational realizations.
+At the perturbed one, the infimum over planar systems
+exceeds the supremum over all local evaluations at the starting one.
 
 \section{A sparse starting realization}\label{sec:low}
 \begin{theorem}[A common low-price realization]\label{thm:low}
@@ -592,6 +638,8 @@ $y,y'$ gives the remaining case.
 Fix $H\in\mathcal H$ and choose coordinates in which the column leg
 of our triangle lies at the origin $O$ and its label legs at
 $(-\sqrt3/2,\pm1/2)$. Add their reflections $(\sqrt3/2,\pm1/2)$.
+The rectangle has vertical sides of length $1$, horizontal sides
+of length $\sqrt3$ and diagonals of length $2$ meeting at $O$.
 Write $f,g$ for the normalized evaluations on the left and right
 triangles, respectively. Each is in $\mathcal L$. We do not assume
 that a reflection preserves prices.
@@ -628,9 +676,10 @@ tensor.
 \node at (7.3,-1.67) {rectangle of semiperimeter $\Delta$};
 \end{tikzpicture}
 \caption{The arrow contracts the two column legs at $O$.
-On the right the crossing of the diagonals is unmarked. The four
-solid segments each carry weight $k/2$ in the line-cut calculation
-for the character table, with lengths $1,1,2,2$.}
+Number the corners $1,2,3,4$ in the order $x,x',y,y'$.
+On the right, $12,34$ have length $1$ and $14,23$ have length $2$.
+These four solid segments each have weight $k/2$ in
+\eqref{eq:cut-cost}. Their crossing carries no tensor leg.}
 \label{fig:plane}
 \end{figure}
 
@@ -663,7 +712,8 @@ invertible Walsh maps and rescaling by $1/n$ gives the indicator $X$
 of an additive subgroup of $G^4$. This preserves $\Phi$ and meets
 the finite abelian code hypothesis of that formula.
 
-For clarity, compute the required ranks directly on $X$. Its
+We apply the formula to $X$, so we compute the cut ranks in
+these transformed coordinates. Its
 entries at $(a,b,c',d')$ are $\mathbf 1_{a=b}\mathbf 1_{a+c'=d'}$.
 Every singleton flattening contains an identity matrix of order $n$.
 For either of the first two indices, fix the other three at
@@ -695,7 +745,9 @@ with the corners numbered in the order $x,x',y,y'$ of
 Figure~\ref{fig:plane}. A singleton and a split between vertical
 sides each cut two of the indicated segments. A split between levels
 cuts all four. A cut separating the two diagonals cannot arise,
-since the sums of projections at opposite vertices are equal.
+since both opposite pairs have the same projection sum. If one
+pair lay strictly above the threshold and the other at or below it,
+these sums would be strictly ordered.
 The trivial cuts give zero. Integrating \eqref{eq:cut-cost} gives
 $k(1+1+2+2)/2=3k$, as required.
 \end{proof}
@@ -795,11 +847,16 @@ in \eqref{eq:separate}. The family $\mathcal P$ is nonempty by
 hypothesis, and the choice $\mathcal P=\mathcal H$ is available by
 \cite[Theorem~1.1]{ATG}. No extremum need be attained.
 
-In detail, $d_a<(a+10)/3$ and $\log_2 d_a\le4+d_a/8$ by
-$\ln x\le x-1$ at $x=d_a/16$ and $\ln2>1/2$. Hence
-$g_a>0.13a-6$. For $a\ge58$ we have $g_a>c$ and
+For $a\ge39$ the integer inequality $3d_a<a+10$ gives
+$3d_a\le a+9$. Using $\ln x\le x-1$ and $\ln2>33/48$ gives
 \[
- J(g_a)\ge g_a-c=0.18088a-3-\log_2 d_a>0.13a-7.5>0 .
+ \log_2 d_a-4
+ =\frac{\ln(d_a/16)}{\ln2}
+ \le\frac{a-39}{48\ln2}\le\frac{a-39}{33}.
+\]
+The last numerator is nonnegative. Thus $g_a>0.15a-4.3>c$, so
+\[
+ J(g_a)\ge g_a-c=0.18088a-3-\log_2 d_a>0.15a-5.8>0 .
 \]
 This exceeds every fixed $K$ for all sufficiently large $a$.
 The sign and displacement claims follow from Theorem~\ref{thm:transfer}.
@@ -857,11 +914,14 @@ that index at $z$ gives $X'\ne0$ and the cited inequality reads
 \]
 Thus $f(X')\le f(X)q^{1/3}$, also true at zero.
 
-\newpage
-Index columns from zero modulo $m$. Tensor $\colt(Z)$ with the
-wire $E_{[r]}$ and relabel each of the two label legs so the column
-at $(i,j)$ is $z_{i+j}$, for $0\le i<r$, $0\le j<m$.
-This relabelling is a translation for each $i$.
+Index columns from zero modulo $m$. Tensor the wire $E_{[r]}$ with
+$\colt(Z)$. On each label leg send $(i,k)$ to $(i,j)$ with
+$j=k-i\bmod m$. The inverse $(i,j)\mapsto(i,i+j\bmod m)$ gives
+\[
+ X=\sum_{i=0}^{r-1}\sum_{j=0}^{m-1}
+     e_{(i,j)}\otimes e_{(i,j)}\otimes z_{i+j\bmod m},\qquad f(X)=r^{2/3}f(\colt(Z)).
+\]
+Here $j$ is the start of a cyclic window and $i$ the position in it.
 Both legs separately record $j$, so copying it costs a factor of at most
 $m^{1/3}$. The term with label $(i,j)$ now has third factor
 $z_{i+j}\otimes e_j$ with $i+j$ taken modulo $m$.
@@ -918,7 +978,7 @@ Theorem~\ref{thm:benchmark} forces equality.
 \end{proof}
 
 Between the rational endpoints in Theorem~\ref{thm:main} every
-planar price increases by more than $0.13a-7.5$ bits. The quantum
+planar price increases by more than $0.15a-5.8$ bits. The quantum
 price stays fixed, so multiplicativity and the three local rules
 alone cannot force this increase.
 
@@ -934,23 +994,292 @@ dimensions $2n,2n,n$ give $h_f(U)\le3k/2+1$ whenever $v_f(U)>0$.
 At $k=64$ this contradicts Theorem~\ref{thm:rectangle}.
 \end{proof}
 
-\paragraph{Formalization scope.}
-Lean takes the cited spectral and Gaussian laws on the configurations
-used here as external inputs. It derives the character price and
-the lower gap estimate for any nonempty family with those laws.
-For the upper bound it takes the metric quotient and the copying
-inequality in bits as inputs, then verifies distinctness of the
-sites, the factor $q^{1/3}$ and the cyclic construction. The quantum
-spectral point and entropy bounds are also external.
-The cited existence theorems supply the systems.
+\section{Reading the principal partition from a mixture of bases}\label{sec:flag}
 
-\clearpage
+We now prove Theorem~\ref{thm:minimum}. Write $\rho(S)$ for the rank
+of the columns in $S\subseteq E$. We keep all labels, including those
+of zero columns. For background on principal partitions see
+\cite[Theorem~4.1 and Lemma~4.2]{Soto}, and on uniform density see
+\cite[Theorem~1.1]{DM}.
+
+The last equality in \eqref{eq:minimum} also follows from Arkhipov
+and Kolmogorov \cite[Theorem~3.1 and the discussion on p.~10]{AK}.
+Apply their result on ideal loads with the convex function
+$\varphi(s)=-s^\beta$. For a nonempty loopless matroid, the
+description they attribute to Fujishige assigns load $r_h/m_h$
+on each principal block. We give a basis exchange proof to obtain
+coordinates for both tensor estimates.
+
+\subsection{Basis exchange and the support}\label{sec:exchange}
+A point $u$ of $B(M)$ is the vector of inclusion probabilities for a
+random basis. Choose a probability distribution $(p_D)_D$ on bases
+maximizing
+\begin{equation}\label{eq:objective}
+ C=\sum_j u_j^\beta,\qquad u_j=\sum_{D\ni j}p_D .
+\end{equation}
+Such a distribution exists by continuity on a finite simplex. The
+all-zero list has the empty basis. Call a basis $B$ active if $p_B>0$.
+
+For each basis $B$, take coordinate functionals $\ell_i^B$ for
+$i\in B$, extended from the column span to the ambient space.
+Write $W^B_{ij}=\ell_i^B(z_j)$ and pad rows outside $B$ with zeros.
+Thus $W^B_{ij}=\mathbf1_{i=j}$ for $j\in B$ and
+$z_j=\sum_{i\in B}W^B_{ij}z_i$. These two coordinate changes give
+\begin{equation}\label{eq:coordinates}
+ f(\colt(W^B))=f(\colt(Z))
+\end{equation}
+by local monotonicity. Indeed the forward map applies the
+functionals and the reverse map sends $e_i$ to $z_i$.
+
+\begin{lemma}\label{lem:triangular}
+For every active $B$,
+\[
+ W^B_{ij}\ne0\quad\Longrightarrow\quad i\in B,\qquad 0<u_i\le u_j .
+\]
+Consequently $u_j=0$ precisely for the zero columns.
+\end{lemma}
+\begin{proof}
+If $i\in B$, then $u_i\ge p_B>0$. Suppose $W^B_{ij}\ne0$ and
+$u_i>u_j$. Then $j\notin B$, and replacing $i$ by $j$ gives a basis
+$D$, by pivoting on $W^B_{ij}$. Move mass
+$d=\min\{p_B,(u_i-u_j)/2\}$ from $B$ to $D$. Only $u_i,u_j$ change,
+to $u_i-d,u_j+d$. Each is a strict convex combination of the original
+two numbers, with the coefficients interchanged. Strict concavity of
+$s^\beta$ on $[0,\infty)$ increases their contribution to
+\eqref{eq:objective}, a contradiction. If $u_j=0$ the column is zero
+by the coordinate expansion. A zero column occurs in no basis.
+\end{proof}
+
+\subsection{Ranks of the prefixes}\label{sec:prefix}
+For real $t$ set
+\[
+ F_{<t}=\{j:u_j<t\},\quad F_{\le t}=\{j:u_j\le t\},\quad
+ S_t=\{j:u_j=t\},\; m_t=|S_t|,\;
+ r_t=\rho(F_{\le t})-\rho(F_{<t}).
+\]
+For any $S$, averaging $|D\cap S|\le\rho(S)$ gives
+$\sum_{j\in S}u_j\le\rho(S)$. For either prefix $F$ above,
+Lemma~\ref{lem:triangular} shows that every column in $F$ is spanned
+by $B\cap F$ for every active $B$. Thus $|B\cap F|=\rho(F)$ and
+the average is also an equality. Subtracting gives
+\begin{equation}\label{eq:level}
+ |B\cap S_t|=r_t=m_t t,\qquad
+ C=\sum_t m_t t^\beta=\sum_t m_t^\alpha r_t^\beta .
+\end{equation}
+Both sums run over the distinct loads. The zero level contributes zero.
+
+For a positive level $t$ and any subset $A$ of the remaining labels $E\setminus F_{<t}$,
+\[
+ t|A|\le\sum_{j\in A}u_j\le
+ \rho(F_{<t}\cup A)-\rho(F_{<t}).
+\]
+Equality throughout holds for $S_t$. Equality in the first inequality
+requires $A\subseteq S_t$. Thus in the quotient by the preceding
+span the largest set of maximum density is exactly $S_t$, with
+density $1/t$. Processing the positive levels in increasing order
+gives the stated principal partition.
+
+\begin{corollary}\label{cor:dense}
+For a nonempty list of $m$ nonzero columns of rank $r$,
+$C\le m^\alpha r^\beta$, with equality precisely for uniformly
+dense lists, those satisfying $\rho(A)\ge |A|r/m$ for every $A$.
+\end{corollary}
+\begin{proof}
+The mean of the $u_j$ is $r/m$, so strict Jensen gives the bound
+with equality precisely for the constant vector. A constant vector
+implies the subset bounds. Conversely, if any $u_j<r/m$, the
+nonempty prefix $F_{<r/m}$ has rank strictly below $|F_{<r/m}|r/m$,
+contrary to uniform density. Thus all entries equal their mean.
+\end{proof}
+
+\section{The two tensor bounds}\label{sec:decode}
+Fix an active basis $B$ and put $W=W^B$. With rows and columns
+ordered by increasing $u$, the matrix is block upper triangular.
+Figure~\ref{fig:levels} shows the two uses of this support.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x in {0,5.25} {
+  \draw[step=0.85] (\x,0) ++(0,0) rectangle ++(2.55,2.55);
+  \foreach \i in {0,1,2} {
+    \fill[black!13] (\x+0.85*\i,1.7-0.85*\i) rectangle ++(.85,.85);
+    \node at (\x+.425+.85*\i,2.125-.85*\i) {$W_{\the\numexpr\i+1\relax}$};
+    \node at (\x+.425+.85*\i,2.87) {$t_{\the\numexpr\i+1\relax}$};
+  }
+  \foreach \i in {1,2} {
+    \draw (\x+.85*\i,0)--++(0,2.55) (\x,.85*\i)--++(2.55,0);
+  }
+  \foreach \i/\j in {.425/1.275,.425/.425,1.275/.425}{
+    \node at (\x+\i,\j) {$0$};
+  }
+}
+\foreach \i/\j in {1.275/2.125,2.125/2.125,2.125/1.275}{
+  \node at (\i,\j) {$*$};
+  \node at (5.25+\i,\j) {$0$};
+}
+\foreach \i in {0,1,2}{
+  \node at (-.4,2.125-.85*\i) {$t_{\the\numexpr\i+1\relax}$};
+  \draw[->] (7.95,2.125-.85*\i)--++(.95,0)
+    node[right] {$m_{\the\numexpr\i+1\relax}t_{\the\numexpr\i+1\relax}^{\beta}$};
+}
+\draw[->,thick] (2.8,1.275)--(5,1.275) node[midway,above] {$z\to0$};
+\node at (1.275,-.43) {support for entropy};
+\node at (6.525,-.43) {separate levels};
+\node at (9.65,-.43) {lower bounds};
+\end{tikzpicture}
+\caption{Three positive levels $t_1<t_2<t_3$ illustrate the argument.
+Subscripts $h$ refer to $t_h$, and stars denote unrestricted blocks.
+The middle arrow scales by
+$|z|^{u_j-u_i}$ on support. The right arrows use covers by
+independent sets on each diagonal block. For entropy we keep the
+stars and use $u_i\le u_j$ on every allowed entry.}
+\label{fig:levels}
+\end{figure}
+
+\subsection{Removing the blocks above the diagonal}\label{sec:grade}
+Take $f\in\mathcal L_\alpha^\times$. As in
+Lemma~\ref{lem:operations} and Lemma~\ref{lem:diagonal}, the empty
+wire and the one-label wire give $f(0)=0$ and $f(X)\ge1$ on
+nonzero tensors. Additivity gives value $s$ on a three-way
+diagonal of order $s$. The spectral argument of
+Theorem~\ref{thm:benchmark} now uses binary diagonal prices
+$c\alpha$ and $c$. Because $0<c\alpha<c$, the three quotient sites
+are distinct, and copying a common $q$-valued label to the third
+site costs a factor of at most $q^\beta$.
+
+For $z\in\C^\times$, multiply the first label $j$ by $|z|^{u_j}$
+and the third coordinate $i$ by $|z|^{-u_i}$. The coefficient
+$W_{ij}$ is multiplied by $|z|^{u_j-u_i}$. The resulting tensor
+extends continuously to $z=0$ by Lemma~\ref{lem:triangular}, keeping
+exactly the entries with equal levels. For $z\ne0$ the value is
+at most $f(\colt(W))$.
+
+This bound passes to the limit by \cite[Lemma~2.1]{Euclid}.
+In this fixed format the ordinary limit lies in the Zariski
+closure, where the bit price bound holds at every nonzero point.
+For a zero limit, use $f(0)=0$ and nonnegativity.
+
+Write $W_t$ for the matrix keeping only rows and columns of level
+$t$ and setting everything else to zero. The surviving blocks use
+disjoint coordinates on every leg, so
+\begin{equation}\label{eq:grade}
+ f(\colt(Z))\ge\sum_t f(\colt(W_t)).
+\end{equation}
+Explicitly, split each leg by its level, padding each copy with
+zeros. This local map produces a direct sum, to which additivity
+applies.
+
+\subsection{Covering a level}\label{sec:cover}
+For any active $D$, the columns of $W_t$ labelled by $D\cap S_t$
+are independent. Indeed for $i,j\in D\cap S_t$,
+\[
+ \mathbf1_{i=j}=W^D_{ij}=\sum_{a\in B} W^D_{ia}W^B_{aj}
+                         =\sum_a W^D_{ia}(W_t)_{aj}.
+\]
+Every nonzero product forces $t=u_i\le u_a\le u_j=t$.
+Thus the indicated rows of $W^D$ read out the coefficients even
+after scaling to the limit.
+
+Fix a positive level $t$ and integers $q,a\ge1$. Suppose $q$ active
+bases, counted with repetitions, cover each label of $S_t$ at least
+$a$ times. Tensor $\colt(W_t)$ with $E_{[a]}$ and retain the labels
+$(j,h)\in S_t\times[a]$. For each $j$, assign its $a$ copies to
+distinct occurrences of bases containing $j$. Both label legs can
+append the assigned occurrence index by a local map. Copy this index
+to the third leg. In each of the $q$ blocks, use the coordinate rows
+above to send the column assigned to $(j,h)$ to $e_{(j,h)}$.
+This works because no block receives two copies of the same $j$.
+The resulting diagonal has order $a m_t$, so
+\begin{equation}\label{eq:cover}
+ a m_t\le f(\colt(W_t))\,a^\alpha q^\beta,\qquad
+ m_t(a/q)^\beta\le f(\colt(W_t)).
+\end{equation}
+
+For an integer $N\ge1$, use $\lceil Np_D\rceil$ copies of each basis
+$D$. Writing $d$ for the size of the power set of $E$, the number $q$ of
+copies is at most $N+d$. Each label at level $t$ occurs
+at least $\lceil Nt\rceil$ times. Taking $a=\lceil Nt\rceil$ gives
+$a/q\ge Nt/(N+d)$. For any $0\le s<t$ this bound
+exceeds $s$ as soon as $N(t-s)>sd$. Thus
+$f(\colt(W_t))\ge m_t t^\beta$. Combining
+\eqref{eq:level} and \eqref{eq:grade} gives $f(\colt(Z))\ge C$.
+
+\subsection{A matching entropy bound}\label{sec:entropy}
+Use the singleton weights $\theta=(x,y,\beta)$ of
+Theorem~\ref{thm:minimum}. The spectral theorem
+\cite[Corollary~3.31]{CVZ} applies to every singleton distribution,
+including zero label weights. In particular $Q_\theta$ is spectral. As in Corollary~\ref{cor:quantum}, for a tensor with all three
+marginals positive scalar multiples of identity, the identity maps
+attain all three entropy maxima. Its value is $d_1^x d_2^y d_3^\beta$. On $E_{[s]}$ for
+$s>0$ this gives $s^{x+y}=s^\alpha$. The empty wire has value zero.
+This verifies membership in $\mathcal L_\alpha^\times$.
+
+If $\colt(W)=0$ the upper bound follows at once. Otherwise use
+\cite[Definitions~2.1--2.3 and Theorem~3.34]{CVZ}. For any nonzero
+complex tensor and singleton weights, the logarithm of the quantum
+functional is at most the minimum, over choices of bases, of the
+maximum weighted marginal entropy of a probability distribution
+on the resulting support. We need only the upper bound in the
+displayed coordinates of $W$. The support consists of $(j,j,i)$
+with $W_{ij}\ne0$, so the two label marginals coincide. With natural logarithms there
+is a probability matrix $P$ supported on the nonzero entries of
+$W$, with column sums $v$ and row sums $w$, such that
+\begin{equation}\label{eq:support}
+ \ln Q_\theta(\colt(W))\le
+ \alpha H(v)+\beta H(w),\qquad H(v)=-\sum_j v_j\ln v_j
+\end{equation}
+with zero terms omitted.
+
+Give the labels masses $a_j=u_j^\beta$ and the rows masses
+$b_i=u_i^{-\alpha}$ for $i\in B$, zero elsewhere. Each family
+has sum $C$ by \eqref{eq:level}, since $r_t t^{-\alpha}=m_t t^\beta$
+for $t>0$. Both masses are positive on the support of $P$, so
+$C>0$. For every $P_{ij}>0$,
+\[
+ \alpha\ln a_j+\beta\ln b_i
+ =\alpha\beta(\ln u_j-\ln u_i)\ge0 .
+\]
+The entropy bound $H(v)+\sum_j v_j\ln a_j\le\ln C$ follows by
+summing $v_j\ln(a_j/(Cv_j))\le a_j/C-v_j$ on positive terms.
+Apply the same bound to $w,b$. Taking their weighted sum and
+averaging the last display under $P$ gives
+$\alpha H(v)+\beta H(w)\le\ln C$. By \eqref{eq:coordinates} and
+\eqref{eq:support} this proves $Q_\theta(\colt(Z))\le C$ and
+completes the proof of Theorem~\ref{thm:minimum}.
+
+For example, three copies of the first standard basis vector and
+one of the second give $3^\alpha+1$ by direct sum. In general,
+two lists with the same labelled bases have the same minimum,
+even in different ambient dimensions. Theorem~\ref{thm:main} shows
+how much the requirement of a compatible system on the plane can
+change this conclusion.
+
+\paragraph{Formalization scope.}
+Lean takes the cited spectral and Gaussian laws as external inputs.
+It derives the character price and lower gap for any nonempty
+family satisfying these laws. It uses the metric quotient and
+copying inequality in bits, checking distinctness and the
+multiplicative cost. For the general minimum it also uses the
+closure bound, the singleton spectral point, the value for scalar
+marginals and the support entropy upper bound. The cited existence
+theorems supply the systems. The optimization, principal partition,
+cover construction and entropy comparison are proved in Lean.
+
 \begin{thebibliography}{10}
 \raggedright
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam.
 \href{https://arxiv.org/abs/1709.07851v3}{Universal points in the asymptotic spectrum of tensors}.
 arXiv:1709.07851v3 (2018).
+\bibitem{DM}
+K.~Devriendt and R.~Mulas.
+\href{https://arxiv.org/abs/2306.15267v3}{Uniform density in matroids, matrices and graphs}.
+arXiv:2306.15267v3 (2026).
+\bibitem{Soto}
+J.~A.~Soto.
+\href{https://arxiv.org/abs/1007.2152v1}{Matroid secretary problem in the random assignment model}.
+arXiv:1007.2152v1 (2010).
 \bibitem{Euclid}
 OpenAI (with community contributions).
 \emph{Euclidean geometry in the asymptotic spectrum of tensors}.
@@ -993,5 +1322,10 @@ arXiv:2612.00720v7 (2026).
 Y.~Liu and H.~Zhou.
 \href{https://arxiv.org/abs/2612.02236v1}{Exponential lower bounds on exact stabilizer rank of magic states}.
 arXiv:2612.02236v1 (2026).
+\bibitem{AK}
+P.~Arkhipov and V.~Kolmogorov.
+\href{https://arxiv.org/abs/2511.13205v4}{Matroid base packings:
+improved dynamic matroid density and combinatorics of tree packings}.
+arXiv:2511.13205v4 (2026).
 \end{thebibliography}
 \end{document}

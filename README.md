@@ -2,9 +2,9 @@
 
 Three [preprints](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their mathematical statements, assumptions and scope to the corresponding definitions and proofs.
 
-- [Tensor price gaps between nearby realizations of uniform oriented matroids](papers/A/tensor-price-gaps-between-nearby-realizations-of-uniform-oriented-matroids.pdf) · [TeX](papers/A/tensor-price-gaps-between-nearby-realizations-of-uniform-oriented-matroids.tex)
-- [Optimal endpoint filtering for a fixed target law](papers/B/optimal-endpoint-filtering-for-a-fixed-target-law.pdf) · [TeX](papers/B/optimal-endpoint-filtering-for-a-fixed-target-law.tex)
-- [A four-digit threshold for two-term transformations of projective configurations](papers/DE/a-four-digit-threshold-for-two-term-transformations-of-projective-configurations.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-of-projective-configurations.tex)
+- [Matroid minima and gaps between realizations for tensor prices of labelled columns](papers/A/matroid-minima-and-gaps-between-realizations-for-tensor-prices-of-labelled-columns.pdf) · [TeX](papers/A/matroid-minima-and-gaps-between-realizations-for-tensor-prices-of-labelled-columns.tex)
+- [Optimal local filtering and uniform cycles from independent path samples](papers/B/optimal-local-filtering-and-uniform-cycles-from-independent-path-samples.pdf) · [TeX](papers/B/optimal-local-filtering-and-uniform-cycles-from-independent-path-samples.tex)
+- [A four-digit threshold and sharp line rates for two-term transformations of projective configurations](papers/DE/a-four-digit-threshold-and-sharp-line-rates-for-two-term-transformations-of-projective-configurations.pdf) · [TeX](papers/DE/a-four-digit-threshold-and-sharp-line-rates-for-two-term-transformations-of-projective-configurations.tex)
 
 ## Checking the Lean project
 

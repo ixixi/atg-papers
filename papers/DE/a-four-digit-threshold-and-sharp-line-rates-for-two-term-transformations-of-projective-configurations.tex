@@ -22,9 +22,9 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\newcommand{\PaperTitle}{A four-digit threshold for two-term transformations of projective configurations}
+\newcommand{\PaperTitle}{A four-digit threshold and sharp line rates for two-term transformations of projective configurations}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
-\title{\bfseries\fontsize{16}{20}\selectfont A four-digit threshold for two-term transformations\\of projective configurations}
+\title{\bfseries\fontsize{16}{20}\selectfont A four-digit threshold and sharp line rates for\\two-term transformations of projective configurations}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 \newcommand{\K}{\mathbb K}
@@ -42,22 +42,23 @@
 
 
 \begin{abstract}
-Consider two inequivalent configurations of four points on a
-projective line over any field. What is the greatest word length
-for which a sum of two local linear images can recover every target
-word? In each term the point map acts separately in each position,
-while the two label maps may mix entire words.
-We prove that the maximum length is four when the two label legs
-may borrow a finite shared index and return it unchanged.
-Eight copies per word suffice. At five or more digits a common contraction
-rules out even an arbitrary nonzero finite catalyst, provided the
-third map acts separately on the digits and the catalyst. At three
-digits no catalyst is needed. For our two four-digit alignments,
-the eight-copy construction already implies the one-copy rank
-inequality for every common linear matrix test. We strengthen it
-by a factor of $721/715$ on the target side. This is the largest
-ratio of output to input multiplicities achievable by exact line
-operations on our six-letter grid, and five stages attain it.
+For two inequivalent configurations of four points on a projective
+line over any field, we ask how many digits a sum of two linear
+images can transform exactly. In each term the point map acts
+separately in each digit and both label maps may mix entire words.
+The maximum length is four when the two label legs may borrow a
+finite shared index and return it unchanged. Eight labels per word
+suffice. At five or more digits a common contraction excludes even
+a general nonzero finite catalyst if its third leg acts separately
+from the digits. Three digits need no catalyst.
+
+For the two alignments in our four-digit construction we also
+determine the largest output multiplicity per input copy at every
+depth of parallel line operations on a six-letter grid. Three stages
+are necessary and sufficient for unit rate with some number of
+copies. Five stages attain the maximum $721/715$, which four stages
+cannot reach. This gain strengthens the one-copy rank inequality
+for every common linear matrix test.
 \end{abstract}
 
 \section{How many digits can two terms handle?}\label{sec:model}
@@ -118,6 +119,9 @@ digits of that term. At any positive length, even with a catalyst,
 a single term is impossible for $p=q\ge1$.
 \end{theorem}
 
+Identify $e_{h,a}$ with $e_a\otimes e_h$ on each label leg.
+The third leg of $R_8$ is a scalar, so acting on it by the identity
+turns the eight-copy construction into the stated return of $R_8$.
 Thus four is the largest length admitting two terms with some
 finite shared label returned unchanged. Eight is a sufficient label
 dimension. The least such dimension remains open, including whether
@@ -130,8 +134,14 @@ shows that our alignments pass every one-copy test of the
 form~\eqref{eq:test} with zero error. Can the target side even be
 increased? We construct a transformation with $q=34320$ and
 $p=34608$, giving a uniform factor $721/715$ on that side
-(Corollary~\ref{cor:barrier}). This ratio is optimal under the line
-restriction of Theorem~\ref{thm:gain}.
+(Corollary~\ref{cor:barrier}).
+
+How many parallel stages does this gain cost? Fix the six directions
+of the two alignments. A stage runs exact operations in parallel on coordinate lines,
+possibly along different axes, with disjoint input labels. Theorem~\ref{thm:gain} gives the sharp rate at
+each depth. The eight-copy construction takes four stages. With more
+copies, three stages already allow a gain, and the maximum requires
+five. These depth bounds concern only the specified line operations.
 
 \subsection*{Context and scope}\label{sec:scope}
 A single digit gives a diagonal matrix pencil upon contraction.
@@ -141,22 +151,24 @@ only finite elementary divisors, using a linear fractional map on
 the eigenvalues. For the related subpencil problem see
 Baraga\~na \cite[Theorem~3]{Bara} on regular pencils over infinite
 fields and Dodig and Sto\v{s}i\'c \cite[Theorem~9]{DS} on
-quasi-regular pencils over arbitrary fields. For our operations on
-one line we give explicit interpolation matrices in
-Lemma~\ref{lem:interp} and prove a necessary multiplicity bound in
-Lemma~\ref{lem:loss}. The main construction arranges these
-operations across different positions.
+quasi-regular pencils over arbitrary fields. Lemma~\ref{lem:interp}
+gives explicit interpolation matrices. For six directions,
+Lemmas~\ref{lem:loss} and~\ref{lem:split} give a direct criterion
+and a parallel decomposition into moves with at most three inputs.
+The depth question involves many lines in different positions.
 
-In multipartite entanglement theory Chen et al.\ \cite[Theorem~10]{Chen}
-obtain a catalyst from stochastic local convertibility of an equal
-number of tensor copies. Our copies share a label on just two legs.
-We count summands in an exact identity. Within each summand both
-label maps may mix words, while the point map acts separately in each
-position. This last restriction is essential to our obstruction. We
-do not consider limits of varying maps. Our proof uses the linear
-rank method discussed
-in~\cite[Section~1]{EGOW}, with a test chosen after the digit maps
-are given.
+Chen et al.\ \cite[Theorem~10]{Chen} obtain a catalyst from stochastic
+local convertibility between tensor powers of the same order.
+Our copies share an index on just two legs. For a related rank
+calculation over $\mathbb C$ with an EPR pair, compare the cancellation
+in Corollary~\ref{cor:barrier} with Steffan's identity for a Koszul
+flattening \cite[Appendix~4.D, Proposition~4.D.5]{Steffan}.
+
+We count summands in an exact identity and take no limits of maps.
+Both label maps may mix words in each term. The separate action on
+each digit lets us factor the surviving word count in~\eqref{eq:count}.
+We use the linear rank method discussed in~\cite[Section~1]{EGOW}, choosing
+the test after the digit maps are given.
 
 \subsection*{What fails at five digits?}
 Suppose first that every $g_{ij}$ is invertible. For each digit choose
@@ -287,6 +299,9 @@ For $V=\K^C$ with $C$ finite and a covector $z$ put
 $N_z(v)=\#\{a:\pair{z}{v_a}\ne0\}$.
 Let $\rho(E)$ be the smaller rank of the two label flattenings,
 which use respectively a row and a column for each vector entry.
+Their sizes are $|J|\times(|C||J|)$ and $(|C||J|)\times |J|$.
+In the first, the entry at $(b,(u,c))$ is $(E_{bc})_u$.
+In the second the same scalar occurs at $((u,b),c)$.
 \begin{corollary}\label{cor:cuts}
 For every $z$,
 \[
@@ -629,24 +644,49 @@ $0,\ldots,5$, representing the directions of Lemma~\ref{lem:six}.
 A \emph{line operation} fixes three letters and performs an exact
 transformation $v\longrightarrow w$ in the plane of the free
 coordinate. Both lists may have arbitrary multiplicities on the six
-letters. We allow compositions, finite disjoint unions and identities.
-Lines may meet at a word if they consume separate occurrences.
+letters. A \emph{stage} consists of finitely many such operations in
+parallel. Lines may meet at a word, but every input occurrence can
+be used only once. Outputs become available in the next stage.
+We may pass occurrences through unchanged and discard any sublist
+for free, including at depth zero. Throughout, the same six
+directions are used, including for intermediate words.
 
-\begin{theorem}[Gain on the six-letter grid]\label{thm:gain}
-For any six distinct directions in the plane, use the letter lists
-$P,Q,S$ of Lemma~\ref{lem:six}. Among transformations
+\Needspace{20\baselineskip}
+\begin{theorem}[Rates at every depth]\label{thm:gain}
+For any six distinct directions in the plane, write $P=0124$,
+$Q=0135$, $S=0123$ for the letter lists of Lemma~\ref{lem:six}.
+Let $R_h$ be the largest $p/q$ for
 \[
- q(P^4+Q^4)\longrightarrow pS^4,\qquad p,q\ge1,
+ q(P^4+Q^4)\longrightarrow pS^4,\qquad
+ q\ge1,\quad p\ge0,\quad p,q\text{ integers},
 \]
-by line operations as above, the largest $p/q$ is $721/715$.
-It is attained with $(q,p)=(34320,34608)$. In particular the
-corresponding two-term transformation exists in the ordinary model
-for $X,Y$ as in Theorem~\ref{thm:main}.
+in at most $h$ stages. The maxima and one attaining pair for each are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}r@{\qquad}r}
+\toprule
+h&R_h&q&p\\
+\midrule
+0,1&0&1&0\\
+2&35/36&3456&3360\\
+3&1445/1443&831168&832320\\
+4&2091/2077&1196352&1204416\\
+\ge5&721/715&34320&34608\\
+\bottomrule
+\end{array}
+\]
+The minimum depth for $p=q>0$ is three. The best line rate
+over all depths, $721/715$, first occurs at depth five.
+For the configurations of Theorem~\ref{thm:main}, every positive
+rate displayed gives an ordinary two-term transformation at
+the stated multiplicities.
 \end{theorem}
 
-Only the upper bound on the gain requires the restriction to lines.
+The pairs certify existence. We make no minimality claim for $q$.
+Only the rate bounds require the restriction to lines.
 The length obstruction in Theorem~\ref{thm:main} allows arbitrary
-label matrices.
+label matrices. We first give two schedules that also serve the
+one-copy rank tests, then prove the rate bounds and give the
+shorter schedules in Sections~\ref{sec:optimal} and~\ref{sec:time}.
 
 \subsection*{Two schedules}
 The schedules for eight copies and for maximum gain use only
@@ -685,39 +725,42 @@ Table~\ref{tab:eight} across all positions. Numbers count labels.}
 \end{figure}
 
 \Needspace{12\baselineskip}
-Read Tables~\ref{tab:eight} and~\ref{tab:gain} down each panel,
-continuing at the top of the next. Pool all rows with the same
-stage number before updating the counts.
-Each row $(t,w,I,O,r)$ represents one family of moves in stage $t$.
-Replace the star in $w$ by each letter of $I$ to get the input set
-and by each letter of $O$ to get the output set. For example
-$(1,000*,045,23,2)$ uses $0000,0004,0005$ to produce $0002,0003$,
-twice. For each row take all \emph{distinct} ordered pairs of sets
-obtained by the following rules, then use each pair $r$ times.
+Read Tables~\ref{tab:eight}, \ref{tab:gain} and~\ref{tab:short}
+down each panel, continuing at the top of the next. Pool all rows
+with the same stage number within a schedule. For a row
+$(t,w,I,O,r)$ let $w[x]$ replace the star by $x$. Form the pair
+of sets
+\[
+ (L,J)=\big(\{w[x]:x\in I\},\{w[y]:y\in O\}\big).
+\]
+For example $(1,000*,045,23,2)$ uses $0000,0004,0005$ to produce
+$0002,0003$, twice. Take all images $(gL,gJ)$ under these rules.
 \begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
-\item For Table~\ref{tab:eight}, cyclically shift the positions
+\item In Table~\ref{tab:eight}, cyclically shift the positions
 and swap $0,1$ in any even number of positions.
-\item For Table~\ref{tab:gain}, permute positions arbitrarily
-and swap $0,1$ in any subset of positions.
+\item In Tables~\ref{tab:gain} and~\ref{tab:short}, permute positions
+arbitrarily and swap $0,1$ in any subset of positions.
 \end{itemize}
-In both tables one may also exchange $2,3$ and $4,5$ simultaneously
-in all positions. Apply each choice to both sets. These permutations
-act only on the instructions. No projective symmetry is required.
+In each case one may also exchange $2,3$ and $4,5$ simultaneously
+in all positions. Apply the same $g$ to every filled word on both
+sides, including its letter at the moving position. Keep each
+distinct pair once within this row, then use it $r$ times.
+These permutations act on the instructions and need no projective
+symmetry.
 
-One can expand a row by fixing the moving position first. Read
-the other three letters cyclically after the star. For the smaller
-schedule keep this order, and for the larger one allow every
-reordering of the triple. To match a fixed triple, try the
-identity and the simultaneous swap $(2\ 3)(4\ 5)$. Treat $0,1$
-as interchangeable. In the smaller schedule
-there is a parity check. If all three fixed letters belong to
+Equivalently, for each of the four possible positions of the star,
+read the other three letters cyclically starting just after the star.
+Keep their order in Table~\ref{tab:eight} and allow any reordering
+elsewhere. To match a fixed triple, try the identity and the
+simultaneous swap $(2\ 3)(4\ 5)$, treating $0,1$ as interchangeable.
+In Table~\ref{tab:eight}, if all three fixed letters belong to
 $\{0,1\}$, their required swaps determine the swap at the star.
 For example, changing \texttt{000*} to \texttt{100*} in the first
 row requires a second swap at the star, changing $045\to23$ to
 $145\to23$. If a fixed letter lies outside $\{0,1\}$, swapping
 $0,1$ at that position can adjust
 the parity without changing any letter. Keep both choices at the
-star in this case and throughout the larger schedule. Remove
+star in this case and throughout the other schedules. Remove
 duplicates after sorting each input and output set.
 
 \begin{table}[htbp]
@@ -761,7 +804,7 @@ gives the lists of sizes in Figure~\ref{fig:four} and final
 multiplicity $8$ at each word of $S^4$, zero elsewhere.
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
-The following loops verify both tables using integer counts.
+These loops verify Tables~\ref{tab:eight} and~\ref{tab:gain} using integer counts.
 \begin{quote}\small
 \begin{tabbing}
 \quad\=\quad\=\quad\=\quad\=\kill
@@ -789,7 +832,7 @@ weight and searched for integer multiplicities satisfying
 \eqref{eq:inventory} in five stages. Verification uses just the
 resulting rows.
 
-\begin{proof}[Attainment in Theorem~\ref{thm:gain}]
+\begin{proof}[Five-stage attainment in Theorem~\ref{thm:gain}]
 Use the same loops on Table~\ref{tab:gain} with $q=34320$ and
 $p=34608$. The initial size and the five successive sizes are
 \[
@@ -853,11 +896,9 @@ and dividing by their common factor gives the stronger bound.
 Thus the necessary test inequality for one copy always holds for
 this pair. The corollary gives no label matrices for one copy.
 
-\section{Optimality for line operations}\label{sec:optimal}
-A line operation can rearrange multiplicities, but a large change
-at a single letter requires a loss in the total number of labels.
-We first quantify this statement for arbitrary label matrices acting
-on the line.
+\section{Exact operations on one line and the stationary bound}\label{sec:optimal}
+Even with arbitrary label matrices on a line, a large change at
+one letter requires a large loss in the total number of labels.
 
 \begin{lemma}\label{lem:loss}
 Let $s_a,t_a$ be the input and output multiplicities of the six
@@ -878,15 +919,47 @@ also works when the field is finite.
 
 Contract with $[d_a,-]$. The contracted input has rank $M-s_a$,
 the output rank $N-t_a$. Multiplying by $A$ and $B^{\mathsf T}$
-can only decrease rank, and each multiplication loses at most
-$M-N$ by Sylvester's rank inequality. Hence
+cannot increase rank. By Sylvester's rank inequality each step
+loses at most $M-N$, giving the equivalent inequalities
 \[
- M-s_a-2(M-N)\le N-t_a\le M-s_a,
+ M-s_a-2(M-N)\le N-t_a\le M-s_a. \qedhere
 \]
-which gives the result.
 \end{proof}
 
-\begin{proof}[Upper bound in Theorem~\ref{thm:gain}]
+The upper bounds on rates need only Lemma~\ref{lem:loss}.
+The converse shows how to realize every feasible change of
+multiplicities on a line.
+
+\begin{lemma}[Splitting a line]\label{lem:split}
+The inequalities of Lemma~\ref{lem:loss} suffice for an exact
+transformation. The multiplicities can be realized in parallel
+by unchanged letters and $M-N$ moves on disjoint occurrences.
+Each move is a discard, a $2\to1$ move or a $3\to2$ move with
+all its letters distinct.
+\end{lemma}
+\begin{proof}
+Write $L=M-N$, $d_a=s_a-t_a$. For $L=0$ the lists match.
+If $L>0$, start with $r=0$. Visit the letters in order.
+At letter $a$, choose $\epsilon_a$ and replace $r$ by $r'$ via
+\[
+ r+d_a=\epsilon_a L+r',\qquad 0\le r'<L .
+\]
+Since $|d_a|\le L$, the quotient is $-1,0$ or $1$.
+A positive quotient requires $s_a>t_a$ and a negative one
+requires $t_a>s_a$. Summing the equations gives
+$L=L\sum_a\epsilon_a+r_{\rm final}$, so $\sum_a\epsilon_a=1$.
+
+Consume one occurrence at each $+1$ and produce one at each $-1$.
+With six letters and one more input than output this gives a
+discard or one of the moves of Lemma~\ref{lem:interp}. Each changed
+letter attains equality in Lemma~\ref{lem:loss} for this move.
+For the remaining lists $|d_a-\epsilon_a|\le L-1$.
+Indeed a nonzero quotient reduces the absolute difference by one,
+and for a zero quotient $d_a=r'-r$. The remaining loss is $L-1$,
+so induction completes the parallel decomposition.
+\end{proof}
+
+\begin{proof}[Bound at arbitrary depth in Theorem~\ref{thm:gain}]
 Give the words nonnegative integer weights $W$.
 On a line, write each weight $w_a$ as a common baseline $B$ plus
 a deviation. Each label lost reduces the baseline total by $B$.
@@ -907,7 +980,8 @@ Table~\ref{tab:weight} specifies the weights. Read $0,1,2,3,4,5$
 as $c,c,a,b,u,v$ respectively. Each $c$ denotes either of the
 two letters, each with the listed weight. Ignore the order of
 positions and allow the simultaneous exchange $a\leftrightarrow b$,
-$u\leftrightarrow v$.
+$u\leftrightarrow v$. For example, $buuu$ becomes $avvv$ and
+has weight $9$.
 
 \begin{table}[htbp]
 \centering\small
@@ -934,12 +1008,110 @@ Fix the three other letters in each possible way. Looking up the six
 entries and taking the weight at $0$ as center verifies
 \eqref{eq:weight} in every case. For instance, with three fixed
 letters of type $c$ the weights in letter order are
-$(22,22,31,31,20,20)$. Summing the table over all words of each list
-gives
+$(22,22,31,31,20,20)$. At $B=22$ the absolute deviations
+sum to $0+0+9+9+2+2=22$. Sum over the $256$ ordered words of
+each list, counting $0$ and $1$ separately, to obtain
 \[
  W(P^4)=5047,\qquad W(Q^4)=5047,\qquad W(S^4)=10010.
 \]
-Consequently $10010p\le10094q$, as required.
+Consequently $10010p\le10094q$. Dividing by $14$ gives the
+claimed $715p\le721q$.
+\end{proof}
+
+\section{What changes with depth?}\label{sec:time}
+A stationary weight cannot give a sharper bound for a short
+schedule. If it is nonincreasing on every stage, it must also
+respect the five-stage transformation of Table~\ref{tab:gain}.
+We therefore assign each word a weight that may depend on the
+number of stages left.
+
+\begin{proof}[Short depths in Theorem~\ref{thm:gain}]
+The output word $2233$ differs in at least two positions from
+every input word. Every line through it starts empty, so no first
+stage can produce it. Discarding the input gives rate zero even
+at depth zero.
+
+Fix $h\in\{2,3,4\}$ and use the columns $W_0,\ldots,W_h$ of
+Table~\ref{tab:time} for that horizon. At stage $j$, let
+$U=W_{j-1}$ and $V=W_j$. They satisfy $U\ge V\ge0$ word by
+word, which takes care of pass-throughs and discards.
+For each line separately choose an integer $B\ge0$ and put
+\begin{equation}\label{eq:bridge}
+ X_a=\min\{U_a,\max\{B,V_a\}\}.
+\end{equation}
+Here $U_a,V_a$ denote the two weights on the word with moving
+letter $a$. We choose $B$ so that $\sum_a|X_a-B|\le B$.
+Figure~\ref{fig:bridge} shows how this can work even when
+$X$ differs from both endpoint vectors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.14cm,y=.62cm,>=Stealth,font=\small]
+ \foreach \i/\u/\v/\x in {0/4/4/4,1/4/4/4,2/4/4/4,3/6/5/5,4/1/0/1,5/6/4/4}{
+   \node at (\i,4.55) {$\i$};
+   \node at (\i,3.4) {$\u$};
+   \node[draw,fill=black!8,inner sep=3pt] at (\i,1.7) {$\x$};
+   \node at (\i,0) {$\v$};
+   \draw[->] (\i,3) -- (\i,2.24);
+   \draw[->] (\i,1.16) -- (\i,.36);
+ }
+ \node[anchor=east] at (-.6,4.55) {letter $a$};
+ \node[anchor=east] at (-.6,3.4) {before $U_a$};
+ \node[anchor=east] at (-.6,1.7) {line weight $X_a$};
+ \node[anchor=east] at (-.6,0) {after $V_a$};
+ \draw (-.38,4) -- (5.38,4);
+ \node[anchor=west] at (5.8,1.7) {$B=4$};
+\end{tikzpicture}
+\caption{First stage at depth two, line $\mathtt{*024}$.
+Arrows mean weak decrease within a column. Choosing the value
+closest to $4$ in each interval $[V_a,U_a]$ gives total deviation
+$1+3=4$ from the center.}
+\label{fig:bridge}
+\end{figure}
+
+By~\eqref{eq:weight} and $V_a\le X_a\le U_a$, every exact operation
+on this line satisfies
+\[
+ \sum_a V_a t_a\le \sum_a X_a t_a\le
+ \sum_a X_a s_a\le\sum_a U_a s_a.
+\]
+Intersecting lines may use different $X$. Their input labels
+are disjoint. Summing proves
+that the total weight does not increase from one stage to the next.
+
+For the finite check, take each consecutive column pair within
+one horizon. For each of the four positions and each triple of
+fixed letters, try $B=0,\ldots,21$ in~\eqref{eq:bridge}.
+At least one choice passes the deviation test on every line.
+The endpoint sums, in the order $h=2,3,4$, are
+\[
+ \big(W_0(P^4)+W_0(Q^4),W_h(S^4)\big)
+   =(1820,1872),\ (2890,2886),\ (4182,4154).
+\]
+Multiplying the first entry by $q$ and the second by $p$ gives
+the input and output totals. Their comparison yields the three
+upper bounds.
+
+For equality, use Table~\ref{tab:short} with the respective $q,p$
+of Theorem~\ref{thm:gain}. Run the loops of Section~\ref{sec:four},
+replacing the last line by a check that $M(w)\ge p$ on $S^4$.
+Availability holds throughout and every final demand is met.
+The sizes before final projection are
+\[
+\begin{array}{c@{\qquad}rrrrr}
+h & |M_0| & |M_1| & |M_2| & |M_3| & |M_4|\\
+\midrule
+2&1769472&1323232&927264\\
+3&425558016&331742400&271834752&213905088\\
+4&612532224&539779200&493279776&389966976&308330496
+\end{array}
+\]
+Discarding the surplus removes $67104$, $831168$ and $0$ labels,
+respectively. The column split of Section~\ref{sec:frames} gives
+the two-term transformations. As $35/36<1<1445/1443$, two stages
+cannot give unit rate and three suffice by discarding further
+outputs. Finally $2091/2077<721/715$, so five stages are necessary
+for the largest rate.
 \end{proof}
 
 \section{Three digits without a catalyst}\label{sec:three}
@@ -1050,5 +1222,149 @@ Appl.} \textbf{457} (2014), 313--347}.
 \bibitem{EGOW} K.~Efremenko, A.~Garg, R.~Oliveira and A.~Wigderson.
 Barriers for rank methods in arithmetic complexity.
 \href{https://arxiv.org/abs/1710.09502v1}{arXiv:1710.09502v1} (2017).
+\bibitem{Steffan} V.~Steffan.
+\href{https://www.math.ku.dk/bibliotek/arkivet/phd-theses/phd23vs.pdf}{\emph{Tensor
+Decompositions: Theory and Applications in Quantum Information}}.
+PhD thesis, University of Copenhagen (2023).
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Certificates for short schedules}\label{sec:tables}
+The three schedules below use the full position permutations and
+independent $0,1$ swaps of Table~\ref{tab:gain}. The integer $r$
+is the number of uses of \emph{each distinct image} of that row.
+Start a fresh inventory at every new horizon $h$.
+
+\begin{table}[!htbp]
+\centering\small\renewcommand{\arraystretch}{.96}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rcccr@{\qquad}rcccr@{\qquad}rcccr@{}}
+\toprule
+\multicolumn{15}{c}{$h=2$}\\
+$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
+\midrule
+1&\texttt{000*}&014&23&6&1&\texttt{222*}&014&35&8&2&\texttt{022*}&24&3&251\\
+1&\texttt{002*}&024&13&93&1&\texttt{222*}&024&35&432&2&\texttt{022*}&014&23&791\\
+1&\texttt{004*}&014&23&566&1&\texttt{224*}&04&3&420&2&\texttt{023*}&45&2&678\\
+1&\texttt{004*}&024&13&557&1&\texttt{244*}&24&0&198&2&\texttt{023*}&045&23&186\\
+1&\texttt{022*}&04&3&311&1&\texttt{444*}&02&4&1134&2&\texttt{222*}&014&23&840\\
+1&\texttt{024*}&24&3&1207&1&\texttt{444*}&014&25&864&2&\texttt{222*}&245&03&436\\
+1&\texttt{024*}&014&23&521&2&\texttt{000*}&045&23&876&2&\texttt{223*}&014&23&404\\
+1&\texttt{044*}&014&25&48&2&\texttt{002*}&045&23&730&2&\texttt{223*}&024&13&218\\
+1&\texttt{222*}&014&23&872&2&\texttt{002*}&245&03&110&2&\texttt{244*}&02&3&246\\
+\midrule
+\multicolumn{15}{c}{$h=3$}\\
+$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
+\midrule
+1&\texttt{004*}&04&3&138528&2&\texttt{000*}&014&23&58248&2&\texttt{224*}&024&13&17172\\
+1&\texttt{022*}&04&3&180108&2&\texttt{000*}&045&23&30942&2&\texttt{234*}&24&3&60462\\
+1&\texttt{024*}&24&3&102254&2&\texttt{002*}&045&23&24699&2&\texttt{234*}&014&23&43578\\
+1&\texttt{024*}&014&35&152372&2&\texttt{002*}&245&03&73173&2&\texttt{444*}&04&3&51948\\
+1&\texttt{044*}&024&13&138528&2&\texttt{004*}&014&23&58440&3&\texttt{000*}&045&23&60066\\
+1&\texttt{222*}&014&35&69456&2&\texttt{004*}&024&13&40044&3&\texttt{002*}&045&23&147594\\
+1&\texttt{224*}&24&3&190428&2&\texttt{024*}&045&23&6922&3&\texttt{022*}&045&13&120972\\
+1&\texttt{224*}&014&23&17076&2&\texttt{025*}&045&23&15795&3&\texttt{022*}&045&23&17556\\
+1&\texttt{244*}&04&2&17172&2&\texttt{025*}&345&02&53469&3&\texttt{023*}&045&23&74772\\
+1&\texttt{244*}&24&3&208080&2&\texttt{222*}&024&35&17292&3&\texttt{222*}&245&03&17292\\
+1&\texttt{444*}&24&0&51948&2&\texttt{222*}&045&23&34728&3&\texttt{223*}&045&23&104040\\
+\midrule
+\multicolumn{15}{c}{$h=4$}\\
+$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
+\midrule
+1&\texttt{004*}&04&3&186822&2&\texttt{044*}&245&03&27828&3&\texttt{222*}&045&23&81798\\
+1&\texttt{004*}&024&13&19104&2&\texttt{045*}&45&2&79248&3&\texttt{223*}&045&23&78460\\
+1&\texttt{022*}&014&35&39230&2&\texttt{224*}&024&35&68420&3&\texttt{224*}&45&3&96184\\
+1&\texttt{024*}&024&35&5020&2&\texttt{234*}&24&3&76104&3&\texttt{225*}&45&3&40656\\
+1&\texttt{044*}&024&35&186324&2&\texttt{234*}&014&23&10040&3&\texttt{234*}&45&3&20080\\
+1&\texttt{222*}&014&23&2016&2&\texttt{244*}&05&3&1008&3&\texttt{234*}&014&23&24000\\
+1&\texttt{222*}&024&35&81798&2&\texttt{244*}&045&13&43072&4&\texttt{002*}&045&23&208501\\
+1&\texttt{224*}&024&13&76104&2&\texttt{245*}&04&3&10040&4&\texttt{002*}&245&03&65778\\
+1&\texttt{244*}&024&13&42312&2&\texttt{255*}&035&12&20328&4&\texttt{022*}&045&13&185206\\
+1&\texttt{244*}&024&35&64160&3&\texttt{000*}&045&23&297072&4&\texttt{022*}&045&23&28946\\
+1&\texttt{444*}&24&0&88560&3&\texttt{002*}&045&23&52637&4&\texttt{023*}&045&23&51624\\
+1&\texttt{444*}&024&13&60984&3&\texttt{004*}&04&3&13914&4&\texttt{223*}&045&23&69750\\
+2&\texttt{022*}&45&3&39230&3&\texttt{022*}&04&3&318512&4&\texttt{223*}&245&03&2342\\
+2&\texttt{024*}&014&35&152872&3&\texttt{024*}&045&23&51624&&&&&\\
+2&\texttt{024*}&024&35&42640&3&\texttt{025*}&345&02&107076&&&&&\\
+\bottomrule
+\end{tabular}
+\caption{Attaining schedules for depths two through four. Within
+each block read downwards, pooling all three panels by stage $t$.}
+\label{tab:short}
+\end{table}
+
+\clearpage
+\noindent
+For each horizon the next table gives one weight per word at
+each time. Use the type convention of Table~\ref{tab:weight}.
+The test in Section~\ref{sec:time} uses only integer arithmetic.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}c@{\qquad}rrr@{\qquad}rrrr@{\qquad}rrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{$h=2$}&\multicolumn{4}{c}{$h=3$}&\multicolumn{5}{c}{$h=4$}\\
+\cmidrule(r){2-4}\cmidrule(r){5-8}\cmidrule{9-13}
+type&$W_0$&$W_1$&$W_2$&$W_0$&$W_1$&$W_2$&$W_3$&$W_0$&$W_1$&$W_2$&$W_3$&$W_4$\\
+\midrule
+$cccc$&4&4&4&6&6&6&6&10&10&10&10&10\\
+$ccca$&6&6&6&9&9&9&9&13&13&13&13&13\\
+$cccu$&4&4&0&6&6&6&0&8&8&8&8&8\\
+$ccaa$&6&6&6&9&9&9&9&13&13&13&13&13\\
+$ccab$&10&10&8&14&14&14&14&20&20&20&20&20\\
+\addlinespace[2pt]
+$ccau$&4&4&4&6&6&6&0&8&8&8&8&0\\
+$ccav$&6&4&4&8&8&8&6&12&12&12&12&10\\
+$ccuu$&0&0&0&2&2&2&0&4&4&4&2&0\\
+$ccuv$&4&4&0&6&6&4&0&8&8&8&8&0\\
+$caaa$&6&6&6&9&9&9&9&13&13&13&13&13\\
+\addlinespace[2pt]
+$caab$&10&10&10&15&15&15&15&21&21&21&21&21\\
+$caau$&4&4&4&6&6&6&6&8&8&8&8&0\\
+$caav$&10&6&4&9&9&9&6&13&13&13&13&0\\
+$cabu$&6&5&0&8&8&8&0&11&11&11&11&0\\
+$cauu$&1&0&0&2&2&2&0&3&3&3&0&0\\
+\addlinespace[2pt]
+$cauv$&6&4&0&6&6&4&0&8&8&8&7&0\\
+$cavv$&0&0&0&4&3&2&0&8&6&6&3&0\\
+$cuuu$&0&0&0&1&0&0&0&3&3&0&0&0\\
+$cuuv$&2&0&0&3&2&2&0&4&4&4&3&0\\
+$aaaa$&6&6&6&9&9&9&9&13&13&13&13&13\\
+\addlinespace[2pt]
+$aaab$&10&10&10&15&15&15&15&21&21&21&21&21\\
+$aaau$&4&4&0&6&6&6&6&8&8&8&8&0\\
+$aaav$&10&6&0&9&9&9&0&13&13&13&13&0\\
+$aabb$&14&14&14&18&18&18&18&28&28&28&28&28\\
+$aabu$&6&4&0&8&8&8&0&11&11&11&11&0\\
+\addlinespace[2pt]
+$aabv$&10&10&0&10&10&10&8&17&17&17&17&0\\
+$aauu$&0&0&0&2&2&2&0&3&3&3&0&0\\
+$aauv$&10&4&0&6&6&6&0&8&8&8&0&0\\
+$aavv$&0&0&0&4&4&2&2&9&9&9&4&0\\
+$abuu$&6&0&0&4&2&2&0&6&6&6&0&0\\
+\addlinespace[2pt]
+$abuv$&4&0&0&8&8&6&4&11&11&11&0&0\\
+$auuu$&0&0&0&0&0&0&0&3&3&0&0&0\\
+$auuv$&4&0&0&4&2&2&2&4&3&3&3&0\\
+$auvv$&0&0&0&4&4&2&2&8&8&4&3&0\\
+$avvv$&0&0&0&0&0&0&0&3&3&0&0&0\\
+\addlinespace[2pt]
+$uuuu$&0&0&0&0&0&0&0&0&0&0&0&0\\
+$uuuv$&0&0&0&2&0&0&0&4&1&0&0&0\\
+$uuvv$&0&0&0&2&2&2&0&4&4&4&3&3\\
+\bottomrule
+\end{tabular}
+\caption{Weights at successive times. Compare consecutive columns
+only within the same block.}
+\label{tab:time}
+\end{table}
+
+\noindent\textbf{Verification.}
+The tables and loops suffice to check all rates without an optimizer.
+In the accompanying Lean formalization, \texttt{ATG/E/LineRates.lean}
+combines the schedules and bounds in \texttt{sharp\_rates}.
+For example, \texttt{Short2.lean} checks the compressed moves,
+availability and final demands at depth two. \texttt{Time2.lean}
+checks the corresponding weights and centers.
+
 \end{document}
