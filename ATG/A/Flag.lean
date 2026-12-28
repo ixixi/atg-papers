@@ -1,6 +1,7 @@
 module
 
 public import ATG.A.Principal
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-! Saturated prefixes, principal rank increments and block prices.
 Zero columns are allowed, including the all-zero list. -/

@@ -1,9 +1,9 @@
 module
 
 public import ATG.A.Flag
-public import ATG.A.Weighted
+public import ATG.A.Copying
 
-/-! Passing to the associated graded list by a single diagonal scaling.
+/-! Passing to the associated graded list by a minimal weight slice.
 All unused rows and labels are padded with zeros. -/
 
 @[expose] public section
@@ -66,43 +66,36 @@ theorem read_level (hp : OptimalMix Z b p) (hb : 0 < b) (hb' : b < 1)
     simp [graded,coords,ha,ht,hj'']
   simp [graded,coords,ha]
 
-theorem grade_bound (hc : SpectralClosure) (hb' : b < 1) (hf : Weighted b f)
+theorem grade_bound (hb' : b < 1) (hf : Weighted b f)
     {u : E → ℝ} {W : Matrix E E ℂ} (hw : ∀ i j, W i j ≠ 0 → u i ≤ u j) :
     f (listTensor (graded u W (univ.image u))) ≤ f (listTensor W) := by
-  let F := fun z : ℂ => listTensor (Matrix.of fun i j =>
-    ((‖z‖ ^ (u j - u i) : ℝ) : ℂ) * W i j)
-  have hz : F 0 = listTensor (graded u W (univ.image u)) := by
+  let r := fun i => (univ.filter fun j => u j < u i).card
+  have hr (i) : r i ≤ Fintype.card E := card_le_univ _
+  have hr' (i j) (h : u i < u j) : r i < r j := by
+    apply card_lt_card
+    exact ⟨fun _ hk => mem_filter.mpr ⟨mem_univ _, ((mem_filter.mp hk).2).trans h⟩,
+      fun hn => lt_irrefl _ ((mem_filter.mp (hn (mem_filter.mpr ⟨mem_univ i,h⟩))).2)⟩
+  let s := fun i => Fintype.card E - r i
+  have he : listTensor (graded u W (univ.image u)) =
+      slice r (fun _ => 0) s (Fintype.card E) (listTensor W) := by
     funext i j k
-    by_cases he : u k = u i
-    · simp [F,graded,listTensor,he]
-    · simp [F,graded,listTensor,he,Real.zero_rpow (sub_ne_zero.mpr (Ne.symm he))]
-  rw [← hz]
-  apply hc f hf.1 hf.2.1 hf.2.2.1 (weighted_zero hb' hf) (fun _ hx => weighted_pos hf hx)
-    (weighted_diag hb' hf) F _ (weighted_nonneg hb' hf _)
-  · apply continuous_pi
-    intro i
-    apply continuous_pi
-    intro j
-    apply continuous_pi
-    intro k
-    by_cases he : i = j
-    · by_cases hh : W k i = 0
-      · simp [F,listTensor,hh]; exact continuous_const
-      have hcont : Continuous (fun z : ℂ => ‖z‖ ^ (u i - u k)) :=
-        continuous_norm.rpow_const (fun _ => Or.inr (sub_nonneg.mpr (hw _ _ hh)))
-      simp only [F,listTensor,he.symm,↓reduceIte,Matrix.of_apply]
-      fun_prop
-    simp [F,listTensor,he]; exact continuous_const
-  · intro z hz'
-    let a := fun i x => ((‖z‖ ^ u i : ℝ) : ℂ) * delta i x
-    let c := fun k x => ((‖z‖ ^ (- u k) : ℝ) : ℂ) * delta k x
-    have he : F z = localImage a delta c (listTensor W) := by
-      funext i j k
-      by_cases hij : i = j <;>
-        simp [F,a,c,localImage,listTensor,delta,hij,mul_ite,ite_mul,sub_eq_add_neg,
-          Real.rpow_add (norm_pos_iff.mpr hz'),mul_assoc]
-    rw [he]
-    exact hf.1 _ _ _ _
+    by_cases hh : u k = u i
+    · have hh' : r k = r i := by simp [r,hh]
+      simp [slice,graded,s,hh,hh',listTensor,Nat.add_sub_of_le (hr i)]
+    have hn : r k ≠ r i := (lt_or_gt_of_ne hh).elim (fun h => (hr' _ _ h).ne)
+      (fun h => (hr' _ _ h).ne')
+    have hl : r i + (Fintype.card E - r k) ≠ Fintype.card E := by have := hr k;omega
+    simp [slice,graded,hh,listTensor,s,hl]
+  rw [he]
+  apply minimum_slice hb' hf
+  intro i j k hn
+  have ht : W k i ≠ 0 := by intro h; simp [listTensor,h] at hn
+  have hrle : r k ≤ r i := by
+    apply card_le_card
+    intro a ha
+    exact mem_filter.mpr ⟨mem_univ _, ((mem_filter.mp ha).2).trans_le (hw _ _ ht)⟩
+  unfold s
+  omega
 
 def splitLeg (u : E → ℝ) (S : Finset ℝ) : E ⊕ E → E → ℂ
   | .inl i, x => if u i ∈ S then delta i x else 0
@@ -124,10 +117,10 @@ theorem grade_add (hm : MonotoneLocal f) (ha : AdditiveBlocks f)
   rw [← hadd, ← he]
   exact hm _ _ _ _
 
-theorem total_grade (hc : SpectralClosure) (hb' : b < 1) (hf : Weighted b f)
+theorem total_grade (hb' : b < 1) (hf : Weighted b f)
     {u : E → ℝ} {W : Matrix E E ℂ} (hw : ∀ i j, W i j ≠ 0 → u i ≤ u j) :
     ∑ t ∈ univ.image u, f (listTensor (graded u W {t})) ≤ f (listTensor W) := by
-  apply le_trans _ (grade_bound hc hb' hf hw)
+  apply le_trans _ (grade_bound hb' hf hw)
   generalize univ.image u = S
   induction S using Finset.induction_on with
   | empty => rw [sum_empty]; exact weighted_nonneg hb' hf _

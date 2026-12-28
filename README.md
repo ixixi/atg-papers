@@ -1,10 +1,10 @@
 # ATG papers
 
-Three [preprints](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their mathematical statements, assumptions and scope to the corresponding definitions and proofs.
+Three [preprints](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their mathematical statements, assumptions and scope to the corresponding definitions and proofs. Use the repository revision whose TeX and PDF match the preprint. AI systems contributed candidate arguments, drafting, Lean formalization and checks.
 
-- [Matroid minima and gaps between realizations for tensor prices of labelled columns](papers/A/matroid-minima-and-gaps-between-realizations-for-tensor-prices-of-labelled-columns.pdf) · [TeX](papers/A/matroid-minima-and-gaps-between-realizations-for-tensor-prices-of-labelled-columns.tex)
-- [Optimal local filtering and uniform cycles from independent path samples](papers/B/optimal-local-filtering-and-uniform-cycles-from-independent-path-samples.pdf) · [TeX](papers/B/optimal-local-filtering-and-uniform-cycles-from-independent-path-samples.tex)
-- [A four-digit threshold and sharp line rates for two-term transformations of projective configurations](papers/DE/a-four-digit-threshold-and-sharp-line-rates-for-two-term-transformations-of-projective-configurations.pdf) · [TeX](papers/DE/a-four-digit-threshold-and-sharp-line-rates-for-two-term-transformations-of-projective-configurations.tex)
+- [Tensor minima, principal partitions and planar price gaps for labelled columns](papers/A/tensor-minima-principal-partitions-and-planar-price-gaps-for-labelled-columns.pdf) · [TeX](papers/A/tensor-minima-principal-partitions-and-planar-price-gaps-for-labelled-columns.tex)
+- [Dense induced paths in the Boolean lattice, clique covers and optimal cycle filtering](papers/B/dense-induced-paths-in-the-boolean-lattice-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-clique-covers-and-optimal-cycle-filtering.tex)
+- [A four-digit threshold for two-term transformations and exact scheduling on projective lines](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
 
 ## Checking the Lean project
 

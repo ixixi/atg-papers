@@ -80,7 +80,7 @@ theorem round_limit {m t v c : ℝ} (hb : 0 < b) (hm : 0 < m) (ht : 0 < t)
   rw [hsb,div_lt_iff₀ hm] at hr
   linarith
 
-theorem lower_level (hs : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weighted b f)
+theorem lower_level (hb : 0 < b) (hb' : b < 1) (hf : Weighted b f)
     (hp : OptimalMix Z b p) (hB : 0 < p B) (h : Reads Z B L) {t}
     (ht : t ∈ univ.image (loadAt p)) :
     (levelSet p t).card * t ^ b ≤ f (listTensor (graded (loadAt p) (coords B L Z) {t})) := by
@@ -96,7 +96,7 @@ theorem lower_level (hs : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weig
   obtain ⟨q,G,hq,hq',hG,hl⟩ := round_bases hp.1 N hN
   refine ⟨q,hq,by exact_mod_cast hq', ?_⟩
   have ha : 0 < ⌈(N:ℝ) * t⌉₊ := Nat.ceil_pos.mpr (mul_pos (by positivity) ht')
-  apply cover_bound hs hb hb' hf _ _ ha hq G
+  apply cover_bound hb' hf _ _ ha hq G
   · intro l
     obtain ⟨M,hM⟩ := (hp.1.2.2 _ (hG l)).1
     exact ⟨M * Z,read_level hp hb hb' hB h (hG l) hM t⟩
@@ -104,13 +104,13 @@ theorem lower_level (hs : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weig
     have hj' : loadAt p j = t := (mem_filter.mp hj).2
     exact hj' ▸ hl j
 
-theorem weighted_lower (hs : SpectralCopying) (hc : SpectralClosure)
+theorem weighted_lower
     (hb : 0 < b) (hb' : b < 1) (hf : Weighted b f) (hp : OptimalMix Z b p) :
     objective b (loadAt p) ≤ f (listTensor Z) := by
   obtain ⟨D,hD⟩ := active_basis hp.1
   obtain ⟨M,hM⟩ := (hp.1.2.2 _ hD).1
   rw [← coords_value hf.1 (hp.1.2.2 _ hD) hM]
-  apply le_trans _ (total_grade (u := loadAt p) hc hb' hf (fun i j hn =>
+  apply le_trans _ (total_grade (u := loadAt p) hb' hf (fun i j hn =>
     (coords_support hp hb hb' hD hM hn).2.2))
   unfold objective
   rw [← sum_fiberwise_of_maps_to' (s := univ) (t := univ.image (loadAt p))
@@ -118,6 +118,6 @@ theorem weighted_lower (hs : SpectralCopying) (hc : SpectralClosure)
   apply sum_le_sum
   intro t ht
   rw [sum_const,nsmul_eq_mul]
-  exact lower_level hs hb hb' hf hp hD hM ht
+  exact lower_level hb hb' hf hp hD hM ht
 
 end ATG.A

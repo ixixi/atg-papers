@@ -44,46 +44,48 @@ theorem full_labels (v : X → Plane K) (w : Y → Plane K) (hw : ∀ i, w i ≠
         rw [← he, probe_image]
         exact rank_mul_le_right ..
 
+variable {A : Type} [Fintype A] [DecidableEq A] {d : A → Plane K}
+
 omit [DecidableEq X] in
-theorem census_total (f : X → Letter) : ∑ z, census f z = Fintype.card X := by
+theorem census_total (f : X → A) : ∑ z, census f z = Fintype.card X := by
   unfold census
   rw [Finset.sum_comm]
   simp
 
-omit [DecidableEq X] in
-theorem census_probe (hd : Six D) (f : X → Letter) (a : Letter) :
-    (∑ i, (scalar (perp (D a)) (D (f i))).rank) + census f a = Fintype.card X := by
+omit [DecidableEq X] [Fintype A] in
+theorem census_probe (hd : ∀ a b, a ≠ b → bracket (d a) (d b) ≠ 0) (f : X → A) (a : A) :
+    (∑ i, (scalar (perp (d a)) (d (f i))).rank) + census f a = Fintype.card X := by
   simp only [rank_scalar, census, ← sum_add_distrib]
-  have h (i : X) : survives (perp (D a)) (D (f i)) + (if f i = a then 1 else 0) = 1 := by
+  have h (i : X) : survives (perp (d a)) (d (f i)) + (if f i = a then 1 else 0) = 1 := by
     by_cases hi : f i = a
     · rw [ite_eq_left hi, hi, survives, ite_eq_left (perp_self _)]
-    · have hh : ∑ k, perp (D a) k * D (f i) k ≠ 0 := by
+    · have hh : ∑ k, perp (d a) k * d (f i) k ≠ 0 := by
         simpa [bracket, perp, sub_eq_add_neg] using hd a (f i) (Ne.symm hi)
       rw [ite_eq_right hi, survives, ite_eq_right hh, add_zero]
   simp [h]
 
-theorem line_losses (hd : Six D) {s t : Letter → ℕ} (h : Realizes K D s t) :
+theorem alphabet_losses (hn : ∀ i, d i ≠ 0) (hd : ∀ a b, a ≠ b → bracket (d a) (d b) ≠ 0) {s t : A → ℕ} (h : Realizes K d s t) :
     (∑ a, t a) ≤ ∑ a, s a ∧
     ∀ z, s z + (∑ a, t a) ≤ t z + ∑ a, s a ∧
       t z + (∑ a, t a) ≤ s z + ∑ a, s a := by
   classical
   obtain ⟨I,J,_,_,f,g,rfl,rfl,A,B,hAB⟩ := h
-  have he : image (D ∘ f) A B = diagonal (D ∘ g) := by
+  have he : image (d ∘ f) A B = diagonal (d ∘ g) := by
     ext a b k
     by_cases ha : a = b <;> simp [hAB, ha]
-  have ⟨ha,hb⟩ := full_labels _ _ (fun i => six_nonzero hd (g i)) A B he
+  have ⟨ha,hb⟩ := full_labels _ _ (fun i => hn (g i)) A B he
   rw [census_total, census_total]
   refine ⟨ha.trans (by simpa using (liftLabel Unit A).rank_le_card_width), ?_⟩
   intro z
-  let M := scalar (perp (D z))
-  let P := blockDiagonal fun a => M ((D ∘ f) a)
+  let M := scalar (perp (d z))
+  let P := blockDiagonal fun a => M ((d ∘ f) a)
   let U := liftLabel Unit A
   let V := (liftLabel Unit B)ᵀ
   have hp : P.rank + census f z = Fintype.card I := by
     unfold P; rw [rank_blocks]
     exact census_probe hd f z
   have hq : (U * P * V).rank + census g z = Fintype.card J := by
-    change (liftLabel Unit A * blockDiagonal (fun a => M ((D ∘ f) a)) *
+    change (liftLabel Unit A * blockDiagonal (fun a => M ((d ∘ f) a)) *
       (liftLabel Unit B)ᵀ).rank + _ = _
     rw [← probe_image, he, probe_diagonal, rank_blocks]
     exact census_probe hd g z
@@ -94,6 +96,12 @@ theorem line_losses (hd : Six D) {s t : Letter → ℕ} (h : Realizes K D s t) :
   change Fintype.card J ≤ U.rank at ha
   change Fintype.card J ≤ V.rank at hb
   omega
+
+theorem line_losses (hd : Six D) {s t : Letter → ℕ} (h : Realizes K D s t) :
+    (∑ a, t a) ≤ ∑ a, s a ∧
+    ∀ z, s z + (∑ a, t a) ≤ t z + ∑ a, s a ∧
+      t z + (∑ a, t a) ≤ s z + ∑ a, s a :=
+  alphabet_losses (six_nonzero hd) hd h
 
 def variation (c x : ℕ) := (x - c) + (c - x)
 

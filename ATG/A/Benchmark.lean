@@ -3,7 +3,7 @@ module
 public import ATG.A.Local
 
 /-! A lower bound by cyclic replication and the common-label copying theorem.
-The three-site copying inequality and the quantum dimension bound are external inputs. -/
+CopyLaw is discharged in Bridge. The quantum dimension bound is an external input. -/
 
 @[expose] public section
 noncomputable section

@@ -37,7 +37,7 @@ theorem decode_marked (hm : MonotoneLocal f) (W : Matrix K J ℂ) (g : J → Fin
   have he : localImage A A C (markCopy (markList W g)) = listTensor (1 : Matrix J J ℂ) := by
     funext i j k
     simp only [localImage,A,delta,ite_mul,one_mul,zero_mul,sum_ite_eq,mem_univ,↓reduceIte]
-    simp [C,markCopy,markList,listTensor,ite_mul,Fintype.sum_prod_type,
+    simp [C,markCopy,appendLabel,markList,listTensor,ite_mul,Fintype.sum_prod_type,
       sum_ite_irrel,mul_ite]
     by_cases hij : i = j
     · subst j
@@ -67,7 +67,7 @@ theorem repeat_restrict (hm : MonotoneLocal f) (W : Matrix E E ℂ) (S : Finset 
   rw [← he]
   exact hm _ _ _ _
 
-theorem cover_bound (hs : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weighted b f)
+theorem cover_bound (hb' : b < 1) (hf : Weighted b f)
     (W : Matrix E E ℂ) (S : Finset E) (ha : 0 < a) (hq : 0 < q)
     (G : Fin q → Finset E)
     (hD : ∀ l, ∃ M, Reads W (G l ∩ S) M)
@@ -96,7 +96,7 @@ theorem cover_bound (hs : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weig
       exact Prod.ext rfl ((u i).injective (Subtype.ext he))
     simp only [delta,hiff]
   have hh := decode_marked hf.1 (repeatedList W S a) g R hr (weighted_diag hb' hf)
-  have hmark := weighted_copy hs hb hb' hf hq (markList (repeatedList W S a) g) (by
+  have hmark := weighted_copy hb' hf hq (markList (repeatedList W S a) g) (by
     intro i j k hn
     by_cases he : i = j
     · rw [he]

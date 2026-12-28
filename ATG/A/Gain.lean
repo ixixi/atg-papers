@@ -38,7 +38,9 @@ theorem draws_bound (a : ℕ) : (draws a:ℝ) ≤ (a + 9:ℝ) / 3 := by
   have he : (3:ℝ) * draws a ≤ (a:ℝ) + 9 := by exact_mod_cast (by omega : 3 * draws a ≤ a + 9)
   linarith
 
-theorem gain_bound (a : ℕ) (ha : 39 ≤ a) : 0.15 * (a:ℝ) - 4.3 < gain a := by
+theorem gain_center (a : ℕ) (ha : 39 ≤ a) :
+    1.55432 + (0.18088 - 1/33) * ((a:ℝ)-39) ≤ gain a ∧
+    1.55 + 0.15 * ((a:ℝ)-39) < 1.55432 + (0.18088 - 1/33) * ((a:ℝ)-39) := by
   have hd : 0 < (draws a:ℝ) := by unfold draws; positivity
   have hn : (39:ℝ) ≤ a := by exact_mod_cast ha
   have hb : Real.logb 2 ((draws a:ℝ) / 16) ≤ ((a:ℝ) - 39) / 33 := by
@@ -50,6 +52,10 @@ theorem gain_bound (a : ℕ) (ha : 39 ≤ a) : 0.15 * (a:ℝ) - 4.3 < gain a := 
     Real.logb_pow, Real.logb_self_eq_one (by norm_num)] at hb
   push_cast at hb
   unfold gain
+  constructor <;> linarith
+
+theorem gain_bound (a : ℕ) (ha : 39 ≤ a) : 0.15 * (a:ℝ) - 4.3 < gain a := by
+  obtain ⟨h,h'⟩ := gain_center a ha
   linarith
 
 theorem gain_unbounded (K : ℝ) : ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a →

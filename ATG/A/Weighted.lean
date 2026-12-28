@@ -1,9 +1,8 @@
 module
 
-public import ATG.A.Bridge
+public import ATG.A.Power
 
-/-! Wire exponents 1-b in (0,1). We retain the normalization c = 3/2
-only as a unit conversion in the copying theorem. -/
+/-! Wire exponents 1-b in (0,1) and their local consequences. -/
 
 @[expose] public section
 noncomputable section
@@ -77,50 +76,22 @@ theorem weighted_diag (hb' : b < 1) (hf : Weighted b f) : TripleDiagonal f := by
   intro L _ _
   exact h _ L rfl
 
-theorem weighted_copy (h : SpectralCopying) (hb : 0 < b) (hb' : b < 1) (hf : Weighted b f)
-    {q : ℕ} (hq : 0 < q) (X : Triple (I × Fin q) (J × Fin q) K)
-    (hl : ∀ i j k, X i j k ≠ 0 → i.2 = j.2) :
-    f (markCopy X) ≤ f X * (q : ℝ) ^ b := by
-  by_cases hx : X = 0
-  · have hz : markCopy X = 0 := by subst X; funext i j k; simp [markCopy]
-    rw [hz,hx,weighted_zero hb' hf,weighted_zero hb' hf,zero_mul]
-  obtain ⟨a,d,z,δ,hs,had,hall,hc⟩ := h f hf.1 hf.2.1 hf.2.2.1 (weighted_zero hb' hf)
-    (fun _ hX => weighted_pos hf hX) (weighted_diag hb' hf)
-  rw [show f (wire (Fin 2)) = (Fintype.card (Fin 2) : ℝ) ^ (1-b) from hf.2.2.2 (Fin 2), Fintype.card_fin, Nat.cast_ofNat, bits,
-    Real.logb_rpow_eq_mul_logb_of_pos (by norm_num),Real.logb_self_eq_one (by norm_num)] at had
-  rw [show f (listTensor (1 : Matrix (Fin 2) (Fin 2) ℂ)) = (Fintype.card (Fin 2) : ℝ) from weighted_diag hb' hf (Fin 2), Fintype.card_fin, Nat.cast_ofNat,bits,
-    Real.logb_self_eq_one (by norm_num)] at hall
-  have h₁ : a ≠ d := by
-    rintro rfl
-    simp [hs] at had
-    linarith
-  have h₂ : z ≠ a := by
-    rintro rfl
-    rw [show ({z,d,z} : Finset (Fin 3)) = {z,d} by ext; simp; tauto] at hall
-    linarith
-  have h₃ : z ≠ d := by
-    rintro rfl
-    rw [show ({a,z,z} : Finset (Fin 3)) = {a,z} by simp] at hall
-    linarith
-  have hw := hc h₁ h₂ h₃ hq X hx hl
-  rw [hall,had] at hw
-  have hx' : 0 < f X := zero_lt_one.trans_le (weighted_pos hf hx)
-  have hy : 0 < f (markCopy X) := zero_lt_one.trans_le (weighted_pos hf (markCopy_ne_zero hx))
-  rw [← Real.logb_le_logb (by norm_num : (1:ℝ) < 2) hy (by positivity),
-    Real.logb_mul hx'.ne' (by positivity),Real.logb_rpow_eq_mul_logb_of_pos (by positivity)]
-  unfold bits at hw
-  linarith
-
-/-- Euclidean geometry, Lemma 2.1, specialized to continuous one-parameter
-families. Zero arrays are included by normalization. -/
-def SpectralClosure : Prop :=
-  ∀ f : Evaluation, MonotoneLocal f → AdditiveBlocks f → Multiplicative f →
-    (∀ {I J K : Type} [Fintype I] [Fintype J] [Fintype K],
-      f (0 : Triple I J K) = 0) →
-    (∀ {I J K : Type} [Fintype I] [Fintype J] [Fintype K],
-      ∀ X : Triple I J K, X ≠ 0 → 1 ≤ f X) →
-    TripleDiagonal f →
-    ∀ {I J K : Type} [Fintype I] [Fintype J] [Fintype K] (F : ℂ → Triple I J K)
-      (u : ℝ), 0 ≤ u → Continuous F → (∀ z, z ≠ 0 → f (F z) ≤ u) → f (F 0) ≤ u
+theorem weighted_power (hf : Weighted b f)
+    (a : ℕ) (X : Triple I J K) : f (coordinates a X) = (f X) ^ a := by
+  induction a with
+  | zero =>
+    have he := price_relabel hf.1 (wire Unit) (coordinates 0 X)
+      (Fintype.equivOfCardEq (by simp)) (Fintype.equivOfCardEq (by simp))
+      (Fintype.equivOfCardEq (by simp)) (by intros; simp [wire, delta, coordinates])
+    have hw : f (wire Unit) = (Fintype.card Unit : ℝ) ^ (1-b) := hf.2.2.2 Unit
+    simp [he, hw]
+  | succ n ih =>
+    have he := price_relabel hf.1 (grouped X (coordinates n X)) (coordinates (n+1) X)
+      (Fin.consEquiv _).symm (Fin.consEquiv _).symm (Fin.consEquiv _).symm (by
+        intro i j k
+        rw [coordinates, Fin.prod_univ_succ]
+        rfl)
+    have hm : f (grouped X (coordinates n X)) = f X * f (coordinates n X) := hf.2.2.1 _ _
+    rw [he, hm, ih, pow_succ']
 
 end ATG.A

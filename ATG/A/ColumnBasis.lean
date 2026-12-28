@@ -1,6 +1,6 @@
 module
 
-public import ATG.A.Bridge
+public import ATG.A.Quantum
 
 /-! Maximal independent sets of columns. Independence is expressed by
 coordinate functionals, so the basis inverses are available as local maps. -/
