@@ -1,0 +1,33 @@
+# Local workspace and research records
+AGENTS.md
+/.codex/
+/.lake
+/.env
+/.venv/
+/build/
+/scratch/
+/research/
+/original/
+/notes/
+/proofs/
+/review/
+/reviews/
+/state/
+/preview/
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+
+# Lean and TeX intermediates. Keep manuscript sources and their PDFs together.
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
