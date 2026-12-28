@@ -27,3 +27,23 @@ python3 checks/DE/verify.py
 ~~~
 
 The [checker](checks/DE/verify.py) uses only the standard library to verify the seven tables of schedules and weights in [the JSON certificates](checks/DE/certificates.json). It can run without Lean. The proofs of the general transformation and scheduling theorems are in the Lean library.
+
+## Selected statements for Palomar
+
+The comparison modules on this branch use the proofs in v1.0.1. Each row has its own [Comparator](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) configuration and metadata. The [formalization guide](FORMALIZATION.md) covers the broader library.
+
+| Paper | Compared results | Files |
+| --- | --- | --- |
+| A | Tensor lower bound, attainment under the explicit quantum functional hypotheses, and sharp recovery of positive principal blocks. The existence of the functional is external. The recovery results use no such input. | [Challenge](ATGReview/A/Challenge.lean) · [Solution](ATGReview/A/Solution.lean) · [Configuration](ATGReview/A/comparator.json) · [Metadata](ATGReview/A/formalization.yaml) |
+| B | Dense induced paths and cycles, the shift in the disjointness graph and the second term in edge clique covers of path and cycle complements. The selection ends before the filtering results. | [Challenge](ATGReview/B/Challenge.lean) · [Solution](ATGReview/B/Solution.lean) · [Configuration](ATGReview/B/comparator.json) · [Metadata](ATGReview/B/formalization.yaml) |
+| DE | The four-digit construction, the shared-index equivalence and bounds on multiplicities with and without a returned catalyst. The four-digit case with one copy and no catalyst remains open. | [Challenge](ATGReview/DE/Challenge.lean) · [Solution](ATGReview/DE/Solution.lean) · [Configuration](ATGReview/DE/comparator.json) · [Metadata](ATGReview/DE/formalization.yaml) |
+
+Each Challenge imports only Mathlib and states the selected theorems with deliberate proof placeholders. Each Solution imports the underlying proofs independently and supplies the proofs of those statements. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The default `ATG` target and its audit import neither comparison module.
+
+On a revision containing these files, run `lake build ATGReview` to compile all three pairs. The [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical preflight separately for each pair at the selected commit. Editorial review and registration are separate steps.
+
+Yuri Odagiri directed the research and maintains the project. AI systems generated most of the work. Separate AI agents reviewed the preprints and their correspondence with the Lean library. Yuri Odagiri checked and understood parts of the work. Only AI agents reviewed the Lean code.
+
+## Licenses
+
+The code is available under the [Apache License 2.0](LICENSE). The three preprints and their TeX sources are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).

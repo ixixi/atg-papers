@@ -1,0 +1,228 @@
+version: v0.4
+
+project:
+  name: A four-digit threshold for two-term tensor transformations on projective lines
+  description: >-
+    Over any field, take two projectively inequivalent sets of four points
+    on a projective line. Each length-n word selects a tensor product of
+    representatives. Give each copy of each word a separate label on two
+    legs. Can two linear images of the source sum to the target? Each
+    image acts separately on the digits and can mix all words and copies
+    on each label leg. Write q and p for the positive numbers of copies
+    per source and target word. At four digits a fixed pair of invertible
+    maps achieves p = q for every q ≥ 2 and also takes 34320 copies to
+    34608. Even at one copy, every common linear matrix test passes after
+    multiplying the target rank sum by 721/715. The existence of a
+    one-copy conversion without a catalyst remains open. A shared index
+    of dimension d ≥ 1 on the label legs, returned with identity action on
+    its scalar leg, makes one copy equivalent to d ordinary copies.
+    For arbitrary linear digit maps we prove 8p ≤ 9q at four digits
+    and 64p ≤ 63q at five or more. These necessary conditions persist
+    with any nonzero finite catalyst whose third leg acts separately.
+    Thus four is the largest length allowing equal multiplicities.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.RA, math.CO]
+  msc2020: [15A69, 15A22, 90B35]
+
+sources:
+  - title: A four-digit threshold for two-term transformations and exact scheduling on projective lines
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25719933
+    type: paper
+    location: Theorems 1.1(1–2) and 1.2(2–3), Section 9 including Theorem 9.1 and Corollary 9.3
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The preprint and the Lean development grew together from research
+      notes. This selection concerns exact conversions and their
+      obstructions. The paper also treats scheduling on finite families
+      of lines.
+  - title: Arithmetic tensor geometry
+    authors: [OpenAI]
+    id: https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+    type: paper
+    location: Section 1.1, manuscript dated 9 December 2026
+    relationship: background
+    note: Shared indices motivate the exact return question.
+  - title: Matrix pencils and entanglement classification
+    authors: [E. Chitambar, C. Miller, Y. Shi]
+    id: https://arxiv.org/abs/0911.1803v1
+    type: paper
+    location: Theorem 1
+    relationship: background
+    note: >-
+      One digit gives a diagonal matrix pencil. The cited classification
+      treats reversible local equivalence over the complex numbers for
+      pencils with only finite elementary divisors. Here we sum two
+      local images, allowing singular maps and arbitrary fields.
+  - title: Tensor rank and stochastic entanglement catalysis for multipartite pure states
+    authors: [L. Chen, E. Chitambar, R. Duan, Z. Ji, A. Winter]
+    id: https://arxiv.org/abs/1003.3059v3
+    type: paper
+    location: Theorem 10
+    relationship: background
+    note: >-
+      That result obtains a catalyst from stochastic local conversion
+      of equal-order tensor powers. Our copies repeat each word under
+      separate labels, and the shared-index equivalence keeps the
+      specified maps in both directions.
+  - title: Barriers for rank methods in arithmetic complexity
+    authors: [K. Efremenko, A. Garg, R. Oliveira, A. Wigderson]
+    id: https://arxiv.org/abs/1710.09502v1
+    type: paper
+    location: Section 1
+    relationship: background
+    note: >-
+      Background on linear matrix tests. The factor 721/715 for our two
+      alignments follows from the explicit conversion in Section 9 of
+      the source preprint.
+
+related_formalizations:
+  - id: https://github.com/ixixi/atg-papers/tree/b2e93979b7948a1efbcab2b3499bcbf0cf20b43b
+    relationship: builds-on
+    note: >-
+      Release v1.0.1 of this same repository contains the preprint and
+      the substantive proofs in ATG/D and ATG/E. The comparison modules
+      give a self-contained statement of selected results and use those
+      proofs unchanged. Priority and first formalization are unknown.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Research, writing, formalization and comparison modules using
+        Lean 4.37.1, Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+        and Python checks of finite schedules.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Separate review agents examined fixed versions of the paper,
+        Lean sources, declaration logs, figures and tables.
+    - method: other
+      framework: ChatGPT
+      models: [GPT-6.3 Astra]
+      tool_setup: Mathematical and editorial comments on earlier drafts.
+    - method: other
+      framework: Claude
+      models: [Claude Fable 5.2]
+      tool_setup: Mathematical and editorial comments on earlier drafts.
+  notes: >-
+    Yuri Odagiri directed the research and is responsible for this work.
+    AI systems produced most of the manuscript and contributed candidate
+    results and arguments. Codex agents developed and checked proofs,
+    prepared the manuscript and figures, implemented the Lean code,
+    and prepared this comparison. Feedback on the five-digit restriction
+    led to explicit bounds for unequal multiplicities.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex, ChatGPT (GPT-6.3 Astra), Claude Fable 5.2]
+  notes: >-
+    Independent Codex agents reviewed the preprint and its correspondence
+    with the underlying Lean proofs. ChatGPT and Claude supplied comments
+    on earlier manuscripts. The comparison modules were added afterwards
+    and checked by the implementing agent with Lean. Yuri Odagiri checked
+    and understood parts of the work. Only AI agents reviewed the Lean
+    code. No independent human peer review is claimed.
+
+alignment:
+  namespace: ATGReview.DE
+  statements:
+    - source: Theorem 1.1(1), Theorem 9.1 (gain construction) and Corollary 9.3
+      lean: ATGReview.DE.four_digits
+      module: ATGReview.DE.Solution
+      status: proved
+      note: >-
+        For two inequivalent configurations over a field, one fixed pair
+        of invertible maps works for all the stated multiplicities. Each
+        term repeats its map in every digit. Label matrices may depend
+        on the multiplicities. For every linear matrix test M of any
+        finite shape, 721 times the sum of ranks on the target words is
+        at most 715 times the sum over both transformed source lists.
+        This limits how common rank tests can obstruct a conversion.
+    - source: Theorem 1.1(1), identification proved in Section 9
+      lean: ATGReview.DE.shared_index
+      module: ATGReview.DE.Solution
+      status: proved
+      note: >-
+        For every n ≥ 1, d ≥ 1 and any two four-vector lists, the shared
+        index with slices a times the d by d identity is nonzero. The
+        ordinary d-copy equation and the one-copy return equation use
+        identical label matrices and digit maps. This equivalence also
+        holds at d = 1 and gives no existence claim there.
+    - source: Theorems 1.1(2) and 1.2(2–3), ordinary case
+      lean: ATGReview.DE.ordinary_bounds
+      module: ATGReview.DE.Solution
+      status: proved
+      note: >-
+        For n ≥ 2 and q,p ≥ 1, one singular digit in either term forces
+        4^(n−2) p ≤ 3^(n−2) q. For n ≥ 4 and every 0 ≤ k ≤ n, arbitrary
+        linear digit maps require 4^n p ≤ q (3^k 4^(n−k) + 3^(n−k) 4^k).
+        The length-four and length-at-least-five inequalities in the
+        abstract are explicit conclusions.
+    - source: Theorems 1.1(2) and 1.2(2–3), return of a finite catalyst
+      lean: ATGReview.DE.catalyst_bounds
+      module: ATGReview.DE.Solution
+      status: proved
+      note: >-
+        The same necessary conditions hold with any nonzero finite catalyst.
+        R is the linear map from the dual of the third catalyst leg to
+        rectangular matrices of its first two indices. Its individual
+        slices may be singular or zero. H acts on these covectors
+        independently of the digit maps. Each label matrix may mix the
+        full word, the copy and its own catalyst index.
+
+fidelity:
+  divergences: >-
+    The coordinate language follows equations (1) and (3). A full target
+    includes every word with the prescribed multiplicity. Equality with
+    a catalyst is tested on all pairs of third-leg covectors. Matrix
+    indices are finite ordinal types. The shared-index identification
+    is stated at every positive length, as in its proof, without requiring
+    distinct directions. The other three statements require inequivalent
+    configurations, so they apply only where such configurations exist.
+    The bounds allow singular digit maps but do not cover arbitrary mixing
+    between digits or between the digit space and the third catalyst leg.
+    No optimal rate for unrestricted label matrices is asserted.
+
+status:
+  scope: >-
+    The four statements select the length threshold, an explicit gain,
+    a rank inequality, shared-index return and upper bounds. For the
+    positive direction, the Lean proofs check finite schedules for two
+    and three copies and for the gain. Parallel composition gives all
+    equal counts from two on. The negative direction uses common product
+    contractions and, for a catalyst, a slice of maximum positive rank.
+    The separate Python checks supply no proof assumptions. The general
+    scheduling theory, depth optima, constructions at lengths one to
+    three and partial target lists are outside this comparison.
+    Only the Challenge uses deliberate theorem placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ATGReview.DE.four_digits
+      file: ATGReview/DE/Solution.lean
+      comparator_config: ATGReview/DE/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ATGReview.DE.shared_index
+      file: ATGReview/DE/Solution.lean
+      comparator_config: ATGReview/DE/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ATGReview.DE.ordinary_bounds
+      file: ATGReview/DE/Solution.lean
+      comparator_config: ATGReview/DE/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ATGReview.DE.catalyst_bounds
+      file: ATGReview/DE/Solution.lean
+      comparator_config: ATGReview/DE/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]

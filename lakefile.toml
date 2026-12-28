@@ -12,3 +12,11 @@ rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 
 [[lean_lib]]
 name = "ATG"
+
+[[lean_lib]]
+name = "ATGReview"
+roots = [
+  "ATGReview.A.Challenge", "ATGReview.A.Solution",
+  "ATGReview.B.Challenge", "ATGReview.B.Solution",
+  "ATGReview.DE.Challenge", "ATGReview.DE.Solution",
+]

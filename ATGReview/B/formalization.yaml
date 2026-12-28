@@ -1,0 +1,184 @@
+version: v0.4
+project:
+  name: Dense induced paths in the Boolean lattice and the second term for edge clique covers
+  description: >-
+    How much of one level can an induced cycle in two consecutive levels of
+    the Boolean lattice visit? For each 0 < δ < 1/2 there is a constant a > 0
+    such that, for all sufficiently large d and δd ≤ k ≤ (1−δ)d, an induced
+    path visits at least a binom(d,k) lower vertices. An induced cycle exists
+    for every lower count from three to a binom(d,k). In the bipartite graph
+    joining disjoint s-sets and (s−1)-sets of 2s points, the largest number
+    of s-sets on an induced path has order binom(2s,s). For s = k+c, a path
+    visits 2 binom(2k,k)+1 such sets when c ≥ 127 for any integer k ≥ 0, or
+    when c ≥ 120 and k ≥ 500. Finally, in the complement of either a path or
+    a cycle on N vertices, the minimum number of cliques covering all edges
+    is log₂ N + ½ log₂ log₂ N + O(1). Subtracting log₂ N and dividing by
+    log₂ log₂ N gives limit ½ for both graph families. The constant shift
+    and the two limits answer questions of Bo Ning.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C38, 05C70, 05D05]
+
+sources:
+  - title: Dense induced paths in the Boolean lattice, the second term for clique covers and optimal cycle filtering
+    authors: [Yuri Odagiri]
+    id: https://doi.org/10.5281/zenodo.25719929
+    type: paper
+    location: Theorems 1.1 and 1.2, with proofs in Sections 2 through 6
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The preprint and the Lean library were developed together from research notes.
+  - title: Kohayakawa's conjecture and clique coverings of complements of paths and cycles
+    authors: [Bo Ning]
+    id: https://arxiv.org/abs/2608.11132v1
+    type: paper
+    location: Theorems 1.3, 1.4 and 3.1, Lemma 3.2, equation (8) and Section 6
+    relationship: adapts
+    note: >-
+      We extend the disjointness and clique-cover bounds. The level shift
+      becomes constant and the upper coefficient of the second term drops
+      from 5/2 to 1/2. Ning credits the lower coefficient to de Caen, Gregory
+      and Pullman on page 2 and in Section 6. Our proofs establish both bounds
+      directly, including the path-to-cycle comparison. They use no inequality
+      from the chain in Ning's equation (2).
+  - title: The representation of a graph by set intersections
+    authors: [P. Erdős, A. W. Goodman, L. Pósa]
+    id: https://doi.org/10.4153/CJM-1966-014-3
+    type: paper
+    location: Page 108, equation (3) and Theorem 3
+    relationship: background
+    note: The equivalence between set-intersection labels and edge clique covers is proved in the library.
+  - title: 'Graphs and partially ordered sets: recent results and new directions'
+    authors: [W. T. Trotter]
+    id: https://trotter.math.gatech.edu/papers/100.pdf
+    type: paper
+    location: Section 8, page 269
+    relationship: background
+    note: Earlier work on the minimum Boolean dimension of crowns without prescribed set sizes.
+  - title: Cover-free families on graphs
+    authors: [P. Parida, L. Moura]
+    id: https://arxiv.org/abs/2605.12634v3
+    type: paper
+    location: Theorem 2.2 and Definition 4.1
+    relationship: background
+    note: Section 5 relates the incidence condition to cover-free families. The proof of Sperner's bound is available in Mathlib.
+
+related_formalizations:
+  - id: https://github.com/ixixi/atg-papers/tree/b2e93979b7948a1efbcab2b3499bcbf0cf20b43b
+    relationship: builds-on
+    note: >-
+      The proofs from v1.0.1 remain unchanged. This comparison gives a
+      self-contained statement of the two combinatorial theorems and derives
+      it from those proofs. No priority or first formalization claim is made.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.1 with Lake and Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+    - method: other
+      framework: ChatGPT
+      models: [GPT-6.3 Astra]
+      tool_setup: Feedback on the preprint.
+    - method: other
+      framework: Claude
+      models: [Claude Fable 5.2]
+      tool_setup: Feedback on the preprint.
+  notes: >-
+    Yuri Odagiri directed the research and maintains the project. AI systems
+    generated most of the work, including candidate arguments. OpenAI Codex
+    developed proofs, wrote and revised the manuscript, implemented the Lean
+    development and prepared the comparison modules.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex, ChatGPT (GPT-6.3 Astra), Claude Fable 5.2]
+  notes: >-
+    Separate AI agents reviewed the paper and its correspondence with
+    the underlying Lean proofs. ChatGPT and Claude supplied manuscript
+    comments. Yuri Odagiri checked and understood parts of the work.
+    Only AI agents reviewed the Lean code. The comparison modules were
+    prepared after the manuscript reviews.
+
+fidelity:
+  divergences: >-
+    The path bounds use witnesses in place of a maximum. Trimming an
+    endpoint on the smaller-set side preserves the number of s-sets.
+    Thus requiring both endpoints to be s-sets leaves the maximum
+    unchanged. The edge clique cover minimum is stated using families of
+    cliques, with empty or redundant cliques allowed. The solution proves
+    agreement with the library's disjointness labels.
+
+alignment:
+  namespace: ATGReview.B
+  statements:
+    - source: Theorem 1.1
+      lean: ATGReview.B.dense
+      module: ATGReview.B.Solution
+      status: proved
+      note: One positive fraction and one dimension threshold work for all allowed weights and for both paths and cycles.
+    - source: Theorem 1.2, equation (2) and the following cycle assertion
+      lean: ATGReview.B.shift
+      module: ATGReview.B.Solution
+      status: proved
+      note: >-
+        For both ranges of shifts the upper endpoint is attained by an
+        explicit path witness, and all intermediate cycle counts from
+        three occur on levels s and s+1. The shifts are sufficient. No
+        optimality is asserted.
+    - source: Theorem 1.2, order of w(s)
+      lean: ATGReview.B.disjoint_bounds
+      module: ATGReview.B.Solution
+      status: proved
+      note: A path attains a constant fraction for all sufficiently large s. Counting s-sets gives the upper bound.
+    - source: Theorem 1.2, equation (3)
+      lean: ATGReview.B.clique_counts
+      module: ATGReview.B.Solution
+      status: proved
+      note: Attainment for N at least three and a bounded additive error for all sufficiently large N, separately for each family.
+    - source: Theorem 1.2, final sentence
+      lean: ATGReview.B.coefficient
+      module: ATGReview.B.Solution
+      status: proved
+      note: The two limits are over positive integers tending to infinity. All logarithms here have base two.
+
+status:
+  scope: >-
+    The comparison covers Theorems 1.1 and 1.2. The later results on cycle
+    filtering and multiple observers are outside this selection. No
+    unproved literature result is assumed. The Challenge uses a deliberate
+    proof placeholder for each compared theorem. All definitions and
+    Solution proofs are complete.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &standard [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ATGReview.B.dense
+      file: ATGReview/B/Solution.lean
+      comparator_config: ATGReview/B/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.B.shift
+      file: ATGReview/B/Solution.lean
+      comparator_config: ATGReview/B/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.B.disjoint_bounds
+      file: ATGReview/B/Solution.lean
+      comparator_config: ATGReview/B/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.B.clique_counts
+      file: ATGReview/B/Solution.lean
+      comparator_config: ATGReview/B/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.B.coefficient
+      file: ATGReview/B/Solution.lean
+      comparator_config: ATGReview/B/comparator.json
+      sorry_count: 0
+      axioms: *standard
