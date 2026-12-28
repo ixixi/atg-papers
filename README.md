@@ -1,6 +1,6 @@
 # ATG papers
 
-Three [working drafts](papers/README.md) on arithmetic tensor geometry share one Lean 4 library. Each draft includes an English manuscript and a matching PDF. The [formalization guide](FORMALIZATION.md) links the precise results, assumptions and limitations to Lean declarations. The drafts are still under development.
+Three [preprints](papers/README.md) on arithmetic tensor geometry share one Lean 4 library. Each preprint includes an English manuscript and a matching PDF. The [formalization guide](FORMALIZATION.md) links the precise results, assumptions and limitations to Lean declarations.
 
 ## Checking the Lean project
 

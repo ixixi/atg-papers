@@ -1,10 +1,10 @@
 # Formalization guide
 
-The [manuscripts](papers/README.md) are working drafts. Each section below states the scope of the corresponding Lean results, including conditional hypotheses. References are to the current TeX labels. Each module is imported by the [library root](ATG.lean). The [audit](checks/Verify.lean) checks the type, prints the body and reports axiom dependencies for every listed declaration. The allowed foundational axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [manuscripts](papers/README.md) are preprints. Each section below states the scope of the corresponding Lean results, including conditional hypotheses. References are to the current TeX labels. Each module is imported by the [library root](ATG.lean). The [audit](checks/Verify.lean) checks the type, prints the body and reports axiom dependencies for every listed declaration. The allowed foundational axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## A. Sparse rational realizations and tensor prices under perturbation
 
-The draft proves an existence theorem for a low-price matrix and a conditional perturbation theorem. The three evaluation rules are explicit hypotheses. The appendix proves Walsh identities, the seven cut ranks and a conditional two-basis comparison. Proving the rectangle inputs for all planar systems, constructing a separating family of directions, the existence of full planar systems, the universal variation bound and the comparisons with quantum functionals remain outside this draft.
+The preprint proves an existence theorem for a low-price matrix and a conditional perturbation theorem. The three evaluation rules are explicit hypotheses. The appendix proves Walsh identities, the seven cut ranks and a conditional two-basis comparison. Proving the rectangle inputs for all planar systems, constructing a separating family of directions, the existence of full planar systems, the universal variation bound and the comparisons with quantum functionals remain outside this preprint.
 
 | ID and paper labels | Scope and formal declarations |
 |---|---|
