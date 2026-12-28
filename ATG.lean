@@ -173,5 +173,6 @@ public import ATG.E.SmallFlow
 public import ATG.E.FixedInput
 public import ATG.E.LabelCounts
 public import ATG.E.Coverability
+public import ATG.E.Multiplicity
 
 /-! Shared library for tensor evaluations, finite graphs and projective configurations. -/

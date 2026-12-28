@@ -33,17 +33,18 @@
 \newcommand{\val}{v_f}
 \newcommand{\bits}{h_f}
 \newcommand{\base}{b_{r,m}}
-\newcommand{\ceiling}{U_{r,m}}
+\newcommand{\ceiling}{\overline b_{r,m}}
 \newcommand{\e}{\mathrm e}
 \newcommand{\colt}{\mathcal T}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Record each column of a complex matrix on one tensor factor and
-its label on two others. For multiplicative local evaluations with
-wire exponent $0<\alpha<1$, the minimum value is
-$\max_{u\in B(M)}\sum_j u_j^{1-\alpha}$ on the matroid base polytope.
+Encode a complex matrix in a tensor by placing each column on
+the third factor and its label on the first two. Normalize a label shared
+by those two factors to have value $q^\alpha$ for $q$ choices, where
+$0<\alpha<1$. The minimum over multiplicative local evaluations is
+$\max_{u\in B(\mathcal M)}\sum_j u_j^{1-\alpha}$ on the column matroid base polytope.
 For nonempty lists without zero columns, work of Alman, Li and
 Pratt and of Sakabe, Do\u{g}an and Walter gives the quantum value
 when one label weight vanishes. Our lower bound holds for every
@@ -51,12 +52,15 @@ local evaluation in the class. Using results of Christandl, Vrana and
 Zuiddam, we show that singleton quantum functionals attain it
 for every split of the label weight.
 
-For at most $k$ positive principal blocks, any $2k$ distinct exact
-samples of the minimum recover their sizes and rank increments.
-This count is sharp for fixed rational positions. We determine the
-exact column limit for each single rational position. At
-$\alpha=2/3$ it is seven. One explicit irrational position suffices
-for all finite lists.
+Sample this minimum at $\alpha=1-s$. For lists with at most $k$
+positive principal blocks, exact values at any $2k$ distinct positions
+$s\in(0,1)$ determine the block sizes and rank increments.
+This count is sharp for fixed rational positions when list size is
+unrestricted. For each rational position we find the first size at which
+different block data can give the same value. At $\alpha=2/3$ one
+value suffices for lists of up to seven columns. The first collision
+occurs at eight. One explicit irrational position suffices for all
+finite lists.
 
 Using the existence theorem and Gaussian cut formula of
 \emph{Arithmetic tensor geometry} as external inputs, we construct
@@ -72,8 +76,8 @@ Independent sets of columns give a matroid. The coordinates specify
 a realization. How much of each survives in a tensor value?
 We first minimize over local evaluations and ask how many values
 of the resulting curve determine the numerical principal block data.
-We then fix the wire value and ask what changes when the evaluation
-must extend to the whole plane.
+We then fix the value of a shared label and ask what changes when
+the evaluation must extend to the whole plane.
 
 \subsection{Local evaluations}\label{sec:prices}
 For a finite list $Z=(z_j)_{j\in E}$ of complex columns, including
@@ -88,9 +92,10 @@ complex three-way arrays satisfying the following rules.
 \item Independent linear maps on the three factors cannot increase $f$.
 \item For direct sums on disjoint coordinates in each factor,
 $f(X\oplus Y)=f(X)+f(Y)$.
-\item For a finite label set $I$, let
-$E_I=\sum_{i\in I}e_i\otimes e_i\otimes 1$ have a one-dimensional third
-factor. Then $f(E_I)=|I|^\alpha$, including $I=\varnothing$.
+\item For a finite label set $I$, call
+$E_I=\sum_{i\in I}e_i\otimes e_i\otimes 1$ the \emph{wire} shared
+by the two label factors. Its third factor is one-dimensional.
+We require $f(E_I)=|I|^\alpha$, including $I=\varnothing$.
 \end{enumerate}
 Write $\mathcal L_\alpha^\times$ for the evaluations satisfying these
 rules and multiplicativity, $f(X\otimes Y)=f(X)f(Y)$, with the
@@ -99,8 +104,8 @@ $\mathcal L$ for the three rules at $\alpha=2/3$, with no
 multiplicativity requirement.
 
 \subsection{The minimum and the information it retains}\label{sec:statement}
-The column matroid $M$ has as bases the index sets of bases of
-the column span. Write $B(M)$ for the convex hull of their
+The column matroid $\mathcal M$ has as bases the index sets of bases of
+the column span. Write $B(\mathcal M)$ for the convex hull of their
 indicator vectors. To form the principal partition, remove the
 zero columns and take the largest set of maximum density
 (size divided by rank). Repeat on the remaining columns modulo
@@ -114,7 +119,7 @@ $\theta=(x,y,\beta)$ belongs to $\mathcal L_\alpha^\times$ and satisfies
 \begin{equation}\label{eq:minimum}
  F_Z(\alpha):=\min_{f\in\mathcal L_\alpha^\times} f(\colt(Z))
  = Q_\theta(\colt(Z))
- = \max_{u\in B(M)}\sum_{j\in E} u_j^\beta
+ = \max_{u\in B(\mathcal M)}\sum_{j\in E} u_j^\beta
  = \sum_h m_h^\alpha r_h^\beta .
 \end{equation}
 If all columns are zero the last sum is empty.
@@ -132,24 +137,25 @@ The proof uses the spectral results of \cite{CVZ}. The recovery
 argument below uses the numerical formula and is independent of
 the planar results.
 
-For $0<s<1$ call $G_Z(s)=F_Z(1-s)$ the sample at position $s$.
-We use exact values throughout. The data to recover are the pairs
-of sizes and rank increments, ordered by decreasing density.
-The formula records neither label names nor the number of zero
-columns. We include the continuous endpoint values of $G_Z$
-when specified.
+A sample at position $0<s<1$ is the exact value $G_Z(s)=F_Z(1-s)$.
+We also allow $s=0,1$ by continuous extension
+(Section~\ref{sec:zeros}). The data to recover are the pairs
+$(m_h,r_h)$ in decreasing order of density. The formula records
+neither label names nor the number of zero columns.
 
 \begin{theorem}[Sharp recovery]\label{thm:recovery}
 \leavevmode
 \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
 \setlength{\itemsep}{3pt}
-\item For at most $k$ positive blocks, any $2k$ distinct sample
-positions in $[0,1]$ determine the data. For any smaller set of
-fixed rational positions, two rational lists with exactly $k$
-positive blocks each and different data agree there.
+\item Let $k$ be a nonnegative integer. Among lists with at most $k$
+positive blocks, the values of $G_Z$ at any $2k$ distinct positions
+in $[0,1]$ determine the data. For any smaller set of fixed rational
+positions in $[0,1]$, there exist two rational lists with identical
+samples there but different block data. Each has exactly $k$
+positive blocks and no zero columns.
 \item Fix coprime integers $0<h<q$. Among lists of at most $M$
 columns each, with no restriction on the number of blocks, the
-single sample at $h/q$ determines the data if and only if
+single value $G_Z(h/q)=F_Z(1-h/q)$ determines the data if and only if
 \[
    M<M_{h,q}:=\min\!\left\{2^q,\,
    3^h\left\lceil\frac{3^{q-h}}{2^h}\right\rceil\right\}.
@@ -181,12 +187,13 @@ be the family of compatible ordinary complex spectral systems on the
 Here and in the separation theorem we take the spectral laws,
 existence and normalization of \cite[Theorem~1.1]{ATG} and the
 Gaussian cut formula of \cite[Theorem~A.1]{ATG} as external results.
-For any finite $S\ne\varnothing$ write $w(S)$ for the semiperimeter
-of its convex hull, using the length for a segment and zero for a
-point.
+For a finite nonempty set $S$ of points write $w(S)$ for the
+semiperimeter of its convex hull, using the length for a segment
+and zero for a point.
 
-For $w(S)>0$ the price of a nonzero tensor $X$ in bits is
-$w(S)\log_2 f_S(X)$. The nonnegative spectral point $f_S$ vanishes at zero.
+For $w(S)>0$, each system $H\in\mathcal H$ assigns to $S$ a
+nonnegative spectral point $f_S$. The price of a nonzero tensor $X$
+in bits is $w(S)\log_2 f_S(X)$. The evaluation $f_S$ vanishes at zero.
 It is multiplicative on tensor products grouped at each point, additive
 on direct sums with separate blocks at every point, and monotone
 under independent linear maps. The price is unchanged by trivial legs.
@@ -209,8 +216,8 @@ members of $\mathcal L$ is $c\log_2 F_Z(2/3)$.
 
 Fix integers $1\le r\le m$. Call an $r\times m$ matrix $Z$ \emph{uniform}
 if $\det Z_e\ne0$ for every injection $e:[r]\hookrightarrow[m]$, where
-$Z_e$ lists the columns in the order $e(1),\ldots,e(r)$. For real
-matrices we use the same labelled orientation in the strict sense
+$Z_e$ lists the columns in the order $e(1),\ldots,e(r)$. We say that
+real matrices $A,B$ have the same labelled orientation if
 \begin{equation}\label{eq:sign}
   \det A_e\,\det B_e>0\qquad\text{for all }e .
 \end{equation}
@@ -223,25 +230,26 @@ is equivalent over all three fields.
 \begin{theorem}[Uniform separation]\label{thm:main}
 For each integer $a\ge39$ put $r=2^{64a}$ and $m=2^{65a}$.
 There are rational $r\times m$ matrices $A,V$, with $A$ uniform,
-such that for every $t\in\C^\times$ and every nonempty subfamily
+such that for every $\lambda\in\C^\times$ and every nonempty subfamily
 $\mathcal P\subseteq\mathcal H$,
 \begin{equation}\label{eq:separate}
   0.15a-5.8 <
-  \inf_{H\in\mathcal P} h_H(A+tV) -
+  \inf_{H\in\mathcal P} h_H(A+\lambda V) -
   \sup_{f\in\mathcal L} h_f(A)\le a/2 .
 \end{equation}
 Thus the gap exceeds any prescribed $K>0$ for all sufficiently
-large $a$. For $a=64$ it already exceeds five bits.
+large $a$. For $a=64$, the sharper lower bound $J(g_{64})$ in
+Section~\ref{sec:amplify} gives a gap of more than five bits.
 For any norm $N$ and $\varepsilon>0$ there exists $\delta>0$ such that
 for every real $0\le u<\delta$, the matrix $A+uV$ has the same strict
-signs as $A$ and $N(uV)<\varepsilon$. Thus each rational $0<t<\delta$ gives a rational
-uniform realization $B=A+tV$ with the entire segment inside this
+signs as $A$ and $N(uV)<\varepsilon$. Thus each rational $0<\lambda<\delta$ gives a rational
+uniform realization $B=A+\lambda V$ with the entire segment inside this
 neighborhood.
 \end{theorem}
 
 The lower bound holds in particular for the price increase in
 any single planar system. We may take $\mathcal P=\mathcal H$ or
-let $\mathcal P$ depend on $t$. The supremum includes the equal-weight
+let $\mathcal P$ depend on $\lambda$. The supremum includes the equal-weight
 quantum functional, which has no planar extension
 by Corollary~\ref{cor:no-extension}.
 Write $L=\log_2(m/r)$ and $R=8r$. We use the quantities
@@ -251,14 +259,13 @@ Write $L=\log_2(m/r)$ and $R=8r$. We use the quantities
   \ceiling=\base+c+\log_2d.
 \end{equation}
 
-The benchmark $\base$ is the bit price corresponding to the geometric
-mean of the three dimensions $m,m,r$. On every uniform matrix the
-equal-weight quantum functional attains $\base$, and every planar
-price is at least $\base$. This lower bound at $A$ and the elementary
-upper bound $c\log_2 m$ at $A+tV$ give the ceiling $L/2$ on the
-gap, even when $A+tV$ fails to be uniform (Section~\ref{sec:benchmark}).
-Here $L=a$, so the gap grows linearly in the logarithm of the aspect ratio.
+On uniform matrices every planar price is at least the benchmark
+$\base$, the bit price corresponding to the geometric mean of $m,m,r$.
+The equal-weight quantum price equals $\base$.
 
+At $A+\lambda V$ the upper bound $c\log_2 m$ needs no uniformity
+(Section~\ref{sec:benchmark}). Subtracting $\base$ gives the upper
+bound $L/2=a/2$ on the gap.
 The dimensions are large even at $a=39$. Our aim is the order
 of growth in $L$, with one choice of matrices working for all the
 evaluations. Every $r$-subset of labels is a basis at both rational
@@ -299,7 +306,7 @@ on each principal block. We give a basis exchange proof to obtain
 coordinates for both tensor estimates.
 
 \subsection{Basis exchange and the support}\label{sec:exchange}
-A point $u$ of $B(M)$ is the vector of inclusion probabilities for a
+A point $u$ of $B(\mathcal M)$ is the vector of inclusion probabilities for a
 random basis. Choose a probability distribution $(p_D)_D$ on bases
 maximizing
 \begin{equation}\label{eq:objective}
@@ -322,7 +329,7 @@ functionals and the reverse map sends $e_i$ to $z_i$.
 \begin{lemma}\label{lem:triangular}
 For every active $B$,
 \[
- W^B_{ij}\ne0\quad\Longrightarrow\quad i\in B,\qquad 0<u_i\le u_j .
+ W^B_{ij}\ne0\quad\Longrightarrow\quad i\in B\quad\text{and}\quad 0<u_i\le u_j .
 \]
 Consequently $u_j=0$ precisely for the zero columns.
 \end{lemma}
@@ -443,16 +450,15 @@ monotonicity, block additivity and multiplicativity.
 
 \section{Interpolation and copying}\label{sec:copy}
 
-We need to pass information from the two label factors to the
-column factor. The following argument gives the cost directly in
-evaluation units. It uses the two-reader case of the construction
-in \cite[Proposition~5.2]{Euclid}. We include a proof from the local
-rules to make the minimum independent of the geometric results.
+To pass a label from the first two factors to the column factor,
+we adapt the construction of \cite[Proposition~5.2]{Euclid}.
+We derive the cost directly from the local rules, so the minimum
+theorem is independent of the geometric results.
 
 \begin{lemma}\label{lem:operations}
 The first two evaluation rules imply
 \[
- f(X+Y)\le f(X)+f(Y),\qquad f(tX)=f(X)\quad(t\in\C^\times).
+ f(X+Y)\le f(X)+f(Y),\qquad f(\lambda X)=f(X)\quad(\lambda\in\C^\times).
 \]
 For $f\in\mathcal L$ or $f\in\mathcal L_\alpha^\times$, $f(0)=0$,
 the sum bound includes every finite family, and $f(X)\ge1$ for $X\ne0$.
@@ -460,7 +466,7 @@ the sum bound includes every finite family, and $f(X)\ge1$ for $X\ne0$.
 \begin{proof}
 At each of the three factors send both blocks of the direct sum to the
 same coordinates by $(u,v)\mapsto u+v$. The resulting array is $X+Y$.
-Scaling one factor by $t$ and then by $t^{-1}$ gives both inequalities
+Scaling one factor by $\lambda$ and then by $\lambda^{-1}$ gives both inequalities
 for the second assertion. The empty wire and any zero tensor map to one another by zero maps, so
 the wire rule supplies the base case for induction on the number of
 summands. For nonzero $X$, project the three factors onto the coordinates
@@ -534,7 +540,8 @@ On this slice the next weights are
 \[
  q^2-h^2+2hv,\qquad 2(q^2-hw),\qquad g^2 .
 \]
-Both readers know $h$, so these are local. Their sum is
+Each of the first two factors determines $h$ separately, so
+these weights are local. Substituting $v-w=h-g$ gives total weight
 $3q^2+(g-h)^2$. Lemma~\ref{lem:slices} lets us keep weight $3q^2$
 at no further cost. This forces $g=h$ and $v=w$, with $v$ free.
 The output is $X'\otimes E_{[q]}$ up to relabelling, giving
@@ -628,9 +635,10 @@ $a$ times. Tensor $\colt(W_t)$ with $E_{[a]}$ and retain the labels
 $(j,h)\in S_t\times[a]$. For each $j$, assign its $a$ copies to
 distinct occurrences of bases containing $j$. Both label legs can
 append the assigned occurrence index by a local map. Copy this index
-to the third leg using Lemma~\ref{lem:copy}. In each of the $q$ blocks, use the coordinate rows
-above to send the column assigned to $(j,h)$ to $e_{(j,h)}$.
-This works because no block receives two copies of the same $j$.
+to the third leg using Lemma~\ref{lem:copy}. Within each occurrence
+of a basis $D$, the assigned labels $j$ are distinct. The corresponding
+rows of $W^D$ therefore give one linear map on that block sending
+the column for each assigned pair $(j,h)$ to $e_{(j,h)}$.
 The resulting diagonal has order $a m_t$, so
 \begin{equation}\label{eq:cover}
  a m_t\le f(\colt(W_t))\,a^\alpha q^\beta,\qquad
@@ -703,29 +711,25 @@ even in different ambient dimensions.
 \section{How many values determine the principal blocks?}\label{sec:recovery}
 
 \subsection{The sample curve and its zeros}\label{sec:zeros}
-Write $m_Z(t)$ for the number of labels at positive level $t$,
-taking zero at missing levels. The same loads work for every exponent.
-By \eqref{eq:level}, the rank increment is $m_Z(t)t$. Thus
+Let $m_Z(t)$ count labels at level $t>0$, with zero for missing levels.
+By \eqref{eq:minimum} and \eqref{eq:level}, the rank increment is
+$m_Z(t)t$ and the sample curve has the expansion
 \begin{equation}\label{eq:curve}
- G_Z(s)=\sum_{t>0}m_Z(t)t^s,\qquad
- G_Z(s)=F_Z(1-s)\quad (0<s<1),
+ G_Z(s)=\sum_{t>0}m_Z(t)t^s .
 \end{equation}
-where only the finitely many positive levels enter the sum.
-It extends continuously to all real $s$. At $s=0$ it counts the
-nonzero columns, since zero load characterizes a zero column.
-At $s=1$ it is the rank by saturation of the entire list.
-These endpoint observations require no definition of a spectral
-minimum at a boundary weight.
+This finite sum extends the curve continuously to all real $s$.
+At $s=0$ it counts nonzero columns by Lemma~\ref{lem:triangular}.
+At $s=1$ it gives the rank by saturation of the full list. Neither
+endpoint requires a spectral minimum at a boundary weight.
 
-For two lists subtract the curves and omit all zero coefficients.
-The remaining terms have the form
+Subtract two such curves and omit the zero coefficients to obtain
 \begin{equation}\label{eq:diff}
  D(s)=\sum_{t\in S} c_t t^s,\qquad
  c_t=m_Z(t)-m_Y(t)\in\mathbb Z\setminus\{0\},
  \qquad c_t t\in\mathbb Z,\quad 0<t\le1 .
 \end{equation}
-The second integrality condition comes from the rank increments.
-It will matter in both of our one-sample arguments.
+Both one-sample arguments use the integrality of the differences
+in rank increments $c_t t$.
 
 \begin{lemma}[Zero count]\label{lem:zeros}
 If $S$ is nonempty, $D$ has fewer than $|S|$ distinct real zeros.
@@ -742,16 +746,15 @@ zeros. Multiplying the derivative by $a^s$ restores the original
 bases of the remaining terms, so induction proves the assertion.
 \end{proof}
 
-Consequently agreement at $|S|$ distinct positions already forces
-the positive block data to coincide. In particular $2k$ positions
-suffice for two lists with at most $k$ positive blocks each. The
-converse for all positions follows from \eqref{eq:curve}.
-For the special choice $s=id$, $1\le i\le N$, $d>0$ and $Nd<1$,
-one can instead use the moment formulation of Prony's method
-\cite[Section~2]{PT}. The equations at the distinct nonzero nodes
-$t^d$ are $\sum_t c_t t^d(t^d)^j=0$ for $0\le j<N$.
-When $N$ bounds the union of the two sets of positive levels,
-Vandermonde inversion gives the same conclusion.
+Agreement at $|S|$ distinct positions forces equal data. Thus $2k$
+positions suffice for two lists with at most $k$ positive blocks each.
+Equal data give identical curves by \eqref{eq:curve}.
+
+For $s=id$, $1\le i\le N$, $d>0$, $Nd<1$, Prony's method
+\cite[Section~2]{PT} gives another proof. The equations are
+$\sum_t c_t t^d(t^d)^j=0$ for $0\le j<N$. If the union of the
+positive levels has size at most $N$, use Vandermonde inversion
+at the distinct nonzero nodes $t^d$.
 
 \subsection{Sharpness at prescribed rational positions}\label{sec:sharp}
 To prove necessity we must produce two \emph{actual lists} with
@@ -782,10 +785,9 @@ with zero rows contributes only zero columns and selects no labels.
 \end{proof}
 
 \begin{proof}[Sharpness in Theorem~\ref{thm:recovery}(i)]
-Fix fewer than $2k$ nonnegative rational positions, including any
-prescribed endpoints. We work with the sum in \eqref{eq:curve}. Pad to $2k-1$ entries $s_j$ by repetitions
-of zero. Choose an integer $D_0\ge1$ with every $D_0s_j$ integral.
-Form the polynomial
+Fix fewer than $2k$ nonnegative rational positions and pad with
+zeros to obtain $2k-1$ entries $s_j$. Take an integer $D_0\ge1$
+with every $D_0s_j$ integral and form
 \begin{equation}\label{eq:poly}
  P(X)=\prod_{j=1}^{2k-1}(1-2^{D_0s_j}X)
      =\sum_{i=0}^{2k-1}(-1)^i a_i X^i .
@@ -826,9 +828,11 @@ The same scale clears all rank denominators since $D_0 i\le N$.}
 \end{figure}
 
 \begin{corollary}[Endpoint information]\label{cor:endpoints}
-Suppose each list has at most $k$ positive blocks. Given the values
-at $e\le 2k$ distinct endpoints, $2k-e$ distinct interior samples suffice.
-Any smaller set of fixed rational positions can fail. For $k\ge2$,
+Suppose each list has at most $k$ positive blocks.
+Let $\mathcal E\subseteq\{0,1\}$ and $e=|\mathcal E|\le 2k$.
+Given the values of $G_Z$ on $\mathcal E$, another $2k-e$ distinct
+interior samples suffice. Any smaller set of fixed rational
+interior positions can fail. For $k\ge2$,
 $2k-3$ prescribed rational interior samples can fail even for
 loopless lists of equal size and rank.
 \end{corollary}
@@ -909,9 +913,9 @@ $3^h\lceil 3^{q-h}/2^h\rceil$, respectively. Choose the smaller
 and, if desired, add zero columns to equalize the total sizes.
 \end{proof}
 
-For $s=1/3$, so that the wire exponent is $2/3$, the threshold
-is eight. Four independent columns and eight parallel nonzero columns
-both give four at this position.
+At $s=1/3$, equivalently $\alpha=2/3$, the first collision occurs
+at eight columns. Four independent columns and eight parallel
+nonzero columns both give four at this position.
 
 \subsection{One real position without a size bound}\label{sec:explicit}
 \begin{proof}[Proof of Theorem~\ref{thm:recovery}(iii)]
@@ -991,8 +995,9 @@ copying a common $q$-valued index by the factor $q^{1/3}$.
 We use a direct cyclic construction to identify the benchmark
 without invoking the quantum functional.
 
-Index columns from zero modulo $m$. Tensor the wire $E_{[r]}$ with
-$\colt(Z)$. On each label leg send $(i,k)$ to $(i,j)$ with
+For this construction, index both wire labels and columns from
+zero, taking column indices modulo $m$. Tensor the wire $E_{[r]}$
+with $\colt(Z)$. On each label leg send $(i,k)$ to $(i,j)$ with
 $j=k-i\bmod m$. The inverse $(i,j)\mapsto(i,i+j\bmod m)$ gives
 \[
  X=\sum_{i=0}^{r-1}\sum_{j=0}^{m-1}
@@ -1031,9 +1036,9 @@ Theorem~\ref{thm:benchmark} forces equality.
 
 \section{A sparse starting realization}\label{sec:low}
 \begin{theorem}[A common low-price realization]\label{thm:low}
-There are sets $s_j\subseteq [R]$ of size at most $d$ with the following
+There are sets $\Gamma_j\subseteq [R]$ of size at most $d$ with the following
 property. Prescribe an infinite subset of $\Q$ independently for each
-entry of $P\in\Q^{r\times R}$ and each position $(i,j)$ with $i\in s_j$
+entry of $P\in\Q^{r\times R}$ and each position $(i,j)$ with $i\in \Gamma_j$
 in $S\in\Q^{R\times m}$. One can choose all these entries in their
 prescribed sets and put zeros elsewhere in $S$ so that $A=PS$ is
 uniform. For the same pair $P,S$, every $f\in\mathcal L$ has $\val(A)>0$ and
@@ -1044,7 +1049,7 @@ uniform. For the same pair $P,S$, every $f\in\mathcal L$ has $\val(A)>0$ and
 
 The separate sets permit arithmetic restrictions on individual entries.
 For example, excluding zero from the allowed entries of $S$ makes
-its column supports exactly $s_j$.
+its column supports exactly $\Gamma_j$.
 
 Figure~\ref{fig:roles} shows why we factor $A$. A matching certifies
 each minor separately. The price bound uses all the rows of $S$ and
@@ -1075,8 +1080,8 @@ last arrow is ordinary addition of tensors in a common space.}
 \subsection{Finding the support}\label{sec:support}
 
 We need every collection of at most $r$ columns to have enough
-candidate rows. For a family $s=(s_j)_{j\in[m]}$ set
-$\Gamma(J)=\bigcup_{j\in J}s_j$. The desired property is
+candidate rows. For a family $(\Gamma_j)_{j\in[m]}$ set
+$\Gamma(J)=\bigcup_{j\in J}\Gamma_j$. The desired property is
 \begin{equation}\label{eq:hall}
     |\Gamma(J)|\ge |J|\quad\text{whenever }|J|\le r.
 \end{equation}
@@ -1087,13 +1092,13 @@ with the two sizes independent.
 
 \begin{lemma}\label{lem:draws}
 Let $p\ge0$ be an integer, $8r\le R$, and $16m\le R\,8^p$.
-Then there exist sets $s_j\subseteq[R]$ satisfying \eqref{eq:hall} with
-$|s_j|\le p+2$.
+Then there exist sets $\Gamma_j\subseteq[R]$ satisfying \eqref{eq:hall} with
+$|\Gamma_j|\le p+2$.
 \end{lemma}
 \begin{proof}
 Write $d=p+2$ for this proof. For each column draw $d$ row indices
 with replacement, with all $md$ draws independent and uniform. Let
-$s_j$ be the set of indices drawn for column $j$.
+$\Gamma_j$ be the set of indices drawn for column $j$.
 
 Fix $i$ with $1\le i\le r$. For particular sets $J,K$ of $i$ columns
 and $i$ rows, respectively, the fraction of outcomes with
@@ -1139,7 +1144,7 @@ left factor at the same time and to respect separate restrictions on
 each variable.
 
 \begin{lemma}\label{lem:specialize}
-Allow any auxiliary dimension $R$. Let $s_j\subseteq[R]$ satisfy
+Allow any auxiliary dimension $R$. Let $\Gamma_j\subseteq[R]$ satisfy
 \eqref{eq:hall}. For any choice of the
 infinite sets in Theorem~\ref{thm:low}, there exist $P,S$ respecting
 the prescribed entries and support for which $PS$ is uniform.
@@ -1151,11 +1156,11 @@ the polynomial
 \[
     q_e=\det (PS)_e .
 \]
-To show $q_e\ne0$, consider the $r$ sets $s_{e(a)}$.
+To show $q_e\ne0$, consider the $r$ sets $\Gamma_{e(a)}$.
 For any subset of their indices, \eqref{eq:hall} bounds the size of
 the union below by the number of chosen indices. Hall's theorem
 \cite{Hall} therefore supplies an injection $\sigma:[r]\hookrightarrow[R]$
-with $\sigma(a)\in s_{e(a)}$ for each $a$.
+with $\sigma(a)\in \Gamma_{e(a)}$ for each $a$.
 
 Set $S_{\sigma(a),e(a)}=1$ and $P_{a,\sigma(a)}=1$ for every $a$.
 Set every remaining variable to zero. Then row $a$ of $P$ picks row
@@ -1219,7 +1224,7 @@ For each rational $V$ of the same size, each norm $N$ and each
 $\varepsilon>0$, there is a $\delta\in(0,\varepsilon]$ such that
 $[0,\delta)$ gives sign and displacement control as in
 Theorem~\ref{thm:main}. For any $f\in\mathcal L$, $g>0$ and
-$t\in\C^\times$ put $B=A+tV$. Then
+$\lambda\in\C^\times$ put $B=A+\lambda V$. Then
 \begin{equation}\label{eq:jump}
   \val(V)>0,\quad\bits(V)\ge\ceiling+g
   \quad\Longrightarrow\quad
@@ -1245,14 +1250,14 @@ the particular ray. The interval contains positive rationals by density.
 The signs certify uniformity at the rational endpoint, hence also over
 $\C$ by Section~\ref{sec:setup}.
 
-Now take any nonzero complex $t$ and set $B=A+tV$. By
-\eqref{eq:tensor}, $\colt(B)=\colt(A)+t\colt(V)$. Apply the first
+Now take any nonzero complex $\lambda$ and set $B=A+\lambda V$. By
+\eqref{eq:tensor}, $\colt(B)=\colt(A)+\lambda\colt(V)$. Apply the first
 two rules through Lemma~\ref{lem:operations}, once to this expression
-and once to $t\colt(V)=\colt(B)-\colt(A)$. We obtain
+and once to $\lambda\colt(V)=\colt(B)-\colt(A)$. We obtain
 \begin{equation}\label{eq:two-sides}
   \val(V)-\val(A)\le\val(B)\le\val(V)+\val(A).
 \end{equation}
-No smallness condition on $t$ occurs in this step.
+No smallness condition on $\lambda$ occurs in this step.
 
 Set $u_0=2^{\ceiling/c}$. Under the hypotheses of \eqref{eq:jump},
 we have $0<\val(A)\le u_0$ and
@@ -1278,13 +1283,13 @@ $2^{g/c}-1\ge 2^{g/c}/2$, giving $J(g)\ge g-c$.
   \draw[line width=1.3pt] (0,0)--(7.6,0);
   \draw[dashed] (7.6,0)--(11,0);
   \draw[fill=black] (0,0) circle (2pt) node[below=3pt] {$0$};
-  \draw[fill=black] (7.6,0) circle (2pt) node[below=3pt] {$t\in\Q$};
+  \draw[fill=black] (7.6,0) circle (2pt) node[below=3pt] {$\lambda\in\Q$};
   \draw[fill=white] (11,0) circle (2.5pt) node[below=3pt] {$\delta$};
   \node[above=3pt] at (0,0) {$A$};
-  \node[above=3pt] at (7.6,0) {$B=A+tV$};
-  \draw[<->] (0,-0.86)--node[fill=white,inner sep=2pt] {$0\le u\le t$ preserves all signs} (7.6,-0.86);
+  \node[above=3pt] at (7.6,0) {$B=A+\lambda V$};
+  \draw[<->] (0,-0.86)--node[fill=white,inner sep=2pt] {$0\le u\le \lambda$ preserves all signs} (7.6,-0.86);
 \end{tikzpicture}
-\caption{The heavy segment $[0,t]$ lies in $[0,\delta)$, where
+\caption{The heavy segment $[0,\lambda]$ lies in $[0,\delta)$, where
 all signs persist and the displacement is less than $\varepsilon$.
 The rational endpoint keeps $B$ rational. The price test works at every
 nonzero complex parameter.}
@@ -1420,9 +1425,9 @@ Write $f,g$ for the normalized evaluations on the left and right
 triangles, respectively. Each is in $\mathcal L$. We do not assume
 that a reflection preserves prices.
 Both the rectangle and its union with $O$ have semiperimeter
-$\Delta=1+\sqrt3$. Write $\Phi$ for the normalized evaluation
-$2^{H/\Delta}$ on the four corners, extended by zero at the zero
-tensor.
+$\Delta=1+\sqrt3$. For a nonzero tensor $X$ on the four corners,
+write $H(X)$ for its price in bits and $\Phi(X)=2^{H(X)/\Delta}$
+for its normalized value. Put $\Phi(0)=0$.
 
 \begin{figure}[ht]
 \centering
@@ -1501,14 +1506,14 @@ upper endpoints gives rank $n^2$, since row $(s,u)$ has its unique
 one in column $(s,s+u)$, with distinct columns for distinct rows.
 
 For a standard planar Gaussian $G_0$ and corner positions $p_i$,
-let $S_t=\{i:G_0\cdot p_i>t\}$ and let $r_X(S_t)$ be the rank across
+let $I_z=\{i:G_0\cdot p_i>z\}$ and let $r_X(I_z)$ be the rank across
 this cut, one for trivial cuts. The external formula is
 \[
-  H(X)=\frac{\sqrt{2\pi}}{2}\,\mathbb E\int_{\R}\log_2 r_X(S_t)\,dt.
+  H(X)=\frac{\sqrt{2\pi}}{2}\,\mathbb E\int_{\R}\log_2 r_X(I_z)\,dz.
 \]
 Only thresholds between the extreme projections matter. On this interval the integral
 followed by normalized expectation is linear on functions of the
-four indicators of membership in $S_t$. For a wire its crossing indicator integrates
+four indicators of membership in $I_z$. For a wire its crossing indicator integrates
 to the wire length under this normalization
 \cite[Theorem~A.1 and the two-point case following it]{ATG}.
 
@@ -1529,14 +1534,15 @@ $k(1+1+2+2)/2=3k$, as required.
 \end{proof}
 
 \begin{theorem}[Two-basis excess]\label{thm:rectangle}
-Let $k\ge1$. For every $H\in\mathcal H$,
+Let $k\ge1$ and $H\in\mathcal H$. Write $f$ for the normalized
+evaluation induced by $H$ on the left triangle, so that
+$h_H(U)=\bits(U)$. Then
 \begin{equation}\label{eq:excess}
-  \bits(U)\ge \tfrac32 k + 1 + L_k,\qquad
-  L_k=\Delta-\tfrac52+\Delta\log_2(1-q_k),\qquad
+  h_H(U)\ge \tfrac32 k + 1 + \eta_k,\qquad
+  \eta_k=\Delta-\tfrac52+\Delta\log_2(1-q_k),\qquad
   q_k=2^{k-3k/\Delta}.
 \end{equation}
-In particular, at $k=64$ the conclusion gives
-$\bits(U)>97+0.18088$ bits.
+In particular, at $k=64$ we have $h_H(U)>97+0.18088$ bits.
 \end{theorem}
 \begin{proof}
 Each of the two three-leg tensors contains an entry equal to one in
@@ -1567,7 +1573,7 @@ follows from Lemma~\ref{lem:numeric} below.
 \end{proof}
 
 \begin{lemma}\label{lem:numeric}
-The constant in \eqref{eq:excess} satisfies $L_{64}>0.18088$.
+The constant in \eqref{eq:excess} satisfies $\eta_{64}>0.18088$.
 \end{lemma}
 \begin{proof}
 All decimal bounds here are rational. Squaring gives
@@ -1588,10 +1594,9 @@ Inserting these bounds in \eqref{eq:excess} proves the claim.
 \end{proof}
 
 \begin{corollary}[Obstruction to extension]\label{cor:no-extension}
-No evaluation satisfying $f(X)\le(d_1d_2d_3)^{1/3}$ in every
-format can be the restriction of a system in $\mathcal H$ to
-the fixed triangle. Moreover, every such restriction is a
-spectral point distinct from every singleton quantum functional.
+For every $H\in\mathcal H$, the restriction $f$ to the fixed triangle
+is a spectral point. It cannot satisfy $f(X)\le(d_1d_2d_3)^{1/3}$
+in every format. No such restriction is a singleton quantum functional.
 \end{corollary}
 \begin{proof}
 For the list $U$ the dimension bound gives $h_f(U)\le3k/2+1$
@@ -1616,7 +1621,7 @@ we need the amplification below.
 For the single list $U$ we have $r=2^k$, $m=2^{k+1}$,
 $\base=3k/2+1$ and $d=3$. Theorem~\ref{thm:transfer} needs an
 excess greater than $3+\log_2 3$ to certify a positive jump from
-the sparse bound. But $L_k<0.233$ for every $k\ge1$, since
+the sparse bound. But $\eta_k<0.233$ for every $k\ge1$, since
 $\Delta<2.733$ and the logarithmic correction is negative. Thus
 the single-list estimate alone cannot certify that jump.
 
@@ -1640,8 +1645,8 @@ $\base=97a$ and $L=a$, so the common bound and input gap are
  \ceiling=97a+c+\log_2 d_a,\quad
  g_a=0.18088a-c-\log_2 d_a .
 \end{equation}
-For $g_a>0$ the transfer theorem gives $h_H(A+tV)\ge\ceiling+J(g_a)$
-at every nonzero complex $t$. Taking the infimum over $\mathcal P$
+For $g_a>0$ the transfer theorem gives $h_H(A+\lambda V)\ge\ceiling+J(g_a)$
+at every nonzero complex $\lambda$. Taking the infimum over $\mathcal P$
 and using $\sup_{\mathcal L}h_f(A)\le\ceiling$ leaves at least $J(g_a)$
 in \eqref{eq:separate}. The family $\mathcal P$ is nonempty by
 hypothesis, and the choice $\mathcal P=\mathcal H$ is available by
@@ -1674,8 +1679,8 @@ $2^{g_a/c}>12$ and $c\log_2 11>5$. Thus $J(g_a)>5$.
 \end{proof}
 
 \begin{proof}[Upper bound in Theorem~\ref{thm:main}]
-Fix $t\ne0$ and take any $H\in\mathcal P$. The induced $f$ is
-multiplicative. The starting matrix $A$ is uniform and $B=A+tV$
+Fix $\lambda\ne0$ and take any $H\in\mathcal P$. The induced $f$ is
+multiplicative. The starting matrix $A$ is uniform and $B=A+\lambda V$
 has positive value by the lower-bound proof. The two price sets
 are nonempty and bounded on the required sides, as shown there.
 Consequently
@@ -1686,15 +1691,16 @@ Consequently
 by \eqref{eq:variation}. Only $A$ needs to be uniform.
 \end{proof}
 
-The minimum curve determines precisely the numerical data of
-the positive principal blocks. A single exact real sample can
-carry all this information. If the sample positions must be
-rational and list sizes are unrestricted, the optimal fixed
-sample count grows with the number of blocks. Between the rational
-endpoints of Theorem~\ref{thm:main}, the equal-weight quantum price
-stays fixed while every planar price increases by more than
-$0.15a-5.8$ bits. Thus the three local rules and multiplicativity
-alone cannot force this increase.
+\paragraph{Conclusion.}
+The minimum curve determines precisely the sizes and rank increments
+of the positive principal blocks. One well-chosen real sample suffices. For unrestricted list sizes
+and at most $k$ positive blocks, the optimal number of fixed
+rational sample positions is $2k$.
+For the two rational realizations $A,B$ in Theorem~\ref{thm:main},
+the equal-weight quantum prices agree, yet
+$h_H(B)-h_H(A)>0.15a-5.8$ bits for every $H\in\mathcal H$.
+Thus the three local rules and multiplicativity alone cannot force
+this increase.
 
 \paragraph{Formalization and verification.}
 The Lean proofs derive the local lower bound, including copying,
@@ -1709,7 +1715,7 @@ existence theorems.
 
 The project is at \url{https://github.com/ixixi/atg-papers}.
 The version identifier for the accompanying Lean sources is the
-tag \texttt{v1.0.0}. Use \texttt{FORMALIZATION.md} at that tag
+tag \texttt{v1.0.1}. Use \texttt{FORMALIZATION.md} at that tag
 to match paper labels to declarations
 and external inputs. From its root run \texttt{lake build ATG},
 then \texttt{lake env lean checks/Verify.lean} for the types,
@@ -1721,6 +1727,19 @@ formalization and checks of the mathematics and exposition.
 
 \begin{thebibliography}{10}
 \raggedright
+\bibitem{ALP}
+J.~Alman, B.~Li and K.~Pratt.
+\href{https://arxiv.org/abs/2604.01386v2}{The edge of the asymptotic spectrum of tensors}.
+arXiv:2604.01386v2 (2026).
+\bibitem{AK}
+P.~Arkhipov and V.~Kolmogorov.
+\href{https://arxiv.org/abs/2511.13205v4}{Matroid base packings:
+improved dynamic matroid density and combinatorics of tree packings}.
+arXiv:2511.13205v4 (2026).
+\bibitem{CO}
+R.~Carr and C.~O'Sullivan.
+\href{https://arxiv.org/abs/math/0703522v2}{On the linear independence of roots}.
+arXiv:math/0703522v2 (2007).
 \bibitem{CVZ}
 M.~Christandl, P.~Vrana and J.~Zuiddam.
 \href{https://arxiv.org/abs/1709.07851v3}{Universal points in the asymptotic spectrum of tensors}.
@@ -1729,21 +1748,6 @@ arXiv:1709.07851v3 (2018).
 K.~Devriendt and R.~Mulas.
 \href{https://arxiv.org/abs/2306.15267v3}{Uniform density in matroids, matrices and graphs}.
 arXiv:2306.15267v3 (2026).
-\bibitem{Soto}
-J.~A.~Soto.
-\href{https://arxiv.org/abs/1007.2152v1}{Matroid secretary problem in the random assignment model}.
-arXiv:1007.2152v1 (2010).
-\bibitem{Euclid}
-OpenAI (with community contributions).
-\emph{Euclidean geometry in the asymptotic spectrum of tensors}.
-Manuscript dated 10 December 2026.
-\url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
-\bibitem{counting}
-L.~Wang.
-\emph{Three-point counting tensors for quadratic polynomial values, sieve
-parity, and arithmetic tensor geometry}.
-Hexagon 2612.02382v1, 15 December 2026.
-\url{https://hexagonmath.org/2612.02382v1}
 \bibitem{Hall}
 P.~Hall.
 \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
@@ -1752,54 +1756,52 @@ P.~Hall.
 M.~Hopkins and S.~Lovett.
 \href{https://cseweb.ucsd.edu/classes/sp21/cse291-g/CSE_291_Expanders_and_HDX_Course_Notes.pdf}{\emph{CSE 291g. Expanders and HDX Course Notes}}.
 February 2021, pp.~19--20.
-\bibitem{ATG}
-OpenAI.
-\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
-Manuscript dated 9 December 2026.
-\url{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}
-\bibitem{RW}
-C.~Rutherford and R.~Whitty.
-\href{https://arxiv.org/abs/1707.06727v1}{An algorithmic proof of the Piff--Welsh theorem on transversal matroid representations}.
-arXiv:1707.06727v1 (2017).
-\bibitem{FFT}
-OpenAI.
-\href{https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{\emph{The logarithmic exponent of finite Fourier transforms}}.
-24 November 2026.
-\url{https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}
-\bibitem{Tomar}
-T.~S.~Tomar.
-\href{https://arxiv.org/abs/2612.00720v7}{Lower bounds for inner product and Kronecker powers:
-composite moduli, threshold gates, and linear circuits of every depth}.
-arXiv:2612.00720v7 (2026).
 \bibitem{LZ}
 Y.~Liu and H.~Zhou.
 \href{https://arxiv.org/abs/2612.02236v1}{Exponential lower bounds on exact stabilizer rank of magic states}.
 arXiv:2612.02236v1 (2026).
-\bibitem{AK}
-P.~Arkhipov and V.~Kolmogorov.
-\href{https://arxiv.org/abs/2511.13205v4}{Matroid base packings:
-improved dynamic matroid density and combinatorics of tree packings}.
-arXiv:2511.13205v4 (2026).
+\bibitem{ATG}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+Manuscript dated 9 December 2026.
+\bibitem{Euclid}
+OpenAI (with community contributions).
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+Manuscript dated 10 December 2026.
+\bibitem{FFT}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{\emph{The logarithmic exponent of finite Fourier transforms}}.
+24 November 2026.
 \bibitem{PT}
 D.~Potts and M.~Tasche.
 \href{https://www-user.tu-chemnitz.de/~potts/paper/LAA_Prony.pdf}{Parameter
 estimation for nonincreasing exponential sums by Prony-like methods}.
 \emph{Linear Algebra Appl.} \textbf{439} (2013), 1024--1039.
-\bibitem{ALP}
-J.~Alman, B.~Li and K.~Pratt.
-\href{https://arxiv.org/abs/2604.01386v2}{The edge of the asymptotic spectrum of tensors}.
-arXiv:2604.01386v2 (2026).
+\bibitem{RW}
+C.~Rutherford and R.~Whitty.
+\href{https://arxiv.org/abs/1707.06727v1}{An algorithmic proof of the Piff--Welsh theorem on transversal matroid representations}.
+arXiv:1707.06727v1 (2017).
 \bibitem{SDW}
 K.~Sakabe, M.~L.~Do\u{g}an and M.~Walter.
 \href{https://arxiv.org/abs/2601.21553v2}{Strassen's support functionals coincide with the quantum functionals}.
 arXiv:2601.21553v2 (2026).
+\bibitem{Soto}
+J.~A.~Soto.
+\href{https://arxiv.org/abs/1007.2152v1}{Matroid secretary problem in the random assignment model}.
+arXiv:1007.2152v1 (2010).
+\bibitem{Tomar}
+T.~S.~Tomar.
+\href{https://arxiv.org/abs/2612.00720v7}{Lower bounds for inner product and Kronecker powers:
+composite moduli, threshold gates, and linear circuits of every depth}.
+arXiv:2612.00720v7 (2026).
 \bibitem{Tossavainen}
 T.~Tossavainen.
 \href{https://www.austms.org.au/wp-content/uploads/Gazette/2006/Mar06/tossavainen.pdf}{On the zeros of finite sums of exponential functions}.
 \emph{Gaz. Aust. Math. Soc.} \textbf{33} (2006), 47--50.
-\bibitem{CO}
-R.~Carr and C.~O'Sullivan.
-\href{https://arxiv.org/abs/math/0703522v2}{On the linear independence of roots}.
-arXiv:math/0703522v2 (2007).
+\bibitem{counting}
+L.~Wang.
+\href{https://hexagonmath.org/2612.02382v1}{\emph{Three-point counting tensors for quadratic polynomial values, sieve
+parity, and arithmetic tensor geometry}}.
+Hexagon 2612.02382v1, 15 December 2026.
 \end{thebibliography}
 \end{document}

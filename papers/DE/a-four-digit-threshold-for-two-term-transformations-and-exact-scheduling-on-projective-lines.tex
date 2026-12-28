@@ -42,41 +42,51 @@
 
 
 \begin{abstract}
-For inequivalent four-point configurations on a projective line,
-a sum of two linear images can transform four digits exactly if the two
-label legs may borrow and return a shared index. Two shared labels
-suffice, and every dimension $q\ge2$ works. Over any field, each
-term acts separately on the digits but can mix entire words on
-both label legs. Five or more digits are impossible even with a
-nonzero finite catalyst acting separately on the third leg.
-Lengths one through three need no catalyst.
+Over any field, consider the tensors that record all length-$n$ words
+from two inequivalent four-point configurations on a projective line.
+For integers $q,p\ge1$ use $q$ copies of each source word and $p$
+of each target word, giving every copy a distinct label on two tensor legs.
+Can a sum of two linear images of the source equal the target?
+Each image acts separately on the digits but may mix whole words
+on either label leg. At four digits we achieve $p=q=d$ for every
+$d\ge2$. Equivalently, one copy suffices if the label legs borrow
+and return a shared index of dimension $d$. The four-digit case with
+one copy and no catalyst remains open. For $n\ge5$ we prove
+$64p\le63q$, ruling out equal multiplicities even with a nonzero
+finite catalyst whose third leg is acted on separately. One copy
+suffices without a catalyst at lengths one through three.
 
-We schedule operations on lines by shortening blocked moves around
-a dependency cycle. An integer balance suffices at the prescribed
-multiplicities. On a finite family covering the sites, choosing one
-integer loss per line leaves only a flow problem. Sorting two
-weights per letter gives a dual test. With or without a depth bound,
-some pair of counts $(B,A)$ attains the best rate and the largest
-output satisfies $M(q+B)=M(q)+A$ for all large $q$. On our
-six-direction grid, unit rate first occurs at depth three and
-the best line rate $721/715$ at depth five. The gain strengthens
-every common one-copy matrix rank test.
+Our construction uses operations on coordinate lines, each with a
+single free digit. For a finite family of lines, any integer balance
+of these operations yields a schedule. We break cycles of dependencies
+by removing one input and one output from each move on a cycle.
+For fixed input and nonzero target inventories, let $M(q)$ be the
+largest output multiplicity at input multiplicity $q$. With or without
+a depth bound, some pair $q_0,p_0$ attains the best rate $p_0/q_0$,
+and $M(q+q_0)=M(q)+p_0$ for all large $q$.
+
+On our four-digit grid of six directions, three parallel stages are
+necessary and sufficient to achieve $p=q>0$ for some multiplicity.
+The maximum line rate $721/715$ is first attained at depth five.
+For the two maps used to align the configurations, every one-copy
+rank inequality obtained by applying a common linear matrix test
+holds even after multiplying its target side by $721/715$.
 \end{abstract}
 
 \section{How many digits can two terms handle?}\label{sec:model}
 This problem grew out of the study of shared indices in
 \emph{Arithmetic tensor geometry} (ATG) \cite[Section~1.1]{ATG}.
-Here we ask a finite question about the number of local images
-needed for exact conversion. This question uses no prices.
-One image fails even with a catalyst (Corollary~\ref{cor:one}),
-so two is the first case to try. An invertible map can align three
+We ask how many local images suffice for exact conversion at equal
+multiplicities. For inequivalent four-point configurations one
+image fails even with a catalyst (Corollary~\ref{cor:one}).
+An invertible map can align three
 of the four points, leaving the fourth outside the target. Keeping
 the point maps separate across digits preserves this constraint
 at every position. Can two different alignments together recover
 every target word if both label maps may mix entire words?
 
-Let $X=(x_a)_{a\in[m]}$ be nonzero vectors in $\K^2$ on distinct
-lines, where $\K$ is any field and $[m]=\{0,\ldots,m-1\}$. We call $X$
+Let $X=(x_a)_{a\in[m]}$ be nonzero vectors in $\K^2$ representing
+distinct directions, where $\K$ is any field and $[m]=\{0,\ldots,m-1\}$. We call $X$
 and $Y$ equivalent if $g x_a=c_a y_{\sigma(a)}$ for some invertible $g$,
 permutation $\sigma$ and nonzero scalars $c_a$. For positive integers
 $n,q$ put
@@ -90,6 +100,9 @@ A digit is a position $j$ in $a$. Copies refer to the $q$ distinct
 labels for a single word, with the same third-leg vector in each copy.
 For $q=1$ we use the word itself as the label.
 
+\Needspace{8\baselineskip}
+\noindent
+Let $p\ge1$ be the desired number of copies of each target word.
 We may also borrow a nonzero tensor $R$ with three finite-dimensional
 legs, to be returned exactly. Group corresponding legs and ask for
 \begin{equation}\label{eq:action}
@@ -111,12 +124,14 @@ denote the left side minus the right side.
 \begin{theorem}[Length threshold]\label{thm:main}
 Let $X,Y$ be inequivalent four-point configurations.
 \begin{enumerate}\setlength\itemsep{1pt}
-\item At $n=4$ two terms suffice with $p=q$ for every $q\ge2$
-in the ordinary version. We can also take one copy and
-return $R_q=\sum_{h\in[q]}e_h\otimes e_h\otimes 1$ with the
-identity on its third leg.
-\item For $n\ge5$ and $p=q\ge1$ two terms are impossible, with or
-without any catalyst allowed in~\eqref{eq:action}.
+\item At $n=4$, for every integer $d\ge2$, two terms suffice in
+the ordinary model with $p=q=d$. Equivalently, they suffice with
+$p=q=1$ and the returned catalyst
+$R^{\mathrm{sh}}_d=\sum_{h\in[d]}e_h\otimes e_h\otimes 1$
+with $H_1=H_2=\mathrm{id}$.
+\item For $n\ge5$, any exact two-term transformation requires
+$64p\le63q$, with or without a catalyst as in~\eqref{eq:action}.
+In particular, $p=q\ge1$ is impossible.
 \item At $n=1,2,3$ two terms suffice with $p=q=1$ and no catalyst.
 \end{enumerate}
 In all these constructions one invertible map per term acts in all
@@ -125,43 +140,38 @@ a single term is impossible for $p=q\ge1$.
 \end{theorem}
 
 Identify $e_{h,a}$ with $e_a\otimes e_h$ on each label leg.
-The scalar third leg of $R_q$ lets us view copies as a returned
-shared index. Thus four is the largest length admitting two terms
-with a finite shared index. Only dimension one remains unsettled
-at that length. The key is to construct schedules for two and three
-copies using the same pair of alignments, then run these in parallel.
+The shared index then accounts for all $d$ copies. We verify both
+directions of this identification in Section~\ref{sec:four}.
+Thus four is the largest length attainable at equal multiplicities. At that
+length we leave open the one-copy case without a catalyst.
+Our schedules for two and three copies use the same pair of
+alignments, so we can run them in parallel.
 
-Can a matrix rank test rule out one copy? Repetitions multiply
-both sides of~\eqref{eq:test} by the same factor. Cancellation
-shows that our alignments pass every such one-copy test with zero
-error. Can the target side even be
-increased? We construct a transformation with $q=34320$ and
-$p=34608$, giving a uniform factor $721/715$ on that side
-(Corollary~\ref{cor:barrier}).
+Can a matrix rank test rule out one copy? At four digits our
+two alignments pass every common test~\eqref{eq:test} with zero
+error. In fact, a transformation with $q=34320$ and $p=34608$
+shows that the inequality still holds after multiplying the target
+side by $721/715$ (Corollary~\ref{cor:barrier}).
 
 How many parallel stages does this gain cost? Fix the six directions
-of the two alignments. A stage runs exact operations in parallel on coordinate lines,
-possibly along different axes, with disjoint input labels. Theorem~\ref{thm:gain} gives the sharp rate at
-each depth. We use seven stages at two copies, five at three and
-four at eight. With more
-copies, three stages already allow a gain, and the maximum requires
-five. These depth bounds concern only the specified line operations.
+of the two alignments. A stage runs exact operations on coordinate
+lines, possibly along different axes, with disjoint input labels.
+Theorem~\ref{thm:gain} gives the sharp rate at each depth in this
+model. For $2$, $3$ and $8$ copies on each side, our schedules
+use $7$, $5$ and $4$ stages, respectively. At other multiplicities,
+a gain is possible in three stages and the maximum requires five.
 
-The scheduling question has a general answer even when different
-lines use different alphabets. Theorem~\ref{thm:balance} turns an
-integer balance directly into a schedule. It does so by changing
-the individual operations whenever a dependency cycle prevents
-them from starting. Thus no stock of intermediate words has to
-be borrowed. When all sites lie on lines, Theorem~\ref{thm:flow}
-reduces the search to choosing the loss on each line and filling
-a flow network. For a fixed depth we record the time when
-each word is available. In both settings, sorting two weights per
-letter gives a complete test on a line
+For a finite family of lines with possibly different alphabets,
+Theorem~\ref{thm:balance} turns an integer balance into a schedule
+without borrowing intermediate words. When the lines cover all
+sites, choosing one loss per line leaves a flow problem
+(Theorem~\ref{thm:flow}). A depth bound requires keeping track of
+when each word is available. In both settings, sorting two weights
+per letter gives a complete test on a line
 (Theorem~\ref{thm:sort}). The resulting dual formulas
-(Theorem~\ref{thm:dual}) have integer witnesses and yield
-attaining schedules, even without a depth bound. We also ask for
-the largest output given the number of inputs. See
-Corollaries~\ref{cor:translation} and~\ref{cor:counts}.
+(Theorem~\ref{thm:dual}) have integer witnesses and yield attaining
+schedules. Corollaries~\ref{cor:translation} and~\ref{cor:counts}
+treat fixed input multiplicities.
 
 \subsection*{Context and scope}\label{sec:scope}
 A single digit gives a diagonal matrix pencil upon contraction.
@@ -260,14 +270,22 @@ every $\omega$ with $\rk R(\omega)=s$ some product $z$ satisfies
  \rk\cE(z,\omega)\ \ge\ 16q\,4^{n-5}s.
 \]
 Without a catalyst, both label flattenings of $\cE$ have rank at least
-$16q\,4^{n-5}$. Still assuming invertible digit maps and $n\ge5$,
-replace the full target by an arbitrary list of independently
+$16q\,4^{n-5}$.
+
+Still assuming invertible digit maps and $n\ge5$, replace the full target by an arbitrary list of independently
 labelled target words, allowing repetitions. Exact conversion
 requires the list to have length at most $1008q\,4^{n-5}$,
 with or without a catalyst.
-\item If some digit map is singular and $n\ge4$, exact conversion to
-$p$ copies per target word requires $16p\le 9q$, with or without a
-catalyst.
+\item If some digit map is singular and $n\ge2$, exact conversion
+to $p$ copies per target word requires $4^{n-2}p\le3^{n-2}q$.
+In particular $16p\le9q$ for $n\ge4$.
+\item For arbitrary linear digit maps and $n\ge4$, exact conversion to
+$p$ copies per target word requires, for every integer $0\le k\le n$,
+\[
+ 4^n p\le q\big(3^k4^{n-k}+3^{n-k}4^k\big).
+\]
+In particular $8p\le9q$ at four digits. Both parts 2 and 3 hold with
+or without a catalyst as in~\eqref{eq:action}.
 \end{enumerate}
 \end{theorem}
 
@@ -298,11 +316,11 @@ $J$. We require the error $E=D(y)-\sum_iF(v_i;A_i,B_i)$ to vanish
 for an exact transformation.
 
 \begin{lemma}[Common rank test]\label{lem:test}
-For a linear map $M$ from $V$ to rectangular matrices, let $M[E]$
-be the block matrix obtained by applying $M$ entrywise. Then
+For a linear map $\Phi$ from $V$ to rectangular matrices, let $\Phi[E]$
+be the block matrix obtained by applying $\Phi$ entrywise. Then
 \begin{equation}\label{eq:test}
- \sum_{b\in J}\rk M(y_b)\le
- \sum_{i\in I}\sum_{a\in L}\rk M(v_{ia})+\rk M[E].
+ \sum_{b\in J}\rk \Phi(y_b)\le
+ \sum_{i\in I}\sum_{a\in L}\rk \Phi(v_{ia})+\rk \Phi[E].
 \end{equation}
 In particular the final term drops out for an exact transformation.
 \end{lemma}
@@ -311,26 +329,30 @@ The column space of a block diagonal matrix is the product of the
 column spaces of its blocks, so their ranks add. The image of a sum
 lies in the sum of the images, giving subadditivity for any finite sum.
 For clarity, index matrices by the internal index first and
-the label second. Thus $M[E]_{(u,b),(w,c)}=M(E_{bc})_{uw}$.
+the label second. Thus $\Phi[E]_{(u,b),(w,c)}=\Phi(E_{bc})_{uw}$.
 Write $\mathcal D(P)_{(u,a),(w,a')}=\delta_{aa'}(P_a)_{uw}$
 for the block diagonal matrix in this ordering. The entry at
 $((u,b),(w,c))$ in the following identity is
-$\sum_a A_{ba}B_{ca}M(v_a)_{uw}$ on both sides.
+$\sum_a A_{ba}B_{ca}\Phi(v_a)_{uw}$ on both sides.
 \[
- M[F(v;A,B)]=(I\otimes A)\,\mathcal D\big((M(v_a))_a\big)\,
+ \Phi[F(v;A,B)]=(I\otimes A)\,\mathcal D\big((\Phi(v_a))_a\big)\,
                 (I\otimes B^{\mathsf T}).
 \]
 Left and right multiplication cannot increase rank. Apply these facts
-to $M[D(y)]$, using the same $M$ in every term.
+to $\Phi[D(y)]$, using the same $\Phi$ in every term.
 \end{proof}
 
 For $V=\K^C$ with $C$ finite and a covector $z$ put
 $N_z(v)=\#\{a:\pair{z}{v_a}\ne0\}$.
-Let $\rho(E)$ be the smaller rank of the two label flattenings,
-which use respectively a row and a column for each vector entry.
+Write $E^{\rm row}$ and $E^{\rm col}$ for the two label flattenings,
+obtained by writing each vector entry as a row or a column,
+respectively. In coordinates,
+\[
+ E^{\rm row}_{b,(u,c)}=(E_{bc})_u=E^{\rm col}_{(u,b),c}
+ \qquad (b,c\in J,\ u\in C).
+\]
 Their sizes are $|J|\times(|C||J|)$ and $(|C||J|)\times |J|$.
-In the first, the entry at $(b,(u,c))$ is $(E_{bc})_u$.
-In the second the same scalar occurs at $((u,b),c)$.
+Set $\rho(E)=\min\{\rk E^{\rm row},\rk E^{\rm col}\}$.
 \begin{corollary}\label{cor:cuts}
 For every $z$,
 \[
@@ -338,11 +360,11 @@ For every $z$,
 \]
 \end{corollary}
 \begin{proof}
-Use the one-by-one test $M(v)=(\pair{z}{v})$, of rank one precisely
-when the pairing is nonzero. The contracted error is a product of
-the row flattening with a block diagonal column of coefficients of
-$z$ on the right. Equally it is obtained from the column flattening
-by left multiplication with the transposed block diagonal matrix.
+Use the one-by-one test $\Phi(v)=(\pair{z}{v})$, of rank one precisely
+when the pairing is nonzero. With $z$ written as a column,
+the contracted error is both $E^{\rm row}(z\otimes I_J)$ and
+$(z^{\mathsf T}\otimes I_J)E^{\rm col}$. Its rank is therefore at most
+$\rho(E)$.
 \end{proof}
 
 \subsection*{Cancellation in a slice}\label{sec:slice}
@@ -409,14 +431,14 @@ words gives~\eqref{eq:count}.
 Choose one covector $z_j$ per digit, nonzero on every letter in $Y_j$.
 For each term $i$, let $S_i$ be any set of digits where $z_j$
 annihilates at least one letter of $X_{ij}$. The sets may overlap.
-Put $B=\sum_i q\cost_m(n,|S_i|)$. Then
+Put $\cost=\sum_i q\cost_m(n,|S_i|)$. Then
 \[
- |J|\le B+\rho(E),\qquad
+ |J|\le \cost+\rho(E),\qquad
  s|J|\le sB+\rk\cE(z,\omega)
 \]
 in the ordinary and catalytic models respectively, with any maximal
 slice $\omega$ in the latter. In either model exact conversion requires
-$|J|\le B$.
+$|J|\le \cost$.
 \end{proposition}
 \begin{proof}
 All target labels survive. In~\eqref{eq:count} at most $m-1$ letters
@@ -426,7 +448,7 @@ Corollary~\ref{cor:cuts} and Lemma~\ref{lem:max}.
 
 \noindent
 If in every digit one covector works simultaneously for every term,
-take $S_i=\{1,\ldots,n\}$ for all $i$. This gives $B=|I|q(m-1)^n$.
+take $S_i=\{1,\ldots,n\}$ for all $i$. This gives $\cost=|I|q(m-1)^n$.
 For different projective images we can dispense with the common
 excluded letter by assigning each digit to just one term.
 
@@ -439,7 +461,7 @@ $\det(gx_a,y_b)\ne 0$ for every $b$.
 For nonzero $v$, the identity $\det(u,v)=0$ implies $u=cv$ by
 dividing by a nonzero coordinate of $v$. If the conclusion fails,
 write $gx_a=c_a y_{\sigma(a)}$ for each $a$. Invertibility gives
-$c_a\ne0$. Equal values of $\sigma$ would identify two source lines,
+$c_a\ne0$. Equal values of $\sigma$ would identify two source directions,
 so $\sigma$ is injective and hence a permutation. This contradicts
 inequivalence.
 \end{proof}
@@ -455,12 +477,12 @@ arbitrary $S_i\subseteq d^{-1}(i)$.
 For two terms, assign $k$ digits to the first and the remaining
 $n-k$ to the second. Any $0\le k\le n$ gives
 \[
- B=q\cost_m(n,k)+q\cost_m(n,n-k).
+ \cost=q\cost_m(n,k)+q\cost_m(n,n-k).
 \]
 Take $m=4$, $n=5+u$, $k=3$. Figure~\ref{fig:split} gives the
 calculation for $u=0$. For all $u\ge0$,
 \[
- B=q(3^3 4^{2+u}+3^{2+u}4^3)
+ \cost=q(3^3 4^{2+u}+3^{2+u}4^3)
    \le q(432+576)4^u=1008q\,4^u
 \]
 by $3^u\le4^u$. This proves the list bound. For $q$ copies of the full
@@ -473,7 +495,7 @@ inequalities of Proposition~\ref{prop:assign} proves the error bounds.
 \end{proof}
 
 At $n=4$ the split $2+2$ minimizes this bound over the five
-choices of $k$. It gives $B=(144+144)q=288q$, above the $256q$
+choices of $k$. It gives $\cost=(144+144)q=288q$, above the $256q$
 target. Section~\ref{sec:four} will show that even a matrix-valued
 test in Lemma~\ref{lem:test} cannot exclude one copy for the
 pair of invertible maps in~\eqref{eq:align}.
@@ -531,18 +553,26 @@ At all $k\ne j$ we have $4a_k\le3b_k$. Multiplying gives
 \[
  3\cdot 4^{n-1}a\ \le\ 4\cdot 3^{n-1}b.
 \]
-For $n=4+t$, using $3^t\le4^t$ gives
-$192\cdot4^t a\le108\cdot4^t b$. Cancel $12\cdot4^t$ to obtain
-$16a\le9b$. The first chosen term contributes zero. The exact
-versions of Corollary~\ref{cor:cuts} and Lemma~\ref{lem:max} now give
-$pb\le qa$ by~\eqref{eq:count}. Thus $16pb\le9qb$, and $b$ is
-positive.
+The term killed at $j$ contributes zero. The exact
+versions of Corollary~\ref{cor:cuts} and Lemma~\ref{lem:max} give
+$pb\le qa$ by~\eqref{eq:count}. Since $b>0$, multiplying the displayed
+bound by $q$ and cancelling $12b$ yields $4^{n-2}p\le3^{n-2}q$.
+For $n\ge4$ use $3^{n-4}\le4^{n-4}$ to get $16p\le9q$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}, part 2]
-If all digit maps are invertible, the positive error bound of
-Theorem~\ref{thm:quant} precludes equality. Otherwise $16q\le9q$
-contradicts $q>0$.
+\begin{proof}[Theorem~\ref{thm:quant}, part 3, and Theorem~\ref{thm:main}, part 2]
+For invertible digit maps use the split in
+Section~\ref{sec:assignment} with all $p4^n$ target labels.
+If some digit map is singular, part 2 gives
+$4^np\le q\cost_4(n,n-2)$. The function $\cost_4(n,j)=3^j4^{n-j}$
+is nonincreasing in $j$. Since at least one of $k,n-k$ is at most $n-2$,
+even one term of the proposed bound suffices.
+
+At $n=4$, setting $k=2$ gives $256p\le288q$, or $8p\le9q$.
+For $n\ge5$, the split $k=3$ gives
+$4^np\le1008q\,4^{n-5}$ as in Section~\ref{sec:assignment}.
+Cancelling $16\cdot4^{n-5}$ gives $64p\le63q$.
+These are necessary conditions. We do not claim attainment.
 \end{proof}
 
 \begin{corollary}\label{cor:one}
@@ -664,21 +694,24 @@ Even with arbitrary label matrices on a line, a large change at
 one letter requires a large loss in the total number of labels.
 
 \begin{lemma}\label{lem:loss}
-Let $s_a,t_a$ be the input and output multiplicities of any finite alphabet of distinct directions
-in the plane in an exact operation, and write
-$M=\sum_a s_a$, $N=\sum_a t_a$. Then $M\ge N$ and
+Consider an exact operation on a finite alphabet of distinct
+directions in the plane. Let $s_a,t_a$ be the input and output
+multiplicities of letter $a$, with totals $M=\sum_a s_a$ and
+$N=\sum_a t_a$. Then $M\ge N$ and
 \[
  |s_a-t_a|\le M-N \qquad\text{for each }a.
 \]
 \end{lemma}
 \begin{proof}
 Write the label matrices as $A,B$ of size $N\times M$.
-Both have full row rank. Indeed, use the row-vector test in
-Lemma~\ref{lem:test}. Every output vector is nonzero, so the
-output block diagonal matrix has rank $N$. Its factorization
-has left factor $A$ up to a singleton index. The column-vector test
-gives $B^{\mathsf T}$ on the right in the same way. This argument
-also works when the field is finite.
+To see that $A$ has full row rank, use the linear map
+$(v_1,v_2)\mapsto\begin{pmatrix}v_1&v_2\end{pmatrix}$ in
+Lemma~\ref{lem:test}. Each nonzero output contributes a block
+of rank one, so the block diagonal matrix has rank $N$. The
+left factor $I_1\otimes A=A$ must therefore have rank $N$.
+Using column vectors instead gives the right factor
+$I_1\otimes B^{\mathsf T}=B^{\mathsf T}$ of rank $N$.
+This argument works over finite fields as well.
 
 Contract with $[d_a,-]$. The contracted input has rank $M-s_a$,
 the output rank $N-t_a$. Multiplying by $A$ and $B^{\mathsf T}$
@@ -723,32 +756,32 @@ so induction completes the parallel decomposition.
 
 \section{Turning a balance into a schedule}\label{sec:schedule}
 The outputs of one line may serve as inputs on another. If we know
-the total demand on each word, can we forget the order of operations?
+the total demand at each site, can we forget the order of operations?
 In general an inventory calculation may spend an output before it is
 available. Here the freedom to shorten a move removes that difficulty.
 
-Let $X$ be a finite set of sites, called words. Sites track inventory.
-Each line has a nonempty finite alphabet. Its letters represent
-distinct directions over $\K$ and are assigned to sites in $X$.
-Several letters on one line may share a site. At each site we sum
-their input counts and, separately, their output counts.
-In a grid the assignment inserts the moving letter at one position
-and fixes the others. We allow any finite family of lines.
-An exact operation on a line uses the two label maps of
-Section~\ref{sec:moves} on its letters.
+Let $\mathcal V$ be a finite set of sites. A site records only a count.
+Each line has its own nonempty finite alphabet and assigns its letters
+to sites. The line supplies a vector in $\K^2$ for each letter,
+representing distinct directions on that line. Its operations use
+the two label maps of Section~\ref{sec:moves} on those vectors.
+If several letters on one line share a site, sum their input counts
+and, separately, their output counts there. We allow any finite
+family of lines. In a grid, the sites are words and a line assigns
+a letter to the word obtained by inserting it in the free position.
 
 A stage executes any finite number of such operations on disjoint
 input occurrences. Outputs are available at the next stage.
 Occurrences may pass through unchanged, and any sublist can be
 discarded for free, including at depth zero. Write $s\to_h t$ for a
 schedule of at most $h$ stages between nonnegative integral
-multiplicity vectors. Put $|s|=\sum_{x\in X}s_x$. We write $s\to_* t$
+multiplicity vectors. Put $|s|=\sum_{x\in\mathcal V}s_x$. We write $s\to_* t$
 if $s\to_h t$ for some finite $h$.
 
 \begin{theorem}[Integral scheduling]\label{thm:balance}
 For prescribed $s,t$, we have $s\to_* t$ if and only if some finite
 multiset of moves of Lemma~\ref{lem:general}, with respective input
-and output vectors $u_j,v_j$ on $X$, satisfies
+and output vectors $u_j,v_j$ on $\mathcal V$, satisfies
 \begin{equation}\label{eq:balance}
  t+\sum_j u_j\ \le\ s+\sum_j v_j .
 \end{equation}
@@ -760,7 +793,7 @@ The individual moves may change.
 For necessity use Lemma~\ref{lem:split} on each line.
 Pass-throughs cancel, discards allow slack, and summing the stage
 balances cancels the intermediate inventories. Conversely, summing
-\eqref{eq:balance} over words gives $|t|+N\le |s|$, since each move
+\eqref{eq:balance} over sites gives $|t|+N\le |s|$, since each move
 loses one occurrence.
 
 If no moves remain, discard the excess. If $u_j\le s$, execute move
@@ -768,7 +801,7 @@ $j$, pass the unused inputs through, and replace $s$ by $s-u_j+v_j$.
 Deleting $j$ leaves a valid balance. It remains to treat a nonempty
 list in which every move is blocked.
 
-For each $j$ choose a word $x_j$ with $s_{x_j}<(u_j)_{x_j}$.
+For each $j$ choose a site $x_j$ with $s_{x_j}<(u_j)_{x_j}$.
 By~\eqref{eq:balance} some move $f(j)$ produces $x_j$. Draw the
 dependency from $j$ to $f(j)$ as in Figure~\ref{fig:cycle}. There is
 a nonempty set of moves on which $f$ is a permutation. Indeed,
@@ -792,7 +825,7 @@ nonempty closed subset, so equals that set.
     $I_j\setminus\{a\}\to O_j\setminus\{b\}$};
 \end{tikzpicture}
 \caption{A dependency cycle. An arrow points from the consumer of
-the indicated word to a chosen producer. At $j$, delete the input
+the indicated site to a chosen producer. At $j$, delete the input
 letter $a$ at $x_j$ and the output letter $b$ at $x_\ell$.
 The down arrow changes the prescription before execution.}
 \label{fig:cycle}
@@ -839,15 +872,16 @@ there are nonnegative integers $L_i$ and real numbers $f_{ia}$ with
  \begin{aligned}
  0\le f_{ia}\le 2L_i,\qquad &\sum_{a\in A_i} f_{ia}=(m_i+1)L_i,\\
  &\sum_{x(i,a)=x} f_{ia}
-      =s_x-t_x+\sum_{x(i,a)=x} L_i \quad(x\in X).
+      =s_x-t_x+\sum_{x(i,a)=x} L_i \quad(x\in\mathcal V).
  \end{aligned}
 \]
 We have $\sum_i L_i=|s|-|t|$. At fixed feasible losses there is an integral flow.
 \end{theorem}
 
 The two sums prescribe the flow out of each line and into each site
-in Figure~\ref{fig:flow}. Reject a negative site demand. For fixed
-losses only a capacitated flow problem remains. Integrality is
+in Figure~\ref{fig:flow}. If the prescribed inflow at any site is
+negative, the chosen losses are infeasible since every $f_{ia}\ge0$.
+Otherwise only a capacitated flow problem remains. Integrality is
 classical \cite[pp.~212--213]{FF}. We include a matching proof
 to make the treatment of repeated incidences explicit.
 
@@ -905,26 +939,31 @@ gives the required integral flow.
 Fix two inventories $S,T$ on the same finite family, with $T\ne0$.
 For $h\ge0$ or $h=*$ consider the rates $p/q$ with $qS\to_h pT$,
 where $p\ge0$ and $q\ge1$ are integers. We will certify the largest
-rate by assigning a weight to each word. The test on one line
+rate by assigning a weight to each site. The test on one line
 requires only sorting.
 
+\Needspace{17\baselineskip}
 \begin{theorem}[Endpoint test]\label{thm:sort}
 On a line with $m\ge1$ letters, let $U\ge V\ge0$ be the weights
-before and after a stage. Sort the $2m$ indexed endpoints
-$U_a,V_a$ as $c_1\le\cdots\le c_{2m}$. The following are equivalent.
+before and after a stage. Each letter gives an interval $[V_a,U_a]$.
+Sort all $2m$ endpoints as $c_1\le\cdots\le c_{2m}$, keeping the
+two endpoints of each interval separately even if they coincide.
+For a center $\beta\ge0$, let $Z_a=\min\{U_a,\max\{\beta,V_a\}\}$
+be the point in that interval closest to $\beta$. The following
+are equivalent.
 \begin{enumerate}\setlength\itemsep{1pt}
 \item Every exact line operation $s\to t$ satisfies $U\cdot s\ge V\cdot t$.
 \item The $m+1$ smallest endpoints satisfy
 \begin{equation}\label{eq:sort}
  \sum_{j=1}^{m+1}c_j\ \ge\ \sum_a V_a.
 \end{equation}
-\item For $B=c_{m+1}$ and $X_a=\min\{U_a,\max\{B,V_a\}\}$,
-we have $\sum_a |X_a-B|\le B$.
+\item The center $\beta=c_{m+1}$ passes the \emph{deviation test}
+$\sum_a |Z_a-\beta|\le\beta$.
 \end{enumerate}
 If the test fails, a single move of unit loss violates the comparison.
 \end{theorem}
 \begin{proof}
-Mark the first $m+1$ endpoints, breaking ties arbitrarily.
+Take $\beta=c_{m+1}$. Mark the first $m+1$ endpoints, breaking ties arbitrarily.
 Let $I$ contain letters marked twice and $O$ those never marked.
 Counting marks gives $|I|=|O|+1$. Subtract $\sum_a V_a$
 from the marked sum. A single mark contributes $V_a$ even in a
@@ -933,26 +972,27 @@ and an unmarked letter contributes $-V_a$. Thus
 \[
  \sum_{j=1}^{m+1}c_j-\sum_a V_a
    =\sum_{a\in I}U_a-\sum_{a\in O}V_a
-   = B-\sum_a |X_a-B|.
+   = \beta-\sum_a |Z_a-\beta|.
 \]
-For the last equality subtract $B$ from each contributing weight.
-A twice-marked letter has $U_a\le B$, an unmarked one has
-$V_a\ge B$, and a single mark puts $B$ in the interval.
+For the last equality subtract $\beta$ from each contributing weight.
+A twice-marked letter has $U_a\le \beta$, an unmarked one has
+$V_a\ge \beta$, and a single mark puts $\beta$ in the interval.
 The first difference is the weight decrease of $I\to O$, which
 is exact by Lemma~\ref{lem:general}. This proves necessity.
 
-For sufficiency any center passing the deviation test works.
+For sufficiency any center $\beta$ passing the deviation test works.
 For an arbitrary line operation put $L=|s|-|t|$. By
 Lemma~\ref{lem:loss},
 \[
- U\cdot s-V\cdot t\ \ge\ X\cdot(s-t)
-     \ \ge\ L\Big(B-\sum_a|X_a-B|\Big)\ \ge\ 0.\qedhere
+ U\cdot s-V\cdot t\ \ge\ Z\cdot(s-t)
+     \ \ge\ L\Big(\beta-\sum_a|Z_a-\beta|\Big)\ \ge\ 0.\qedhere
 \]
 \end{proof}
 
-Call $U,V$ on the whole set of words \emph{admissible} if
+Call $U,V$ on the whole set of sites \emph{admissible} if
 $U\ge V\ge0$ and~\eqref{eq:sort} holds on every line after
 pulling the weights back to its letters. Use real weights.
+\Needspace{16\baselineskip}
 \begin{theorem}[Rate duality and finite attainment]\label{thm:dual}
 For each finite $h\ge0$ the largest rate is
 \[
@@ -1035,7 +1075,7 @@ For finite $h$ use sites $(j,x)$ at times $0,\ldots,h$.
 Place the supply $S$ at time zero and the demand $T$ at time $h$.
 For each step from $j-1$ to $j$ include every unit-loss move
 with inputs at the earlier time and outputs at the later time.
-Also include a pass-through for each word between these times.
+Also include a pass-through for each site between these times.
 Apply Lemma~\ref{lem:eliminate}. The weights at successive times
 decrease by the pass-through comparisons, so the unit-loss tests
 again imply admissibility. Each balance inequality at an intermediate
@@ -1053,18 +1093,18 @@ attainment parallels the periodicity of one-dimensional knapsack
 functions \cite[Theorem~6]{GG}.
 
 \begin{corollary}\label{cor:translation}
-If $B>0$ inputs and $A$ outputs attain the best rate, then
-$M(q+B)\ge M(q)+A$ for all $q\ge0$, with equality for all
-sufficiently large $q$.
+Suppose $q_0>0$, $q_0S\to_h p_0T$ and $p_0/q_0=R_h$, allowing
+$h=*$ as well. Then $M(q+q_0)\ge M(q)+p_0$ for all $q\ge0$,
+with equality for all sufficiently large $q$.
 \end{corollary}
 \begin{proof}
-Zero output is feasible and $Bp\le Aq$ bounds every feasible $p$.
+Zero output is feasible and $q_0p\le p_0q$ bounds every feasible $p$.
 This also holds at $q=0$ by the weight bound in Theorem~\ref{thm:dual}.
 Run a maximizing schedule alongside the attaining schedule, padding
 the shorter one by identities. This proves the inequality.
-On each residue class modulo $B$ the nonnegative integers
-$Aq-BM(q)$ therefore decrease weakly. Once the least value in that
-class has been reached they stay constant. There are only $B$
+On each residue class modulo $q_0$ the nonnegative integers
+$p_0q-q_0M(q)$ therefore decrease weakly. Once the least value in that
+class has been reached they stay constant. There are only $q_0$
 classes, so beyond a common threshold we have equality.
 \end{proof}
 
@@ -1094,11 +1134,11 @@ The two maps in~\eqref{eq:align} are invertible. The six vectors
 \]
 represent six distinct points. Up to individual scalings, the images
 of $X$ have letter lists $P=(0,1,2,4)$ and $Q=(0,1,3,5)$.
-The target has list $S=(0,1,2,3)$.
+The target has list $T=(0,1,2,3)$.
 \end{lemma}
 \begin{proof}
 All diagonal factors are invertible. The first two letters go to
-the lines of $y_0,y_1$, and $g_\ell x_2=y_\ell$. Thus
+the directions of $y_0,y_1$, and $g_\ell x_2=y_\ell$. Thus
 Lemma~\ref{lem:outside} forces $g_\ell x_3$ outside the target. To
 separate the two outside points, observe that both are obtained
 from the corresponding $y_\ell$ by one and the same invertible map
@@ -1106,7 +1146,7 @@ from the corresponding $y_\ell$ by one and the same invertible map
  C_Y^{-1}\diag\left(\frac{C_X(x_3)}{C_X(x_2)}\right)C_Y .
 \]
 This follows by multiplying coordinates in~\eqref{eq:align}.
-The two images must be distinct since $y_2,y_3$ are on distinct lines.
+The two images must be distinct since $y_2,y_3$ represent distinct directions.
 \end{proof}
 
 In particular no extra field-size assumption is needed to choose
@@ -1117,7 +1157,7 @@ pairs of distinct directions.
 For a product word the scaling needed after~\eqref{eq:align} is the
 product of its letter scalings. Absorb it on one label leg.
 Start with $q$ copies of the multiset union $P^n+Q^n$, retaining
-separate labels at coincident words. From now on $P^n,Q^n,S^n$
+separate labels at coincident words. From now on $P^n,Q^n,T^n$
 stand for lists of product vectors in these six directions.
 The label operations can mix the two input lists freely. Suppose
 their composite has matrices $A=[A_1\mid A_2]$ and
@@ -1127,14 +1167,14 @@ column labelled $(i,h,a)$ is paired only with itself,
  F\big(q(P^n+Q^n);A,B\big)=
  F(qP^n;A_1,B_1)+F(qQ^n;A_2,B_2).
 \]
-No cross term can occur. If the output is $pS^n$, this gives the
+No cross term can occur. If the output is $pT^n$, this gives the
 ordinary form of~\eqref{eq:action}, with $g_2$ throughout the
 first term and $g_3$ throughout the second. The two incoming
 arrows of Figure~\ref{fig:four} mark the column groups used in
 this split.
 
 \begin{proof}[Lengths one and two in Theorem~\ref{thm:main}]\label{pr:short}
-For one digit select $S$ directly from $P+Q$. For two digits,
+For one digit select $T$ directly from $P+Q$. For two digits,
 keep one copy of each target word already present. To supply the
 missing $32$ and $23$, run two stages using~\eqref{eq:pair},
 \[
@@ -1149,25 +1189,21 @@ Discard unused labels and split the columns as above.
 \end{proof}
 
 \section{Four digits with a shared label}\label{sec:four}
-Each coordinate of our four-digit grid takes six letters
-$0,\ldots,5$, representing the directions of Lemma~\ref{lem:six}.
-A \emph{line operation} fixes three letters and performs an exact
-transformation $v\longrightarrow w$ in the plane of the free
-coordinate. Both lists may have arbitrary multiplicities on the six
-letters. A \emph{stage} consists of finitely many such operations in
-parallel. Lines may meet at a word, but every input occurrence can
-be used only once. Outputs become available in the next stage.
-We may pass occurrences through unchanged and discard any sublist
-for free, including at depth zero. Throughout, the same six
-directions are used, including for intermediate words.
+Use the six directions of Lemma~\ref{lem:six} in each coordinate
+of a four-digit grid, including at all intermediate stages. The sites
+of Section~\ref{sec:schedule} are words in $0,\ldots,5$.
+A line fixes three letters and uses exact operations on the six
+letters of the free coordinate. Lines may meet, but each input
+occurrence can be used only once in a stage. Outputs become
+available in the next stage.
 
 \Needspace{20\baselineskip}
 \begin{theorem}[Rates at every depth]\label{thm:gain}
 For any six distinct directions in the plane, write $P=0124$,
-$Q=0135$, $S=0123$ for the letter lists of Lemma~\ref{lem:six}.
+$Q=0135$, $T=0123$ for the letter lists of Lemma~\ref{lem:six}.
 Let $R_h$ be the largest $p/q$ for
 \[
- q(P^4+Q^4)\longrightarrow pS^4,\qquad
+ q(P^4+Q^4)\longrightarrow pT^4,\qquad
  q\ge1,\quad p\ge0,\quad p,q\text{ integers},
 \]
 in at most $h$ stages. The maxima and one attaining pair for each are
@@ -1192,9 +1228,9 @@ the stated multiplicities.
 \end{theorem}
 
 The pairs certify existence. We make no minimality claim for $q$.
-Only the rate bounds require the restriction to lines.
-The length obstruction in Theorem~\ref{thm:main} allows arbitrary
-label matrices. We first treat small numbers of copies, then
+The upper bounds in this table concern coordinate lines.
+Theorem~\ref{thm:quant} gives the bound $8p\le9q$ for arbitrary
+label matrices and digit maps at four digits. We first treat small numbers of copies, then
 give the schedules and weight bounds for optimal rates.
 
 \subsection*{Checking a schedule}
@@ -1202,13 +1238,13 @@ Our schedules use the moves of Lemma~\ref{lem:interp}, identities
 and free discards. Lemma~\ref{lem:split} shows why these suffice
 on every six-letter line. For each stage $t$, count
 the uses $U_t(w)$ and outputs $V_t(w)$ of every word $w$.
-With $M_0=q(P^4+Q^4)$, check
+With $N_0=q(P^4+Q^4)$, check
 \begin{equation}\label{eq:inventory}
- U_t(w)\le M_{t-1}(w),\qquad
- M_t(w)=M_{t-1}(w)-U_t(w)+V_t(w).
+ U_t(w)\le N_{t-1}(w),\qquad
+ N_t(w)=N_{t-1}(w)-U_t(w)+V_t(w).
 \end{equation}
 The check forbids using labels created in the same stage.
-Carry $M_{t-1}-U_t$ forward and execute the operations in
+Carry $N_{t-1}-U_t$ forward and execute the operations in
 parallel by Lemma~\ref{lem:moves}.
 
 \subsection*{Two and three copies}
@@ -1216,15 +1252,16 @@ Repeating a schedule for $q$ copies in parallel handles multiples of $q$.
 To reach every $q\ge2$ we solve two small instances.
 
 \begin{proposition}\label{prop:small}
-For any six distinct directions, $q(P^4+Q^4)\to_7 qS^4$ for
+For any six distinct directions, $q(P^4+Q^4)\to_7 qT^4$ for
 every integer $q\ge2$. At $q=3$ five stages suffice.
 \end{proposition}
 \begin{proof}
-Take $s=q(P^4+Q^4)$ and $t=qS^4$. There are $864$ lines and
-$1296$ sites. Theorem~\ref{thm:flow} requires total loss $256q$
-and flow $7\cdot256q$. Table~\ref{tab:loss} gives the losses.
-The following counts record one integral flow and one execution
-for each case. An active line has positive loss.
+There are $864$ lines and $1296$ sites. Theorem~\ref{thm:flow} requires total loss $256q$
+and flow $7\cdot256q$. Table~\ref{tab:loss} gives total losses
+over all stages. The depth bounds use separate lists of moves
+by stage, available with the flows in the accompanying files
+(page~\pageref{sec:verify}). Here are the counts for each schedule.
+An active line has positive loss.
 \[
 \begin{array}{c@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\qquad}l}
  q &\text{active lines}&\text{loss}&\text{flow}&\text{stages}
@@ -1258,8 +1295,9 @@ $q$&$a$&$*abc$&$abc*$\\
 \bottomrule
 \end{tabular}
 \caption{Line losses for two and three copies. Read each string
-in lexicographic order of $(b,c)$ from $00$ to $55$. A digit for
-$*abc$ applies also to $ab*c$ and $b*ac$. A digit for $abc*$
+in lexicographic order of $(b,c)$ from $00$ to $55$. Rotate the first
+three positions of $*abc$ cyclically. Its digit gives the loss
+on each of $*abc$, $ab*c$ and $b*ac$. A digit for $abc*$
 applies only to that line. For example, take $q=2$ and $a=1$.
 The second digit of each string corresponds to $(b,c)=(0,1)$.
 On the left, $3$ is the loss on each of $*101$, $10*1$ and $0*11$.
@@ -1267,32 +1305,22 @@ On the right, $1$ is the loss on $101*$.}
 \label{tab:loss}
 \end{table}
 
-The Python verifier on page~\pageref{sec:verify} computes
-$f_{ia}=L_i+d_{ia}$ from signed move counts. To check the flows in
-\texttt{SmallFlow.lean} directly, read six decimal digits per line
-from right to left, starting with letter $0$ and padding with zeros.
-Check that each lies in $[0,2L_i]$ and their sum is $7L_i$.
-At each word $x$, the four incident flows must sum to $s_x-t_x$
-plus the four losses.
+For each move in the lists, check that the input and output letters
+are distinct on each side and that the loss is one. Summing the
+repetition counts on each line gives Table~\ref{tab:loss}.
+At every stage~\eqref{eq:inventory} holds on all words.
+The final inventory is exactly $qT^4$. The same lists determine
+the flow by adding the loss on each line to the signed consumption
+at each of its letters, as in Theorem~\ref{thm:flow}.
 
-For the depth check use the moves in \texttt{Small2.lean} and
-\texttt{Small3.lean}. Both the flow table and each stage have four
-arrays indexed by the position of the star. Read the three fixed
-letters cyclically starting just after the star. Each move row gives
-input and output sets with repetition counts.
-Check the unit loss, distinct letters on each side, and
-\eqref{eq:inventory} at every stage. Summing repetitions on each
-line recovers Table~\ref{tab:loss}. The last inventory equals $t$
-on all words.
-
-To obtain such lists from a flow, apply the remainder procedure in
-Lemma~\ref{lem:split} to the differences $f_{ia}-L_i$, reading
-letters in increasing order. Scan pending moves by lexicographic
-line order with the star first, keeping their extraction order on
-each line. Reserve available inputs immediately and release the
-outputs at the end of the stage. The recorded schedules need no
-cycle shortening. Theorem~\ref{thm:balance} allows shortening if
-other flows or orders lead to a blocked stage.
+To recover these schedules from the recorded flows, apply the
+remainder procedure of Lemma~\ref{lem:split} to $f_{ia}-L_i$,
+reading letters in increasing order. Sort the four-character line
+patterns lexicographically with $*<0<1<2<3<4<5$, retaining the
+extraction order within a line. At each stage scan pending moves
+in this order, reserving the inputs of every available move
+immediately. Release outputs at the end of the stage. These two
+schedules need no cycle shortening.
 
 Finally, subtract two repeatedly until two or three copies remain.
 Run the corresponding schedules on disjoint labels in parallel,
@@ -1304,10 +1332,16 @@ stages.
 Use the directions of Lemma~\ref{lem:six} and the schedule of
 Proposition~\ref{prop:small}. Since the two alignments are the
 same in every block of copies, the column split of
-Section~\ref{sec:frames} still gives just two terms. The index $h$
-on the two label legs is precisely the shared index of $R_q$.
-Its slice in~\eqref{eq:slice} is $\omega I_q$. With $H_i$ the
-identity the same label matrices therefore return $R_q$.
+Section~\ref{sec:frames} still gives just two terms.
+
+For any $d\ge1$, identify the ordinary copy index with the shared
+label as in Section~\ref{sec:model}. The slice of $R^{\mathrm{sh}}_d$
+at a scalar $\omega$ is $\omega I_d$. With $H_i=\mathrm{id}$,
+equation~\eqref{eq:slice} for one copy is the ordinary $d$-copy
+error contracted with $z$ and multiplied by $\omega$. Thus the
+ordinary equality implies return. Conversely, take $\omega=1$ and
+let $z$ run through the coordinate covectors to recover the ordinary
+equality entry by entry, with the same label matrices.
 \end{proof}
 
 \subsection*{Four stages at eight copies}
@@ -1321,18 +1355,18 @@ moves at once will also give our best rates.
 \begin{tikzpicture}[>=Stealth,font=\small,box/.style={draw,align=center,inner sep=5pt}]
  \node[box] (P) at (0,.6) {$8P^4$};
  \node[box] (Q) at (0,-.6) {$8Q^4$};
- \node[box] (a) at (3,0) {$M_0$\\4096};
- \node[box] (b) at (5.6,0) {$M_1$\\3408};
- \node[box] (c) at (8.2,0) {$M_2$\\3040};
- \node[box] (d) at (10.8,0) {$M_3$\\2544};
- \node[box] (e) at (13.4,0) {$8S^4$\\2048};
+ \node[box] (a) at (3,0) {$N_0$\\4096};
+ \node[box] (b) at (5.6,0) {$N_1$\\3408};
+ \node[box] (c) at (8.2,0) {$N_2$\\3040};
+ \node[box] (d) at (10.8,0) {$N_3$\\2544};
+ \node[box] (e) at (13.4,0) {$8T^4$\\2048};
  \draw[->] (P.east) -- node[above=1pt] {$A_1,B_1$} ([yshift=4pt]a.west);
  \draw[->] (Q.east) -- node[below=1pt] {$A_2,B_2$} ([yshift=-4pt]a.west);
  \foreach \u/\v/\t in {a/b/1,b/c/2,c/d/3,d/e/4}
    \draw[->] (\u) -- node[above] {$t=\t$} (\v);
 \end{tikzpicture}
 \caption{Eight labels per word in each input list and in the output
-list. The incoming arrows pool the labels in $M_0$. Their annotations
+list. The incoming arrows pool the labels in $N_0$. Their annotations
 $A_i,B_i$ identify the corresponding columns of the final matrices
 in Section~\ref{sec:frames}. Each horizontal arrow runs one stage of
 Table~\ref{tab:eight} across all positions. Numbers count labels.}
@@ -1349,7 +1383,7 @@ of sets
  (L,J)=\big(\{w[x]:x\in I\},\{w[y]:y\in O\}\big).
 \]
 For example $(1,000*,045,23,2)$ uses $0000,0004,0005$ to produce
-$0002,0003$, twice. Take all images $(gL,gJ)$ under these rules.
+$0002,0003$, twice. Take all images $(\sigma L,\sigma J)$ under these rules.
 \begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
 \item In Table~\ref{tab:eight}, cyclically shift the positions
 and swap $0,1$ in any even number of positions.
@@ -1357,26 +1391,17 @@ and swap $0,1$ in any even number of positions.
 arbitrarily and swap $0,1$ in any subset of positions.
 \end{itemize}
 In each case one may also exchange $2,3$ and $4,5$ simultaneously
-in all positions. Apply the same $g$ to every filled word on both
+in all positions. Apply the same $\sigma$ to every filled word on both
 sides, including its letter at the moving position. Keep each
 distinct pair once within this row, then use it $r$ times.
 These permutations act on the instructions and need no projective
 symmetry.
 
-Equivalently, for each of the four possible positions of the star,
-read the other three letters cyclically starting just after the star.
-Keep their order in Table~\ref{tab:eight} and allow any reordering
-in Tables~\ref{tab:gain} and~\ref{tab:short}. To match a fixed triple, try the identity and the
-simultaneous swap $(2\ 3)(4\ 5)$, treating $0,1$ as interchangeable.
-In Table~\ref{tab:eight}, if all three fixed letters belong to
-$\{0,1\}$, their required swaps determine the swap at the star.
-For example, changing \texttt{000*} to \texttt{100*} in the first
-row requires a second swap at the star, changing $045\to23$ to
-$145\to23$. If a fixed letter lies outside $\{0,1\}$, swapping
-$0,1$ at that position can adjust
-the parity without changing any letter. Keep both choices at the
-star in this case and throughout the other two tables. Remove
-duplicates after sorting each input and output set.
+For instance, in the first row of Table~\ref{tab:eight}, swap
+$0,1$ in the first position and at the star. The pattern becomes
+\texttt{100*} and the move becomes $145\to23$. If a fixed letter
+lies outside $\{0,1\}$, a swap there can adjust the parity without
+changing that letter.
 
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4pt}
@@ -1408,7 +1433,7 @@ $t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
 2&\texttt{00*2}&245&03&1&3&\texttt{222*}&04&3&3&&&&&\\
 \bottomrule
 \end{tabular}
-\caption{Four stages for $8(P^4+Q^4)\longrightarrow 8S^4$. Read each panel downwards. Multiplicity $r$ applies after removing duplicates within the row.}
+\caption{Four stages for $8(P^4+Q^4)\longrightarrow 8T^4$. Read each panel downwards. Multiplicity $r$ applies after removing duplicates within the row.}
 \label{tab:eight}
 \end{table}
 
@@ -1416,29 +1441,27 @@ $t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
 \begin{proof}[Checking the four-stage construction]
 For Table~\ref{tab:eight}, computation by~\eqref{eq:inventory}
 gives the lists of sizes in Figure~\ref{fig:four} and final
-multiplicity $8$ at each word of $S^4$, zero elsewhere.
+multiplicity $8$ at each word of $T^4$, zero elsewhere.
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 These loops verify Tables~\ref{tab:eight} and~\ref{tab:gain} using integer counts.
 \begin{quote}\small
 \begin{tabbing}
 \quad\=\quad\=\quad\=\quad\=\kill
-Initialize $M$ with $q$ copies of each word of each input list.\\
+Initialize $N$ with $q$ copies of each word of each input list.\\
 For each stage in order, set $U=V=0$.\\
 \>For each row of that stage, start with an empty set $C$.\\
 \>\>Insert in $C$ each pair of sets under the allowed permutations.\\
 \>\>For each $(L,J)\in C$, add $r$ to $U$ on $L$ and to $V$ on $J$.\\
-\>For every word $w$, check $U(w)\le M(w)$ and set\\
-\>\>$M(w)\gets M(w)-U(w)+V(w)$.\\
-Check $M(w)=p$ on $S^4$ and $M(w)=0$ elsewhere.
+\>For every word $w$, check $U(w)\le N(w)$ and set\\
+\>\>$N(w)\gets N(w)-U(w)+V(w)$.\\
+Check $N(w)=p$ on $T^4$ and $N(w)=0$ elsewhere.
 \end{tabbing}
 \end{quote}
 \end{minipage}\par\noindent
 Thus the composite gives two matrices of size $2048\times4096$.
-Split the columns as in Section~\ref{sec:frames}. The label $h$
-is precisely the index on the two nontrivial legs of $R_8$.
-In~\eqref{eq:slice} its slice is $\omega I_8$, and with
-$H_i$ the identity the same label matrices therefore return $R_8$.
+Splitting the columns gives the transformation with $d=8$ in
+Theorem~\ref{thm:main}, part 1.
 \end{proof}
 
 The weights in Section~\ref{sec:optimal} also guided the search
@@ -1455,7 +1478,7 @@ $p=34608$. The initial size and the five successive sizes are
  12722016,\quad10745472,\quad8859648.
 \]
 For Table~\ref{tab:gain}, the availability checks pass at every
-stage and the final list is exactly $34608 S^4$.
+stage and the final list is exactly $34608 T^4$.
 Since $715\cdot34608=721\cdot34320$, the claimed ratio is achieved.
 The column split gives the asserted two terms.
 \end{proof}
@@ -1481,28 +1504,28 @@ $t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
 2&\texttt{234*}&014&23&852&4&\texttt{002*}&045&23&4442&5&\texttt{223*}&245&03&12\\
 \bottomrule
 \end{tabular}
-\caption{Five stages for $34320(P^4+Q^4)\longrightarrow34608S^4$. Here all position permutations and all subsets of positions for the $0,1$ swaps are allowed.}
+\caption{Five stages for $34320(P^4+Q^4)\longrightarrow34608T^4$. Here all position permutations and all subsets of positions for the $0,1$ swaps are allowed.}
 \label{tab:gain}
 \end{table}
 
 \Needspace{17\baselineskip}
 \subsection*{Why the same rank tests cannot settle one copy}
-For a linear matrix test $M$ of Lemma~\ref{lem:test} write
-$L_M(v)=\sum_a\rk M(v_a)$.
+For a linear matrix test $\Phi$ of Lemma~\ref{lem:test} write
+$L_\Phi(v)=\sum_a\rk \Phi(v_a)$.
 \begin{corollary}\label{cor:barrier}
 For the two maps in~\eqref{eq:align}, let $v_i$ be the list of
 all source words of length four after applying the corresponding
 map in every digit. Let $y$ be the target list, with one copy per word
-throughout. Every such $M$ satisfies
+throughout. Every such $\Phi$ satisfies
 \[
- 721 L_M(y)\le715\big(L_M(v_1)+L_M(v_2)\big).
+ 721 L_\Phi(y)\le715\big(L_\Phi(v_1)+L_\Phi(v_2)\big).
 \]
 \end{corollary}
 \begin{proof}
 Apply Lemma~\ref{lem:test} to any of these constructions. Each word
 contributes its rank once per copy, giving
 \[
- pL_M(y)\le q\big(L_M(v_1)+L_M(v_2)\big).
+ pL_\Phi(y)\le q\big(L_\Phi(v_1)+L_\Phi(v_2)\big).
 \]
 Taking $p=q=8$ and dividing by eight gives the one-copy inequality
 in~\eqref{eq:test} with zero error. Taking $p=34608$ and $q=34320$
@@ -1513,8 +1536,9 @@ this pair. The corollary gives no label matrices for one copy.
 
 \subsection*{How close to the rate bound at fixed input?}
 Let $M(q)$ be the largest output multiplicity with $q$ inputs per
-word in each list at unrestricted depth on this grid. By
-Corollary~\ref{cor:translation} and Theorem~\ref{thm:gain},
+word in each list at unrestricted depth on this grid. Thus the input
+and target inventories of Section~\ref{sec:dual} are $P^4+Q^4$ and
+$T^4$, respectively. By Corollary~\ref{cor:translation} and Theorem~\ref{thm:gain},
 $M(q+34320)=M(q)+34608$ for all sufficiently large $q$.
 We can already give exact values on a set of residue classes
 starting with their smallest members.
@@ -1540,20 +1564,14 @@ the two bounds are $34608k$ and $34608k+1$, giving $0$ and $1$ at $q=1$.
 \section{A stationary weight for the six-letter grid}\label{sec:optimal}
 \begin{proof}[Bound at arbitrary depth in Theorem~\ref{thm:gain}]
 Give the words nonnegative integer weights $W$.
-On a line, write each weight $w_a$ as a common baseline $B$ plus
-a deviation. Each label lost reduces the baseline total by $B$.
-Lemma~\ref{lem:loss} bounds how much the deviations can offset that
-loss. If some integer $B\ge0$ on the line satisfies
+On each line apply the deviation test of Theorem~\ref{thm:sort}
+with the same weights $U_a=V_a=w_a$ before and after a stage.
+Thus $Z_a=w_a$, and it suffices to find a center $\beta\ge0$ with
 \begin{equation}\label{eq:weight}
- \sum_a |w_a-B|\le B,
+ \sum_a |w_a-\beta|\le \beta.
 \end{equation}
-then the total weight cannot increase. Indeed, by
-Lemma~\ref{lem:loss} the decrease is
-\[
- B(M-N)+\sum_a(w_a-B)(s_a-t_a)
- \ \ge\ \Big(B-\sum_a |w_a-B|\Big)(M-N)\ge0 .
-\]
-This conclusion persists under disjoint unions and composition.
+The center may vary by line. The total weight then cannot
+increase under parallel operations or composition.
 
 Table~\ref{tab:weight} specifies the weights. Read $0,1,2,3,4,5$
 as $c,c,a,b,u,v$ respectively. Each $c$ denotes either of the
@@ -1587,11 +1605,11 @@ Fix the three other letters in each possible way. Looking up the six
 entries and taking the weight at $0$ as center verifies
 \eqref{eq:weight} in every case. For instance, with three fixed
 letters of type $c$ the weights in letter order are
-$(22,22,31,31,20,20)$. At $B=22$ the absolute deviations
+$(22,22,31,31,20,20)$. At $\beta=22$ the absolute deviations
 sum to $0+0+9+9+2+2=22$. Sum over the $256$ ordered words of
 each list, counting $0$ and $1$ separately, to obtain
 \[
- W(P^4)=5047,\qquad W(Q^4)=5047,\qquad W(S^4)=10010.
+ W(P^4)=5047,\qquad W(Q^4)=5047,\qquad W(T^4)=10010.
 \]
 Consequently $10010p\le10094q$. Dividing by $14$ gives the
 claimed $715p\le721q$.
@@ -1614,14 +1632,14 @@ Fix $h\in\{2,3,4\}$ and use the columns $W_0,\ldots,W_h$ of
 Table~\ref{tab:time} for that horizon. At stage $j$, let
 $U=W_{j-1}$ and $V=W_j$. They satisfy $U\ge V\ge0$ word by
 word, which takes care of pass-throughs and discards.
-For each line separately choose an integer $B\ge0$ and put
+For each line separately choose an integer $\beta\ge0$ and put
 \begin{equation}\label{eq:bridge}
- X_a=\min\{U_a,\max\{B,V_a\}\}.
+ Z_a=\min\{U_a,\max\{\beta,V_a\}\}.
 \end{equation}
 Here $U_a,V_a$ denote the two weights on the word with moving
-letter $a$. We choose $B$ so that $\sum_a|X_a-B|\le B$.
+letter $a$. We choose $\beta$ so that $\sum_a|Z_a-\beta|\le \beta$.
 Figure~\ref{fig:bridge} shows how this can work even when
-$X$ differs from both endpoint vectors.
+$Z$ differs from both endpoint vectors.
 
 \begin{figure}[htbp]
 \centering
@@ -1636,10 +1654,10 @@ $X$ differs from both endpoint vectors.
  }
  \node[anchor=east] at (-.6,4.55) {letter $a$};
  \node[anchor=east] at (-.6,3.4) {before $U_a$};
- \node[anchor=east] at (-.6,1.7) {line weight $X_a$};
+ \node[anchor=east] at (-.6,1.7) {line weight $Z_a$};
  \node[anchor=east] at (-.6,0) {after $V_a$};
  \draw (-.38,4) -- (5.38,4);
- \node[anchor=west] at (5.8,1.7) {$B=4$};
+ \node[anchor=west] at (5.8,1.7) {$\beta=4$};
 \end{tikzpicture}
 \caption{First stage at depth two, line $\mathtt{*024}$.
 Arrows mean weak decrease within a column. Choosing the value
@@ -1648,23 +1666,23 @@ $1+3=4$ from the center.}
 \label{fig:bridge}
 \end{figure}
 
-By~\eqref{eq:weight} and $V_a\le X_a\le U_a$, every exact operation
+By~\eqref{eq:weight} and $V_a\le Z_a\le U_a$, every exact operation
 on this line satisfies
 \[
- \sum_a V_a t_a\le \sum_a X_a t_a\le
- \sum_a X_a s_a\le\sum_a U_a s_a.
+ \sum_a V_a t_a\le \sum_a Z_a t_a\le
+ \sum_a Z_a s_a\le\sum_a U_a s_a.
 \]
-Intersecting lines may use different $X$. Since their inputs
+Intersecting lines may use different $Z$. Since their inputs
 are disjoint, we can sum these inequalities over the whole stage.
 
 For this check we use only the sufficiency argument of
 Theorem~\ref{thm:sort}. Any center passing the deviation test
 works. For each consecutive pair of columns within one horizon,
-try $B=0,\ldots,21$ in~\eqref{eq:bridge} at each of the four positions
+try $\beta=0,\ldots,21$ in~\eqref{eq:bridge} at each of the four positions
 and each triple of fixed letters. Every line admits such a center.
 The endpoint sums, in the order $h=2,3,4$, are
 \[
- \big(W_0(P^4)+W_0(Q^4),W_h(S^4)\big)
+ \big(W_0(P^4)+W_0(Q^4),W_h(T^4)\big)
    =(1820,1872),\ (2890,2886),\ (4182,4154).
 \]
 Multiplying the first entry by $q$ and the second by $p$ gives
@@ -1673,12 +1691,12 @@ upper bounds.
 
 For equality, use Table~\ref{tab:short} with the respective $q,p$
 of Theorem~\ref{thm:gain}. Run the loops of Section~\ref{sec:four},
-replacing the last line by a check that $M(w)\ge p$ on $S^4$.
+replacing the last line by a check that $N(w)\ge p$ on $T^4$.
 Availability holds throughout and every final demand is met.
 The sizes before final projection are
 \[
 \begin{array}{c@{\qquad}rrrrr}
-h & |M_0| & |M_1| & |M_2| & |M_3| & |M_4|\\
+h & |N_0| & |N_1| & |N_2| & |N_3| & |N_4|\\
 \midrule
 2&1769472&1323232&927264\\
 3&425558016&331742400&271834752&213905088\\
@@ -1697,8 +1715,8 @@ for the largest rate.
 For three digits we can work with a single copy, handling one
 position per stage. Figure~\ref{fig:mix} shows the list sizes.
 Use the three-letter words $abc$ in the six directions of
-Lemma~\ref{lem:six}. Start from the multiset union $M_0=P^3+Q^3$
-and end at $M_3=S^3$. Table~\ref{tab:stages} gives $M_1,M_2$.
+Lemma~\ref{lem:six}. Start from the multiset union $N_0=P^3+Q^3$
+and end at $N_3=T^3$. Table~\ref{tab:stages} gives $N_1,N_2$.
 
 \begin{figure}[ht]
 \centering
@@ -1706,17 +1724,17 @@ and end at $M_3=S^3$. Table~\ref{tab:stages} gives $M_1,M_2$.
     place/.style={draw, inner sep=6pt, align=center}]
   \node[place] (P) at (0,.63) {$P^3$};
   \node[place] (Q) at (0,-.63) {$Q^3$};
-  \node[place] (s) at (2.3,0) {$M_0$\\128};
-  \node[place] (t) at (5,0) {$M_1$\\100};
-  \node[place] (u) at (7.7,0) {$M_2$\\80};
-  \node[place] (v) at (10.4,0) {$S^3$\\64};
+  \node[place] (s) at (2.3,0) {$N_0$\\128};
+  \node[place] (t) at (5,0) {$N_1$\\100};
+  \node[place] (u) at (7.7,0) {$N_2$\\80};
+  \node[place] (v) at (10.4,0) {$T^3$\\64};
   \draw[->] (P.east) -- ([yshift=4pt]s.west);
   \draw[->] (Q.east) -- ([yshift=-4pt]s.west);
   \draw[->] (s) -- node[above] {first} (t);
   \draw[->] (t) -- node[above] {second} (u);
   \draw[->] (u) -- node[above] {third} (v);
 \end{tikzpicture}
-\caption{The two arrows into $M_0$ retain separate labels even for
+\caption{The two arrows into $N_0$ retain separate labels even for
 coincident words. Each horizontal arrow acts on lines in the indicated
 digit using only the label maps. The numbers count labels at the
 start and after each stage. Table~\ref{tab:stages} specifies the intermediate lists.}
@@ -1729,7 +1747,7 @@ start and after each stage. Table~\ref{tab:stages} specifies the intermediate li
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{c@{\quad}rrrrrr@{\qquad}rrrrrr}
 \toprule
- &\multicolumn{6}{c}{$M_1$}&\multicolumn{6}{c}{$M_2$}\\
+ &\multicolumn{6}{c}{$N_1$}&\multicolumn{6}{c}{$N_2$}\\
 \cmidrule(lr){2-7}\cmidrule(lr){8-13}
 $b\backslash c$&0&1&2&3&4&5&0&1&2&3&4&5\\
 \midrule
@@ -1750,11 +1768,11 @@ multiplicity zero in both tables.}
 
 \Needspace{22\baselineskip}
 \begin{proof}[Length three in Theorem~\ref{thm:main}]
-For stage $j$ subtract $M_j$ from $M_{j-1}$ along the moving
+For stage $j$ subtract $N_j$ from $N_{j-1}$ along the moving
 coordinate. A positive difference consumes a letter, a negative
 one produces it. Pass matching copies through unchanged.
 For $j=1$ read a single cell $(b,c)$, appending two zeros in
-$M_1$. For $j=2$ follow digit $a$ down column $c$.
+$N_1$. For $j=2$ follow digit $a$ down column $c$.
 For $j=3$ follow digit $a$ across row $b$. Here is a check
 on the line with both fixed letters zero in each stage, showing
 the six multiplicities in order.
@@ -1776,26 +1794,35 @@ Section~\ref{sec:frames} splits each into two sets of $64$ columns,
 one per alignment. Corollary~\ref{cor:one} excludes a single term.
 \end{proof}
 
-The remaining question at four digits is whether the shared label
-can be removed. Theorem~\ref{thm:quant} already forces every digit
+\Needspace{9\baselineskip}
+\subsection*{Open questions at four and five digits}
+At four digits, can the shared label
+be removed? Theorem~\ref{thm:quant} already forces every digit
 map in a one-copy solution to be invertible. For our two alignments,
 Corollary~\ref{cor:barrier} rules out an obstruction by
 the common rank inequality~\eqref{eq:test}. For line operations,
 Theorem~\ref{thm:flow} leaves just one integer per line to
 choose. Even a negative answer for these schedules would leave
-open the possibility of more general label maps. At five digits the
-largest partial list attainable under invertible digit maps with one
+open the possibility of more general label maps.
+
+The four-digit bound $8p\le9q$ for arbitrary label maps and the
+line construction at rate $721/715$ leave the best two-term
+rate undetermined. At five digits the largest partial list attainable under invertible digit maps with one
 copy is also undetermined here. We have only the upper bound $1008$.
 
 \clearpage
 \section*{Verification and AI assistance}\label{sec:verify}
 {\raggedright\setlength{\parskip}{3pt}
-Use tag \texttt{v1.0.0} of \url{https://github.com/ixixi/atg-papers}.
+Use tag \texttt{v1.0.1} of \url{https://github.com/ixixi/atg-papers}.
 From the root, run \mbox{\texttt{python3 checks/DE/verify.py}} with
 Python 3.10 or later. It checks all seven tables using
 \texttt{checks/DE/certificates.json} and the standard library.
-It reconstructs flows, checks inventory before each stage,
+The script calls the target alphabet $T$ of Section~\ref{sec:frames}
+\texttt{S}. It reconstructs flows, checks inventory before each stage,
 and verifies the stationary and timed weight bounds.
+For the two small schedules, the \texttt{moves} lists in
+\texttt{copies2} and \texttt{copies3} specify stage, line pattern,
+input letters, output letters and repetition count, in that order.
 
 For the general proofs, \texttt{FORMALIZATION.md} links statements
 to Lean declarations. \texttt{checks/Verify.lean} prints types,
@@ -1805,31 +1832,27 @@ Theorem~\ref{thm:balance} and \texttt{rate\_dual} and
 \texttt{stationary\_dual} in \texttt{RateDual.lean} and
 \texttt{Stationary.lean} for Theorem~\ref{thm:dual}.
 
+For Theorem~\ref{thm:main}, \texttt{all\_return} in
+\texttt{AllLabels.lean} gives the shared index for every $d\ge2$.
+In \texttt{Multiplicity.lean}, \texttt{shared\_iff} proves the
+identification in both directions. See \texttt{exact\_split},
+\texttt{return\_split} and \texttt{five\_rate} for unequal multiplicities.
+
 For Theorem~\ref{thm:flow} see \texttt{filled\_iff} in
 \texttt{IntegralFlow.lean}. The matching proof uses Hall's theorem
-in Mathlib. \texttt{SmallFlow.lean} checks the two flows of
-Table~\ref{tab:loss}. The checks in \texttt{Small2.lean} and
-\texttt{Small3.lean} verify the stage lists independently of any
-flow algorithm. \texttt{all\_return} in \texttt{AllLabels.lean}
-gives the shared index for every $q\ge2$.
-See \texttt{FixedInput.lean} and \texttt{LabelCounts.lean} for the
-recurrence and bounds at fixed input.
+in Mathlib. For Table~\ref{tab:loss}, \texttt{Small2.lean} and
+\texttt{Small3.lean} check the stage lists and \texttt{SmallFlow.lean}
+checks the flows. In these arrays select the position of the star,
+then index by the three fixed letters in cyclic order starting just
+after the star. Read each flow entry as six decimal digits from right
+to left for letters $0$ through $5$, padding with zeros.
 
-The expanded rows of Tables~\ref{tab:eight}, \ref{tab:gain}
-and~\ref{tab:short} can be read without running Lean. In
-\texttt{ATG/E/} open \texttt{Eight.lean}, \texttt{Gain.lean}
-and \texttt{Short2.lean} through \texttt{Short4.lean},
-respectively. Each \texttt{Batch} defines named rows followed
-by a nested array beginning with \texttt{rows4}. Read the three
-indices from 0 to 5 in cyclic order after the moving position.
-An empty list means no action. For instance, in
-\texttt{eightBatch1} the entry at $000$ names \texttt{r0}.
-Its only instruction \texttt{(2, .triple 0 4 5 2 3)} uses
-$045\to23$ twice. Apply the same array at all four moving
-positions. Pool the counts by stage in~\eqref{eq:inventory}.
+The expanded instructions for Tables~\ref{tab:eight}, \ref{tab:gain}
+and~\ref{tab:short} are in \texttt{Eight.lean}, \texttt{Gain.lean}
+and \texttt{Short2.lean} through \texttt{Short4.lean}, respectively.
 The theorem \texttt{sharp\_rates} in \texttt{LineRates.lean}
-combines the schedules with the weight bounds.
-
+combines the schedules and weight bounds. See \texttt{FixedInput.lean}
+and \texttt{LabelCounts.lean} for the fixed-input recurrence and bounds.
 \par}
 AI systems contributed candidate results and proofs, manuscript
 drafting, Lean formalization, and checks of the arguments and tables.

@@ -174,6 +174,7 @@ import all ATG.E.SmallFlow
 import all ATG.E.FixedInput
 import all ATG.E.LabelCounts
 import all ATG.E.Coverability
+import all ATG.E.Multiplicity
 
 #check ATG.Triple
 #print ATG.Triple
@@ -4839,10 +4840,16 @@ import all ATG.E.Coverability
 #print ATG.B.Dense.Central.big_ratio
 #print axioms ATG.B.Dense.Central.big_ratio
 
+#check ATG.B.Dense.Central.numeric_cycles
+#print ATG.B.Dense.Central.numeric_cycles
+#print axioms ATG.B.Dense.Central.numeric_cycles
 #check ATG.B.Dense.Central.numeric_shift
 #print ATG.B.Dense.Central.numeric_shift
 #print axioms ATG.B.Dense.Central.numeric_shift
 
+#check ATG.B.Dense.Central.eventual_cycles
+#print ATG.B.Dense.Central.eventual_cycles
+#print axioms ATG.B.Dense.Central.eventual_cycles
 #check ATG.B.Dense.Central.eventual_shift
 #print ATG.B.Dense.Central.eventual_shift
 #print axioms ATG.B.Dense.Central.eventual_shift
@@ -5259,9 +5266,17 @@ import all ATG.E.Coverability
 #print ATG.Projective.singular_ratio
 #print axioms ATG.Projective.singular_ratio
 
+#check ATG.Projective.singular_product_bound
+#print ATG.Projective.singular_product_bound
+#print axioms ATG.Projective.singular_product_bound
+
 #check ATG.Projective.singular_product
 #print ATG.Projective.singular_product
 #print axioms ATG.Projective.singular_product
+
+#check ATG.Projective.singular_count_ratio
+#print ATG.Projective.singular_count_ratio
+#print axioms ATG.Projective.singular_count_ratio
 
 #check ATG.Projective.singular_counts
 #print ATG.Projective.singular_counts
@@ -7874,3 +7889,43 @@ import all ATG.E.Coverability
 #check ATG.Projective.cover_iff
 #print ATG.Projective.cover_iff
 #print axioms ATG.Projective.cover_iff
+
+#check ATG.Projective.shared_iff
+#print ATG.Projective.shared_iff
+#print axioms ATG.Projective.shared_iff
+
+#check ATG.Projective.singular_decay
+#print ATG.Projective.singular_decay
+#print axioms ATG.Projective.singular_decay
+
+#check ATG.Projective.budget_decreases
+#print ATG.Projective.budget_decreases
+#print axioms ATG.Projective.budget_decreases
+
+#check ATG.Projective.split_of_singular
+#print ATG.Projective.split_of_singular
+#print axioms ATG.Projective.split_of_singular
+
+#check ATG.Projective.singular_exact_rate
+#print ATG.Projective.singular_exact_rate
+#print axioms ATG.Projective.singular_exact_rate
+
+#check ATG.Projective.exact_split
+#print ATG.Projective.exact_split
+#print axioms ATG.Projective.exact_split
+
+#check ATG.Projective.singular_return_rate
+#print ATG.Projective.singular_return_rate
+#print axioms ATG.Projective.singular_return_rate
+
+#check ATG.Projective.return_split
+#print ATG.Projective.return_split
+#print axioms ATG.Projective.return_split
+
+#check ATG.Projective.four_rate
+#print ATG.Projective.four_rate
+#print axioms ATG.Projective.four_rate
+
+#check ATG.Projective.five_rate
+#print ATG.Projective.five_rate
+#print axioms ATG.Projective.five_rate

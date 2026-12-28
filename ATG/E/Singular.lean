@@ -104,12 +104,13 @@ theorem singular_ratio {a b : ℕ} (hn : 4 ≤ n)
         (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _)))
     _ = _ := by ring
 
-theorem singular_product {x y : Fin 4 → Plane K} (hx : Configuration x)
-    (hy : Configuration y) (hne : ¬ Equivalent x y) (hn : 4 ≤ n)
+theorem singular_product_bound {x y : Fin 4 → Plane K} (hx : Configuration x)
+    (hy : Configuration y) (hne : ¬ Equivalent x y)
     (g : Bool → Fin n → Plane K →ₗ[K] Plane K) (i : Bool) (j : Fin n)
     (hg : ¬ Function.Bijective (g i j)) :
     ∃ z : Fin n → Plane K, 0 < ∏ k, live (z k) y ∧
-      16 * (∑ l, ∏ k, live (z k) (linearGrid x g l k)) ≤ 9 * ∏ k, live (z k) y := by
+      3 * 4^(n-1) * (∑ l, ∏ k, live (z k) (linearGrid x g l k)) ≤
+        4 * 3^(n-1) * ∏ k, live (z k) y := by
   obtain ⟨z0,hz0,hzero⟩ := singular_annihilator x (g i j) hg
   choose w hw hw' using fun k => choose_digit hx hy hne (g (!i) k)
   let z := fun k => if k = j then z0 else w k
@@ -136,12 +137,38 @@ theorem singular_product {x y : Fin 4 → Plane K} (hx : Configuration x)
   have hs : (∑ l, ∏ k, live (z k) (linearGrid x g l k)) = ∏ k, a k := by
     cases i <;> simp [a,h0]
   rw [hs]
-  apply singular_ratio hn
   change 3 * 4^(n-1) * (∏ k, a k) ≤ 4 * 3^(n-1) * (∏ k, b k)
   rw [← mul_prod_erase _ a (mem_univ j), ← mul_prod_erase _ b (mem_univ j)]
   calc
     _ = 3 * a j * (4^(n-1) * ∏ k ∈ univ.erase j, a k) := by ac_rfl
     _ ≤ _ := Nat.mul_le_mul hj hprod
+    _ = _ := by ac_rfl
+
+theorem singular_product {x y : Fin 4 → Plane K} (hx : Configuration x)
+    (hy : Configuration y) (hne : ¬ Equivalent x y) (hn : 4 ≤ n)
+    (g : Bool → Fin n → Plane K →ₗ[K] Plane K) (i : Bool) (j : Fin n)
+    (hg : ¬ Function.Bijective (g i j)) :
+    ∃ z : Fin n → Plane K, 0 < ∏ k, live (z k) y ∧
+      16 * (∑ l, ∏ k, live (z k) (linearGrid x g l k)) ≤ 9 * ∏ k, live (z k) y := by
+  obtain ⟨z,hpos,hr⟩ := singular_product_bound hx hy hne g i j hg
+  exact ⟨z,hpos,singular_ratio hn hr⟩
+
+theorem singular_count_ratio {l r : ℕ} (x y : Fin 4 → Plane K) (q p : ℕ)
+    (g : Bool → Fin n → Plane K →ₗ[K] Plane K) (z : Fin n → Plane K)
+    (hpos : 0 < ∏ k, live (z k) y)
+    (hr : l * (∑ l, ∏ k, live (z k) (linearGrid x g l k)) ≤ r * ∏ k, live (z k) y)
+    (he : (∑ a, survives (tensor z) (copies p (fun _ => y) a)) ≤
+      ∑ i, ∑ a, survives (tensor z) (copies q (linearGrid x g i) a)) :
+    l * p ≤ r * q := by
+  simp only [count_copies, ← Finset.mul_sum] at he
+  apply Nat.le_of_mul_le_mul_right _ hpos
+  calc
+    _ = l * (p * ∏ k, live (z k) y) := by ac_rfl
+    _ ≤ _ := Nat.mul_le_mul_left l he
+    _ = q * (l * (∑ i, ∏ k, live (z k) (linearGrid x g i k))) := by
+      unfold live
+      ac_rfl
+    _ ≤ _ := Nat.mul_le_mul_left q hr
     _ = _ := by ac_rfl
 
 theorem singular_counts (x y : Fin 4 → Plane K) (q p : ℕ)
@@ -151,16 +178,7 @@ theorem singular_counts (x y : Fin 4 → Plane K) (q p : ℕ)
     (he : (∑ a, survives (tensor z) (copies p (fun _ => y) a)) ≤
       ∑ i, ∑ a, survives (tensor z) (copies q (linearGrid x g i) a)) :
     16 * p ≤ 9 * q := by
-  simp only [count_copies, ← Finset.mul_sum] at he
-  apply Nat.le_of_mul_le_mul_right _ hpos
-  calc
-    _ = 16 * (p * ∏ k, live (z k) y) := by ac_rfl
-    _ ≤ _ := Nat.mul_le_mul_left 16 he
-    _ = q * (16 * (∑ i, ∏ k, live (z k) (linearGrid x g i k))) := by
-      unfold live
-      ac_rfl
-    _ ≤ _ := Nat.mul_le_mul_left q hr
-    _ = _ := by ac_rfl
+  exact singular_count_ratio x y q p g z hpos hr he
 
 theorem singular_exact {x y : Fin 4 → Plane K} (hx : Configuration x)
     (hy : Configuration y) (hne : ¬ Equivalent x y) (hn : 4 ≤ n)

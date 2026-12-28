@@ -31,51 +31,62 @@ theorem combine (k c : ℕ) : centralBinom c * centralBinom k ≤ centralBinom (
   rw [mul_comm,Nat.add_comm]
   exact combine_le c k h
 
-theorem big_ratio (hk : 1250 ≤ k) (c : ℕ) :
-    (399/100:ℝ)^c * centralBinom k ≤ centralBinom (k+c) := by
+theorem big_ratio (hk : 500 ≤ k) (c : ℕ) :
+    (999/250:ℝ)^c * centralBinom k ≤ centralBinom (k+c) := by
   induction c with
   | zero => simp
   | succ c ih =>
     have hh : (k+c+1:ℝ)*centralBinom (k+c+1) = 2*(2*((k:ℝ)+c)+1)*centralBinom (k+c) := by
       exact_mod_cast succ_mul_centralBinom_succ (k+c)
-    have hk' : (1250:ℝ) ≤ k := by exact_mod_cast hk
-    rw [pow_succ,mul_comm ((399/100:ℝ)^c),mul_assoc,← Nat.add_assoc]
+    have hk' : (500:ℝ) ≤ k := by exact_mod_cast hk
+    rw [pow_succ,mul_comm ((999/250:ℝ)^c),mul_assoc,← Nat.add_assoc]
     apply le_trans (mul_le_mul_of_nonneg_left ih (by positivity))
     apply le_of_mul_le_mul_left _ (show (0:ℝ)<k+c+1 by positivity)
     rw [hh,← mul_assoc]
     exact mul_le_mul_of_nonneg_right (by linarith [Nat.cast_nonneg (α:=ℝ) c]) (by positivity)
 
-theorem numeric_shift (k : ℕ) : centralBinom k ≤ w (k+180) := by
-  let s := k+180
-  have hs : 180 ≤ s := by unfold s; omega
-  have hs' : (180:ℝ) ≤ s := by exact_mod_cast hs
-  let n := 4*centralBinom k
+theorem numeric_cycles {c : ℕ} (k : ℕ) (hc : 127 ≤ c) {n : ℕ} [NeZero n]
+    (hn : 3 ≤ n) (hu : n ≤ 2*centralBinom k + 1) :
+    Design n (2*(k+c)) (k+c) (2*(k+c)-(k+c)-1) := by
+  have hs : 127 ≤ k+c := by omega
+  have hs' : (127:ℝ) ≤ (k:ℝ)+c := by exact_mod_cast hs
+  have hb : (2:ℝ)^247*centralBinom k ≤ centralBinom (k+c) := by
+    have he : 2^247 ≤ centralBinom 127 := by
+      have := Nat.four_pow_lt_mul_centralBinom 127 (by decide)
+      omega
+    have he' := he.trans (centralBinom_strictMono.monotone hc)
+    exact_mod_cast (Nat.mul_le_mul_right (centralBinom k) he').trans (combine k c)
+  exact middle hn hu hs (show (0:ℝ)<2/5 by norm_num) (by push_cast; linarith) (by
+    apply le_trans _ (mul_le_mul_of_nonneg_left hb (by positivity))
+    rw [← mul_assoc]
+    exact le_mul_of_one_le_left (by positivity) (by norm_num))
+
+theorem numeric_shift {c : ℕ} (k : ℕ) (hc : 127 ≤ c) :
+    2*centralBinom k + 1 ≤ w (k+c) := by
+  let n := 2*centralBinom k + 1
   have hn : 3 ≤ n := by unfold n; have := Nat.centralBinom_pos k; omega
   have : NeZero n := ⟨by omega⟩
-  have hb : (2:ℝ)^352*centralBinom k ≤ centralBinom s := by
-    have he : 2^352 ≤ centralBinom 180 := by
-      have := Nat.four_pow_lt_mul_centralBinom 180 (by decide)
-      omega
-    exact_mod_cast (Nat.mul_le_mul_right (centralBinom k) he).trans (combine k 180)
-  have hh := middle hn hs (show (0:ℝ)<2/5 by norm_num) (by linarith) (by
-    apply le_trans _ (mul_le_mul_of_nonneg_left hb (by positivity))
-    unfold n
-    push_cast
-    rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity))
-  exact le_trans (show centralBinom k ≤ n by unfold n; omega)
-    (max_length (long_path (cut_cycle hn hh))).1
+  have hh := numeric_cycles k hc hn (le_refl n)
+  exact (max_length (long_path (cut_cycle hn hh))).1
 
-theorem eventual_shift (hk : 1250 ≤ k) : centralBinom k ≤ w (k+171) := by
-  have hn : 3 ≤ centralBinom k :=
-    (show 3 ≤ centralBinom 2 by decide).trans (centralBinom_strictMono.monotone (by omega))
-  have : NeZero (centralBinom k) := ⟨by omega⟩
-  have hk' : (1250:ℝ) ≤ k := by exact_mod_cast hk
-  have hh := middle hn (show 180 ≤ k+171 by omega)
-    (show (0:ℝ)<49/100 by norm_num) (by push_cast; linarith) (by
-      apply le_trans _ (mul_le_mul_of_nonneg_left (big_ratio hk 171) (by positivity))
+theorem eventual_cycles {c : ℕ} (hk : 500 ≤ k) (hc : 120 ≤ c) {n : ℕ} [NeZero n]
+    (hn : 3 ≤ n) (hu : n ≤ 2*centralBinom k + 1) :
+    Design n (2*(k+c)) (k+c) (2*(k+c)-(k+c)-1) := by
+  have hs : (620:ℝ) ≤ (k:ℝ)+c := by exact_mod_cast (show 620 ≤ k+c by omega)
+  have hb := (big_ratio hk 120).trans (Nat.cast_le.mpr
+    (centralBinom_strictMono.monotone (show k+120 ≤ k+c by omega)))
+  exact middle hn hu (show 127 ≤ k+c by omega)
+    (show (0:ℝ)<479/1000 by norm_num) (by push_cast; linarith) (by
+      apply le_trans _ (mul_le_mul_of_nonneg_left hb (by positivity))
       rw [← mul_assoc]
       exact le_mul_of_one_le_left (by positivity) (by norm_num))
+
+theorem eventual_shift {c : ℕ} (hk : 500 ≤ k) (hc : 120 ≤ c) :
+    2*centralBinom k + 1 ≤ w (k+c) := by
+  let n := 2*centralBinom k + 1
+  have hn : 3 ≤ n := by unfold n; have := Nat.centralBinom_pos k; omega
+  have : NeZero n := ⟨by omega⟩
+  have hh := eventual_cycles hk hc hn (le_refl n)
   exact (max_length (long_path (cut_cycle hn hh))).1
 
 end ATG.B.Dense.Central
