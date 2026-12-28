@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\PaperTitle}{Sharp path selection and uniform cycles in bipartite edge laws}
+\hypersetup{pdftitle={\PaperTitle}}
+\title{\bfseries\fontsize{17}{21}\selectfont Sharp path selection and uniform cycles\\in bipartite edge laws}
+\author{}
+\date{}
+\newcommand{\ph}{\varphi}
+\newcommand{\DG}{\mathcal D(G)}
+\newcommand{\law}{\mathcal P}
+\newcommand{\starP}{P_{\!*}}
+\newcommand{\tbest}{\theta_{\max}}
+\newcommand{\tbase}{\theta_0}
+\newcommand{\RR}{\mathbb R}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Sample an edge of a finite bipartite graph from the law maximizing
+the sum of the entropies of the edge and its endpoints. Each endpoint
+sees only its own label and decides privately whether to keep the
+sample. We find the greatest success probability for obtaining the
+optimal law of a prescribed induced three-edge path. A constraint
+at the missing edge gives the upper bound. Two further tests on
+$n\ge3$ independent samples from any positive law on the path produce
+a uniform cycle of length $2n$. We derive transfer bounds for nonnegative
+functions concave under changes to either marginal and a finite
+criterion for positivity on path powers.
+\end{abstract}
+
+\section{An extremal selection problem}\label{sec:setup}
+
+For a finite simple bipartite graph $G=(I,J,E)$ with at least one edge,
+write $\law(E)$ for the probability laws on $E$. For $p\in\law(E)$,
+let $u_i=\sum_{j:ij\in E}p_{ij}$ and $v_j=\sum_{i:ij\in E}p_{ij}$.
+Use natural logarithms and put $S(p)=-\sum_e p_e\log p_e$, with
+$0\log 0=0$. Our benchmark is
+\begin{equation}\label{eq:score}
+ D(p)=\tfrac12\bigl(S(p)+S(u)+S(v)\bigr),\qquad
+ \DG=\max_{p\in\law(E)} D(p).
+\end{equation}
+One motivation is the comparison of planar and quantum functionals on
+tensors with one label for each endpoint and a third label recording
+the edge. For context see \cite[Thm.~1.1]{atg}
+and \cite[Thm.~4.20]{cvz}. We study how to transfer a potential excess
+over~\eqref{eq:score} from a small graph to a larger one.
+Whether the tensor functionals agree is a separate question.
+
+Fix two vertices on each side and label them locally by $0,1$ so that
+$00,10,01\in E$ and $11\notin E$. Throughout, the order of these
+three edges is centre, left leaf, right leaf. Define
+\begin{equation}\label{eq:law}
+ \ph=\frac{1+\sqrt 5}{2},\qquad
+ \starP=(\ph^{-3},\ph^{-2},\ph^{-2}).
+\end{equation}
+Extend $\starP$ by zero on all other edges of $G$. A pair of tests assigns
+acceptance probabilities $a_i,d_j\in[0,1]$ to the two endpoints.
+The tests use independent randomness and each runs once. We ask for the
+largest $\theta>0$ such that
+\begin{equation}\label{eq:filters}
+ p_{ij}a_i d_j=\theta\starP(ij) \qquad(ij\in E).
+\end{equation}
+Summing gives the success probability $\theta$. Dividing by $\theta$
+recovers the target law. The path and its labels are fixed before sampling.
+
+\begin{theorem}\label{thm:selection}
+There is a unique maximizer $p$ in~\eqref{eq:score}. On the three-edge
+path alone it is $\starP$, of score $\tfrac52\log\ph$.
+For the maximizer on $G$ and any fixed induced path as above, put
+\begin{equation}\label{eq:peak}
+ M=\max\{u_0/\ph,u_1\},\quad N=\max\{v_0/\ph,v_1\},\quad
+ \tbase=\ph\exp(-2\DG).
+\end{equation}
+Then the greatest attainable probability in~\eqref{eq:filters} satisfies
+\[
+ 0<\tbase<\tbest=\frac{\tbase}{MN}\le 1 .
+\]
+\end{theorem}
+
+\section{How the missing edge bounds success}
+
+We begin with the location of the required path. This familiar
+characterization underlies algorithms for bicluster editing
+\cite[\S3]{bicluster}. A proof by propagation along walks will be useful
+even if isolated vertices are present.
+
+\begin{lemma}\label{lem:components}
+A bipartite graph contains such a path if and only if some component
+contains two nonadjacent vertices on opposite sides. This holds without
+a finiteness assumption.
+\end{lemma}
+\begin{proof}
+The three edges join the nonadjacent leaves by a walk. Conversely, in
+the absence of such a path any three edges $ij,kj,i\ell$ force $k\ell$.
+Start a walk at the left vertex $k$. At every left vertex reached, all
+its neighbours are neighbours of $k$. At every right vertex reached,
+that vertex is a neighbour of $k$. The first assertion holds initially
+and implies the second on a step to the right. On a step back from
+$j$ to $i$, use the three-edge implication for every neighbour $\ell$
+of $i$. This proves both assertions by induction.
+\end{proof}
+
+The selection argument uses a single property of the optimizer.
+By Theorem~\ref{thm:certificate}, the marginal masses at the ends of
+each edge satisfy
+\begin{equation}\label{eq:weight}
+ p_{ij}u_i v_j=b:=\exp(-2\DG)>0\qquad(ij\in E).
+\end{equation}
+Multiplying each edge mass by the product of the two marginals thus
+removes its dependence on the edge. To recover the required nonuniform
+law, discount the central vertices by a factor of $\ph$ on each side.
+
+\begin{lemma}\label{lem:gates}
+Assign the two left probabilities $(A_0,A_1)=(u_0/\ph,u_1)$ and the
+two right probabilities $(B_0,B_1)=(v_0/\ph,v_1)$, setting all other
+probabilities to zero. Then $0<M,N<1$ and
+\begin{equation}\label{eq:base}
+ p_{ij}A_iB_j=\tbase\starP(ij)\qquad (ij\in E).
+\end{equation}
+The probabilities $A_i/M$ and $B_j/N$ attain $\tbase/(MN)$.
+\end{lemma}
+\begin{proof}
+The two selected vertices on each side are distinct and have positive
+marginal masses by~\eqref{eq:weight}. Their masses sum to at most one.
+This gives the claimed strict bounds on the two maxima.
+Only the three specified edges can survive, since the fourth is missing.
+By~\eqref{eq:weight} their unnormalized masses are
+$b(\ph^{-2},\ph^{-1},\ph^{-1})=\tbase\starP$.
+The two rescalings preserve the ratios and multiply all surviving masses
+by $1/(MN)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small, line width=.65pt, >=Stealth]
+  \node at (0.1,1.7) {Induced path};
+  \foreach \x/\y/\name in {-1/0/i,-1/1/k,1/1/j,1/0/l}
+    \coordinate (\name) at (\x,\y);
+  \draw (k)--(j)--(i)--(l);
+  \foreach \name/\side/\lab in {i/left/{0},k/left/{1},j/right/{0},l/right/{1}}{
+    \fill (\name) circle (2pt) node[\side=2pt] {$\lab$};}
+  \node at (0,-.55) {$11$ absent};
+  \draw[->] (1.6,.5)--node[above] {$A_i B_j$} (3.15,.5);
+  \node at (5.15,1.7) {Accepted edge masses};
+  \node at (5.15,.5) {$b\begin{pmatrix}\ph^{-2}&\ph^{-1}\\[2pt]\ph^{-1}&0\end{pmatrix}$};
+  \node at (5.15,-.55) {Total $\tbase$};
+  \draw[->] (7.1,.5)--node[above] {$1/(MN)$} (9,.5);
+  \node at (10.65,1.7) {Optimal tests};
+  \node at (10.65,.5) {$\displaystyle\frac{\tbase}{MN}\,\starP$};
+  \node at (10.65,-.55) {Total $\tbest$};
+\end{tikzpicture}
+\caption{The first arrow multiplies each edge mass of the maximizing
+law by the indicated product. Rows and columns are ordered $0,1$.
+The second arrow shows how these masses change when each test vector
+is divided by its own maximum. Both choices act on the original sample.}
+\label{fig:selection}
+\end{figure}
+
+Figure~\ref{fig:selection} shows how rescaling improves the success
+probability. Could a different choice of tests do better?
+The obstacle is a product constraint at the absent pair.
+
+\newpage
+
+\begin{lemma}\label{lem:fourth}
+For any tests satisfying~\eqref{eq:filters} the identity
+$\theta A_iB_j=\tbase a_i d_j$ holds at all four selected pairs.
+\end{lemma}
+\begin{proof}
+For the three edges compare~\eqref{eq:filters} with~\eqref{eq:base}
+and cancel the positive edge mass. Multiply the identities at $10$
+and $01$ and divide by the positive identity at $00$. This gives the
+identity at $11$, without requiring any mass there.
+\end{proof}
+
+Choose $i$ and $j$ attaining $M$ and $N$ separately. Whether or not
+$ij$ is an edge, Lemma~\ref{lem:fourth} gives
+$\theta MN=\tbase a_i d_j\le\tbase$. Lemma~\ref{lem:gates} attains
+the bound and $MN<1$ makes the increase strict. This proves the
+selection assertion of Theorem~\ref{thm:selection} subject to
+\eqref{eq:weight}. Our result leaves open the optimization of procedures that
+can announce a path after sampling.
+
+\section{A certificate for the entropy maximum}
+
+Here we allow an arbitrary nonempty finite edge alphabet $E$ and any
+maps $L:E\to I$, $R:E\to J$ to finite sets. Write $u=L_*p$ and
+$v=R_*p$ for the respective marginal laws obtained by summing on fibres.
+Use~\eqref{eq:score} with the edge entropy still taken on $E$.
+For each $e\in E$ set
+\[
+ w_e(p)=p_e u_{L(e)}v_{R(e)} .
+\]
+
+\begin{theorem}\label{thm:certificate}
+There is a unique maximizer. A law $p$ maximizes $D$ if and only if
+$w_e(p)$ is a positive constant $b$ on all of $E$. In this case the
+maximum is $-\tfrac12\log b$.
+\end{theorem}
+
+\begin{lemma}\label{lem:existence}
+The maximum is attained.
+\end{lemma}
+\begin{proof}
+A point mass witnesses nonemptiness. The simplex is a closed subset
+of the finite unit cube, hence compact. Marginalization is continuous
+by finite summation. The continuous extension of $-x\log x$ at zero
+gives continuity of the entropy and hence of $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:cross}
+For laws $p,q$ on a finite set with $q_e=0\Rightarrow p_e=0$,
+\[
+ S(p)\le -\sum_e p_e\log q_e .
+\]
+Terms with zero coefficient are omitted. The inequality is strict when
+$q$ is positive everywhere and $p\ne q$.
+\end{lemma}
+\begin{proof}
+For $x\ge0$, $y>0$, applying $z\log z\ge z-1$ at $z=x/y$ gives
+$-x\log x\le y-x-x\log y$, strictly for $x\ne y$.
+A coordinate with $x=y=0$ contributes zero. Sum with
+$x=p_e$, $y=q_e$.
+\end{proof}
+
+Write $\lambda_e(q)$ for the sum of the logarithms of the three masses
+in $w_e(q)$, assigning zero to any individual log at zero for this
+notation. Summing on fibres gives
+\[
+ \sum_e p_e\lambda_e(p)=-2D(p).
+\]
+If $q$ is positive on every edge, the only zero marginal entries of $q$
+are on empty fibres. Thus for $p\ne q$ the three applications of
+Lemma~\ref{lem:cross}, strict on the edge alphabet, give
+\[
+ \sum_e p_e\log w_e(q)<-2D(p).
+\]
+If $w_e(q)=b>0$ for every $e$, these formulas give
+$D(p)<-\tfrac12\log b=D(q)$ for every $p\ne q$. This proves
+sufficiency and strictness.
+
+\newpage
+How can we prove necessity before we know that a maximizer has full
+support? We test the maximizer against a law with a small amount of
+extra mass at a single edge. The resulting estimate involves the
+product itself, which remains continuous even at zero.
+
+\begin{lemma}\label{lem:insert}
+Let $p$ maximize $D$. For any edge $e$ and any $t>0$, form
+$q=(p+t\delta_e)/(1+t)$. Then
+$w_e(q)\ge\exp(-2D(p))$.
+\end{lemma}
+\begin{proof}
+Every edge with positive $p$-mass has positive $q$-mass. Expressing $p$ as
+$(1+t)q-t\delta_e$ in the cross-entropy bound gives
+\[
+ S(p)\le (1+t)S(q)+t\log q_e.
+\]
+Marginalization commutes with the insertion, with the point mass
+moving to the corresponding endpoint. Adding the three inequalities
+yields
+\[
+ 2D(p)\le 2(1+t)D(q)+t\log w_e(q)
+         \le 2(1+t)D(p)+t\log w_e(q).
+\]
+The three factors at $e$ are positive. Rearranging proves the result.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:certificate}]
+Let $t$ decrease to zero in the product inequality of
+Lemma~\ref{lem:insert}. Each factor is continuous in this limit, so
+$w_e(p)\ge\exp(-2D(p))>0$. In particular every $p_e$ is positive.
+Now $\log w_e(p)\ge-2D(p)$ and its $p$-average equals $-2D(p)$.
+There must be equality at every edge. Existence and the strict bound
+above give uniqueness.
+\end{proof}
+
+\begin{corollary}\label{cor:gold}
+On the three-edge path the unique maximizer is~\eqref{eq:law}.
+Its score is $\tfrac52\log\ph$. Its leaf mass $x=\ph^{-2}$ satisfies
+$x<5/12$ and $x^2/(1-x)=\ph^{-3}$.
+\end{corollary}
+\begin{proof}
+From $\ph^2=\ph+1$ we obtain
+$\ph^{-3}+\ph^{-2}=\ph^{-1}$ and
+$\ph^{-1}+\ph^{-2}=1$. Thus $\starP$ is a law and both marginals
+are $(\ph^{-1},\ph^{-2})$. Every local product is $\ph^{-5}$.
+Theorem~\ref{thm:certificate} now gives the value and uniqueness.
+The last two assertions follow from $\ph>3/2$, $\ph^2=\ph+1$
+and $1-x=\ph^{-1}$.
+\end{proof}
+This completes the proof of Theorem~\ref{thm:selection}.
+
+\section{Transfer under separate marginal concavity}
+
+Changing the law by a single endpoint test is a basic operation in
+interactive information theory. For related formulations see
+Ma and Ishwar~\cite[Def.~3 and Thm.~1]{mi} and Filmus, Hatami, Li
+and You~\cite[Lemma~2 and \S4]{fhly}. We state precisely the property
+needed here.
+
+\begin{definition}\label{def:marginal}
+For a map $L:E\to I$, call a function $F:\law(E)\to\RR$
+\emph{concave under changes of the $L$-marginal} if
+\[
+ F(tq+(1-t)r)\ge tF(q)+(1-t)F(r)\qquad (0\le t\le1)
+\]
+whenever $q_e r_{e'}=q_{e'}r_e$ for all $e,e'$ with $L(e)=L(e')$.
+Use the same definition for $R$.
+\end{definition}
+
+\newpage
+\begin{lemma}\label{lem:two}
+Suppose $F\ge0$ and both conditions of Definition~\ref{def:marginal}
+hold. For any laws $p,q$, probabilities $a_i,d_j$ and $t>0$ such that
+$p_e a_{L(e)}d_{R(e)}=tq_e$ on every edge, we have $F(p)\ge tF(q)$.
+\end{lemma}
+\begin{proof}
+First take a single left test, $p_e a_{L(e)}=tq_e$. Summing gives
+$t\le1$. If $t=1$, then $q_e\le p_e$ everywhere and equality of
+total masses gives $q=p$. Otherwise
+$r=(p-tq)/(1-t)$ is a law. For $L(e)=L(e')$, the two acceptance
+equations give $q_ep_{e'}=q_{e'}p_e$, hence
+$q_e r_{e'}=q_{e'}r_e$. Apply the definition and discard the
+nonnegative contribution from $r$.
+
+For two tests, set $s=\sum_e p_e a_{L(e)}\ge t>0$ and
+$z_e=p_e a_{L(e)}/s$. The first test gives $F(p)\ge sF(z)$.
+The right test satisfies $z_e d_{R(e)}=(t/s)q_e$, so the same
+argument gives $F(z)\ge (t/s)F(q)$.
+\end{proof}
+
+\begin{corollary}\label{cor:transfer}
+For the maximizing law $p$ and any fixed induced path in
+Theorem~\ref{thm:selection}, under the hypotheses on $F$ in
+Lemma~\ref{lem:two},
+\[
+ F(p)\ge\tbest F(\starP).
+\]
+If $F(\starP)>0$, then $D(p)+F(p)>\DG+\tbase F(\starP)$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:two} to the tests of Lemma~\ref{lem:gates}
+scaled by $1/M$ and $1/N$, and use the strict inequality $\tbest>\tbase$.
+\end{proof}
+
+The sharp constant in Theorem~\ref{thm:selection} concerns the
+probability of success. The corollary treats $F$ as a general function.
+It makes no assertion about whether an excess arising from a planar
+tensor price satisfies the hypotheses.
+
+\section{Uniform cycles from independent path samples}\label{sec:cycles}
+
+The first selection ends with a path. Now we start with that path graph
+and ask whether repeated samples permit selection of a uniform cycle.
+Take $n\ge3$ independent samples from a law with masses
+$z,x,y>0$ on $00,10,01$, where $z+x+y=1$. Write $Q_n$ for their joint law on
+pairs of binary words. Explicitly, $Q_n(u,v)$ is the product
+of the $n$ single-site masses, with mass zero at $11$.
+The product is a probability law by summing first over $v$ and then
+over $u$ coordinate by coordinate.
+
+Index positions cyclically modulo $n$. On the left accept exactly the
+words $L_i$ with a single one, at $i$. On the right accept exactly the
+words $R_j$ with two consecutive zeros, at $j,j+1$, and ones elsewhere.
+We call the one in $L_i$ a mark and the zeros in $R_j$ holes.
+In symbols,
+\begin{equation}\label{eq:words}
+ L_i(k)=\mathbf 1_{k=i},\qquad R_j(k)=\mathbf 1_{k\notin\{j,j+1\}}.
+\end{equation}
+
+\begin{theorem}\label{thm:cycle}
+Conditional on success, the law $U_n$ is uniform on the $2n$ edges of
+the bipartite cycle with right vertex $R_j$ adjacent to $L_j,L_{j+1}$.
+The success probability is
+\begin{equation}\label{eq:cycle}
+ \tau_n=2n z x y^{n-2}>0.
+\end{equation}
+\end{theorem}
+
+\newpage
+Figure~\ref{fig:cycle} shows the two possibilities at a fixed right
+vertex. Keeping the word itself as the vertex label allows us to work
+with functions on the original alphabet.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small, line width=.7pt]
+  \node at (1.8,2.4) {Accepted words};
+  \node at (8.25,2.4) {Coordinate pairs};
+  \foreach \y/\index in {1.65/{j},.15/{j+1}} {
+     \fill (1,\y) circle (2.2pt) node[left=4pt] {$L_{\index}$};
+     \draw (1,\y)--(2.8,.9);
+  }
+  \fill (2.8,.9) circle (2.2pt) node[right=4pt] {$R_j$};
+  \node at (8.25,.85) {\renewcommand{\arraystretch}{1.35}$\begin{array}{c|ccc|c}
+       &j&j+1&\text{other }k&\text{mass}\\ \hline
+     (L_j,R_j)&10&00&01&xz\,y^{n-2}\\
+     (L_{j+1},R_j)&00&10&01&zx\,y^{n-2}
+   \end{array}$};
+\end{tikzpicture}
+\caption{At $R_j$ the left mark must occupy one of the two holes.
+The two choices swap the factors $x$ and $z$. Every remaining
+coordinate contributes $y$.}
+\label{fig:cycle}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}]
+The left labels are distinct. For two different right indices $i,j$,
+equality of their hole sets would force both $i=j+1$ and $j=i+1$,
+impossible for $n\ge3$. If $i$ lies outside the two holes at $R_j$,
+the pair $(L_i,R_j)$ has a forbidden $11$ at $i$. For either allowed
+index, the two holes contribute one $10$ and one $00$, and every
+other position contributes $01$. The right index and the choice of
+hole give $2n$ distinct pairs of this same mass. Summation yields
+\eqref{eq:cycle}, and division by $\tau_n$ gives the uniform law.
+\end{proof}
+
+\begin{corollary}\label{cor:cycle}
+For any nonnegative $F$ on laws of pairs of words, concave under
+changes to either word marginal as in Definition~\ref{def:marginal},
+\[
+ F(Q_n)\ge \tau_n F(U_n).
+\]
+For the specified law~\eqref{eq:law}, the factor in this bound is
+\begin{equation}\label{eq:cycle-gold}
+ \tau_n=2n\ph^{-(2n+1)},\qquad \tau_{64}=128\ph^{-129}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:two} to the two indicator tests in
+Theorem~\ref{thm:cycle}, using the projections onto the two words.
+Substitution of $z=\ph^{-3}$ and $x=y=\ph^{-2}$ into~\eqref{eq:cycle}
+gives~\eqref{eq:cycle-gold}.
+\end{proof}
+
+Theorem~\ref{thm:selection} optimizes selection on a specified path.
+Theorem~\ref{thm:cycle} analyzes one construction for selecting a cycle.
+Its optimality is outside our scope.
+
+\newpage
+\section{A finite criterion for positivity on path powers}\label{sec:primes}
+
+The transfer in Corollary~\ref{cor:cycle} is useful even when information
+about the cycle laws is available only in aggregate. We give a criterion
+for two real sequences. Its two comparisons are explicit hypotheses
+throughout this section.
+
+For integers $p\ge3$ set
+\[
+ \ell(p)=\frac{6\log_2 p}{p-1},\qquad
+ \log_2 p=\frac{\log p}{\log 2}.
+\]
+Only the loss is written with a base-two logarithm. The entropy
+score in~\eqref{eq:score} is still in natural units.
+
+\begin{lemma}\label{lem:loss}
+We have $\ell(p)\to0$ as $p\to\infty$. Above any integer cutoff
+one can choose any prescribed finite number of distinct odd primes.
+\end{lemma}
+\begin{proof}
+Write $\ell(p)=(6/\log 2)(\log p/p)/(1-1/p)$ and use
+$\log p/p\to0$. For the second assertion remove from the infinite
+set of primes all integers up to the larger of the cutoff and two.
+\end{proof}
+
+\begin{theorem}\label{thm:large}
+Let $e_p,d_p$ be real sequences and $\varepsilon$ a real number.
+Suppose that for every nonempty finite set $S$ of odd primes and
+every odd prime $p$, respectively,
+\begin{equation}\label{eq:comparison}
+ \sum_{q\in S}e_q\le\tfrac32+\sum_{q\in S}d_q,
+ \qquad
+ \varepsilon\le e_p+\ell(p).
+\end{equation}
+For each $\delta<\varepsilon$ there are arbitrarily large odd primes
+$p$ with $d_p>\delta$.
+\end{theorem}
+\begin{proof}
+Fix a cutoff and put $a=(\varepsilon-\delta)/2>0$. Increase the
+cutoff until $\ell(p)<a$ above it. Choose an integer
+$k>3/(2a)$ and take $k$ distinct odd primes above this new cutoff.
+They form a set $S$ on which $e_p\ge\delta+a$. Thus
+\[
+ k\delta<k(\delta+a)-\tfrac32\le\sum_{p\in S}d_p .
+\]
+Some $p\in S$ satisfies the desired strict inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+Let $F_n$ be a nonnegative function on laws of two binary words
+of length $n$, concave under changes to either word marginal.
+Suppose~\eqref{eq:comparison} holds with $\varepsilon>0$ and
+$d_p=F_p(U_p)$ for all odd primes $p$. For $Q_p$ formed from
+the law~\eqref{eq:law}, one has $F_p(Q_p)>0$ at arbitrarily large
+odd primes.
+\end{corollary}
+\begin{proof}
+Take $\delta=0$ in Theorem~\ref{thm:large} and apply
+Corollary~\ref{cor:cycle}. Only positivity of the success probability
+is needed at each chosen prime.
+\end{proof}
+
+Neither sequence needs to converge. The conclusion is about the
+functions on powers of the path law. A bound relating those functions
+to a single-sample quantity would be a further input.
+
+\begin{thebibliography}{9}
+\bibitem{cvz}
+M. Christandl, P. Vrana and J. Zuiddam.
+\emph{Universal points in the asymptotic spectrum of tensors}.
+\href{https://arxiv.org/abs/1709.07851v3}{arXiv:1709.07851v3}, 2018.
+
+\bibitem{fhly}
+Y. Filmus, H. Hatami, Y. Li and S. You.
+\emph{Information complexity of the AND function in the two-party,
+and multiparty settings}.
+\href{https://arxiv.org/abs/1703.07833v1}{arXiv:1703.07833v1}, 2017.
+
+\bibitem{bicluster}
+J. Guo, F. H\"uffner, C. Komusiewicz and Y. Zhang.
+\href{https://www.hueffner.de/falk/bicluster-editing-tamc08.pdf}{\emph{Improved algorithms for bicluster editing}}.
+TAMC 2008, Lecture Notes in Computer Science 4978, 445--456, 2008.
+
+\bibitem{mi}
+N. Ma and P. Ishwar.
+\emph{The infinite-message limit of two-terminal interactive source coding}.
+\href{https://arxiv.org/abs/0908.3512v4}{arXiv:0908.3512v4}, 2012.
+
+\bibitem{atg}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+Preprint dated 9 December 2026.
+\end{thebibliography}
+
+\end{document}

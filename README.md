@@ -1,6 +1,6 @@
 # ATG papers
 
-A collection of papers on arithmetic tensor geometry with one shared Lean 4 library. The [manuscript index](papers/README.md) lists the planned topics. No preprints or original formal results are available yet.
+Three [working drafts](papers/README.md) on arithmetic tensor geometry share one Lean 4 library. Each draft includes an English manuscript and a matching PDF. The [formalization guide](FORMALIZATION.md) links the precise results, assumptions and limitations to Lean declarations. The drafts are still under development.
 
 ## Checking the Lean project
 
@@ -11,4 +11,4 @@ lake build ATG
 lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
 ```
 
-[ATG.lean](ATG.lean) is the library entry point. The [formalization guide](FORMALIZATION.md) describes the scope of the checks and the correspondence between manuscripts and Lean declarations.
+[ATG.lean](ATG.lean) is the library entry point. The audit checks types, prints definitions and proof terms, and reports axiom dependencies.
