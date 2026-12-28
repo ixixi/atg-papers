@@ -1,0 +1,1054 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs,tikz,needspace}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\PaperTitle}{A four-digit threshold for two-term transformations of projective configurations}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{16}{20}\selectfont A four-digit threshold for two-term transformations\\of projective configurations}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+\newcommand{\K}{\mathbb K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\live}{\operatorname{live}}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\TP}{\mathsf T}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Consider two inequivalent configurations of four points on a
+projective line over any field. What is the greatest word length
+for which a sum of two local linear images can recover every target
+word? In each term the point map acts separately in each position,
+while the two label maps may mix entire words.
+We prove that the maximum length is four when the two label legs
+may borrow a finite shared index and return it unchanged.
+Eight copies per word suffice. At five or more digits a common contraction
+rules out even an arbitrary nonzero finite catalyst, provided the
+third map acts separately on the digits and the catalyst. At three
+digits no catalyst is needed. For our two four-digit alignments,
+the eight-copy construction already implies the one-copy rank
+inequality for every common linear matrix test. We strengthen it
+by a factor of $721/715$ on the target side. This is the largest
+ratio of output to input multiplicities achievable by exact line
+operations on our six-letter grid, and five stages attain it.
+\end{abstract}
+
+\section{How many digits can two terms handle?}\label{sec:model}
+An invertible map of the plane can align the first three lines
+of two four-point configurations. For inequivalent configurations
+this alignment sends the fourth line outside the target. We ask how
+far one can get by adding the results of two
+different alignments. We keep the maps on the point coordinates
+separate across positions to retain the geometry of the individual
+digits. Both label maps can combine entire words. The challenge
+is to recover every target word on its own pair of matching labels.
+
+Let $X=(x_a)_{a\in[m]}$ be nonzero vectors in $\K^2$ on distinct
+lines, where $\K$ is any field and $[m]=\{0,\ldots,m-1\}$. We call $X$
+and $Y$ equivalent if $g x_a=c_a y_{\sigma(a)}$ for some invertible $g$,
+permutation $\sigma$ and nonzero scalars $c_a$. For positive integers
+$n,q$ put
+\[
+ \TP_X(n,q)=
+ \sum_{a\in[m]^n,\ h\in[q]}e_{h,a}\otimes e_{h,a}\otimes
+      \bigotimes_{j=1}^n x_{a_j}.
+\]
+Here the $e_{h,a}$ are the standard basis of $\K^{[q]\times[m]^n}$.
+A digit is a position $j$ in $a$. Copies refer to the $q$ distinct
+labels for a single word, with the same third-leg vector in each copy.
+For $q=1$ we use the word itself as the label.
+
+We may also borrow a nonzero tensor $R$ with three finite-dimensional
+legs, to be returned exactly. Group corresponding legs and ask for
+\begin{equation}\label{eq:action}
+ \TP_Y(n,p)\otimes R =
+ \sum_{i=1}^2 \left(A_i\otimes B_i\otimes
+   \left[\left(\bigotimes_{j=1}^n g_{ij}\right)\otimes H_i\right]\right)
+       \bigl(\TP_X(n,q)\otimes R\bigr).
+\end{equation}
+All maps are linear. Each $g_{ij}$ acts on $\K^2$ and $H_i$ on
+the third leg of $R$. Each of $A_i,B_i$ maps the $q$-copy label
+space tensored with its catalyst leg into the corresponding
+$p$-copy space. These maps can be rectangular or singular and may
+mix all words, copies and catalyst indices. In the ordinary version
+we omit $R,H_i$. We use~\eqref{eq:action} as tensor notation for the
+coordinate identities defined in Section~\ref{sec:rank}. Let $\cE$
+denote the left side minus the right side.
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Length threshold]\label{thm:main}
+Let $X,Y$ be inequivalent four-point configurations.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item At $n=4$ two terms suffice with $p=q=8$ in the ordinary
+version. One may also take $p=q=1$ and return
+$R_8=\sum_{h\in[8]}e_h\otimes e_h\otimes 1$.
+\item For $n\ge5$ and $p=q\ge1$ two terms are impossible, with or
+without any catalyst allowed in~\eqref{eq:action}.
+\item At $n=3$ two terms suffice with $p=q=1$ and no catalyst.
+\end{enumerate}
+In both constructions one invertible map per term acts in all
+digits of that term. At any positive length, even with a catalyst,
+a single term is impossible for $p=q\ge1$.
+\end{theorem}
+
+Thus four is the largest length admitting two terms with some
+finite shared label returned unchanged. Eight is a sufficient label
+dimension. The least such dimension remains open, including whether
+one suffices.
+
+The one-copy question motivates a second construction. In a rank
+test that sums the same quantity over all words, eight identical
+copies simply multiply both sides by eight. Cancellation therefore
+shows that our alignments pass every one-copy test of the
+form~\eqref{eq:test} with zero error. Can the target side even be
+increased? We construct a transformation with $q=34320$ and
+$p=34608$, giving a uniform factor $721/715$ on that side
+(Corollary~\ref{cor:barrier}). This ratio is optimal under the line
+restriction of Theorem~\ref{thm:gain}.
+
+\subsection*{Context and scope}\label{sec:scope}
+A single digit gives a diagonal matrix pencil upon contraction.
+Chitambar, Miller and Shi \cite[Theorem~1]{CMS} classify reversible
+local equivalence for complex $2\otimes m\otimes n$ states having
+only finite elementary divisors, using a linear fractional map on
+the eigenvalues. For the related subpencil problem see
+Baraga\~na \cite[Theorem~3]{Bara} on regular pencils over infinite
+fields and Dodig and Sto\v{s}i\'c \cite[Theorem~9]{DS} on
+quasi-regular pencils over arbitrary fields. For our operations on
+one line we give explicit interpolation matrices in
+Lemma~\ref{lem:interp} and prove a necessary multiplicity bound in
+Lemma~\ref{lem:loss}. The main construction arranges these
+operations across different positions.
+
+In multipartite entanglement theory Chen et al.\ \cite[Theorem~10]{Chen}
+obtain a catalyst from stochastic local convertibility of an equal
+number of tensor copies. Our copies share a label on just two legs.
+We count summands in an exact identity. Within each summand both
+label maps may mix words, while the point map acts separately in each
+position. This last restriction is essential to our obstruction. We
+do not consider limits of varying maps. Our proof uses the linear
+rank method discussed
+in~\cite[Section~1]{EGOW}, with a test chosen after the digit maps
+are given.
+
+\subsection*{What fails at five digits?}
+Suppose first that every $g_{ij}$ is invertible. For each digit choose
+one summand. In that summand pick a transformed source point outside
+the target and take a covector vanishing on it. The same covector
+acts on both summands and on the target. Figure~\ref{fig:split} shows
+why the choice of summand can vary from digit to digit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.17cm,y=.85cm,font=\small,>=Stealth]
+  \node[anchor=east] at (-.62,1.05) {covectors};
+  \node[anchor=east] at (-.62,0) {first term};
+  \node[anchor=east] at (-.62,-1) {second term};
+  \node[anchor=east] at (-.62,-2) {target};
+  \foreach \j in {1,...,5} {
+    \node at (\j-1,1.05) {$z_{\j}$};
+    \foreach \a in {0,-1,-2}
+      \draw[black!55] (\j-1.5,\a-.4) rectangle (\j-.5,\a+.4);
+    \node at (\j-1,-2) {$4$};
+  }
+  \foreach \j in {0,1,2} {
+    \fill[black!14] (\j-.48,-.38) rectangle (\j+.48,.38);
+    \node at (\j,0) {$\le 3$};
+    \node at (\j,-1) {$\le 4$};
+    \draw[->] (\j,.8) -- (\j,.42);
+  }
+  \foreach \j in {3,4} {
+    \fill[black!14] (\j-.48,-1.38) rectangle (\j+.48,-.62);
+    \node at (\j,0) {$\le 4$};
+    \node at (\j,-1) {$\le 3$};
+    \draw[->] (\j,.8) -- (\j+.38,.53) -- (\j+.38,-.57);
+  }
+  \node[anchor=west] at (4.75,1.05) {surviving words};
+  \node[anchor=west] at (4.75,0) {$\le 3^3\,4^2=432$};
+  \node[anchor=west] at (4.75,-1) {$\le 4^3\,3^2=576$};
+  \node[anchor=west] at (4.75,-2) {$\phantom{\le{}}4^5=1024$};
+\end{tikzpicture}
+\caption{A common product contraction for five digits and invertible
+digit maps. Each arrow marks the term used to choose that covector.
+Shading indicates the guaranteed loss of a letter. Multiplying the
+counts within each row gives at most $432+576=1008$ source words
+against $1024$ target words. Counts precede the label maps.}
+\label{fig:split}
+\end{figure}
+
+\noindent
+To measure the loss with a catalyst, write $R(\omega)$ for its matrix
+slice at a third-leg covector $\omega$, using the two remaining legs
+as row and column indices. Put
+$s=\max_\omega\rk R(\omega)$. Denote by $\cE(z,\omega)$ the matrix
+obtained from the error by contracting the point coordinates with $z$
+and the catalyst coordinates with $\omega$.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:quant}
+For the configurations in Theorem~\ref{thm:main}, $q\ge1$, the
+following bounds hold.
+\begin{enumerate}
+\item If all digit maps are invertible, $n\ge5$ and $p=q$, then for
+every $\omega$ with $\rk R(\omega)=s$ some product $z$ satisfies
+\[
+ \rk\cE(z,\omega)\ \ge\ 16q\,4^{n-5}s.
+\]
+Without a catalyst, both label flattenings of $\cE$ have rank at least
+$16q\,4^{n-5}$. Still assuming invertible digit maps and $n\ge5$,
+replace the full target by an arbitrary list of independently
+labelled target words, allowing repetitions. Exact conversion
+requires the list to have length at most $1008q\,4^{n-5}$,
+with or without a catalyst.
+\item If some digit map is singular and $n\ge4$, exact conversion to
+$p$ copies per target word requires $16p\le 9q$, with or without a
+catalyst.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+Sections~\ref{sec:rank}--\ref{sec:singular} prove the obstruction.
+Sections~\ref{sec:moves}--\ref{sec:frames} prepare two lists of inputs
+on six directions. We then construct the four-digit transformation
+with eight shared labels and determine the best gain for operations
+along lines. We conclude with the
+three-digit construction, which needs only one copy.
+
+\section{From labels to ranks}\label{sec:rank}
+Let $L$ and $J$ be finite label sets. For a list $v=(v_a)_{a\in L}$
+of vectors in a space $V$, write
+$D(v)$ for the $V$-valued diagonal matrix with these entries. The
+two label maps $A,B$ with rows in $J$ and columns in $L$ produce the
+$V$-valued matrix
+\[
+ F(v;A,B)_{bc}=\sum_{a\in L} A_{ba}B_{ca}v_a .
+\]
+We use $F$ to define an ordinary term in~\eqref{eq:action}, with
+the action on the third leg already incorporated into $v$. Let $i$
+range over a finite set $I$ of terms and $y$ be an output list on
+$J$. We require the error $E=D(y)-\sum_iF(v_i;A_i,B_i)$ to vanish
+for an exact transformation.
+
+\begin{lemma}[Common rank test]\label{lem:test}
+For a linear map $M$ from $V$ to rectangular matrices, let $M[E]$
+be the block matrix obtained by applying $M$ entrywise. Then
+\begin{equation}\label{eq:test}
+ \sum_{b\in J}\rk M(y_b)\le
+ \sum_{i\in I}\sum_{a\in L}\rk M(v_{ia})+\rk M[E].
+\end{equation}
+In particular the final term drops out for an exact transformation.
+\end{lemma}
+\begin{proof}
+The column space of a block diagonal matrix is the product of the
+column spaces of its blocks, so their ranks add. The image of a sum
+lies in the sum of the images, giving subadditivity for any finite sum.
+For clarity, index matrices by the internal index first and
+the label second. Thus $M[E]_{(u,b),(w,c)}=M(E_{bc})_{uw}$.
+Write $\mathcal D(P)_{(u,a),(w,a')}=\delta_{aa'}(P_a)_{uw}$
+for the block diagonal matrix in this ordering. The entry at
+$((u,b),(w,c))$ in the following identity is
+$\sum_a A_{ba}B_{ca}M(v_a)_{uw}$ on both sides.
+\[
+ M[F(v;A,B)]=(I\otimes A)\,\mathcal D\big((M(v_a))_a\big)\,
+                (I\otimes B^{\mathsf T}).
+\]
+Left and right multiplication cannot increase rank. Apply these facts
+to $M[D(y)]$, using the same $M$ in every term.
+\end{proof}
+
+For $V=\K^C$ with $C$ finite and a covector $z$ put
+$N_z(v)=\#\{a:\pair{z}{v_a}\ne0\}$.
+Let $\rho(E)$ be the smaller rank of the two label flattenings,
+which use respectively a row and a column for each vector entry.
+\begin{corollary}\label{cor:cuts}
+For every $z$,
+\[
+ N_z(y)\le \sum_i N_z(v_i)+\rho(E).
+\]
+\end{corollary}
+\begin{proof}
+Use the one-by-one test $M(v)=(\pair{z}{v})$, of rank one precisely
+when the pairing is nonzero. The contracted error is a product of
+the row flattening with a block diagonal column of coefficients of
+$z$ on the right. Equally it is obtained from the column flattening
+by left multiplication with the transposed block diagonal matrix.
+\end{proof}
+
+\subsection*{Cancellation in a slice}\label{sec:slice}
+Represent the catalyst as a nonzero linear map $R$ from the space
+$\Omega$ of third-leg covectors to $d_1\times d_2$ matrices.
+Put $D_z(v,P)=\mathcal D((\pair{z}{v_a}P)_a)$. Now $A_i,B_i$
+have sizes $d_1|J|\times d_1|L|$ and $d_2|J|\times d_2|L|$.
+For each pair of covectors we define the catalytic error matrix by
+\begin{equation}\label{eq:slice}
+ \cE(z,\omega)=D_z(y,R(\omega))-
+   \sum_i A_i D_z(v_i,R(H_i^*\omega)) B_i^{\mathsf T}.
+\end{equation}
+Here $H_i^*$ denotes the dual map. The error is bilinear in $z,\omega$
+by linearity of the pairing, $R$ and $H_i^*$ and multiplication by
+fixed matrices. Exact conversion means that this matrix vanishes
+for every pair.
+
+\begin{lemma}[A maximal slice]\label{lem:max}
+There exists $\omega$ with $\rk R(\omega)=s>0$. For every such
+$\omega$ and every $z$,
+\begin{equation}\label{eq:slicebound}
+ sN_z(y)\le s\sum_i N_z(v_i)+\rk\cE(z,\omega).
+\end{equation}
+Consequently exact equality requires $N_z(y)\le\sum_i N_z(v_i)$.
+\end{lemma}
+\begin{proof}
+A nonzero entry in some slice gives a submatrix of rank one.
+The possible ranks are integers bounded by the column count, so a
+positive maximum is attained. By block additivity,
+$\rk D_z(v,P)=N_z(v)\rk P$.
+Each $R(H_i^*\omega)$ has rank at most $s$. Apply subadditivity
+to~\eqref{eq:slice} after moving the sum to the other side.
+For exact equality divide by $s$.
+\end{proof}
+
+\noindent
+The proof bounds the ranks using the matrix sizes, independently of
+the dimension of $\Omega$. In the formulation~\eqref{eq:slice}
+one may take any vector
+space $\Omega$ and arbitrary endomorphisms of $\Omega$ in place of
+$H_i^*$. The separation of the third leg is used precisely in writing a
+single catalyst slice for all words of a given term.
+
+\section{Choosing a common contraction}\label{sec:assignment}
+We first allow different fixed lists $X_{ij}=(x_{ija})_{a\in[m]}$ in
+each term and digit, and target lists $Y_j=(y_{jb})_{b\in[m]}$.
+Term $i$ uses $q$ copies of each product word from its lists. An output
+label $b\in J$ specifies any word $t(b)\in[m]^n$ and hence the vector
+$\bigotimes_j y_{j,t(b)_j}$. Write
+\[
+ \live(z,X)=\#\{a:\pair{z}{x_a}\ne0\},\qquad
+ \cost_m(n,k)=(m-1)^k m^{n-k}.
+\]
+For $z=\bigotimes_j z_j$ we have
+\begin{equation}\label{eq:count}
+ N_z(v_i)=q\prod_{j=1}^n \live(z_j,X_{ij}).
+\end{equation}
+Indeed, expanding the coordinate sums pairs two pure products by
+multiplying their digit pairings. The product survives exactly when
+each digit does. Summing the product of these indicators over all
+words gives~\eqref{eq:count}.
+
+\begin{proposition}[Assigning digits to terms]\label{prop:assign}
+Choose one covector $z_j$ per digit, nonzero on every letter in $Y_j$.
+For each term $i$, let $S_i$ be any set of digits where $z_j$
+annihilates at least one letter of $X_{ij}$. The sets may overlap.
+Put $B=\sum_i q\cost_m(n,|S_i|)$. Then
+\[
+ |J|\le B+\rho(E),\qquad
+ s|J|\le sB+\rk\cE(z,\omega)
+\]
+in the ordinary and catalytic models respectively, with any maximal
+slice $\omega$ in the latter. In either model exact conversion requires
+$|J|\le B$.
+\end{proposition}
+\begin{proof}
+All target labels survive. In~\eqref{eq:count} at most $m-1$ letters
+survive in an assigned digit and at most $m$ elsewhere. Apply
+Corollary~\ref{cor:cuts} and Lemma~\ref{lem:max}.
+\end{proof}
+
+\noindent
+If in every digit one covector works simultaneously for every term,
+take $S_i=\{1,\ldots,n\}$ for all $i$. This gives $B=|I|q(m-1)^n$.
+For different projective images we can dispense with the common
+excluded letter by assigning each digit to just one term.
+
+\begin{lemma}\label{lem:outside}
+Let $X,Y$ be inequivalent configurations of $m$ points and let $g$
+be invertible. Some $a$ satisfies
+$\det(gx_a,y_b)\ne 0$ for every $b$.
+\end{lemma}
+\begin{proof}
+For nonzero $v$, the identity $\det(u,v)=0$ implies $u=cv$ by
+dividing by a nonzero coordinate of $v$. If the conclusion fails,
+write $gx_a=c_a y_{\sigma(a)}$ for each $a$. Invertibility gives
+$c_a\ne0$. Equal values of $\sigma$ would identify two source lines,
+so $\sigma$ is injective and hence a permutation. This contradicts
+inequivalence.
+\end{proof}
+
+Now suppose $X,Y$ are inequivalent and all $g_{ij}$ invertible.
+For any assignment $d:\{1,\ldots,n\}\to I$, with $X_{ij}=g_{ij}X$, $Y_j=Y$,
+apply Lemma~\ref{lem:outside} to $g_{d(j),j}$ and take
+$z_j=\det(g_{d(j),j}x_a,-)$. This kills the chosen letter and keeps
+every target letter. Proposition~\ref{prop:assign} applies with
+arbitrary $S_i\subseteq d^{-1}(i)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}, part 1]
+For two terms, assign $k$ digits to the first and the remaining
+$n-k$ to the second. Any $0\le k\le n$ gives
+\[
+ B=q\cost_m(n,k)+q\cost_m(n,n-k).
+\]
+Take $m=4$, $n=5+u$, $k=3$. Figure~\ref{fig:split} gives the
+calculation for $u=0$. For all $u\ge0$,
+\[
+ B=q(3^3 4^{2+u}+3^{2+u}4^3)
+   \le q(432+576)4^u=1008q\,4^u
+\]
+by $3^u\le4^u$. This proves the list bound. For $q$ copies of the full
+target,
+\[
+ |J|=q4^n=1008q\,4^u+16q\,4^u.
+\]
+Subtracting in the two
+inequalities of Proposition~\ref{prop:assign} proves the error bounds.
+\end{proof}
+
+At $n=4$ the split $2+2$ minimizes this bound over the five
+choices of $k$. It gives $B=(144+144)q=288q$, above the $256q$
+target. Section~\ref{sec:four} will show that even a matrix-valued
+test in Lemma~\ref{lem:test} cannot exclude one copy for the
+pair of invertible maps in~\eqref{eq:align}.
+
+\section{A singular digit}\label{sec:singular}
+Suppose $g_{ij}$ is singular. A covector annihilating its image kills
+the whole term, but it could also kill a target letter. It is useful
+to compare the surviving counts directly, digit by digit.
+
+\begin{lemma}\label{lem:ratio}
+Let $X,Y$ be inequivalent four-point configurations. For any linear
+map $g$ there is a covector $z$ with
+\[
+ D=\live(z,Y)\ge 3,\qquad 4\live(z,gX)\le 3D.
+\]
+If $g$ is singular, we can require $\live(z,gX)=0$.
+\end{lemma}
+
+\begin{proof}
+For invertible $g$ use Lemma~\ref{lem:outside}, giving $D=4$ and
+at most three surviving source letters. For singular $g$, the proper
+image admits a nonzero annihilating covector. Any such covector
+vanishes on at most one target letter. Indeed, if its coordinates
+are $(r,s)$, every target vector on which it vanishes is proportional
+to $(-s,r)$ by the determinant calculation of Lemma~\ref{lem:outside}.
+This gives $D\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}, part 2]
+At the chosen singular digit $j$ annihilate the image of the term
+containing that singular map. In each other digit use
+Lemma~\ref{lem:ratio} on the other term. Write $a_k$ for the number of
+surviving letters of that other term in digit $k$ and $b_k$ for the
+corresponding target count. Put $a=\prod_k a_k$ and $b=\prod_k b_k$.
+At $j$ we have $3a_j\le4b_j$, since $a_j\le4$ and $b_j\ge3$.
+At all $k\ne j$ we have $4a_k\le3b_k$. Multiplying gives
+\[
+ 3\cdot 4^{n-1}a\ \le\ 4\cdot 3^{n-1}b.
+\]
+For $n=4+t$, using $3^t\le4^t$ gives
+$192\cdot4^t a\le108\cdot4^t b$. Cancel $12\cdot4^t$ to obtain
+$16a\le9b$. The first chosen term contributes zero. The exact
+versions of Corollary~\ref{cor:cuts} and Lemma~\ref{lem:max} now give
+$pb\le qa$ by~\eqref{eq:count}. Thus $16pb\le9qb$, and $b$ is
+positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 2]
+If all digit maps are invertible, the positive error bound of
+Theorem~\ref{thm:quant} precludes equality. Otherwise $16q\le9q$
+contradicts $q>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+Take $n\ge1$ and $p=q\ge1$, with or without a catalyst as in~\eqref{eq:action}.
+For inequivalent four-point configurations no single term suffices,
+even with arbitrary linear digit maps.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:ratio} independently in every digit of that term.
+The surviving source and target counts $a$ and $b$ satisfy
+$4^n a\le3^n b$ by multiplication, with $b>0$. Thus $qa<qb$, contradicting
+Corollary~\ref{cor:cuts} or Lemma~\ref{lem:max} for an exact
+transformation.
+\end{proof}
+
+\section{Operations on a line}\label{sec:moves}
+We will choose two images on the point leg, process their labelled
+lists together, then split the input columns to recover the two
+terms of~\eqref{eq:action}. Each occurrence in a list has its own
+label, including repetitions.
+Write $v\longrightarrow w$ if $F(v;A,B)=D(w)$ for some label
+matrices. The third leg is fixed during such an operation.
+
+\begin{lemma}\label{lem:moves}
+Operations compose and may run in parallel on disjoint labels.
+Applying the same linear map to all vectors preserves an operation.
+Labels may be permuted and individual vectors may be rescaled.
+\end{lemma}
+\begin{proof}
+For successive pairs $(A,B)$ and $(C,D)$, we have
+\[
+ F(v;CA,DB)_{ab}=\sum_{y,z} C_{ay}D_{bz}F(v;A,B)_{yz}.
+\]
+Only $y=z$ contributes, giving the second operation on the first
+output. Block diagonal label maps execute a disjoint union of
+operations, and linearity permits a common vector map. To permute and
+rescale, take the same permutation matrix on both sides and scale
+the appropriate rows on one side.
+\end{proof}
+
+Consequently we can specify a list by its multiplicity at each word.
+Indeed, match the labels in each fiber of two lists with the same
+multiplicities, then combine these bijections. A parallel operation
+adds the multiplicities of its parts. Unused input labels may be
+discarded, and any multiplicity can be carried forward unchanged.
+
+For the three- and four-digit constructions, fix all but one
+position to define a line of words. With the corresponding
+vectors fixed, inserting a vector into
+the free position is a linear map. It suffices by Lemma~\ref{lem:moves}
+to construct operations in the plane. Put $[a,b]=\det(a,b)$.
+
+\begin{lemma}[Homogeneous interpolation]\label{lem:interp}
+Two inputs $a,b$ with $[a,b]\ne0$ give any one vector $t$.
+Three inputs $a,b,c$ with pairwise nonzero determinants give any
+two vectors $u,v$ with $[u,v]\ne0$.
+\end{lemma}
+\begin{proof}
+For two inputs use the coefficients in
+\begin{equation}\label{eq:pair}
+ t=\frac{[t,b]}{[a,b]}a+\frac{[a,t]}{[a,b]}b
+\end{equation}
+on one label leg and ones on the other. For three inputs put
+$Q_a(t)=[t,b][t,c]/([a,b][a,c])$ and define $Q_b,Q_c$ by
+interchanging the distinguished input with the appropriate other
+input. For any $t,w$,
+\begin{equation}\label{eq:quad}
+ \sum_{r\in\{a,b,c\}}Q_r(t)[r,w]r=[t,w]t .
+\end{equation}
+Both identities follow by clearing the nonzero determinants and
+expanding the two coordinates. In the first label matrix take row
+$t\in\{u,v\}$ to be $(Q_r(t))_r$. In the second take row
+$s\in\{u,v\}$ to be $([r,w]/[s,w])_r$ with $w$ the other output.
+By~\eqref{eq:quad} the entry at $(t,s)$ is $[t,w]t/[s,w]$. It equals
+$t$ for $t=s$ and vanishes otherwise.
+\end{proof}
+
+\section{Two images on six directions}\label{sec:frames}
+Take inequivalent four-point configurations $X,Y$ as in
+Theorem~\ref{thm:main}. We will align three source points with three
+target points in two ways. This is the alignment
+used at both lengths. Define
+\[
+ C_X(r)=\left(\frac{[r,x_1]}{[x_0,x_1]},\frac{[x_0,r]}{[x_0,x_1]}\right).
+\]
+This linear map sends $x_0,x_1$ to the coordinate vectors and is
+invertible by~\eqref{eq:pair}. Both coordinates of $C_X(x_2)$ and
+$C_X(x_3)$ are nonzero by distinctness. With coordinatewise
+division, define for $\ell=2,3$
+\begin{equation}\label{eq:align}
+ g_\ell=C_Y^{-1}\diag\left(\frac{C_Y(y_\ell)}{C_X(x_2)}\right)C_X .
+\end{equation}
+Here $\ell$ indexes the choice of image, independently of the
+numbering of terms in~\eqref{eq:action}.
+
+\begin{lemma}\label{lem:six}
+The two maps in~\eqref{eq:align} are invertible. The six vectors
+\[
+ (d_0,d_1,d_2,d_3,d_4,d_5)=
+ (y_0,y_1,y_2,y_3,g_2x_3,g_3x_3)
+\]
+represent six distinct points. Up to individual scalings, the images
+of $X$ have letter lists $P=(0,1,2,4)$ and $Q=(0,1,3,5)$.
+The target has list $S=(0,1,2,3)$.
+\end{lemma}
+\begin{proof}
+All diagonal factors are invertible. The first two letters go to
+the lines of $y_0,y_1$, and $g_\ell x_2=y_\ell$. Thus
+Lemma~\ref{lem:outside} forces $g_\ell x_3$ outside the target. To
+separate the two outside points, observe that both are obtained
+from the corresponding $y_\ell$ by one and the same invertible map
+\[
+ C_Y^{-1}\diag\left(\frac{C_X(x_3)}{C_X(x_2)}\right)C_Y .
+\]
+This follows by multiplying coordinates in~\eqref{eq:align}.
+The two images must be distinct since $y_2,y_3$ are on distinct lines.
+\end{proof}
+
+In particular no extra field-size assumption is needed to choose
+these six directions. All determinants used as denominators involve
+pairs of distinct directions.
+
+\subsection*{Where the two terms reappear}
+For a product word the scaling needed after~\eqref{eq:align} is the
+product of its letter scalings. Absorb it on one label leg.
+Start with $q$ copies of the multiset union $P^n+Q^n$, retaining
+separate labels at coincident words. From now on $P^n,Q^n,S^n$
+stand for lists of product vectors in these six directions.
+The label operations can mix the two input lists freely. Suppose
+their composite has matrices $A=[A_1\mid A_2]$ and
+$B=[B_1\mid B_2]$, split by the original list. Since an input
+column labelled $(i,h,a)$ is paired only with itself,
+\[
+ F\big(q(P^n+Q^n);A,B\big)=
+ F(qP^n;A_1,B_1)+F(qQ^n;A_2,B_2).
+\]
+No cross term can occur. If the output is $pS^n$, this gives the
+ordinary form of~\eqref{eq:action}, with $g_2$ throughout the
+first term and $g_3$ throughout the second. The two incoming
+arrows of Figure~\ref{fig:four} mark the column groups used in
+this split.
+
+\section{Four digits with a shared label}\label{sec:four}
+Each coordinate of our four-digit grid takes six letters
+$0,\ldots,5$, representing the directions of Lemma~\ref{lem:six}.
+A \emph{line operation} fixes three letters and performs an exact
+transformation $v\longrightarrow w$ in the plane of the free
+coordinate. Both lists may have arbitrary multiplicities on the six
+letters. We allow compositions, finite disjoint unions and identities.
+Lines may meet at a word if they consume separate occurrences.
+
+\begin{theorem}[Gain on the six-letter grid]\label{thm:gain}
+For any six distinct directions in the plane, use the letter lists
+$P,Q,S$ of Lemma~\ref{lem:six}. Among transformations
+\[
+ q(P^4+Q^4)\longrightarrow pS^4,\qquad p,q\ge1,
+\]
+by line operations as above, the largest $p/q$ is $721/715$.
+It is attained with $(q,p)=(34320,34608)$. In particular the
+corresponding two-term transformation exists in the ordinary model
+for $X,Y$ as in Theorem~\ref{thm:main}.
+\end{theorem}
+
+Only the upper bound on the gain requires the restriction to lines.
+The length obstruction in Theorem~\ref{thm:main} allows arbitrary
+label matrices.
+
+\subsection*{Two schedules}
+The schedules for eight copies and for maximum gain use only
+Lemma~\ref{lem:interp} and identities. For each stage $t$, count
+the uses $U_t(w)$ and outputs $V_t(w)$ of every word $w$.
+With $M_0=q(P^4+Q^4)$, check
+\begin{equation}\label{eq:inventory}
+ U_t(w)\le M_{t-1}(w),\qquad
+ M_t(w)=M_{t-1}(w)-U_t(w)+V_t(w).
+\end{equation}
+The check forbids using labels created in the same stage.
+Carry $M_{t-1}-U_t$ forward and execute the operations in
+parallel by Lemma~\ref{lem:moves}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,box/.style={draw,align=center,inner sep=5pt}]
+ \node[box] (P) at (0,.6) {$8P^4$};
+ \node[box] (Q) at (0,-.6) {$8Q^4$};
+ \node[box] (a) at (3,0) {$M_0$\\4096};
+ \node[box] (b) at (5.6,0) {$M_1$\\3408};
+ \node[box] (c) at (8.2,0) {$M_2$\\3040};
+ \node[box] (d) at (10.8,0) {$M_3$\\2544};
+ \node[box] (e) at (13.4,0) {$8S^4$\\2048};
+ \draw[->] (P.east) -- node[above=1pt] {$A_1,B_1$} ([yshift=4pt]a.west);
+ \draw[->] (Q.east) -- node[below=1pt] {$A_2,B_2$} ([yshift=-4pt]a.west);
+ \foreach \u/\v/\t in {a/b/1,b/c/2,c/d/3,d/e/4}
+   \draw[->] (\u) -- node[above] {$t=\t$} (\v);
+\end{tikzpicture}
+\caption{Eight labels per word in each input list and in the output
+list. The incoming arrows pool the labels in $M_0$. Their annotations
+$A_i,B_i$ identify the corresponding columns of the final matrices
+in Section~\ref{sec:frames}. Each horizontal arrow runs one stage of
+Table~\ref{tab:eight} across all positions. Numbers count labels.}
+\label{fig:four}
+\end{figure}
+
+\Needspace{12\baselineskip}
+Read Tables~\ref{tab:eight} and~\ref{tab:gain} down each panel,
+continuing at the top of the next. Pool all rows with the same
+stage number before updating the counts.
+Each row $(t,w,I,O,r)$ represents one family of moves in stage $t$.
+Replace the star in $w$ by each letter of $I$ to get the input set
+and by each letter of $O$ to get the output set. For example
+$(1,000*,045,23,2)$ uses $0000,0004,0005$ to produce $0002,0003$,
+twice. For each row take all \emph{distinct} ordered pairs of sets
+obtained by the following rules, then use each pair $r$ times.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item For Table~\ref{tab:eight}, cyclically shift the positions
+and swap $0,1$ in any even number of positions.
+\item For Table~\ref{tab:gain}, permute positions arbitrarily
+and swap $0,1$ in any subset of positions.
+\end{itemize}
+In both tables one may also exchange $2,3$ and $4,5$ simultaneously
+in all positions. Apply each choice to both sets. These permutations
+act only on the instructions. No projective symmetry is required.
+
+One can expand a row by fixing the moving position first. Read
+the other three letters cyclically after the star. For the smaller
+schedule keep this order, and for the larger one allow every
+reordering of the triple. To match a fixed triple, try the
+identity and the simultaneous swap $(2\ 3)(4\ 5)$. Treat $0,1$
+as interchangeable. In the smaller schedule
+there is a parity check. If all three fixed letters belong to
+$\{0,1\}$, their required swaps determine the swap at the star.
+For example, changing \texttt{000*} to \texttt{100*} in the first
+row requires a second swap at the star, changing $045\to23$ to
+$145\to23$. If a fixed letter lies outside $\{0,1\}$, swapping
+$0,1$ at that position can adjust
+the parity without changing any letter. Keep both choices at the
+star in this case and throughout the larger schedule. Remove
+duplicates after sorting each input and output set.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccr@{\qquad}rcccr@{\qquad}rcccr@{}}
+\toprule
+$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
+\midrule
+1&\texttt{000*}&045&23&2&2&\texttt{02*5}&345&02&1&3&\texttt{22*4}&45&3&1\\
+1&\texttt{004*}&04&3&2&2&\texttt{043*}&245&03&1&3&\texttt{225*}&45&3&1\\
+1&\texttt{004*}&24&3&1&2&\texttt{0*45}&245&01&2&3&\texttt{23*5}&35&2&1\\
+1&\texttt{02*2}&014&35&3&2&\texttt{22*4}&014&35&1&3&\texttt{235*}&35&2&1\\
+1&\texttt{022*}&24&3&4&2&\texttt{242*}&024&35&1&3&\texttt{242*}&45&3&1\\
+1&\texttt{0*24}&024&35&1&2&\texttt{24*4}&24&3&2&3&\texttt{243*}&014&23&1\\
+1&\texttt{02*4}&014&23&1&2&\texttt{244*}&24&0&1&3&\texttt{252*}&45&3&1\\
+1&\texttt{024*}&014&23&1&2&\texttt{244*}&24&3&1&3&\texttt{253*}&35&2&1\\
+1&\texttt{024*}&014&35&4&2&\texttt{2*55}&015&23&1&4&\texttt{00*2}&045&23&2\\
+1&\texttt{0*42}&24&3&1&2&\texttt{25*5}&35&2&1&4&\texttt{020*}&045&23&2\\
+1&\texttt{04*2}&24&3&2&3&\texttt{004*}&045&23&1&4&\texttt{0*22}&014&23&2\\
+1&\texttt{0*44}&24&3&2&3&\texttt{020*}&45&3&1&4&\texttt{02*2}&45&3&2\\
+1&\texttt{04*4}&24&3&2&3&\texttt{0*22}&045&23&1&4&\texttt{022*}&045&23&1\\
+1&\texttt{04*4}&24&5&2&3&\texttt{02*2}&045&23&1&4&\texttt{022*}&24&3&1\\
+1&\texttt{044*}&024&35&1&3&\texttt{0*24}&014&23&1&4&\texttt{02*3}&045&23&1\\
+1&\texttt{22*4}&014&35&1&3&\texttt{024*}&014&23&1&4&\texttt{02*3}&45&3&2\\
+1&\texttt{224*}&04&3&1&3&\texttt{040*}&04&3&1&4&\texttt{023*}&45&3&1\\
+1&\texttt{24*4}&014&23&1&3&\texttt{040*}&24&3&2&4&\texttt{22*3}&045&23&1\\
+1&\texttt{444*}&24&3&2&3&\texttt{0*42}&014&23&1&4&\texttt{223*}&045&23&1\\
+2&\texttt{000*}&145&23&2&3&\texttt{0*42}&24&3&2&4&\texttt{232*}&245&03&1\\
+2&\texttt{00*2}&045&23&1&3&\texttt{0*43}&24&3&1&&&&&\\
+2&\texttt{00*2}&245&03&1&3&\texttt{222*}&04&3&3&&&&&\\
+\bottomrule
+\end{tabular}
+\caption{Four stages for $8(P^4+Q^4)\longrightarrow 8S^4$. Read each panel downwards. Multiplicity $r$ applies after removing duplicates within the row.}
+\label{tab:eight}
+\end{table}
+
+\Needspace{18\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 1]
+For Table~\ref{tab:eight}, computation by~\eqref{eq:inventory}
+gives the lists of sizes in Figure~\ref{fig:four} and final
+multiplicity $8$ at each word of $S^4$, zero elsewhere.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+The following loops verify both tables using integer counts.
+\begin{quote}\small
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+Initialize $M$ with $q$ copies of each word of each input list.\\
+For each stage in order, set $U=V=0$.\\
+\>For each row of that stage, start with an empty set $C$.\\
+\>\>Insert in $C$ each pair of sets under the allowed permutations.\\
+\>\>For each $(L,J)\in C$, add $r$ to $U$ on $L$ and to $V$ on $J$.\\
+\>For every word $w$, check $U(w)\le M(w)$ and set\\
+\>\>$M(w)\gets M(w)-U(w)+V(w)$.\\
+Check $M(w)=p$ on $S^4$ and $M(w)=0$ elsewhere.
+\end{tabbing}
+\end{quote}
+\end{minipage}\par\noindent
+Thus the composite gives two matrices of size $2048\times4096$.
+Split the columns as in Section~\ref{sec:frames}. The label $h$
+is precisely the index on the two nontrivial legs of $R_8$.
+In~\eqref{eq:slice} its slice is $\omega I_8$, and with
+$H_i$ the identity the same label matrices therefore return $R_8$.
+\end{proof}
+
+The weights in Section~\ref{sec:optimal} also guided the search
+for Table~\ref{tab:gain}. We retained moves preserving the total
+weight and searched for integer multiplicities satisfying
+\eqref{eq:inventory} in five stages. Verification uses just the
+resulting rows.
+
+\begin{proof}[Attainment in Theorem~\ref{thm:gain}]
+Use the same loops on Table~\ref{tab:gain} with $q=34320$ and
+$p=34608$. The initial size and the five successive sizes are
+\[
+ 17571840,\quad16327776,\quad14436480,\quad
+ 12722016,\quad10745472,\quad8859648.
+\]
+The availability checks hold at every stage and the final
+multiplicity check gives exactly $34608 S^4$.
+Since $715\cdot34608=721\cdot34320$, the claimed ratio is achieved.
+The column split gives the asserted two terms.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccr@{\qquad}rcccr@{\qquad}rcccr@{}}
+\toprule
+$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$&$t$&$w$&$I$&$O$&$r$\\
+\midrule
+1&\texttt{004*}&014&23&1326&2&\texttt{244*}&012&35&72&4&\texttt{004*}&014&23&4442\\
+1&\texttt{022*}&024&35&1147&2&\texttt{255*}&035&24&874&4&\texttt{025*}&345&02&2423\\
+1&\texttt{024*}&024&35&2513&2&\texttt{445*}&02&3&296&4&\texttt{222*}&04&3&4362\\
+1&\texttt{044*}&024&35&863&2&\texttt{445*}&024&13&1430&4&\texttt{224*}&024&13&780\\
+1&\texttt{224*}&024&35&3474&3&\texttt{004*}&024&13&4442&4&\texttt{234*}&045&23&455\\
+1&\texttt{244*}&024&35&4290&3&\texttt{024*}&014&23&2010&4&\texttt{234*}&245&03&845\\
+1&\texttt{444*}&24&5&3336&3&\texttt{024*}&045&23&1330&5&\texttt{002*}&045&23&2889\\
+1&\texttt{444*}&024&35&2622&3&\texttt{044*}&24&3&2&5&\texttt{002*}&245&03&1755\\
+2&\texttt{000*}&045&23&8508&3&\texttt{044*}&245&03&1387&5&\texttt{022*}&245&03&5993\\
+2&\texttt{002*}&45&3&1326&3&\texttt{045*}&45&2&1180&5&\texttt{023*}&045&23&2194\\
+2&\texttt{022*}&014&23&15854&3&\texttt{225*}&45&3&1748&5&\texttt{222*}&014&23&72\\
+2&\texttt{044*}&024&35&3032&3&\texttt{245*}&245&03&1300&5&\texttt{223*}&045&23&4314\\
+2&\texttt{234*}&014&23&852&4&\texttt{002*}&045&23&4442&5&\texttt{223*}&245&03&12\\
+\bottomrule
+\end{tabular}
+\caption{Five stages for $34320(P^4+Q^4)\longrightarrow34608S^4$. Here all position permutations and all subsets of positions for the $0,1$ swaps are allowed.}
+\label{tab:gain}
+\end{table}
+
+\Needspace{17\baselineskip}
+\subsection*{Why the same rank tests cannot settle one copy}
+For a linear matrix test $M$ of Lemma~\ref{lem:test} write
+$L_M(v)=\sum_a\rk M(v_a)$.
+\begin{corollary}\label{cor:barrier}
+For the two maps in~\eqref{eq:align}, let $v_i$ be the list of
+all source words of length four after applying the corresponding
+map in every digit. Let $y$ be the target list, with one copy per word
+throughout. Every such $M$ satisfies
+\[
+ 721 L_M(y)\le715\big(L_M(v_1)+L_M(v_2)\big).
+\]
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:test} to either construction. Each word
+contributes its rank once per copy, giving
+\[
+ pL_M(y)\le q\big(L_M(v_1)+L_M(v_2)\big).
+\]
+Taking $p=q=8$ and dividing by eight gives the one-copy inequality
+in~\eqref{eq:test} with zero error. Taking $p=34608$ and $q=34320$
+and dividing by their common factor gives the stronger bound.
+\end{proof}
+Thus the necessary test inequality for one copy always holds for
+this pair. The corollary gives no label matrices for one copy.
+
+\section{Optimality for line operations}\label{sec:optimal}
+A line operation can rearrange multiplicities, but a large change
+at a single letter requires a loss in the total number of labels.
+We first quantify this statement for arbitrary label matrices acting
+on the line.
+
+\begin{lemma}\label{lem:loss}
+Let $s_a,t_a$ be the input and output multiplicities of the six
+letters in an exact operation in the plane, and write
+$M=\sum_a s_a$, $N=\sum_a t_a$. Then $M\ge N$ and
+\[
+ |s_a-t_a|\le M-N \qquad\text{for each }a.
+\]
+\end{lemma}
+\begin{proof}
+Write the label matrices as $A,B$ of size $N\times M$.
+Both have full row rank. Indeed, use the row-vector test in
+Lemma~\ref{lem:test}. Every output vector is nonzero, so the
+output block diagonal matrix has rank $N$. Its factorization
+has left factor $A$ up to a singleton index. The column-vector test
+gives $B^{\mathsf T}$ on the right in the same way. This argument
+also works when the field is finite.
+
+Contract with $[d_a,-]$. The contracted input has rank $M-s_a$,
+the output rank $N-t_a$. Multiplying by $A$ and $B^{\mathsf T}$
+can only decrease rank, and each multiplication loses at most
+$M-N$ by Sylvester's rank inequality. Hence
+\[
+ M-s_a-2(M-N)\le N-t_a\le M-s_a,
+\]
+which gives the result.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:gain}]
+Give the words nonnegative integer weights $W$.
+On a line, write each weight $w_a$ as a common baseline $B$ plus
+a deviation. Each label lost reduces the baseline total by $B$.
+Lemma~\ref{lem:loss} bounds how much the deviations can offset that
+loss. If some integer $B\ge0$ on the line satisfies
+\begin{equation}\label{eq:weight}
+ \sum_a |w_a-B|\le B,
+\end{equation}
+then the total weight cannot increase. Indeed, by
+Lemma~\ref{lem:loss} the decrease is
+\[
+ B(M-N)+\sum_a(w_a-B)(s_a-t_a)
+ \ \ge\ \Big(B-\sum_a |w_a-B|\Big)(M-N)\ge0 .
+\]
+This conclusion persists under disjoint unions and composition.
+
+Table~\ref{tab:weight} specifies the weights. Read $0,1,2,3,4,5$
+as $c,c,a,b,u,v$ respectively. Each $c$ denotes either of the
+two letters, each with the listed weight. Ignore the order of
+positions and allow the simultaneous exchange $a\leftrightarrow b$,
+$u\leftrightarrow v$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}cr@{\qquad}cr@{\qquad}cr@{\qquad}cr@{\qquad}cr@{}}
+\toprule
+type&$W$&type&$W$&type&$W$&type&$W$&type&$W$\\
+\midrule
+$cccc$&22&$ccab$&50&$ccuv$&20&$caav$&31&$cavv$&15\\
+$aaaa$&31&$aabb$&62&$aauv$&20&$auuu$&6&$uuuu$&4\\
+$ccca$&31&$ccau$&20&$caaa$&31&$cabu$&26&$cuuu$&9\\
+$aaab$&51&$aabu$&26&$aavv$&16&$auuv$&8&$uuuv$&10\\
+$cccu$&20&$ccav$&30&$caab$&51&$cauu$&6&$cuuv$&10\\
+$aaau$&20&$aabv$&36&$abuu$&10&$auvv$&18&$uuvv$&10\\
+$ccaa$&31&$ccuu$&10&$caau$&20&$cauv$&20&&\\
+$aaav$&31&$aauu$&6&$abuv$&26&$avvv$&9&&\\
+\bottomrule
+\end{tabular}
+\caption{Weights of individual four-letter words, up to permutation
+of the positions and simultaneous exchange of the two pairs.}
+\label{tab:weight}
+\end{table}
+
+Fix the three other letters in each possible way. Looking up the six
+entries and taking the weight at $0$ as center verifies
+\eqref{eq:weight} in every case. For instance, with three fixed
+letters of type $c$ the weights in letter order are
+$(22,22,31,31,20,20)$. Summing the table over all words of each list
+gives
+\[
+ W(P^4)=5047,\qquad W(Q^4)=5047,\qquad W(S^4)=10010.
+\]
+Consequently $10010p\le10094q$, as required.
+\end{proof}
+
+\section{Three digits without a catalyst}\label{sec:three}
+For three digits we can work with a single copy, handling one
+position per stage. Figure~\ref{fig:mix} shows the list sizes.
+Use the three-letter words $abc$ in the six directions of
+Lemma~\ref{lem:six}. Start from the multiset union $M_0=P^3+Q^3$
+and end at $M_3=S^3$. Table~\ref{tab:stages} gives $M_1,M_2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small,
+    place/.style={draw, inner sep=6pt, align=center}]
+  \node[place] (P) at (0,.63) {$P^3$};
+  \node[place] (Q) at (0,-.63) {$Q^3$};
+  \node[place] (s) at (2.3,0) {$M_0$\\128};
+  \node[place] (t) at (5,0) {$M_1$\\100};
+  \node[place] (u) at (7.7,0) {$M_2$\\80};
+  \node[place] (v) at (10.4,0) {$S^3$\\64};
+  \draw[->] (P.east) -- ([yshift=4pt]s.west);
+  \draw[->] (Q.east) -- ([yshift=-4pt]s.west);
+  \draw[->] (s) -- node[above] {first} (t);
+  \draw[->] (t) -- node[above] {second} (u);
+  \draw[->] (u) -- node[above] {third} (v);
+\end{tikzpicture}
+\caption{The two arrows into $M_0$ retain separate labels even for
+coincident words. Each horizontal arrow acts on lines in the indicated
+digit using only the label maps. The numbers count labels at the
+start and after each stage. Table~\ref{tab:stages} specifies the intermediate lists.}
+\label{fig:mix}
+\end{figure}
+
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c@{\quad}rrrrrr@{\qquad}rrrrrr}
+\toprule
+ &\multicolumn{6}{c}{$M_1$}&\multicolumn{6}{c}{$M_2$}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+$b\backslash c$&0&1&2&3&4&5&0&1&2&3&4&5\\
+\midrule
+0&2221&2221&1110&1101&0021&1101&2221&2221&0000&0001&0011&1101\\
+1&2221&2221&1110&1101&0021&1101&2221&2221&0000&0001&0011&1101\\
+2&0021&0021&1101&0000&1110&0000&0022&0022&2200&1100&1110&1101\\
+3&0012&0012&0000&1110&0000&1101&1112&1112&1111&2210&0010&0000\\
+4&1101&1101&1101&0000&1101&0000&0000&0000&0000&0000&0000&0000\\
+5&1101&1101&0000&1101&0000&1101&0000&0000&0000&0000&0000&0000\\
+\bottomrule
+\end{tabular}
+\caption{In cell $(b,c)$ the four decimal digits give the multiplicities
+of $abc$ for $a=0,1,2,3$ in order. First letters 4 and 5 have
+multiplicity zero in both tables.}
+\label{tab:stages}
+\end{table}
+
+
+\Needspace{22\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 3]
+For stage $j$ subtract $M_j$ from $M_{j-1}$ along the moving
+coordinate. A positive difference consumes a letter, a negative
+one produces it. Pass matching copies through unchanged.
+For $j=1$ read a single cell $(b,c)$, appending two zeros in
+$M_1$. For $j=2$ follow digit $a$ down column $c$.
+For $j=3$ follow digit $a$ across row $b$. Here is a check
+on the line with both fixed letters zero in each stage, showing
+the six multiplicities in order.
+\[
+\begin{array}{c@{\quad}c@{\,\longrightarrow\,}c@{\qquad}l}
+ j&\multicolumn{2}{c}{\text{multiplicities}}&\text{change}\\
+ 1& (2,2,1,1,1,1)&(2,2,2,1,0,0)&45\to2\\
+ 2& (2,2,0,0,1,1)&(2,2,0,1,0,0)&45\to3\\
+ 3& (2,2,0,0,0,1)&(1,1,1,1,0,0)&015\to23
+\end{array}
+\]
+Applying this subtraction to all of Table~\ref{tab:stages} gives
+$28,20,16$ changed lines respectively. On each such line the
+nonzero differences are $\pm1$ and the numbers of consumed and
+produced letters form one of $(1,0),(2,1),(3,2)$. Thus each change
+is a discard or an operation of Lemma~\ref{lem:interp}. The three
+stages compose to give two $64\times128$ label matrices.
+Section~\ref{sec:frames} splits each into two sets of $64$ columns,
+one per alignment. Corollary~\ref{cor:one} excludes a single term.
+\end{proof}
+
+The remaining question at four digits is whether the shared label
+can be removed. Theorem~\ref{thm:quant} already forces every digit
+map in a one-copy solution to be invertible. For our two alignments,
+Corollary~\ref{cor:barrier} rules out an obstruction by
+the common rank inequality~\eqref{eq:test}. At five digits the
+largest partial list attainable under invertible digit maps with one
+copy is also undetermined here. We have only the upper bound $1008$.
+\begin{thebibliography}{9}
+\small
+\bibitem{Bara} I.~Baraga\~na. Interlacing inequalities for regular
+pencils. \href{https://doi.org/10.1016/0024-3795(89)90720-9}{\emph{Linear
+Algebra Appl.} \textbf{121} (1989), 521--535}.
+\bibitem{Chen} L.~Chen, E.~Chitambar, R.~Duan, Z.~Ji and A.~Winter.
+Tensor rank and stochastic entanglement catalysis for multipartite
+pure states. \href{https://arxiv.org/abs/1003.3059v3}{arXiv:1003.3059v3} (2010).
+\bibitem{CMS} E.~Chitambar, C.~A.~Miller and Y.~Shi.
+Matrix pencils and entanglement classification.
+\href{https://arxiv.org/abs/0911.1803v1}{arXiv:0911.1803v1} (2009).
+\bibitem{DS} M.~Dodig and M.~Sto\v{s}i\'c. The rank distance problem
+for pairs of matrices and a completion of quasi-regular matrix pencils.
+\href{https://doi.org/10.1016/j.laa.2014.05.029}{\emph{Linear Algebra
+Appl.} \textbf{457} (2014), 313--347}.
+\bibitem{EGOW} K.~Efremenko, A.~Garg, R.~Oliveira and A.~Wigderson.
+Barriers for rank methods in arithmetic complexity.
+\href{https://arxiv.org/abs/1710.09502v1}{arXiv:1710.09502v1} (2017).
+\end{thebibliography}
+\end{document}

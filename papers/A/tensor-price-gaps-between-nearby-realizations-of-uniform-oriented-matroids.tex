@@ -1,0 +1,997 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\PaperTitle}{Tensor price gaps between nearby realizations of uniform oriented matroids}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{16}{20}\selectfont Tensor price gaps between nearby realizations\\of uniform oriented matroids}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\val}{v_f}
+\newcommand{\bits}{h_f}
+\newcommand{\base}{b_{r,m}}
+\newcommand{\ceiling}{U_{r,m}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\colt}{\mathcal T}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can a tensor price change between nearby realizations of a
+uniform oriented matroid? For $r=2^{64a}$, $m=2^{65a}$ and every
+integer $a\ge58$, we construct arbitrarily close rational $r\times m$
+matrices whose maximal minors keep their strict signs along the
+joining segment. On a unit equilateral triangle, the price gap for
+their tensors of labelled columns is greater than $0.13a-7.5$ bits
+and at most $a/2$ bits, where $a=\log_2(m/r)$. We compare the
+infimum over compatible ordinary complex spectral systems on the
+plane at the perturbed matrix with the supremum over all evaluations
+satisfying three local rules at the starting matrix. The estimates
+hold along the entire punctured complex line. We take tensor powers
+of a pair of bases to obtain the direction and build a new sparse
+factorization at each size to obtain the starting matrix.
+The equal-weight quantum functional satisfies the local rules and
+gives the same price to every uniform matrix of a given size.
+\end{abstract}
+
+\section{Prices within one realization space}\label{sec:setup}
+
+A matrix records more than which sets of columns are bases. Can a
+tensor price distinguish two configurations even if their bases have
+the same orientations and the matrices are arbitrarily close?
+
+Fix integers $1\le r\le m$. Call an $r\times m$ matrix $Z$ \emph{uniform}
+if $\det Z_e\ne0$ for every injection $e:[r]\hookrightarrow[m]$, where
+$Z_e$ lists the columns in the order $e(1),\ldots,e(r)$. For real
+matrices we use the same labelled orientation in the strict sense
+\begin{equation}\label{eq:sign}
+  \det A_e\,\det B_e>0\qquad\text{for all }e .
+\end{equation}
+Thus we keep the same representative of the chirotope, with the labels
+fixed throughout. For rational inputs we take signs over $\R$ and evaluate tensors over $\C$.
+In either extension each minor is the image of the rational determinant,
+since a field embedding commutes with the determinant. Thus uniformity
+is equivalent over all three fields.
+
+\subsection{Prices of labelled columns}\label{sec:prices}
+Write $z_j$ for column $j$. We place its label in the first two
+factors of a complex tensor and the column itself in the third,
+\begin{equation}\label{eq:tensor}
+  \colt(Z)=\sum_{j=1}^m e_j\otimes e_j\otimes z_j,\qquad
+  \colt(Z)_{xyk}=\mathbf 1_{x=y} Z_{kx}\quad(x,y\in[m],\ k\in[r]).
+\end{equation}
+Fix a unit equilateral triangle in the Euclidean plane, with the
+column at one vertex and its two labels at the others. Let $\mathcal H$
+be the family of compatible ordinary complex spectral systems on the
+\emph{whole plane}, normalized to give each binary wire its length.
+We use the existence and normalization theorem of \cite[Theorem~1.1]{ATG}.
+For any finite $S\ne\varnothing$ write $w(S)$ for the semiperimeter
+of its convex hull, using the length for a segment and zero for a
+point.
+
+For $w(S)>0$ the price of a nonzero tensor $X$ in bits is
+$w(S)\log_2 f_S(X)$. The nonnegative spectral point $f_S$ vanishes at zero.
+It is multiplicative on tensor products grouped at each point, additive
+on direct sums with separate blocks at every point, and monotone
+under independent linear maps. The price is unchanged by trivial legs.
+An index of size $q\ge1$ shared at the points of $\varnothing\ne I\subseteq S$
+has price $w(I)\log_2 q$. For $\colt(Z)\ne0$ let $h_H(Z)$ be its
+price in system $H$ on the fixed triangle.
+
+Put $c=3/2$, its semiperimeter. A larger class $\mathcal L$ of local
+evaluations consists of all real-valued functions $f$ on finite
+complex three-way arrays satisfying three rules.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Independent linear maps on the three factors cannot increase $f$.
+\item For the direct sum $X\oplus Y$, with disjoint coordinates on
+\emph{each} of the three factors, $f(X\oplus Y)=f(X)+f(Y)$.
+\item For a finite label set $I$, let
+$E_I=\sum_{i\in I}e_i\otimes e_i\otimes 1$ have a one-dimensional third
+factor. Then $f(E_I)=|I|^{2/3}$, including $I=\varnothing$.
+\end{enumerate}
+For such an evaluation write
+\begin{equation}\label{eq:bits}
+  \val(Z)=f(\colt(Z)),\qquad
+  \bits(Z)=c\log_2\val(Z)\quad\text{when }\val(Z)>0 .
+\end{equation}
+Restricting $H\in\mathcal H$ to the fixed triangle gives a normalized
+evaluation $f\in\mathcal L$ with $h_H(Z)=\bits(Z)$ for $\colt(Z)\ne0$.
+The wire exponent $2/3$ gives the bit price $\log_2|I|$ for a
+nonempty unit wire. All logarithms below are binary except $\ln$.
+
+\begin{theorem}[Uniform separation]\label{thm:main}
+For each integer $a\ge58$ put $r=2^{64a}$ and $m=2^{65a}$.
+There are rational $r\times m$ matrices $A,V$, with $A$ uniform,
+such that for every $t\in\C^\times$ and every nonempty subfamily
+$\mathcal P\subseteq\mathcal H$,
+\begin{equation}\label{eq:separate}
+  0.13a-7.5 <
+  \inf_{H\in\mathcal P} h_H(A+tV) -
+  \sup_{f\in\mathcal L} h_f(A)\le a/2 .
+\end{equation}
+Thus the gap exceeds any prescribed $K>0$ for all sufficiently
+large $a$. For $a=64$ it already exceeds five bits.
+For any norm $N$ and $\varepsilon>0$ there exists $\delta>0$ such that
+for every real $0\le u<\delta$, the matrix $A+uV$ has the same strict
+signs as $A$ and $N(uV)<\varepsilon$. Thus each rational $0<t<\delta$ gives a rational
+uniform realization $B=A+tV$ with the entire segment inside this
+neighborhood.
+\end{theorem}
+
+In particular we can take $\mathcal P=\mathcal H$. Even the family
+in the infimum may depend on $t$. The supremum also includes local
+evaluations with no planar extension.
+Write $L=\log_2(m/r)$ and $R=8r$. We use the quantities
+\begin{equation}\label{eq:params}
+  d=1+\left\lceil\frac{L+4}{3}\right\rceil,\quad
+  \base=\log_2m+\tfrac12\log_2r,\quad
+  \ceiling=\base+c+\log_2d.
+\end{equation}
+
+The benchmark $\base$ is the bit price corresponding to the geometric
+mean of the three dimensions $m,m,r$. On every uniform matrix the
+equal-weight quantum functional attains $\base$, and every planar
+price is at least $\base$. This lower bound at $A$ and the elementary
+upper bound $c\log_2 m$ at $A+tV$ give the ceiling $L/2$ on the
+gap, even when $A+tV$ fails to be uniform (Section~\ref{sec:benchmark}).
+Here $L=a$, so the gap grows linearly in the logarithm of the aspect ratio.
+
+\paragraph{How the gap arises.}
+The Walsh comparison of Section~\ref{sec:walsh} gives a gain of more
+than $0.18088$ bits over the benchmark for a list of two bases. This
+one-copy estimate falls short of the threshold in
+Theorem~\ref{thm:transfer}. We therefore take tensor powers only
+of the direction. At the enlarged dimensions the gain multiplies by $a$, while
+building the starting realization afresh costs only $c+\log_2 d$
+above the benchmark. We first establish the low price and the
+perturbation estimate. Section~\ref{sec:amplify} combines them with
+the Walsh calculation.
+
+The example in \cite[p.~3]{ATG} separates tensors with identical
+flattening ranks. Wang \cite[Propositions~2.1 and~2.3, Theorem~2.4]{counting}
+also matches pairwise marginals for a pair of counting tensors.
+Here we impose the column form \eqref{eq:tensor} and keep every sign
+in \eqref{eq:sign} along a short real segment.
+
+\section{A sparse starting realization}\label{sec:low}
+\begin{theorem}[A common low-price realization]\label{thm:low}
+There are sets $s_j\subseteq [R]$ of size at most $d$ with the following
+property. Prescribe an infinite subset of $\Q$ independently for each
+entry of $P\in\Q^{r\times R}$ and each position $(i,j)$ with $i\in s_j$
+in $S\in\Q^{R\times m}$. One can choose all these entries in their
+prescribed sets and put zeros elsewhere in $S$ so that $A=PS$ is
+uniform. For the same pair $P,S$, every evaluation satisfying the
+three rules has $\val(A)>0$ and
+\[
+   \bits(A)\le\ceiling .
+\]
+\end{theorem}
+
+The separate sets permit arithmetic restrictions on individual entries.
+For example, excluding zero from the allowed entries of $S$ makes
+its column supports exactly $s_j$.
+
+Figure~\ref{fig:roles} shows why we factor $A$. A matching certifies
+each minor separately. The price bound uses all the rows of $S$ and
+places the columns of $P$ in the third tensor factor.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+  box/.style={draw,rounded corners=1.3pt,inner sep=5pt,align=center}]
+  \node[box] (x) at (0,0.05) {column $e(a)$};
+  \node[box] (y) at (5.7,0.05) {row $\sigma(a)$};
+  \node[box] (z) at (11.4,0.05) {output $a$};
+  \draw[->] (x)--node[above] {matching in $S$} (y);
+  \draw[->] (y)--node[above] {row selection in $P$} (z);
+  \node[box] (a) at (0,-1.55) {labels in $I_i$};
+  \node[box] (b) at (5.7,-1.55) {row tensor $X_i$};
+  \node[box] (c) at (11.4,-1.55) {$\colt(PS)$};
+  \draw[->] (a)--node[above] {local maps} (b);
+  \draw[->] (b)--node[above] {sum over $i$} (c);
+\end{tikzpicture}
+\caption{Two uses of $S$. Above, the arrows give a specialization for
+one minor. Setting the matched entries in $S$ and $P$ to one
+and all others to zero makes $(PS)_e=I_r$. Below, $I_i=\{j:S_{ij}\ne0\}$ for the final matrix and the
+last arrow is ordinary addition of tensors in a common space.}
+\label{fig:roles}
+\end{figure}
+
+\subsection{Finding the support}\label{sec:support}
+
+We need every collection of at most $r$ columns to have enough
+candidate rows. For a family $s=(s_j)_{j\in[m]}$ set
+$\Gamma(J)=\bigcup_{j\in J}s_j$. The desired property is
+\begin{equation}\label{eq:hall}
+    |\Gamma(J)|\ge |J|\quad\text{whenever }|J|\le r.
+\end{equation}
+The argument is the elementary random bipartite expansion method.
+For a fixed ratio of the two vertex classes see, for example,
+Hopkins and Lovett \cite[Claims~3.7--3.8]{HL}. We give the count
+with the two sizes independent.
+
+\begin{lemma}\label{lem:draws}
+Let $p\ge0$ be an integer, $8r\le R$, and $16m\le R\,8^p$.
+Then there exist sets $s_j\subseteq[R]$ satisfying \eqref{eq:hall} with
+$|s_j|\le p+2$.
+\end{lemma}
+\begin{proof}
+Write $d=p+2$ for this proof. For each column draw $d$ row indices
+with replacement, with all $md$ draws independent and uniform. Let
+$s_j$ be the set of indices drawn for column $j$.
+
+Fix $i$ with $1\le i\le r$. For particular sets $J,K$ of $i$ columns
+and $i$ rows, respectively, the fraction of outcomes with
+$\Gamma(J)\subseteq K$ is
+\begin{equation}\label{eq:trap}
+  \frac{i^{di}R^{d(m-i)}}{R^{dm}}
+    =\left(\frac{i}{R}\right)^{di}.
+\end{equation}
+Indeed $di$ specified draws have $i$ choices apiece, and every other
+draw is unrestricted. If $|\Gamma(J)|\le i$, we can enlarge $\Gamma(J)$ to
+such a $K$ since $i\le r\le R$. Avoiding all these events therefore
+gives the strict inequality $|\Gamma(J)|>i$ for $1\le i\le r$.
+
+The fraction covered for this $i$ is bounded by
+\begin{align}
+  \binom mi\binom Ri (i/R)^{di}
+  &\le \left[\left(\frac{\e m}{i}\right)
+             \left(\frac{\e R}{i}\right)
+             \left(\frac{i}{R}\right)^{p+2}\right]^i \notag\\
+  &= \left[\e^2\frac{m}{R}\left(\frac{i}{R}\right)^p\right]^i
+   \le 2^{-i}. \label{eq:one-size}
+\end{align}
+Here we used the binomial bound $\binom ni\le(\e n/i)^i$,
+$\e^2\le8$, $i/R\le 1/8$ and $m/(R\,8^p)\le 1/16$.
+Summing over $i$ covers at most $1-2^{-r}<1$ of the sample space.
+Choose an uncovered outcome. Repetitions can only reduce the size
+of a column's candidate set.
+\end{proof}
+
+For the sizes in \eqref{eq:params}, put $p=\lceil(L+4)/3\rceil-1$.
+Since $L\ge0$, we have $p\ge1$ and $d=p+2$. Now $L+1\le3p$
+gives $2m/r\le8^p$. Thus $16m\le8r\,8^p$ and
+Lemma~\ref{lem:draws} supplies the desired support.
+
+\subsection{Realizing all the minors}\label{sec:realization}
+
+We now convert the support into numerical matrices. The use of
+independent indeterminates in an incidence matrix is classical in
+the representation of transversal matroids. See Rutherford and Whitty
+\cite[Theorems~2 and~3]{RW} for accounts of the results of
+Mirsky--Perfect and Piff--Welsh. We need to include the entries of the
+left factor at the same time and to respect separate restrictions on
+each variable.
+
+\begin{lemma}\label{lem:specialize}
+Let $s_j\subseteq[R]$ satisfy \eqref{eq:hall}. For any choice of the
+infinite sets in Theorem~\ref{thm:low}, there exist $P,S$ respecting
+the prescribed entries and support for which $PS$ is uniform.
+\end{lemma}
+\begin{proof}
+Give every entry of $P$ and every allowed entry of $S$ its own
+indeterminate. For each injection $e:[r]\hookrightarrow[m]$ form
+the polynomial
+\[
+    q_e=\det (PS)_e .
+\]
+To show $q_e\ne0$, consider the $r$ sets $s_{e(a)}$.
+For any subset of their indices, \eqref{eq:hall} bounds the size of
+the union below by the number of chosen indices. Hall's theorem
+\cite{Hall} therefore supplies an injection $\sigma:[r]\hookrightarrow[R]$
+with $\sigma(a)\in s_{e(a)}$ for each $a$.
+
+Set $S_{\sigma(a),e(a)}=1$ and $P_{a,\sigma(a)}=1$ for every $a$.
+Set every remaining variable to zero. Then row $a$ of $P$ picks row
+$\sigma(a)$ of $S$, so $(PS)_e$ becomes the identity. This assignment
+only tests whether the polynomial vanishes identically. It can depend
+on $e$ and need not lie in the prescribed sets.
+
+The product of the finitely many $q_e$ is a nonzero polynomial over
+$\Q$. By the polynomial identity principle on a product of infinite
+sets, it cannot vanish throughout the box of allowed values.
+Choose a point of the box where the product is nonzero. This single
+assignment works for every $e$.
+\end{proof}
+
+\subsection{The price of a sparse factorization}\label{sec:bound}
+
+\begin{lemma}\label{lem:operations}
+The first two evaluation rules imply
+\[
+ f(X+Y)\le f(X)+f(Y),\qquad f(tX)=f(X)\quad(t\in\C^\times).
+\]
+With the wire rule as well, $f(0)=0$, the sum bound holds for a finite
+family including the empty family, and $f(X)\ge1$ for $X\ne0$.
+\end{lemma}
+\begin{proof}
+At each of the three factors send both blocks of the direct sum to the
+same coordinates by $(u,v)\mapsto u+v$. The resulting array is $X+Y$.
+Scaling one factor by $t$ and then by $t^{-1}$ gives both inequalities
+for the second assertion. The empty wire and any zero tensor map to one another by zero maps, so
+the wire rule supplies the base case for induction on the number of
+summands. For nonzero $X$, project the three factors onto the coordinates
+of a nonzero entry and divide one projection by that entry. This gives
+a one-label wire of value one.
+\end{proof}
+
+\begin{proposition}\label{prop:row}
+Let $P,S$ be rational matrices of sizes $r\times R$ and $R\times m$,
+respectively, with at most $d$ nonzeros in each column of $S$.
+For $f\in\mathcal L$ put $I_i=\{j:S_{ij}\ne0\}$ and $d_i=|I_i|$. Then
+\begin{equation}\label{eq:holder}
+   \val(PS)\le\sum_{i=1}^R d_i^{2/3}
+        \le R^{1/3}(md)^{2/3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We use the row decomposition from the proof of
+\cite[Lemma~3.2, pp.~12--13]{FFT}. Here it works for any left
+factor $P$ using only the three local rules.
+Let $p_i$ be column $i$ of $P$. The tensor
+\[
+    X_i=\sum_{j\in I_i} S_{ij}\,e_j\otimes e_j\otimes p_i
+\]
+is a local image of $E_{I_i}$. Send its first copy of $e_j$ to
+$S_{ij}e_j$, its second to $e_j$, and its third factor's generator to
+$p_i$, in the ambient spaces $\C^m,\C^m,\C^r$ respectively. Thus $f(X_i)\le d_i^{2/3}$. Matrix multiplication gives
+$\colt(PS)=\sum_i X_i$ in a common space, so Lemma~\ref{lem:operations}
+yields the first inequality.
+Counting nonzeros by columns gives $\sum_i d_i\le md$. Applying
+H\"older's inequality to $1$ and $d_i^{2/3}$ with exponents $3$ and
+$3/2$ proves the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+Choose the sets as in Section~\ref{sec:support}, then use
+Lemma~\ref{lem:specialize}. Since $1\le r\le m$, uniformity forces
+$\colt(A)\ne0$, so $\val(A)\ge1$. Substitute $R=8r$ in
+\eqref{eq:holder} and take $c$ times the binary logarithm. This gives
+\[
+   \bits(A)\le\tfrac12\log_2(8r)+\log_2(md)=\ceiling .
+\]
+None of the choices of the support or its entries used $f$.
+\end{proof}
+
+\begin{lemma}\label{lem:diagonal}
+For every $f\in\mathcal L$ and $s\times s$ identity matrix $I_s$,
+$f(\colt(I_s))=s$. A list of $s$ columns has value at most $s$.
+\end{lemma}
+\begin{proof}
+Relabelling coordinates preserves $f$ by monotonicity in both
+directions. This identifies $\colt(I_s)$ with the direct sum of $s$
+one-label wires, including the empty sum for $s=0$. Applying the
+list matrix to the third leg gives the list tensor, so its value
+is at most $s$.
+\end{proof}
+
+\section{A common interval and a price test}\label{sec:pencil}
+\label{sec:transfer}
+Take $A$ from Theorem~\ref{thm:low} and put $J(g)=c\log_2(2^{g/c}-1)$
+for $g>0$.
+\begin{theorem}[Transfer from a direction]\label{thm:transfer}
+For each rational $V$ of the same size, each norm $N$ and each
+$\varepsilon>0$, there is a $\delta\in(0,\varepsilon]$ such that
+$[0,\delta)$ gives sign and displacement control as in
+Theorem~\ref{thm:main}. For any $f\in\mathcal L$, $g>0$ and
+$t\in\C^\times$ put $B=A+tV$. Then
+\begin{equation}\label{eq:jump}
+  \val(V)>0,\quad\bits(V)\ge\ceiling+g
+  \quad\Longrightarrow\quad
+  \val(B)>0,\quad\bits(B)\ge \ceiling+J(g).
+\end{equation}
+We have $J(g)>0$ exactly for $g>c$, and $J(g)\ge g-c$ for $g\ge c$.
+\end{theorem}
+
+Figure~\ref{fig:interval} illustrates the roles of the real and rational
+parameters. The common upper bound $\ceiling$ in \eqref{eq:jump}
+will let us compare different evaluations at $A$ and $B$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+The sign argument only requires uniformity of $A$.
+First work over $\R$. For each $e$ the function
+$u\mapsto \det A_e\det(A+uV)_e$ is continuous and positive at zero.
+Intersecting its positivity neighborhoods over all injections gives
+an interval $|u|<\eta$ on which \eqref{eq:sign} holds.
+For $u\ge0$ the displacement has size $uN(V)$. Shrink the interval
+to $0\le u<\delta$ so that $\delta\le\varepsilon$ and
+$uN(V)<\varepsilon$ there. This uses only positive homogeneity along
+the particular ray. The interval contains positive rationals by density.
+The signs certify uniformity at the rational endpoint, hence also over
+$\C$ by Section~\ref{sec:setup}.
+
+Now take any nonzero complex $t$ and set $B=A+tV$. By
+\eqref{eq:tensor}, $\colt(B)=\colt(A)+t\colt(V)$. Apply the first
+two rules through Lemma~\ref{lem:operations}, once to this expression
+and once to $t\colt(V)=\colt(B)-\colt(A)$. We obtain
+\begin{equation}\label{eq:two-sides}
+  \val(V)-\val(A)\le\val(B)\le\val(V)+\val(A).
+\end{equation}
+No smallness condition on $t$ occurs in this step.
+
+Set $u_0=2^{\ceiling/c}$. Under the hypotheses of \eqref{eq:jump},
+we have $0<\val(A)\le u_0$ and
+\[
+    \frac{\val(B)}{u_0}
+       \ge \frac{\val(V)}{u_0}-1
+       \ge 2^{g/c}-1>0 .
+\]
+Taking logarithms yields \eqref{eq:jump}.
+In fact, the price estimate only needs the first two rules and
+works for arbitrary complex $A,V$ with positive values. One may
+replace $\ceiling$ throughout by any upper bound for $\bits(A)$,
+including $\bits(A)$ itself. Finally $J(g)>0$
+exactly when $2^{g/c}>2$, and for $g\ge c$ we have
+$2^{g/c}-1\ge 2^{g/c}/2$, giving $J(g)\ge g-c$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[thin] (-0.45,0)--(0,0);
+  \draw[thin,->] (11,0)--(12.2,0) node[right] {$u$};
+  \draw[line width=1.3pt] (0,0)--(7.6,0);
+  \draw[dashed] (7.6,0)--(11,0);
+  \draw[fill=black] (0,0) circle (2pt) node[below=3pt] {$0$};
+  \draw[fill=black] (7.6,0) circle (2pt) node[below=3pt] {$t\in\Q$};
+  \draw[fill=white] (11,0) circle (2.5pt) node[below=3pt] {$\delta$};
+  \node[above=3pt] at (0,0) {$A$};
+  \node[above=3pt] at (7.6,0) {$B=A+tV$};
+  \draw[<->] (0,-0.86)--node[fill=white,inner sep=2pt] {$0\le u\le t$ preserves all signs} (7.6,-0.86);
+\end{tikzpicture}
+\caption{The heavy segment $[0,t]$ lies in $[0,\delta)$, where
+all signs persist and the displacement is less than $\varepsilon$.
+The rational endpoint keeps $B$ rational. The price test works at every
+nonzero complex parameter.}
+\label{fig:interval}
+\end{figure}
+
+\section{A high price from two bases}\label{sec:walsh}
+
+We adapt the Gram comparison in the proof of
+\cite[Lemma~3.1, pp.~11--12]{FFT} to a fixed unit equilateral triangle.
+Pairing two copies of the list exposes two Walsh tables in the
+off-diagonal blocks. We estimate their price on a rectangle and
+use only an upper bound on the reflected triangle. This leaves a
+lower bound on the prescribed triangle for every $H\in\mathcal H$.
+
+Tomar \cite[Lemma~5.3]{Tomar} treats Kronecker products of
+matrices $\bigl(\begin{smallmatrix}1&1\\1&\phi\end{smallmatrix}\bigr)$
+with $\phi\notin\{0,1\}$.
+For a related contraction on reflected triangles in a stabilizer
+rank argument, see Liu and Zhou \cite[proof of Theorem~1, p.~5]{LZ}.
+
+\subsection{A bilinear pairing}\label{sec:pairing}
+Let $k\ge0$ be an integer, $G=\mathbb F_2^k$ and $n=|G|=2^k$.
+Over a field $K$ of characteristic zero put
+\[
+   W_{xy}=(-1)^{\sum_i x_i y_i},\qquad U=[\,I_n\ \ W\,],\qquad x,y\in G ,
+\]
+where the exponent is computed in $\mathbb F_2$.
+The rows of $U$ are indexed by $G$ and the columns by $G\sqcup G$. The matrix $U$ is
+obtained by extending scalars from $\Q$. For matrices $M$ with row
+and column indices in the same set define
+\[
+   C_M(x,x',y,y')=\mathbf 1_{x=x'}\mathbf 1_{y=y'}M_{xy}.
+\]
+As in \eqref{eq:tensor}, write $\colt(V)_{xx'z}=\mathbf 1_{x=x'}V_{zx}$
+for arbitrary finite index sets. Contracting at the last factor uses the
+bilinear pairing
+\begin{equation}\label{eq:contraction}
+ \sum_z \colt(U)_{xx'z}\colt(V)_{yy'z}
+       = C_{U^{\top}V}(x,x',y,y').
+\end{equation}
+Matrix multiplication gives this identity whenever $U,V$ share
+their row and column index sets.
+
+\begin{proposition}\label{prop:gram}
+The matrix $W$ is symmetric, with $W^{-1}=W/n$, and
+\[
+   U^{\top} U=
+      \begin{pmatrix} I_n&W\\ W&nI_n\end{pmatrix}.
+\]
+Let $D=\operatorname{diag}(I_n,nI_n)$, and let $\tau$ swap the two
+copies of $G$ in the column index set of $U$. Then
+\begin{equation}\label{eq:gram}
+ C_{U^{\top} U}(x,x',y,y') =
+ C_D(x,x',y,y')+(C_W\oplus C_W)(x,x',\tau y,\tau y').
+\end{equation}
+The addition on the right is ordinary tensor addition. The direct sum
+inside the second term separates the copies in all four factors.
+\end{proposition}
+\begin{proof}
+Symmetry follows from the dot product, and
+$W_{x+y,z}=W_{xz}W_{yz}$. For $x\ne0$ choose a coordinate with $x_i=1$.
+Translating the summation variable by its unit vector permutes $G$ and
+negates the summands. Hence
+\begin{equation}\label{eq:character}
+    \sum_{y\in G} W_{xy}=n\mathbf 1_{x=0}.
+\end{equation}
+For $x=0$ every term is one. The $(x,z)$ entry of $W^2$ is the
+character sum for $x+z$, which gives $W^2=nI_n$ and the inverse.
+Block multiplication gives the Gram matrix. Its two off-diagonal blocks
+become diagonal blocks after interchanging the copies of $G$ for both
+$y$ and $y'$. Evaluating on the two blocks of each index proves
+\eqref{eq:gram}.
+\end{proof}
+
+\subsection{The four indices of the character table}\label{sec:cuts}
+
+In the rectangle method the relevant indices are the two copies of
+the row label and the two copies of the column label. Two descriptions
+are useful. A change of basis exhibits a subgroup, while the original
+coordinates give the ranks directly. The calculations below are
+independent of the existence of a compatible system of planar prices.
+
+\begin{proposition}\label{prop:cuts}
+Applying $W$ to the last two legs of $C_W$ gives $n$ times the indicator
+of the additive subgroup
+\[
+    \{(x,x,z,x+z): x,z\in G\}\subseteq G^4.
+\]
+The ranks of the flattenings of $C_W$ are as follows.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Partition of the indices $(x,x',y,y')$ & Rank\\
+\midrule
+Any one index against the other three & $n$\\
+$(x,x')$ against $(y,y')$ & $n$\\
+$(x,y)$ against $(x',y')$ or $(x,y')$ against $(x',y)$ & $n^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+The equations $x=x'$ and $x+z=w$ are closed under addition and
+negation and contain the zero tuple. At $(x,x',z,w)$ the transformed
+coefficient is
+\begin{align*}
+ \sum_{y,y'}W_{zy} W_{wy'} C_W(x,x',y,y')
+   &=\mathbf 1_{x=x'}\sum_y W_{x+z+w,y}\\
+   &=n\mathbf 1_{x=x'}\mathbf 1_{x+z=w},
+\end{align*}
+by \eqref{eq:character}.
+
+Isolating $x$ gives a matrix with $n$ rows. Since $W_{x,0}=1$, its columns
+$(x',0,0)$ form the identity. The tensor is unchanged by exchanging either pair
+of copies or by interchanging the row and column pairs. This accounts
+for all singletons. For $(x,x')$ against $(y,y')$, only equal pairs
+can contribute, and the corresponding submatrix is $W$. The matrix
+factors through the $n$ row labels by inserting zero rows and columns
+around $W$, so its rank is exactly $n$. For $(x,y)$ against $(x',y')$
+the matrix is diagonal with nonzero entries $W_{xy}$. Exchanging
+$y,y'$ gives the remaining case.
+\end{proof}
+
+\subsection{Two triangles and their rectangle}\label{sec:rectangle}
+
+Fix $H\in\mathcal H$ and choose coordinates in which the column leg
+of our triangle lies at the origin $O$ and its label legs at
+$(-\sqrt3/2,\pm1/2)$. Add their reflections $(\sqrt3/2,\pm1/2)$.
+Write $f,g$ for the normalized evaluations on the left and right
+triangles, respectively. Each is in $\mathcal L$. We do not assume
+that a reflection preserves prices.
+Both the rectangle and its union with $O$ have semiperimeter
+$\Delta=1+\sqrt3$. Write $\Phi$ for the normalized evaluation
+$2^{H/\Delta}$ on the four corners, extended by zero at the zero
+tensor.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \x/\z in {0/A,7.3/B}{
+  \begin{scope}[shift={(\x,0)}]
+    \coordinate (\z a) at (-2.078,-1.2);
+    \coordinate (\z b) at (-2.078,1.2);
+    \coordinate (\z c) at (2.078,-1.2);
+    \coordinate (\z d) at (2.078,1.2);
+  \end{scope}
+}
+\draw[thin,densely dashed] (Aa)--(Ac) (Ab)--(Ad);
+\draw[thick] (Aa)--(Ab)--(0,0)--cycle (Ac)--(Ad)--(0,0)--cycle;
+\node at (-1.43,0) {$f$};
+\node at (1.43,0) {$g$};
+\fill (0,0) circle (2pt) node[above=4pt] {$O$};
+\draw[->,thick,>=Stealth] (2.75,0)--(4.55,0) node[midway,above] {pair at $O$};
+\draw[thick] (Ba)--(Bb) (Bc)--(Bd) (Ba)--(Bd) (Bb)--(Bc);
+\draw[thin,densely dashed] (Ba)--(Bc) (Bb)--(Bd);
+\foreach \z in {A,B}{
+  \foreach \pt/\pos/\lab in {a/left/x,b/left/x',c/right/y,d/right/y'}{
+    \fill (\z\pt) circle(1.7pt) node[\pos] {$\lab$};
+  }
+}
+\node at (0,-1.67) {two triangles of semiperimeter $c$};
+\node at (7.3,-1.67) {rectangle of semiperimeter $\Delta$};
+\end{tikzpicture}
+\caption{The arrow contracts the two column legs at $O$.
+On the right the crossing of the diagonals is unmarked. The four
+solid segments each carry weight $k/2$ in the line-cut calculation
+for the character table, with lengths $1,1,2,2$.}
+\label{fig:plane}
+\end{figure}
+
+Figure~\ref{fig:plane} shows the pairing. Take complex matrices $M,N$
+with the same row and column index sets and with $v_f(M),v_g(N)>0$.
+
+Adjoin trivial legs to place both lists on the same five points.
+Each price in bits stays fixed. The normalizing semiperimeter changes
+from $c$ to $\Delta$, so their product has value
+$2^{h_f(M)/\Delta}2^{h_g(N)/\Delta}$ by \cite[Theorem~1.1]{ATG}.
+At $O$, contract the
+two column indices by the linear map $e_i\otimes e_j\mapsto
+\mathbf 1_{i=j}$. Deleting the trivial central leg and using
+\eqref{eq:contraction} gives
+\begin{equation}\label{eq:pairing-bound}
+  \Phi(C_{M^{\top}N})\le 2^{(h_f(M)+h_g(N))/\Delta}.
+\end{equation}
+
+\begin{lemma}[Character table on the rectangle]\label{lem:cut-price}
+For every $H\in\mathcal H$,
+\begin{equation}\label{eq:character-price}
+  \Phi(C_W)=2^{3k/\Delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rectangle value also appears in \cite[Theorem~2.2]{FFT}.
+To cover every ordinary system here, we use the Gaussian cut formula
+of \cite[Theorem~A.1]{ATG}. By Proposition~\ref{prop:cuts}, applying
+invertible Walsh maps and rescaling by $1/n$ gives the indicator $X$
+of an additive subgroup of $G^4$. This preserves $\Phi$ and meets
+the finite abelian code hypothesis of that formula.
+
+For clarity, compute the required ranks directly on $X$. Its
+entries at $(a,b,c',d')$ are $\mathbf 1_{a=b}\mathbf 1_{a+c'=d'}$.
+Every singleton flattening contains an identity matrix of order $n$.
+For either of the first two indices, fix the other three at
+$(s,0,s)$ in their listed order as $s$ varies. For either of the
+last two, use $(0,0,s)$. The cut separating the vertical sides has
+only $n$ potentially nonzero rows, and rows $(s,s)$ against
+columns $(0,u)$ give the identity. Separating the lower from the
+upper endpoints gives rank $n^2$, since row $(s,u)$ has its unique
+one in column $(s,s+u)$, with distinct columns for distinct rows.
+
+For a standard planar Gaussian $G_0$ and corner positions $p_i$,
+let $S_t=\{i:G_0\cdot p_i>t\}$ and let $r_X(S_t)$ be the rank across
+this cut, one for trivial cuts. The external formula is
+\[
+  H(X)=\frac{\sqrt{2\pi}}{2}\,\mathbb E\int_{\R}\log_2 r_X(S_t)\,dt.
+\]
+Only thresholds between the extreme projections matter. On this interval the integral
+followed by normalized expectation is linear on functions of the
+four indicators of membership in $S_t$. For a wire its crossing indicator integrates
+to the wire length under this normalization
+\cite[Theorem~A.1 and the two-point case following it]{ATG}.
+
+Let $\chi_{ij}$ be one when corners $i,j$ lie on different sides
+of the threshold and zero otherwise. On every such cut the log rank is
+\begin{equation}\label{eq:cut-cost}
+  \frac{k}{2}(\chi_{12}+\chi_{34}+\chi_{14}+\chi_{23}),
+\end{equation}
+with the corners numbered in the order $x,x',y,y'$ of
+Figure~\ref{fig:plane}. A singleton and a split between vertical
+sides each cut two of the indicated segments. A split between levels
+cuts all four. A cut separating the two diagonals cannot arise,
+since the sums of projections at opposite vertices are equal.
+The trivial cuts give zero. Integrating \eqref{eq:cut-cost} gives
+$k(1+1+2+2)/2=3k$, as required.
+\end{proof}
+
+\begin{theorem}[Two-basis excess]\label{thm:rectangle}
+Let $k\ge1$. For every $H\in\mathcal H$,
+\begin{equation}\label{eq:excess}
+  \bits(U)\ge \tfrac32 k + 1 + L_k,\qquad
+  L_k=\Delta-\tfrac52+\Delta\log_2(1-q_k),\qquad
+  q_k=2^{k-3k/\Delta}.
+\end{equation}
+In particular, at $k=64$ the conclusion gives
+$\bits(U)>97+0.18088$ bits.
+\end{theorem}
+\begin{proof}
+Each of the two three-leg tensors contains an entry equal to one in
+the identity block. Projection as in Lemma~\ref{lem:operations} gives
+positive values. By Lemma~\ref{lem:diagonal}, $g(\colt(U))\le 2n$, so
+$h_g(U)\le c(k+1)$. This is our only upper estimate on the opposite triangle.
+
+Four-leg subtraction obeys $\Phi(X-Y)\le\Phi(X)+\Phi(Y)$.
+Fold a direct sum onto the common spaces, negating the second block
+in the first factor. Also $\Phi(C_D)=2n$, since the nonzero diagonal
+entries can be rescaled to one at a single leg. By \eqref{eq:gram},
+subtracting $C_D$ leaves a block permutation of
+$C_W\oplus C_W$. Relabelling preserves $\Phi$ and the double sum has value
+$2\Phi(C_W)$. Thus the subtraction bound and \eqref{eq:pairing-bound} give
+\begin{align*}
+  2\Phi(C_W)
+   &\le \Phi(C_{U^{\top}U})+2n\\
+   &\le 2^{(\bits(U)+h_g(U))/\Delta}+2n .
+\end{align*}
+Using \eqref{eq:character-price}, move $2n$ to the left. The difference
+is $2\cdot2^{3k/\Delta}(1-q_k)$, which is positive since
+$0<\Delta<3$ and $k>0$. Taking logarithms gives
+\[
+  \bits(U)+h_g(U)\ge \Delta+3k+\Delta\log_2(1-q_k).
+\]
+Subtracting $c(k+1)$ yields \eqref{eq:excess}. The decimal bound
+follows from Lemma~\ref{lem:numeric} below.
+\end{proof}
+
+\begin{lemma}\label{lem:numeric}
+The constant in \eqref{eq:excess} satisfies $L_{64}>0.18088$.
+\end{lemma}
+\begin{proof}
+All decimal bounds here are rational. Squaring gives
+$2.7320508<\Delta<2.73205081$. Thus $192/\Delta-70\ge0.27686$.
+Using $\ln 2>0.6931471803$ gives
+$(192/\Delta-70)\ln 2\ge0.1919$. The partial sums of the
+exponential series give
+\[
+  0.012897\cdot64\sum_{j=0}^{4}\frac{0.1919^j}{j!}\ge1,
+  \qquad
+  0.987103\sum_{j=0}^{3}\frac{0.012981^j}{j!}\ge1.
+\]
+Since $64q_{64}=\exp(-(192/\Delta-70)\ln 2)$,
+the first inequality gives $q_{64}\le0.012897$. The second gives
+$\ln(1-q_{64})\ge-0.012981$, so
+$\log_2(1-q_{64})>-0.018728$.
+Inserting these bounds in \eqref{eq:excess} proves the claim.
+\end{proof}
+
+\section{Amplifying the direction}\label{sec:amplify}
+
+For the single list $U$ we have $r=2^k$, $m=2^{k+1}$,
+$\base=3k/2+1$ and $d=3$. Theorem~\ref{thm:transfer} needs an
+excess greater than $3+\log_2 3$ to certify a positive jump from
+the sparse bound. But $L_k<0.233$ for every $k\ge1$, since
+$\Delta<2.733$ and the logarithmic correction is negative. Thus
+the single-list estimate alone cannot certify that jump.
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:main}]
+Fix $k=64$. For each positive integer $a$, use the rational direction
+\[
+ V=U^{\otimes a},\qquad r=2^{64a},\qquad m=2^{65a}.
+\]
+An entry of $V$ is a product of entries of $U$. Equality of the two
+column labels of $V$ is coordinatewise equality of their $a$ digits.
+Hence $\colt(V)$ is the grouped tensor power $\colt(U)^{\otimes a}$
+up to local relabelling. Multiplicativity and
+Theorem~\ref{thm:rectangle} give
+\begin{equation}\label{eq:power}
+ h_H(V)=a h_H(U)>97a+0.18088a\qquad(H\in\mathcal H).
+\end{equation}
+Now use Theorem~\ref{thm:low} at these new dimensions. Here
+$\base=97a$ and $L=a$, so the common bound and input gap are
+\begin{equation}\label{eq:gain}
+ d_a=1+\left\lceil\frac{a+4}{3}\right\rceil,\quad
+ \ceiling=97a+c+\log_2 d_a,\quad
+ g_a=0.18088a-c-\log_2 d_a .
+\end{equation}
+For $g_a>0$ the transfer theorem gives $h_H(A+tV)\ge\ceiling+J(g_a)$
+at every nonzero complex $t$. Taking the infimum over $\mathcal P$
+and using $\sup_{\mathcal L}h_f(A)\le\ceiling$ leaves at least $J(g_a)$
+in \eqref{eq:separate}. The family $\mathcal P$ is nonempty by
+hypothesis, and the choice $\mathcal P=\mathcal H$ is available by
+\cite[Theorem~1.1]{ATG}. No extremum need be attained.
+
+In detail, $d_a<(a+10)/3$ and $\log_2 d_a\le4+d_a/8$ by
+$\ln x\le x-1$ at $x=d_a/16$ and $\ln2>1/2$. Hence
+$g_a>0.13a-6$. For $a\ge58$ we have $g_a>c$ and
+\[
+ J(g_a)\ge g_a-c=0.18088a-3-\log_2 d_a>0.13a-7.5>0 .
+\]
+This exceeds every fixed $K$ for all sufficiently large $a$.
+The sign and displacement claims follow from Theorem~\ref{thm:transfer}.
+
+Finally $a=64$ gives $d_a=24$ and $g_a>5.49$, since
+$3^{200}<2^{317}$ implies $\log_2 24<4.585$.
+The inequalities $12^5<2^{18}$ and $2^{10}<11^3$ give
+$2^{g_a/c}>12$ and $c\log_2 11>5$. Thus $J(g_a)>5$.
+\end{proof}
+
+\section{A universal lower bound and the quantum price}\label{sec:benchmark}
+
+Why does $\base$ arise? We give a lower bound using only a
+three-site spectral point, then attain it with the equal-weight
+quantum functional. This identifies an obstruction to proving
+separation from the local rules even with multiplicativity.
+
+\begin{theorem}\label{thm:benchmark}
+If $f\in\mathcal L$ is multiplicative and $Z$ is a uniform complex
+$r\times m$ matrix with $1\le r\le m$, then
+\[
+  \base\le h_f(Z)\le c\log_2 m .
+\]
+For any complex $r\times m$ matrix $B$ and any $g\in\mathcal L$
+with $v_g(B)>0$,
+\begin{equation}\label{eq:variation}
+  h_g(B)-h_f(Z)\le L/2 .
+\end{equation}
+If $B$ is also uniform and $g$ is multiplicative, then
+$|h_g(B)-h_f(Z)|\le L/2$.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:operations} and~\ref{lem:diagonal}, $f$ is
+nonnegative, normalized on three-way diagonals and positive on nonzero
+arrays. With multiplicativity the three rules therefore give a spectral
+point. By \cite[Section~2.2, pp.~9--10]{Euclid} we may identify
+sites at distance zero to obtain a spectral space, scaling prices and
+distances together so that the price is $c\log_2 f$. Write $\delta(I)$
+for the price of a binary diagonal on a nonempty set $I$ of sites.
+
+In the quotient write $x,y$ for the two label sites and $z$ for
+the column site.
+We have $\delta(\{x,y\})=1$ by the wire rule and
+$\delta(\{x,y,z\})=c$ by diagonal normalization. Since a singleton
+has price zero, $x\ne y$. Since $c>1$, $z\notin\{x,y\}$.
+We use the external common-label inequality
+\cite[Proposition~5.2]{Euclid}, also \cite[Corollary~4.1, (4.1)]{ATG}.
+For $q\ge1$ suppose that $x$ and $y$ each carry a marked $q$-valued
+basis index and
+coefficients vanish unless these indices agree. For $X\ne0$, appending
+that index at $z$ gives $X'\ne0$ and the cited inequality reads
+\[
+ c\log_2 f(X')\le c\log_2 f(X)+
+ (\delta(\{x,y,z\})-\delta(\{x,y\}))\log_2 q .
+\]
+Thus $f(X')\le f(X)q^{1/3}$, also true at zero.
+
+\newpage
+Index columns from zero modulo $m$. Tensor $\colt(Z)$ with the
+wire $E_{[r]}$ and relabel each of the two label legs so the column
+at $(i,j)$ is $z_{i+j}$, for $0\le i<r$, $0\le j<m$.
+This relabelling is a translation for each $i$.
+Both legs separately record $j$, so copying it costs a factor of at most
+$m^{1/3}$. The term with label $(i,j)$ now has third factor
+$z_{i+j}\otimes e_j$ with $i+j$ taken modulo $m$.
+Since $r\le m$, the $r$ indices at each $j$ are distinct and the
+corresponding columns form a basis by uniformity. In block $j$ we
+can now send $z_{i+j}$ to $e_i$ for all $i$ at once. The inverses
+of these bases give a single block diagonal map on the third factor.
+The output is the three-way diagonal of order $rm$.
+Thus
+\begin{equation}\label{eq:cyclic}
+ rm\le r^{2/3} f(\colt(Z))\, m^{1/3}.
+\end{equation}
+Taking logarithms gives the lower bound. Lemma~\ref{lem:diagonal}
+gives the upper bound even for $g$ and $B$ as in \eqref{eq:variation}.
+Subtracting $\base$ gives $L/2$. Interchanging the two inputs and
+evaluations when both lower bounds apply gives the absolute bound.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:main}]
+Fix $t\ne0$ and take any $H\in\mathcal P$. The induced $f$ is
+multiplicative. The starting matrix $A$ is uniform and $B=A+tV$
+has positive value by the lower-bound proof. The two price sets
+are nonempty and bounded on the required sides, as shown there.
+Consequently
+\[
+ \inf_{H'\in\mathcal P} h_{H'}(B)-\sup_{g\in\mathcal L}h_g(A)
+ \le h_H(B)-h_H(A)\le L/2=a/2
+\]
+by \eqref{eq:variation}. Only $A$ needs to be uniform.
+\end{proof}
+
+\begin{corollary}\label{cor:quantum}
+The equal-weight quantum functional $Q$ is a multiplicative member
+of $\mathcal L$ and gives $h_Q(Z)=\base$ on every uniform complex
+$r\times m$ matrix.
+\end{corollary}
+\begin{proof}
+We use the singleton weights $(1/3,1/3,1/3)$ of
+Christandl, Vrana and Zuiddam
+\cite[Definitions~3.15--3.16, Theorems~3.19 and~3.30, Corollary~3.31]{CVZ}.
+Their spectral point $Q$ on complex tensors has value zero at zero.
+On nonzero arrays it is two to the supremum of the average of the
+three marginal entropies over invertible local changes of coordinates.
+We use the dimension bound $Q(X)\le(d_1d_2d_3)^{1/3}$ and its
+equality case when all three marginal matrices are positive scalar
+multiples of identity before normalization. Indeed the identity
+maps then give the three maximal entropies $\log_2 d_i$.
+
+For a wire on $s>0$ labels the unnormalized marginals are
+$I_s,I_s,(s)$. Thus $Q(E_{[s]})=(s^2)^{1/3}$, and the empty wire
+has value zero. This verifies the wire rule. At dimensions $m,m,r$
+the dimension bound gives $h_Q(Z)\le\base$, so
+Theorem~\ref{thm:benchmark} forces equality.
+\end{proof}
+
+Between the rational endpoints in Theorem~\ref{thm:main} every
+planar price increases by more than $0.13a-7.5$ bits. The quantum
+price stays fixed, so multiplicativity and the three local rules
+alone cannot force this increase.
+
+\begin{corollary}\label{cor:no-extension}
+No evaluation satisfying the dimension bound
+$f(X)\le(d_1d_2d_3)^{1/3}$ on every format can be the restriction
+of a system in $\mathcal H$ to the fixed triangle. In particular
+this excludes $Q$.
+\end{corollary}
+\begin{proof}
+Already for the single list $U$ of Section~\ref{sec:walsh}, its
+dimensions $2n,2n,n$ give $h_f(U)\le3k/2+1$ whenever $v_f(U)>0$.
+At $k=64$ this contradicts Theorem~\ref{thm:rectangle}.
+\end{proof}
+
+\paragraph{Formalization scope.}
+Lean takes the cited spectral and Gaussian laws on the configurations
+used here as external inputs. It derives the character price and
+the lower gap estimate for any nonempty family with those laws.
+For the upper bound it takes the metric quotient and the copying
+inequality in bits as inputs, then verifies distinctness of the
+sites, the factor $q^{1/3}$ and the cyclic construction. The quantum
+spectral point and entropy bounds are also external.
+The cited existence theorems supply the systems.
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam.
+\href{https://arxiv.org/abs/1709.07851v3}{Universal points in the asymptotic spectrum of tensors}.
+arXiv:1709.07851v3 (2018).
+\bibitem{Euclid}
+OpenAI (with community contributions).
+\emph{Euclidean geometry in the asymptotic spectrum of tensors}.
+Manuscript dated 10 December 2026.
+\url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
+\bibitem{counting}
+L.~Wang.
+\emph{Three-point counting tensors for quadratic polynomial values, sieve
+parity, and arithmetic tensor geometry}.
+Hexagon 2612.02382v1, 15 December 2026.
+\url{https://hexagonmath.org/2612.02382v1}
+\bibitem{Hall}
+P.~Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\bibitem{HL}
+M.~Hopkins and S.~Lovett.
+\href{https://cseweb.ucsd.edu/classes/sp21/cse291-g/CSE_291_Expanders_and_HDX_Course_Notes.pdf}{\emph{CSE 291g. Expanders and HDX Course Notes}}.
+February 2021, pp.~19--20.
+\bibitem{ATG}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+Manuscript dated 9 December 2026.
+\url{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}
+\bibitem{RW}
+C.~Rutherford and R.~Whitty.
+\href{https://arxiv.org/abs/1707.06727v1}{An algorithmic proof of the Piff--Welsh theorem on transversal matroid representations}.
+arXiv:1707.06727v1 (2017).
+\bibitem{FFT}
+OpenAI.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{\emph{The logarithmic exponent of finite Fourier transforms}}.
+24 November 2026.
+\url{https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}
+\bibitem{Tomar}
+T.~S.~Tomar.
+\href{https://arxiv.org/abs/2612.00720v7}{Lower bounds for inner product and Kronecker powers:
+composite moduli, threshold gates, and linear circuits of every depth}.
+arXiv:2612.00720v7 (2026).
+\bibitem{LZ}
+Y.~Liu and H.~Zhou.
+\href{https://arxiv.org/abs/2612.02236v1}{Exponential lower bounds on exact stabilizer rank of magic states}.
+arXiv:2612.02236v1 (2026).
+\end{thebibliography}
+\end{document}

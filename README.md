@@ -1,6 +1,10 @@
 # ATG papers
 
-Three [preprints](papers/README.md) on arithmetic tensor geometry share one Lean 4 library. Each preprint includes an English manuscript and a matching PDF. The [formalization guide](FORMALIZATION.md) links the precise results, assumptions and limitations to Lean declarations.
+Three [preprints](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their mathematical statements, assumptions and scope to the corresponding definitions and proofs.
+
+- [Tensor price gaps between nearby realizations of uniform oriented matroids](papers/A/tensor-price-gaps-between-nearby-realizations-of-uniform-oriented-matroids.pdf) · [TeX](papers/A/tensor-price-gaps-between-nearby-realizations-of-uniform-oriented-matroids.tex)
+- [Optimal endpoint filtering for a fixed target law](papers/B/optimal-endpoint-filtering-for-a-fixed-target-law.pdf) · [TeX](papers/B/optimal-endpoint-filtering-for-a-fixed-target-law.tex)
+- [A four-digit threshold for two-term transformations of projective configurations](papers/DE/a-four-digit-threshold-for-two-term-transformations-of-projective-configurations.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-of-projective-configurations.tex)
 
 ## Checking the Lean project
 

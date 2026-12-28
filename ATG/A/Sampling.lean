@@ -62,14 +62,13 @@ theorem card_obstructions (m R d i : ℕ) :
 
 def support (ω : Draws m R d) (j : Fin m) := univ.image (ω j)
 
-theorem hall_of_avoid {ω : Draws m R d} (hr : r ≤ R)
+theorem strict_of_avoid {ω : Draws m R d} (hr : r ≤ R)
     (h : ω ∉ (range r).biUnion (fun k => obstructions m R d (k+1))) :
-    HallUpTo r (support ω) := by
-  intro J hJ
+    ∀ J : Finset (Fin m), 0 < J.card → J.card ≤ r → J.card < (J.biUnion (support ω)).card := by
+  intro J hpos hJ
   by_contra! he
-  obtain ⟨K, hsub, -, hcard⟩ := exists_subsuperset_card_eq (subset_univ _) he.le
+  obtain ⟨K, hsub, -, hcard⟩ := exists_subsuperset_card_eq (subset_univ _) he
     (show J.card ≤ (univ : Finset (Fin R)).card by simpa using hJ.trans hr)
-  have hpos : 0 < J.card := Nat.zero_le _ |>.trans_lt he
   apply h
   refine mem_biUnion.mpr ⟨J.card - 1, mem_range.mpr (by omega), ?_⟩
   rw [Nat.sub_add_cancel hpos]
@@ -82,6 +81,14 @@ theorem hall_of_avoid {ω : Draws m R d} (hr : r ≤ R)
     exact Fintype.mem_piFinset.mpr fun k =>
       hsub (mem_biUnion.mpr ⟨j, hj, mem_image_of_mem _ (mem_univ k)⟩)
   next => exact mem_univ _
+
+theorem hall_of_avoid {ω : Draws m R d} (hr : r ≤ R)
+    (h : ω ∉ (range r).biUnion (fun k => obstructions m R d (k+1))) :
+    HallUpTo r (support ω) := by
+  intro J hJ
+  by_cases hj : 0 < J.card
+  · exact (strict_of_avoid hr h J hj hJ).le
+  · omega
 
 theorem choose_estimate {i n : ℕ} (h : i ≤ n) :
     (n.choose i : ℝ) ≤ (Real.exp 1 / i * n) ^ i := by
@@ -200,5 +207,16 @@ theorem degree_bound (hr : 0 < r) (hrm : r ≤ m) :
       have h' := (div_le_iff₀ hr').mp h
       have : 16 * (m : ℝ) ≤ 8 * r * (8 : ℝ) ^ p := by linarith
       exact_mod_cast this
+
+theorem degree_positive (hr : 0 < r) (hrm : r ≤ m) :
+    3 ≤ degree r m := by
+  have hr' : 0 < (r : ℝ) := by exact_mod_cast hr
+  have hl : 0 ≤ Real.logb 2 ((m:ℝ) / r) :=
+    Real.logb_nonneg (by norm_num) ((one_le_div hr').mpr (by exact_mod_cast hrm))
+  have hc := Nat.le_ceil ((Real.logb 2 ((m:ℝ) / r) + 4) / 3)
+  unfold degree
+  have hs : (1:ℝ) < (⌈(Real.logb 2 ((m:ℝ) / r) + 4) / 3⌉₊:ℝ) := by linarith
+  have ht : 1 < ⌈(Real.logb 2 ((m:ℝ) / r) + 4) / 3⌉₊ := by exact_mod_cast hs
+  omega
 
 end ATG.A

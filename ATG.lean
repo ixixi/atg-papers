@@ -13,6 +13,16 @@ public import ATG.A.Gram
 public import ATG.A.Rectangle
 public import ATG.A.Excess
 public import ATG.A.Comparison
+public import ATG.A.Local
+public import ATG.A.Power
+public import ATG.A.Benchmark
+public import ATG.A.Quantum
+public import ATG.A.Four
+public import ATG.A.Code
+public import ATG.A.Plane
+public import ATG.A.Gain
+public import ATG.A.Separation
+public import ATG.A.Bridge
 public import ATG.Types.Entropy
 public import ATG.Types.Selection
 public import ATG.B.Components
@@ -21,8 +31,15 @@ public import ATG.B.Golden
 public import ATG.B.Optimizer
 public import ATG.B.Cycle
 public import ATG.B.PrimeSelection
+public import ATG.B.Blocks
+public import ATG.B.Ternary
+public import ATG.B.Value
+public import ATG.B.Antichain
+public import ATG.B.Consequences
+public import ATG.B.Mixed
 public import ATG.D.RankTest
 public import ATG.D.Catalyst
+public import ATG.D.Bilinear
 public import ATG.E.Contraction
 public import ATG.E.Catalyst
 public import ATG.E.Singular
@@ -33,5 +50,13 @@ public import ATG.E.Certificate
 public import ATG.E.Words
 public import ATG.E.Frames
 public import ATG.E.Threshold
+public import ATG.E.FourLines
+public import ATG.E.Eight
+public import ATG.E.Gain
+public import ATG.E.LineRank
+public import ATG.E.LineValue
+public import ATG.E.FourWords
+public import ATG.E.Boundary
+public import ATG.E.Patterns
 
 /-! Shared library for tensor evaluations, finite graphs and projective configurations. -/
