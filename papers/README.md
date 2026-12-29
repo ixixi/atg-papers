@@ -15,3 +15,15 @@ To rebuild a preprint, run the following command three times in its directory to
 ```sh
 pdflatex -no-shell-escape -halt-on-error -file-line-error ./*.tex
 ```
+
+## Graph prices
+
+[Equality and near-completeness for bipartite graph tensor prices](Graphs/graph-prices.pdf) · [TeX](Graphs/graph-prices.tex) · [Lean guide](../FORMALIZATION.md#graphs-equality-and-near-completeness-for-bipartite-graph-tensor-prices)
+
+This preprint develops the dense graph topic listed as C above together with the equality problem. It follows the three papers at v1.0.1. Under the stated planar spectral assumptions, the entropy lower bound is exact precisely for unions of complete bipartite components and isolated vertices. A three-edge limit determines the best mutual information coefficient over all finite laws. For sufficiently dispersed missing pairs the loss has a first-order formula at every aspect ratio. The converse also assumes positive loss coefficient and vanishing missing fraction.
+
+## Projective configurations
+
+[Catalyst cancellation for projective configurations](Cancellation/projective-cancellation.pdf) · [TeX](Cancellation/projective-cancellation.tex) · [Lean guide](../FORMALIZATION.md#cancellation-catalyst-cancellation-for-projective-configurations)
+
+For two simple spanning configurations of the same size in a complex projective space, local equivalence of their labelled tensors after adjoining any fixed nonzero finite-dimensional catalyst is equivalent to projective equivalence. Every grouped leg allows arbitrary mixing. The same criterion holds for limits of single local images when the two column matroids have equally many connected components. Products of configurations on lines with at least three points per digit recover all digit types and their multiplicities.

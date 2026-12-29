@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\PaperTitle}{Catalyst cancellation for projective configurations}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{16}{20}\selectfont\PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 29 December 2026}
+\newcommand{\C}{\mathbb C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pe}{\simeq_{\mathrm{proj}}}
+\newcommand{\leqv}{\simeq_{\mathrm{loc}}}
+\newcommand{\degto}{\rightsquigarrow}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Record each point of a projective configuration on two label legs of
+a tensor. Can an auxiliary tensor make two such records equivalent?
+For two finite spanning sets of the same size in a complex projective
+space we prove that local equivalence after adjoining any fixed nonzero
+finite-dimensional tensor forces projective equivalence of the sets.
+All coordinates within each leg may mix. For limits of single local
+images the result holds when the column matroids have equally many
+connected components.
+We use central projections of a bilinear map to extract a family of
+subspaces. A system of linear incidence tests then recovers the points
+without knowing which subspaces came from the same point.
+For products of configurations on projective lines, each with at least
+three points, this procedure recovers the unordered list of factors up to
+projective equivalence.
+\end{abstract}
+
+\section{What a catalyst can preserve}\label{sec:question}
+
+Let $X=(x_i)_{i\in I}$ be a list of nonzero vectors in a finite-dimensional
+complex space $V$. The tensor
+\[
+ L_X=\sum_{i\in I}e_i\otimes e_i\otimes x_i
+\]
+records the label of a point twice. The labels make it easy to
+reorder the points or absorb a change of representatives. They need
+not be visible after a change of basis. In particular, suppose we
+multiply by a fixed tensor $R\in A^*\otimes B^*\otimes C$ and
+group corresponding legs. The first two spaces now have dimensions
+$|I|\dim A$ and $|I|\dim B$, respectively. An invertible map on
+either space can mix labels and catalyst coordinates. The map on
+$V\otimes C$ has the same freedom.
+
+All spaces below are finite dimensional over $\C$, and $I$ is finite.
+We write $X\pe Y$ if there are a permutation $\sigma$ of $I$, an
+$e\in\GL(V)$ and $c_i\ne0$ with $e x_i=c_i y_{\sigma(i)}$.
+We call $X$ simple if the directions are pairwise distinct.
+On the duals of the two label legs the grouped tensor is the bilinear map
+\begin{equation}\label{eq:mixed}
+ T_X(a,b)=\sum_{i\in I} x_i\otimes R(a_i,b_i),
+ \qquad a\in A^I,\quad b\in B^I .
+\end{equation}
+We write $T\leqv S$ when $fT(a,b)=S(pa,qb)$ for three invertible
+linear maps $p,q,f$ and all $a,b$. Write $T\degto S$ if $S$ is a limit,
+in the usual complex topology, of maps $(a,b)\mapsto fT(pa,qb)$.
+Here $p,q,f$ may vary and may be singular. We call this a
+\emph{one-term degeneration}. Each approximant is a single local
+image, and the three legs keep their roles.
+
+\begin{theorem}[Cancellation]\label{thm:main}
+Let $X,Y$ be simple configurations indexed by the same finite set in
+$V$, with $Y$ spanning $V$. Fix any $R\ne0$. Then
+\[
+        T_X\leqv T_Y \quad\Longleftrightarrow\quad X\pe Y .
+\]
+If $X$ also spans $V$ and the two column matroids have the same number of
+connected components, then also
+\[
+        T_X\degto T_Y \quad\Longleftrightarrow\quad X\pe Y .
+\]
+In both cases the projective equivalence gives $L_X\leqv L_Y$.
+\end{theorem}
+
+For the reverse implications, suppose $e x_i=c_i y_{\sigma(i)}$ and set
+\[
+ (pa)_{\sigma(i)}=c_i a_i,\qquad (qb)_{\sigma(i)}=b_i,\qquad
+ f=e\otimes 1_C .
+\]
+Then $fT_X(a,b)=T_Y(pa,qb)$ by~\eqref{eq:mixed}.
+The constant sequence with inputs $p^{-1},q^{-1}$ and output $f$
+therefore gives the degeneration. For the bare records use the same
+label permutation and scales, with output map $e$.
+
+Figure~\ref{fig:route} shows the forward implications. We begin at
+the bottom right. Suppose we know a list of subspaces of the form
+$x_i\otimes U$, but have forgotten which entries came from the same
+point. Section~\ref{sec:rec} recovers the points by counting linear
+incidences. Section~\ref{sec:iso} finds just such a list inside the
+grouped tensor. Section~\ref{sec:deg} then handles limits.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,align=center]
+\node (d) at (0,1.65) {$T_X\degto T_Y$};
+\node (t) at (7.5,1.65) {$T_X\leqv T_Y$};
+\node (b) at (7.5,0) {equivalent subspace lists};
+\node (x) at (0,0) {$X\pe Y$};
+\draw[->] (d) -- node[above] {equal differential ranks} (t);
+\draw[->] (t) -- node[right] {central projections} (b);
+\draw[->] (b) -- node[above] {incidence counts} (x);
+\end{tikzpicture}
+\caption{Each arrow is an implication. For invertible equivalence
+start at the upper right. The top arrow uses spanning at both ends
+and the equality of component counts. A single output isomorphism
+transports the subspaces, with no prescribed grouping by label.}
+\label{fig:route}
+\end{figure}
+
+\paragraph{Related work.}
+For a two-dimensional leg, Chitambar, Miller and Shi
+\cite[Theorem~1]{CMS} classify reversible transformations by matrix
+pencils, in coordinates with finite elementary divisors.
+The output in~\eqref{eq:mixed} can have arbitrarily large dimension.
+Chen et al.\ \cite[Theorem~10]{Chen} pass from a stochastic
+multi-copy transformation to a catalyst-assisted transformation.
+Neven et al.\ \cite[Appendix~A, before Observation~11]{Neven}
+consider two fully entangled states of fixed local dimensions that are
+inequivalent under invertible local maps. They use the term
+\emph{reversible SLOCC catalysis} when adjoining the same auxiliary
+state makes the pair equivalent. The invertible case of Theorem~\ref{thm:main} rules out
+this phenomenon for the records considered here.
+
+The shared output in~\eqref{eq:mixed} also occurs in problems about
+semidirect sums. Li~\cite[Theorem~2.1]{Li} gives an asymptotic
+restriction for isomorphic blocks. L\"u~\cite[Proposition~2.1]{Lu}
+separates a shared leg by a degeneration using several copies.
+Our question concerns a single pair of finite records.
+A previous obstruction for powers of two inequivalent
+four-point sets \cite[Corollary~4.2]{DE} concerns exact transformations
+and acts separately on the digits and on the catalyst in the third leg.
+We allow a single arbitrary map on that entire leg.
+
+\section{Recovery from ungrouped subspaces}\label{sec:rec}
+
+For a nonempty finite list $\cU=(U_j)_{j\in J}$ of nonzero subspaces of $C$
+form the list
+\begin{equation}\label{eq:blocks}
+ \cA(X,\cU)=(x_i\otimes U_j)_{(i,j)\in I\times J}.
+\end{equation}
+The list retains multiplicities. We allow different dimensions.
+
+\begin{theorem}[Subspace cancellation]\label{thm:rec}
+Suppose $Y$ is simple and spans $V$. If one invertible map on
+$V\otimes C$ carries $\cA(X,\cU)$ to $\cA(Y,\cU)$ up to a permutation
+of $I\times J$, then $X\pe Y$. Only nonvanishing is required of the
+vectors of $X$. In this theorem $C$ may have arbitrary dimension.
+\end{theorem}
+
+A list of blocks specifies a point label and a subspace index at each
+position. We first fix the point labels and count the admissible lists
+of subspace indices. In~\eqref{eq:totals} we sum over all lists of point
+labels. Both lists may have repetitions.
+
+For two $I$-indexed lists $Z,P$ in $V$, let $K(Z,P)$ count the maps
+$j:I\to J$ for which some linear $F:V\to V\otimes C$ satisfies
+\begin{equation}\label{eq:probe}
+        Fz_i=p_i\otimes u_i,\qquad 0\ne u_i\in U_{j(i)}
+        \quad(i\in I).
+\end{equation}
+A single $F$ must work in every position. We count each successful
+$j$ once, however many maps $F$ realize it. We allow singular $F$. Put $c(P)=(K(Z,P))_Z$, ordered coordinatewise.
+
+\begin{lemma}\label{lem:probe}
+We have $K(P,P)>0$. If $K(P,Q)>0$, then there is a linear map
+$g:V\to V$ with $gp_i=d_iq_i$ for some $d_i\ne0$, and
+$c(P)\le c(Q)$.
+\end{lemma}
+\begin{proof}
+Take one $U_j$, a nonzero $u\in U_j$, and $Fv=v\otimes u$.
+For the second assertion take a witness for $K(P,Q)>0$ and a
+functional $\ell$ nonzero on all its $u_i$. The forbidden functionals
+lie in finitely many proper hyperplanes, which cannot cover a complex
+vector space. Take $g=(1\otimes\ell)F$ and $d_i=\ell(u_i)$.
+Now postcompose any witness for $K(Z,P)$ with $g\otimes 1$.
+It still works at the same indices $j(i)$, with $u_i$ replaced by
+$d_i u_i$. This gives the column inequality.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,align=center]
+\node (z) at (0,0) {$z_i$};
+\node (p) at (3.1,0) {$p_i\otimes u_i$};
+\node (q) at (7.1,0) {$q_i\otimes(d_i u_i)$};
+\draw[->] (z) -- node[above] {$F$} (p);
+\draw[->] (p) -- node[above] {$g\otimes 1$} (q);
+\node at (3.1,-.7) {$u_i\in U_{j(i)}$};
+\node at (7.1,-.7) {$d_i u_i\in U_{j(i)}$};
+\end{tikzpicture}
+\caption{Transport of a test. A single map $g$ sends each $p_i$ to
+$d_i q_i$ with $d_i\ne0$. The two witnesses use the same list of
+subspace indices even when the $U_j$ have different dimensions.}
+\label{fig:probe}
+\end{figure}
+
+Figure~\ref{fig:probe} explains the direction of the inequality.
+The inequality lets us compare the contributions of entire columns
+without identifying which original labels were repeated.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rec}]
+For any $Z$ the two totals
+\begin{equation}\label{eq:totals}
+       \sum_{a:I\to I} K(Z,X\circ a)
+         =\sum_{b:I\to I} K(Z,Y\circ b)
+\end{equation}
+agree. Indeed a pair $(a,j)$ is just a list of blocks
+from~\eqref{eq:blocks}. Its test asks whether a single linear map
+sends each $z_i$ into the corresponding block with nonzero image.
+Since both point lists have nonzero entries, this is precisely
+\eqref{eq:probe}. Composing with the block isomorphism or its inverse
+identifies the two sets of successful lists.
+
+Group the two sides by distinct columns. Write $n_X(c)$ and $n_Y(c)$
+for their multiplicities, counting all maps $a$ and $b$, respectively.
+If any differ, choose a maximal column $c=c(P)$ among the discrepancies.
+There are only finitely many columns to compare. Evaluate
+\eqref{eq:totals} at $Z=P$. Each contributing column dominates $c$ by
+Lemma~\ref{lem:probe}, so all other contributions agree by maximality.
+The remaining coefficient $K(P,P)$ is positive, contradicting
+$n_X(c)\ne n_Y(c)$.
+
+In particular $c(Y)=c(X\circ b)$ for some $b:I\to I$.
+Putting $P=X\circ b$ gives $K(P,Y)=K(P,P)>0$.
+The resulting $g$ maps $x_{b(i)}$ to $d_i y_i$ for every $i$.
+Since $Y$ spans, $g$ is onto and hence invertible. Since $Y$ is simple,
+$b$ is injective and hence a permutation. This proves the claim.
+\end{proof}
+
+\section{Finding the subspaces in a bilinear map}\label{sec:iso}
+
+We need an intrinsic way to produce~\eqref{eq:blocks} from $T_X$.
+Choosing a nonsingular slice would put a restriction on the catalyst.
+Instead we use adjoints of bilinear maps, in the sense of
+Wilson~\cite[\S2.1, preceding Remark~2.4]{Wilson}. We give the
+argument directly, including the case of degenerate inputs.
+
+An \emph{adjoint pair} for $R$ is a pair of endomorphisms $(P,Q)$
+of $A,B$ with $R(Pa,b)=R(a,Qb)$ for all $a,b$. We call $P$ a
+\emph{central projection for $R$} if it has such an adjoint and,
+for every $a,b$ and every adjoint pair $(F,G)$,
+\begin{equation}\label{eq:central}
+ R(P^2a,b)=R(Pa,b), \qquad R(PFa,b)=R(Pa,Gb).
+\end{equation}
+The last expression is
+$R(FPa,b)$. Thus both idempotence and commutation are tested after
+evaluation by $R$.
+
+Call $U_P=\spann\{R(Pa,b):a\in A,\ b\in B\}$ the \emph{support} of $P$.
+For $R\ne0$, consider only the nonzero supports of central projections.
+Let $\cU(R)$ be the set of distinct supports of least dimension
+among these.
+
+\begin{lemma}\label{lem:central}
+The family $\cU(R)$ is nonempty and finite. A local equivalence with
+output map $f$ sends the family for one bilinear map onto the family
+for the other by $U\mapsto fU$.
+\end{lemma}
+\begin{proof}
+The identity has nonzero support. If $P,F$ are central projections
+then $PF$ is one as well. Its adjoint is the reversed product of
+adjoints. To verify idempotence take an adjoint $G$ of $F$ and compute
+\[
+ R(PFPFa,b)=R(P^2Fa,Gb)=R(PFa,Gb)=R(PF^2a,b)=R(PFa,b).
+\]
+The last equality follows by moving $P$ to its adjoint. Commuting a
+third adjointable map first past $F$ and then past $P$ in the same
+way proves the second identity in~\eqref{eq:central}.
+We have $U_{PF}\subseteq U_P\cap U_F$, again by moving $P$.
+For distinct minimum supports $U_P,U_F$ the intersection has smaller
+dimension, forcing $U_{PF}=0$.
+
+Choose one representative per minimum support. These representatives
+are linearly independent in $\End(A)$. Indeed, compose a finite
+linear relation on the right by one representative $F$ and evaluate
+with $R$. Only the term with $F$ survives, and its coefficient
+must vanish since $U_F\ne0$. This proves finiteness.
+
+For $fR(a,b)=S(pa,qb)$, conjugation by $p,q$ takes adjoint pairs
+to adjoint pairs. The inverse operation gives every pair for $S$,
+so the universal condition in~\eqref{eq:central} is preserved.
+Conjugating $P$ by $p$ sends its support to $fU_P$. The same argument
+with the inverse maps proves the assertion about minimum supports.
+\end{proof}
+
+\begin{lemma}\label{lem:extract}
+For a nonempty simple $X$ and $R\ne0$, the distinct minimum supports
+of $T_X$ are precisely the subspaces $x_i\otimes U$ for
+$i\in I$ and $U\in\cU(R)$. Each pair gives a different subspace.
+\end{lemma}
+\begin{proof}
+Let $(F,G)$ be an adjoint pair for $T_X$. Put the first input at
+label $j$ and the second at label $i$. In block notation we get
+\begin{equation}\label{eq:off}
+ x_i\otimes R(F_{ij}a,b)=x_j\otimes R(a,G_{ji}b).
+\end{equation}
+The two directions are independent for $i\ne j$, so both sides
+vanish. For $i=j$ we get an adjoint pair $(F_{ii},G_{ii})$ for $R$.
+Conversely every such pair supported on a single diagonal block is an
+adjoint pair for $T_X$.
+
+Here are the consequences for~\eqref{eq:central}.
+For arbitrary input lists $a,b$ and single inputs $u,v$,
+\[
+ R((Fa)_i,v)=R(F_{ii}a_i,v),\qquad
+ R(u,(Gb)_i)=R(u,G_{ii}b_i).
+\]
+These equalities follow by summing~\eqref{eq:off}. They continue to
+hold when we apply an adjointable map on the relevant input before
+evaluation, because its adjoint can be moved to the other side.
+Thus a central projection $P$ for $R$ placed at label $i$ gives a
+central projection for $T_X$. Indeed,
+\[
+ R(P(Fa)_i,b_i)=R(PF_{ii}a_i,b_i)
+ =R(Pa_i,G_{ii}b_i)=R(Pa_i,(Gb)_i).
+\]
+Conversely, let $P$ be a central projection for $T_X$.
+To check idempotence of $P_{ii}$ after evaluation by $R$, take
+both inputs at $i$. For $a$ supported at $i$ the block identity
+$R((Pw)_i,v)=R(P_{ii}w_i,v)$ with $w=Pa$ gives
+$R((P^2a)_i,v)=R(P_{ii}^2a_i,v)$.
+Testing commutation on adjoint pairs supported at $i$ now proves
+that $P_{ii}$ is central for $R$.
+
+The support of a projection placed at $i$ is $x_i\otimes U_P$.
+Every nonzero support of a central projection for $T_X$ contains
+such a nonzero subspace, since at least one diagonal block contributes. The map $u\mapsto
+x_i\otimes u$ is injective, so the least positive dimensions agree
+and containment at that dimension is equality. For different labels
+the ambient spaces $x_i\otimes C$ meet only at zero, and within one
+label injectivity separates the supports.
+\end{proof}
+
+\begin{proof}[Proof of the invertible case of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:central} and~\ref{lem:extract}, the output map
+permutes the blocks of $\cA(X,\cU(R))$ onto those of
+$\cA(Y,\cU(R))$. Apply Theorem~\ref{thm:rec}.
+For an empty label set take the empty permutation and the identity.
+This proof only needs $Y$ to span. As a statement about bilinear maps
+it even allows arbitrary $B$, since the finiteness argument uses $A$
+and $C$.
+\end{proof}
+
+\section{One local image in the limit}\label{sec:deg}
+
+A limit need not visibly preserve a central projection. We show that
+under the component hypothesis the limit can already be attained
+by invertible maps. Only in this step do we use connected components.
+
+\subsection{Dimensions at the two endpoints}
+
+For $S\subseteq I$ write $V_S=\spann\{x_i:i\in S\}$. Two labels lie in
+the same column component when no partition $S,I\setminus S$ with
+$V_S\cap V_{I\setminus S}=0$ separates them. Write $b_X$ for the number
+of components.
+
+\begin{lemma}\label{lem:components}
+The possible lists of eigenvalues
+\[
+ E_X=\{d\in\C^I:\exists H\in\End(V),\ Hx_i=d_i x_i\text{ for all }i\}
+\]
+are exactly the functions constant on each component.
+In particular $\dim E_X=b_X$.
+\end{lemma}
+\begin{proof}
+This space contains constants and is closed under pointwise
+multiplication by composition of endomorphisms. Group labels that
+agree on every element of $E_X$. For one class and each index outside
+it, choose a separating function and rescale after subtracting a constant
+to give one on the class and zero at that index. The product is the
+indicator of the class. An indicator of a set $S$ belongs to $E_X$
+exactly when the two spans above are disjoint. Indeed the corresponding
+operator fixes one span and kills the other, and conversely one can
+project onto the first along a complement containing the second.
+Hence the classes are the components, and their indicators give the
+claimed space.
+\end{proof}
+
+For a bilinear map $T$ let $D_T$ be the differential of the map
+$(p,q,f)\mapsto fT(p\,\cdot,q\,\cdot)$ at the identity. Thus
+\begin{equation}\label{eq:tangent}
+ D_T(P,Q,S)(a,b)=T(Pa,b)+T(a,Qb)+ST(a,b).
+\end{equation}
+Let $W_R$ be the space of bilinear maps that can be written in
+\emph{both} forms
+\[
+        R(Pa,b)+R(a,Qb),\qquad H R(a,b)
+\]
+for endomorphisms $P,Q,H$ on $A,B,C$.
+
+\begin{proposition}\label{prop:rank}
+For simple spanning $X$, the dimension of $\ker D_{T_X}$ is
+$m+\dim W_R\cdot b_X$, where $m$ is independent of $X$ for fixed
+$I,V,R$. In particular, for two simple spanning configurations $X,Y$
+with $b_X=b_Y$, the differentials at $T_X$ and $T_Y$ have equal ranks.
+\end{proposition}
+\begin{proof}
+Take $(P,Q,S)$ in this kernel and block the inputs by $I$. At different
+labels the output term from $S$ is zero and the remaining two
+terms point along independent directions. Hence
+\[
+ R(P_{ij}a,b)=R(a,Q_{ji}b)=0\qquad(i\ne j).
+\]
+These are conditions on evaluated blocks, so unused dimensions of
+the catalyst cause no problem. On the diagonal set
+$F_i(a,b)=R(P_{ii}a,b)+R(a,Q_{ii}b)$. The equation is
+\begin{equation}\label{eq:diag}
+ S(x_i\otimes R(a,b))=-x_i\otimes F_i(a,b).
+\end{equation}
+Contracting the first factor with a functional taking value one at
+$x_i$ gives $F_i\in W_R$. For fixed $a,b$ and $\ell\in C^*$, the
+operator $v\mapsto-(1\otimes\ell)S(v\otimes R(a,b))$ has eigenvalue
+list $(\ell F_i(a,b))_i$. By Lemma~\ref{lem:components} the $F_i$
+are constant within each component.
+
+The map recording the resulting element of $W_R$ on each component
+is onto. Choose the input blocks realizing the assigned maps,
+and set the off-diagonal blocks to zero. For each component $q$
+let $H_q$ realize its output map on $R$ and choose $E_q$ realizing
+the indicator of $q$ as in Lemma~\ref{lem:components}. Take
+$S=-\sum_q E_q\otimes H_q$. This satisfies~\eqref{eq:diag}.
+
+The kernel of the recording map is described by the off-diagonal
+conditions, $F_i=0$ for every $i$, and $S(v\otimes R(a,b))=0$
+for all $v,a,b$. Here we used that the $x_i$ span $V$. This is the
+same space at either endpoint. Taking $m$ to be its dimension and
+applying rank-nullity gives the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:concise}
+Suppose $R$ is concise, meaning that both its input radicals vanish
+and its values span $C$. Write $\pi:\ker D_R\to\End(C)$ for the
+third projection. For simple spanning $X$ we have
+\[
+ \dim\ker D_{T_X}= |I|\dim\ker\pi + b_X\dim\operatorname{im}\pi .
+\]
+\end{corollary}
+\begin{proof}
+On $\ker D_R$ the input contribution is $-S R$ by~\eqref{eq:tangent}.
+Its range is $W_R$ and its kernel is $\ker\pi$, since the values of
+$R$ span $C$. Thus $\dim W_R=\dim\operatorname{im}\pi$.
+In the kernel of the recording map above, the off-diagonal blocks
+vanish by the radical conditions, and $S=0$ since it kills a spanning
+set. The diagonal pairs, each with zero output operator, form an
+arbitrary list of $|I|$ elements of $\ker\pi$. Conversely every such
+list gives a kernel element by diagonal placement. This computes $m$.
+\end{proof}
+
+\subsection{Why equal rank prevents a proper degeneration}
+
+The orbit dimension drop for algebraic group actions is classical
+\cite[Proposition~1.11]{Brion}. We give a direct argument for the
+usual topology, so the rank needed in Proposition~\ref{prop:rank}
+can be read directly from~\eqref{eq:tangent}.
+
+\begin{lemma}\label{lem:orbit}
+Suppose $T\degto T'$ and $\operatorname{rank}D_T=
+\operatorname{rank}D_{T'}=r$. Then $T\leqv T'$.
+\end{lemma}
+\begin{proof}
+Write $gZ$ for the local action on a bilinear map $Z$.
+The triples of endomorphisms form a finite-dimensional algebra $G$
+using opposite multiplication on the two input slots. Its units act
+invertibly and are dense. Indeed, subtracting a scalar multiple of
+the identity gives a unit outside the finite spectrum. Thus $T'$ lies in the closure of the orbit
+$\mathcal O=G^\times T$.
+We will move orbit points near $T'$ into a single finite slice.
+The unit moving each point may vary, but all these units will lie
+in one compact set, allowing us to pass to the limit.
+
+We first show that for every linear projection $\pi$ of the space of
+bilinear maps to $\C^r$, the set
+\[
+                    \{Z\in\mathcal O:\pi Z=w\}
+\]
+is finite, possibly empty, for a dense set of $w$. Take a complement $E$ of
+$K=\ker D_T$ in $G$, so $\dim E=r$. For $k\in K$ we have
+$\exp(k)T=T$ because the curve $t\mapsto\exp(tk)T$ has derivative zero
+at the origin and hence everywhere by the group law. The derivative of
+$(u,k)\mapsto(1+u)\exp(k)$ at zero on $E\times K$ is
+$(u,k)\mapsto u+k$, which is surjective. The inverse function theorem
+therefore shows that any polynomial identity on $(1+E)T$ holds for
+$gT$ in a neighborhood of $1$. It holds for every $g$ by restriction
+to the line from $1$ to $g$.
+
+Fix coordinates on the space of bilinear maps. For each coordinate
+$c$, the $r$ coordinates of $\pi((1+u)T)$
+and $c((1+u)T)$ are $r+1$ polynomials in $r$ variables. Since the polynomial ring has
+transcendence degree $r$, they satisfy a nonzero relation $P_c$. By the preceding paragraph,
+$P_c(\pi Z,c(Z))=0$ on $\mathcal O$. Multiply these finitely
+many $P_c$ to obtain a nonzero polynomial $P$. Choose $w$ such that
+$P(w,t)$ is nonzero as a polynomial in $t$. Such $w$ are dense since
+otherwise $P$ vanishes on a nonempty open set. Every coordinate of
+every point in the fiber is now a root of the same nonzero polynomial,
+which proves the claim.
+
+Now choose $\pi$ so that $\pi D_{T'}$ is onto. The map
+$(g,Z)\mapsto(\pi(gZ),Z)$ has surjective derivative at $(1,T')$.
+It maps a neighborhood there onto a set containing a neighborhood
+of $(\pi T',T')$. We may restrict $g$ to a compact neighborhood $L$
+of $1$ in $G^\times$. Choose a nearby $w$ as above. Every $Z$ in a
+sufficiently small neighborhood of $T'$ can be sent by some $g\in L$
+to the slice $\pi=w$. For $Z\in\mathcal O$ this lands in the finite
+fiber. The set of points sent by some $g\in L$ into that finite set is
+closed, by compactness of $L$. Consequently it contains $T'$.
+Since every $g\in L$ is invertible, $T'$ belongs to $\mathcal O$.
+\end{proof}
+
+\begin{remark}\label{rem:action}
+The proof applies to a finite-dimensional complex normed algebra $G$
+acting continuously by linear maps on a finite-dimensional complex
+space. It suffices that $g\mapsto gZ$ is polynomial for each $Z$,
+the action respects multiplication and the identity, and the joint
+action has strict differential $(h,u)\mapsto D_Z h+u$ at $(1,Z)$.
+Under these conditions equal differential ranks again force a limit
+of images to be a unit image.
+\end{remark}
+
+Proposition~\ref{prop:rank} and Lemma~\ref{lem:orbit} reduce the
+degeneration in Theorem~\ref{thm:main} to its invertible case.
+This completes the proof of the theorem.
+
+\section{Products of configurations on lines}\label{sec:prod}
+
+Let $D$ be a finite set of digit positions. At each $i\in D$ take
+a simple list $X_i=(x_{i,u})_{u\in J_i}$ in $\C^2$ with at least three
+points. The product configuration consists of
+\[
+           v_a=\bigotimes_{i\in D} x_{i,a_i},
+           \qquad a\in\prod_{i\in D}J_i .
+\]
+The letters and even their number may vary with the position.
+
+\begin{corollary}\label{cor:prod}
+Index the positions of both products by the same finite set $D$.
+Suppose each product has $M$ words and identify their word sets by
+any bijection $\tau$. For every $R\ne0$, a one-term degeneration of
+the grouped records exists exactly when there is a permutation $p$
+of $D$ such that the letter configurations at $i$ in the first
+product and at $p(i)$ in the second are projectively equivalent
+for every $i\in D$.
+In that case the records are locally equivalent even without $R$.
+\end{corollary}
+
+\begin{proof}
+The product spans since the letters in each position span $\C^2$.
+A product of linear forms nonzero at the letters of a fixed word
+is nonzero on that word. For a different word we may also make
+the form in one differing position vanish on its letter, so the
+product is simple.
+
+A \emph{fiber} fixes all positions except one. Inserting a vector
+at the free position, with all other factors fixed, embeds $\C^2$
+linearly into the product space. Indeed, on any nonzero input the
+output is a product of nonzero vectors. The fiber therefore lies on
+a projective line. For any linear operator $H$ satisfying
+$Hv_a=d_a v_a$ for every word $a$, the scalars $d_a$ agree along
+each fiber. For a third point in the span
+of two distinct ones, evaluate its eigenvector equation with a functional
+that kills one endpoint and is nonzero at the third point. Its eigenvalue
+must equal that of the other endpoint. Interchange the two endpoints.
+Changing one position at a time
+connects all words, so Lemma~\ref{lem:components} gives one component.
+
+Call a set of at least three collinear words a \emph{maximal line}
+if it is maximal under inclusion among collinear sets of words.
+We show that these maximal lines are precisely the fibers. Suppose $v_c$ lies in the span of $v_a,v_b$
+for three different words. If $c_i\ne a_i$ and $c_j\ne b_j$ with
+$i\ne j$, choose a product of linear forms nonzero on $v_c$ that
+kills $v_a$ in position $i$ and $v_b$ in position $j$. This
+contradicts the span condition. Thus the two nonempty sets of differing
+positions must be the same singleton. All three words belong to the
+same fiber, and any other word on their line lies in this fiber too.
+
+By Theorem~\ref{thm:main} a degeneration gives a projective equivalence
+of the word configurations. Fix one word. The maximal lines through it
+correspond bijectively to the digits. The equivalence sends these
+lines to distinct lines through its image. In particular it induces
+a permutation of the digits. To recover the letters of one digit,
+compose the source embedding of $\C^2$ with the equivalence and
+a left inverse of the target embedding. The resulting linear map
+takes the source letters to nonzero multiples of all target letters
+in the matched digit. These span $\C^2$, so the map is invertible. In the reverse
+direction, permute tensor positions and tensor the letter isomorphisms.
+Each word is rescaled by the product of its letter scales, giving the
+projective equivalence of the products. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}\label{rem:multiplicity}
+One can also count over all base words. If a fixed projective type of
+$k\ge3$ points occurs on $s$ maximal lines, its digit multiplicity is $sk/M$.
+Indeed a digit of that type paired with a base word specifies one of
+these lines, and the same line arises from exactly its $k$ words and
+that one digit. This count does not require equal alphabet sizes.
+\end{remark}
+
+The argument uses a single local image at each stage of a degeneration.
+It gives no cancellation statement for limits of sums of such images.
+
+\paragraph{Formalization.}
+The accompanying Lean library has a guide in \texttt{FORMALIZATION.md}.
+The entries for \texttt{Cancellation} link the labels of this manuscript
+to the declarations in \texttt{ATG/Cancellation}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Brion}
+M.~Brion, \emph{Introduction to actions of algebraic groups},
+\href{https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Brion_Actions_of_algebraic_groups.pdf}{lecture notes}, Luminy, 2009.
+
+\bibitem{Chen}
+L.~Chen, E.~Chitambar, R.~Duan, Z.~Ji and A.~Winter,
+\emph{Tensor rank and stochastic entanglement catalysis for multipartite
+pure states}, \href{https://arxiv.org/abs/1003.3059v3}{arXiv:1003.3059v3}, 2010.
+
+\bibitem{CMS}
+E.~Chitambar, C.~A.~Miller and Y.~Shi,
+\emph{Matrix pencils and entanglement classification},
+\href{https://arxiv.org/abs/0911.1803v1}{arXiv:0911.1803v1}, 2009.
+
+\bibitem{Li}
+B.~Li, \emph{Semidirect sums of tensors and the matrix multiplication exponent},
+\href{https://arxiv.org/abs/2611.04175v1}{arXiv:2611.04175v1}, 2026.
+
+\bibitem{Lu}
+H.~L\"u, \emph{Polynomial separation of a shared tensor leg and matrix
+multiplication in arbitrary characteristic},
+\href{https://arxiv.org/abs/2610.18914v1}{arXiv:2610.18914v1}, 2026.
+
+\bibitem{Neven}
+A.~Neven, D.~Gunn, M.~Hebenstreit and B.~Kraus,
+\emph{Local transformations of multiple multipartite states},
+\href{https://arxiv.org/abs/2007.06256v3}{arXiv:2007.06256v3}, 2021.
+
+\bibitem{DE}
+Y.~Odagiri, \emph{A four-digit threshold for two-term transformations
+and exact scheduling on projective lines},
+\href{https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/DE}{preprint, version 1.0.1}, 2026.
+
+\bibitem{Wilson}
+J.~B.~Wilson, \emph{Division, adjoints, and dualities of bilinear maps},
+\href{https://arxiv.org/abs/1007.4329v2}{arXiv:1007.4329v2}, 2011.
+\end{thebibliography}
+
+\end{document}

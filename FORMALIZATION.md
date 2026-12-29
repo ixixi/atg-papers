@@ -482,3 +482,300 @@ Lᵢ and Rⱼ denote word labels. Observer maps are π_L, π_R or πᵢ. Observe
 **`sec:model`, `thm:main`, `sec:four`, `eq:action`, `eq:slice`, `sec:verify`**  Abstract, Theorem 1.1(1) and its proof in Section 9. For two lists on a common finite label set and the target list on that set, the ordinary d-copy equation and the one-copy equation returning the shared index of dimension d are equivalent with the same label matrices and identity action on the scalar third leg. The slice is ωI_d. Choosing ω = 1 and the coordinate covectors recovers the ordinary equation. For d ≥ 1 the shared catalyst is nonzero by shared_nonzero. This comparison alone gives no existence at d = 1.
 
 [ATG/E/Multiplicity.lean](ATG/E/Multiplicity.lean) — `ATG.Projective.shared_iff`.
+
+## Graphs. Equality and near-completeness for bipartite graph tensor prices
+
+The [paper](papers/Graphs/graph-prices.pdf) uses one fixed planar system on a unit equilateral triangle. The input `ATG.Graphs.System` consists of `ATG.A.Planar` and the two ordered local evaluations in `ATG.Graphs.Both` after moving the edge factor to the middle. Existence of such a system is external. The planar comparison enters through the Walsh bound of paper A. The optimizer uses `ATG.B.optimizer_weights` and `ATG.B.max_score_iff`. There is no additional filtering hypothesis.
+
+* `ATG.Graphs.graph_classification` quantifies over simple graphs with a nonempty edge set. It gives equality precisely for complete bipartite components after isolated vertices are discarded. The positive gap for every other fixed graph is uniform over the systems.
+* `ATG.Graphs.type_match_right` concerns a nonempty finite family of left observations sharing one right observation. `ATG.Graphs.universal_coefficient` combines the balanced limit with the least upper bound over all finite joint laws of positive mutual information and a common positive lower bound.
+* `ATG.Graphs.first_order` takes arbitrary sequences of finite vertex and edge sets with positive missing fractions. The converse in `ATG.Graphs.first_order_iff` also assumes that these fractions tend to zero and the loss coefficient is positive. The latter condition remains open in general.
+
+### Shared proofs used in Graphs
+
+The labels in this table identify where the manuscript uses results from the shared library. The following module table lists the proofs specific to Graphs.
+
+| Manuscript labels | Shared declarations and their role |
+|---|---|
+| `Graphs/sec:setup`, `Graphs/lem:cover` | The tensor operations and the two-site wire.<br>[`ATG.Evaluation`](ATG/Foundations/Triple.lean), [`ATG.localImage`](ATG/Foundations/Triple.lean), [`ATG.blockSum`](ATG/Foundations/Triple.lean), [`ATG.wire`](ATG/Foundations/Wire.lean) |
+| `Graphs/sec:setup`, `Graphs/lem:cover`, `Graphs/sec:common` | The evaluation multiplies on products and powers.<br>[`ATG.A.Multiplicative`](ATG/A/Local.lean), [`ATG.A.power_value`](ATG/A/Power.lean) |
+| `Graphs/lem:harmonic` | The planar input yields the Walsh estimate at 64.<br>[`ATG.A.Planar`](ATG/A/Plane.lean), [`ATG.A.planar_excess`](ATG/A/Plane.lean), [`ATG.A.excess64_bound`](ATG/A/Excess.lean) |
+| `Graphs/lem:cover`, `Graphs/lem:lists` | On the unit triangle the copying bound uses exponent 1/3 in the multiplicative value.<br>[`ATG.A.copy_label`](ATG/A/Copying.lean), [`ATG.A.copy_power`](ATG/A/Copying.lean), [`ATG.A.original_weight`](ATG/A/Weighted.lean) |
+| `Graphs/lem:fourier` | Keep the terms of minimum integer weight.<br>[`ATG.A.minimum_slice`](ATG/A/Slices.lean) |
+| `Graphs/prop:transfer` | Bound the ordinary sum of weighted tensor powers.<br>[`ATG.price_sum_le`](ATG/Foundations/Wire.lean) |
+| `Graphs/prop:transitive`, `Graphs/thm:classification`, `Graphs/prop:row` | Bound ordinary sums using disjoint blocks.<br>[`ATG.A.weighted_sum`](ATG/A/Slices.lean) |
+| `Graphs/sec:common`, `Graphs/lem:path`, `Graphs/thm:refine` | The laws, entropies and score use natural logarithms.<br>[`ATG.Types.laws`](ATG/Types/Entropy.lean), [`ATG.Types.entropy`](ATG/Types/Entropy.lean), [`ATG.Types.marginal`](ATG/Types/Entropy.lean), [`ATG.Types.score`](ATG/Types/Entropy.lean) |
+| `Graphs/prop:extract`, `Graphs/thm:alpha` | The three-edge law on two bits.<br>[`ATG.B.Cycle.cell`](ATG/B/Cycle.lean) |
+| `Graphs/thm:alpha` | Endpoint observations on a set of three edges.<br>[`ATG.B.leftBit`](ATG/B/Golden.lean), [`ATG.B.rightBit`](ATG/B/Golden.lean) |
+| `Graphs/cor:transfer` | Corollary 5.2 specializes the transfer inequality of paper B, Lemma 11.1, to the indicators in Proposition 5.1.<br>[`ATG.Types.two_tests`](ATG/Types/Selection.lean) |
+| `Graphs/lem:optimizer`, `Graphs/thm:continuous` | Compactness gives the two maxima.<br>[`ATG.Types.exists_max_score`](ATG/Types/Entropy.lean), [`ATG.Types.compact_laws`](ATG/Types/Entropy.lean) |
+| `Graphs/lem:optimizer`, `Graphs/eq:test` | Cross entropy and the tangent bound.<br>[`ATG.Types.entropy_le_cross`](ATG/Types/Entropy.lean), [`ATG.Types.negMulLog_le`](ATG/Types/Entropy.lean) |
+| `Graphs/thm:gap`, `Graphs/thm:classification` | A constant product of edge and endpoint masses certifies optimality.<br>[`ATG.B.max_score_iff`](ATG/B/Optimizer.lean), [`ATG.B.certify`](ATG/B/Optimizer.lean) |
+| `Graphs/thm:alpha` | The entropy maximizer gives positive mass to the central edge.<br>[`ATG.B.optimizer_weights`](ATG/B/Optimizer.lean) |
+| `Graphs/lem:optimizer` | Lemma 9.1 uses these results on positivity, optimality and uniqueness. The path and classification modules below apply the optimizer lemma.<br>[`ATG.B.weight`](ATG/B/Optimizer.lean), [`ATG.B.score_lt_cross`](ATG/B/Optimizer.lean), [`ATG.B.optimizer_weights`](ATG/B/Optimizer.lean), [`ATG.B.max_score_iff`](ATG/B/Optimizer.lean), [`ATG.B.unique_max_score`](ATG/B/Optimizer.lean) |
+
+### Graphs modules
+
+The table uses the labels of the [TeX source](papers/Graphs/graph-prices.tex). The [audit](checks/Verify.lean) lists each declaration in the order of its defining module.
+
+| Source and labels | Formal scope and declarations |
+|---|---|
+| [Rotation](ATG/Graphs/Rotation.lean)<br>`Graphs/lem:cover` | Simultaneous column selections with bounded total multiplicity.<br>`ATG.Graphs.select_columns`, `ATG.Graphs.split_columns`, `ATG.Graphs.covered_columns` |
+| [Harmonic](ATG/Graphs/Harmonic.lean)<br>`Graphs/lem:harmonic`, `Graphs/sec:four`, `Graphs/fig:route` | Pairing complementary choices and using the 64-fold Walsh estimate in bits.<br>`ATG.Graphs.harmonic`, `ATG.Graphs.wordList`, `ATG.Graphs.wordList_tensor`, `ATG.Graphs.multiplier`, `ATG.Graphs.contract_bit`, `ATG.Graphs.sign_product`, `ATG.Graphs.assign`, `ATG.Graphs.assign_injective`, `ATG.Graphs.normalize`, `ATG.Graphs.changeBasis`, `ATG.Graphs.contract_word`, `ATG.Graphs.harmonic_positive`, `ATG.Graphs.harmonic_pairing`, `ATG.Graphs.harmonic_gap` |
+| [Orbit](ATG/Graphs/Orbit.lean)<br>`Graphs/eq:rotate`, `Graphs/fig:route` | Finite characters, rotation and repeated sampling of labelled columns.<br>`ATG.Graphs.phase`, `ATG.Graphs.phase_nat`, `ATG.Graphs.phase_add`, `ATG.Graphs.phase_zero`, `ATG.Graphs.phase_eq_one`, `ATG.Graphs.phase_sum`, `ATG.Graphs.phase_double`, `ATG.Graphs.interpolation`, `ATG.Graphs.orbitList`, `ATG.Graphs.sampleList`, `ATG.Graphs.phase_positive`, `ATG.Graphs.orbit_cover` |
+| [Fourier](ATG/Graphs/Fourier.lean)<br>`Graphs/lem:fourier`, `Graphs/sec:fourier`, `Graphs/fig:route` | A minimum weight slice on the cyclic group of order twice the modulus.<br>`ATG.Graphs.circulant`, `ATG.Graphs.Index`, `ATG.Graphs.band`, `ATG.Graphs.local_circulant`, `ATG.Graphs.phase_band`, `ATG.Graphs.band_le`, `ATG.Graphs.spectrum_le`, `ATG.Graphs.circulant_bound` |
+| [Interpolation](ATG/Graphs/Interpolation.lean)<br>`Graphs/prop:transfer`, `Graphs/sec:interpolate`, `Graphs/fig:route` | Ordinary sums recover a list power from separated frequencies.<br>`ATG.Graphs.frequency`, `ATG.Graphs.multiplicity`, `ATG.Graphs.group_word`, `ATG.Graphs.phase_mul_sum`, `ATG.Graphs.interpolate_list`, `ATG.Graphs.sample_bound`, `ATG.Graphs.transmit` |
+| [Radix](ATG/Graphs/Radix.lean)<br>`Graphs/thm:gap`, `Graphs/sec:circulant` | A single modulus and set of shifts chosen before the evaluation, for each integer k ≥ 1000.<br>`ATG.Graphs.radix`, `ATG.Graphs.radix_succ`, `ATG.Graphs.radix_le`, `ATG.Graphs.radix_lt`, `ATG.Graphs.radix_injective`, `ATG.Graphs.shifts`, `ATG.Graphs.frequency_radix`, `ATG.Graphs.shifts_separate`, `ATG.Graphs.shifts_injective`, `ATG.Graphs.order_exists`, `ATG.Graphs.small_cost`, `ATG.Graphs.harmonic_power_gap`, `ATG.Graphs.fixed_circulant_gap` |
+| [Transitive](ATG/Graphs/Transitive.lean)<br>`Graphs/thm:gap` | Simplicity and an edge-transitive action preserving the two sides.<br>`ATG.Graphs.MapsEdge`, `ATG.Graphs.MapsEdge.refl`, `ATG.Graphs.MapsEdge.trans`, `ATG.Graphs.MapsEdge.symm`, `ATG.Graphs.stepSize`, `ATG.Graphs.endpoint`, `ATG.Graphs.stepSize_injective`, `ATG.Graphs.simple_circulant`, `ATG.Graphs.translate_edge`, `ATG.Graphs.stepSize_radix`, `ATG.Graphs.base_unit`, `ATG.Graphs.rotate_edge`, `ATG.Graphs.edge_transitive` |
+| [EntropyGap](ATG/Graphs/EntropyGap.lean)<br>`Graphs/thm:gap` | Uniform optimizer and a strict half-bit gap converted to natural units.<br>`ATG.Graphs.flat`, `ATG.Graphs.flat_law`, `ATG.Graphs.flat_entropy`, `ATG.Graphs.flat_fst`, `ATG.Graphs.flat_endpoint`, `ATG.Graphs.flat_max`, `ATG.Graphs.flat_score`, `ATG.Graphs.charge`, `ATG.Graphs.fixed_entropy_gap` |
+| [Extract](ATG/Graphs/Extract.lean)<br>`Graphs/prop:extract`, `Graphs/cor:transfer`, `Graphs/sec:extract` | A product of two separate tests extracts any uniform simple graph from a path.<br>`ATG.Graphs.Positions`, `ATG.Graphs.Bits`, `ATG.Graphs.marked`, `ATG.Graphs.encoded`, `ATG.Graphs.marked_injective`, `ATG.Graphs.encoded_injective`, `ATG.Graphs.supportOf`, `ATG.Graphs.wordEdge`, `ATG.Graphs.wordEdge_injective`, `ATG.Graphs.wordLaw`, `ATG.Graphs.wordLaw_mem`, `ATG.Graphs.edgeMass`, `ATG.Graphs.test_mass`, `ATG.Graphs.test`, `ATG.Graphs.test_mem`, `ATG.Graphs.selection_identity`, `ATG.Graphs.success_pos`, `ATG.Graphs.extract_flat`, `ATG.Graphs.transfer_flat` |
+| [Coloring](ATG/Graphs/Coloring.lean)<br>`Graphs/lem:lists` | Assign each pair to its first successful trial with all collisions excluded.<br>`ATG.Graphs.Paint`, `ATG.Graphs.Isolates`, `ATG.Graphs.collision_bound`, `ATG.Graphs.separating_rounds` |
+| [ListCopy](ATG/Graphs/ListCopy.lean)<br>`Graphs/lem:lists` | The copying cost depends on the largest candidate list at the receiving site.<br>`ATG.Graphs.copy_rounds`, `ATG.Graphs.copy_from_list` |
+| [Edges](ATG/Graphs/Edges.lean)<br>`Graphs/sec:common`, `Graphs/lem:orbit` | Edge arrays, relabelling and products in the order left, edge, right.<br>`ATG.Graphs.edges`, `ATG.Graphs.edges_le`, `ATG.Graphs.edges_mul`, `ATG.Graphs.edges_wire`, `ATG.Graphs.edges_blocks`, `ATG.Graphs.edges_transfer` |
+| [OrbitBound](ATG/Graphs/OrbitBound.lean)<br>`Graphs/lem:orbit` | Restriction to a subfamily of a homogeneous graph, with a correction for endpoint labels.<br>`ATG.Graphs.Homogeneous`, `ATG.Graphs.Homogeneous.cancel`, `ATG.Graphs.volume`, `ATG.Graphs.volume_pos`, `ATG.Graphs.extent`, `ATG.Graphs.translates`, `ATG.Graphs.translates_bound`, `ATG.Graphs.width`, `ATG.Graphs.width_pos`, `ATG.Graphs.log_width`, `ATG.Graphs.fee`, `ATG.Graphs.edges_pos`, `ATG.Graphs.orbit_bound` |
+| [Matching](ATG/Graphs/Matching.lean)<br>`Graphs/prop:finite` | Product actions and a common observation with finitely many partners.<br>`ATG.Graphs.volume_map_prod`, `ATG.Graphs.extent_prod`, `ATG.Graphs.volume_mono`, `ATG.Graphs.extent_congr`, `ATG.Graphs.fee_congr`, `ATG.Graphs.fee_mul`, `ATG.Graphs.Homogeneous.prod`, `ATG.Graphs.match_pair`, `ATG.Graphs.match_family`, `ATG.Graphs.match_all` |
+| [Words](ATG/Graphs/Words.lean)<br>`Graphs/sec:common`, `Graphs/pf:limit` | Joint classes as permutation orbits, with the stabilizer count.<br>`ATG.Graphs.permWord`, `ATG.Graphs.perm_homogeneous`, `ATG.Graphs.tally`, `ATG.Graphs.empirical`, `ATG.Graphs.tally_congr`, `ATG.Graphs.tally_equiv`, `ATG.Graphs.permWord_iff`, `ATG.Graphs.tally_sum`, `ATG.Graphs.empirical_mem`, `ATG.Graphs.perm_volume` |
+| [WordEntropy](ATG/Graphs/WordEntropy.lean)<br>`Graphs/pf:limit` | Factorial estimates and an explicit bound on the type-class entropy error.<br>`ATG.Graphs.factorialError`, `ATG.Graphs.factorial_error`, `ATG.Graphs.entropy_counts`, `ATG.Graphs.extent_error`, `ATG.Graphs.extent_close` |
+| [Classes](ATG/Graphs/Classes.lean)<br>`Graphs/pf:limit` | Restriction from tensor powers and concatenation of joint classes.<br>`ATG.Graphs.fee_le`, `ATG.Graphs.fee_nonneg`, `ATG.Graphs.fee_power`, `ATG.Graphs.classFee`, `ATG.Graphs.classFee_le`, `ATG.Graphs.classFee_reindex_le`, `ATG.Graphs.classFee_reindex`, `ATG.Graphs.classFee_concat` |
+| [Regularization](ATG/Graphs/Regularization.lean)<br>`Graphs/pf:limit` | Superadditivity gives the supremum formula and the limit along repetitions.<br>`ATG.Graphs.copies`, `ATG.Graphs.batch`, `ATG.Graphs.batch_subadditive`, `ATG.Graphs.batch_bdd`, `ATG.Graphs.empiricalFee`, `ATG.Graphs.empiricalFee_tendsto`, `ATG.Graphs.batch_le` |
+| [EmpiricalMatching](ATG/Graphs/EmpiricalMatching.lean)<br>`Graphs/thm:match`, `Graphs/pf:limit` | The matching inequality on a uniform finite sample, including repeated letters.<br>`ATG.Graphs.tally_copies`, `ATG.Graphs.empirical_copies`, `ATG.Graphs.extent_tendsto`, `ATG.Graphs.batch_match`, `ATG.Graphs.empirical_match` |
+| [Dominance](ATG/Graphs/Dominance.lean)<br>`Graphs/lem:dominance` | Entropy and wire estimates on homogeneous graphs in both orientations.<br>`ATG.Graphs.reverseSites`, `ATG.Graphs.Both`, `ATG.Graphs.both_reverse`, `ATG.Graphs.fee_reverse`, `ATG.Graphs.star_price`, `ATG.Graphs.fibreInc`, `ATG.Graphs.fibre_bound`, `ATG.Graphs.homogeneous_dominance`, `ATG.Graphs.class_dominance`, `ATG.Graphs.empirical_dominance` |
+| [Disclosure](ATG/Graphs/Disclosure.lean)<br>`Graphs/lem:disclosure` | Concavity with an entropy correction for revealing one branch.<br>`ATG.Graphs.adjustedClass`, `ATG.Graphs.perm_split`, `ATG.Graphs.adjusted_concat`, `ATG.Graphs.adjusted`, `ATG.Graphs.adjusted_limit`, `ATG.Graphs.extent_precomp`, `ATG.Graphs.extent_reindex`, `ATG.Graphs.adjusted_disclosure` |
+| [Premium](ATG/Graphs/Premium.lean)<br>`Graphs/lem:dominance`, `Graphs/lem:disclosure` | Nonnegativity and mixing under fixed conditional probabilities for empirical laws.<br>`ATG.Graphs.pair`, `ATG.Graphs.tally_concat`, `ATG.Graphs.tally_at`, `ATG.Graphs.pair_concat`, `ATG.Graphs.SharedChannel`, `ATG.Graphs.channel_flip`, `ATG.Graphs.rowCost`, `ATG.Graphs.cost_combine`, `ATG.Graphs.rowCost_concat`, `ATG.Graphs.tally_sum_log`, `ATG.Graphs.rowCost_sum`, `ATG.Graphs.premium`, `ATG.Graphs.premium_nonneg`, `ATG.Graphs.premium_sum`, `ATG.Graphs.premium_disclosure` |
+| [Symmetrize](ATG/Graphs/Symmetrize.lean)<br>`Graphs/prop:transitive` | Averaging over edge permutations with equal endpoint partitions.<br>`ATG.Graphs.classFee_many_fin`, `ATG.Graphs.classFee_many`, `ATG.Graphs.Preserves`, `ATG.Graphs.Symmetries`, `ATG.Graphs.symmetry_id`, `ATG.Graphs.symmetry_move`, `ATG.Graphs.composeSymm`, `ATG.Graphs.balancedWord`, `ATG.Graphs.tally_transport`, `ATG.Graphs.balanced_tally`, `ATG.Graphs.symmetrize`, `ATG.Graphs.classFee_transitive` |
+| [TypeCover](ATG/Graphs/TypeCover.lean)<br>`Graphs/prop:transitive` | Partition of the edge leg by types and equality for a transitive uniform law.<br>`ATG.Graphs.partTensor`, `ATG.Graphs.part_bound`, `ATG.Graphs.fee_cover`, `ATG.Graphs.tally_bound`, `ATG.Graphs.histogram`, `ATG.Graphs.class_cover`, `ATG.Graphs.empiricalFee_le`, `ATG.Graphs.log_error_limit`, `ATG.Graphs.transitive_exact` |
+| [TypeGap](ATG/Graphs/TypeGap.lean)<br>`Graphs/prop:transitive` | Permutation of tensor factors and transport of the gap to the uniform type price.<br>`ATG.Graphs.middle`, `ATG.Graphs.System`, `ATG.Graphs.empirical_marginal`, `ATG.Graphs.entropy_injection`, `ATG.Graphs.premium_score`, `ATG.Graphs.charge_middle`, `ATG.Graphs.fixed_type_gap` |
+| [Invariance](ATG/Graphs/Invariance.lean)<br>`Graphs/sec:disclosure` | Invariance under repetition or bijection of samples and injective relabelling.<br>`ATG.Graphs.empirical_reindex`, `ATG.Graphs.entropy_congr`, `ATG.Graphs.empiricalFee_congr`, `ATG.Graphs.premium_congr`, `ATG.Graphs.premium_reverse`, `ATG.Graphs.premium_reindex`, `ATG.Graphs.empiricalFee_copies`, `ATG.Graphs.premium_copies` |
+| [Tests](ATG/Graphs/Tests.lean)<br>`Graphs/lem:disclosure`, `Graphs/prop:rectangle` | Successive one-sided tests, allowing a sure success.<br>`ATG.Graphs.tally_absent`, `ATG.Graphs.channel_separate`, `ATG.Graphs.premium_accept`, `ATG.Graphs.premium_test`, `ATG.Graphs.premium_rectangle` |
+| [Samples](ATG/Graphs/Samples.lean)<br>`Graphs/prop:rectangle` | Finite samples with full support approximate an arbitrary real law.<br>`ATG.Graphs.push_twice`, `ATG.Graphs.samples`, `ATG.Graphs.samples_tendsto`, `ATG.Graphs.Sample`, `ATG.Graphs.sample_nonempty`, `ATG.Graphs.sample_tally`, `ATG.Graphs.sample_limit`, `ATG.Graphs.premium_observation`, `ATG.Graphs.score_le_fee` |
+| [Rectangle](ATG/Graphs/Rectangle.lean)<br>`Graphs/prop:rectangle` | The uniform law on a rectangle of equal edge masses contributes its excess.<br>`ATG.Graphs.Rectangle`, `ATG.Graphs.onSample`, `ATG.Graphs.onSample_inj`, `ATG.Graphs.onSample_range`, `ATG.Graphs.onSample_rectangle`, `ATG.Graphs.scaled_gain`, `ATG.Graphs.lifted_gain`, `ATG.Graphs.sample_gain`, `ATG.Graphs.rectangle_gain` |
+| [Independent](ATG/Graphs/Independent.lean)<br>`Graphs/lem:path` | Independent product samples, including the three entropy terms.<br>`ATG.Graphs.independent`, `ATG.Graphs.independent_law`, `ATG.Graphs.observed`, `ATG.Graphs.independent_push`, `ATG.Graphs.independent_term`, `ATG.Graphs.independent_entropy`, `ATG.Graphs.independent_score`, `ATG.Graphs.independent_simple` |
+| [Path](ATG/Graphs/Path.lean)<br>`Graphs/lem:path`, `Graphs/lem:optimizer`, `Graphs/sec:rectangle` | Separate encodings, exact acceptance probability and the uniform strict inequality.<br>`ATG.Graphs.Path`, `ATG.Graphs.row_ne`, `ATG.Graphs.column_ne`, `ATG.Graphs.pathCell`, `ATG.Graphs.selectBit`, `ATG.Graphs.bit_injective`, `ATG.Graphs.path_cell`, `ATG.Graphs.simulation`, `ATG.Graphs.compatible`, `ATG.Graphs.simulation_left`, `ATG.Graphs.simulation_right`, `ATG.Graphs.simulation_left_eq`, `ATG.Graphs.simulation_right_eq`, `ATG.Graphs.simulation_injective`, `ATG.Graphs.simulation_rectangle`, `ATG.Graphs.simulation_mass`, `ATG.Graphs.path_power_gain`, `ATG.Graphs.path_gap`, `ATG.Graphs.strict_graph` |
+| [Components](ATG/Graphs/Components.lean)<br>`Graphs/thm:classification` | Connected components on the edges and the induced path obstruction.<br>`ATG.Graphs.touch`, `ATG.Graphs.Component`, `ATG.Graphs.component`, `ATG.Graphs.Complete`, `ATG.Graphs.Bicliques`, `ATG.Graphs.same_component`, `ATG.Graphs.no_path_iff`, `ATG.Graphs.component_complete`, `ATG.Graphs.component_inhabited` |
+| [Capacity](ATG/Graphs/Capacity.lean)<br>`Graphs/lem:dominance` | A bound using both endpoint image sizes, including a complete component.<br>`ATG.Graphs.complete_volume`, `ATG.Graphs.capacity`, `ATG.Graphs.complete_value_le` |
+| [BlockMass](ATG/Graphs/BlockMass.lean)<br>`Graphs/thm:classification` | The component size gives a constant product of the edge mass and both marginal masses.<br>`ATG.Graphs.degree_product`, `ATG.Graphs.blockMass`, `ATG.Graphs.blockMass_pos`, `ATG.Graphs.count_marginal`, `ATG.Graphs.block_weight`, `ATG.Graphs.tally_card`, `ATG.Graphs.block_sum`, `ATG.Graphs.block_bound` |
+| [Classification](ATG/Graphs/Classification.lean)<br>`Graphs/lem:optimizer`, `Graphs/thm:classification`, `Graphs/sec:setup`, `Graphs/sec:classification` | Both directions of the equality classification and a positive gap independent of the system.<br>`ATG.Graphs.marginal_div`, `ATG.Graphs.biclique_exact`, `ATG.Graphs.graph_classification` |
+| [SameLaw](ATG/Graphs/SameLaw.lean)<br>`Graphs/sec:disclosure` | The empirical type price depends only on the joint law.<br>`ATG.Graphs.empiricalFee_reindex`, `ATG.Graphs.empiricalFee_same` |
+| [Message](ATG/Graphs/Message.lean)<br>`Graphs/eq:edit` | A common message accompanying the two observations can be paid for by a shared index.<br>`ATG.Graphs.fee_message`, `ATG.Graphs.class_message`, `ATG.Graphs.empirical_message` |
+| [Edit](ATG/Graphs/Edit.lean)<br>`Graphs/eq:edit` | The distribution of corrections gives a continuous error vanishing on the diagonal.<br>`ATG.Graphs.Rows`, `ATG.Graphs.row_counts`, `ATG.Graphs.row_size`, `ATG.Graphs.editLaw`, `ATG.Graphs.editCost`, `ATG.Graphs.continuous_edit`, `ATG.Graphs.edit_zero`, `ATG.Graphs.message_count`, `ATG.Graphs.message_common`, `ATG.Graphs.edit_law_of_counts`, `ATG.Graphs.recover_edit`, `ATG.Graphs.empiricalFee_observations`, `ATG.Graphs.empirical_of_tally`, `ATG.Graphs.edit_equal_size`, `ATG.Graphs.edit_bound` |
+| [Continuous](ATG/Graphs/Continuous.lean)<br>`Graphs/thm:continuous`, `Graphs/eq:edit`, `Graphs/sec:continuous` | Extension to the closed simplex, including zero masses and changes of sample space.<br>`ATG.Graphs.approxPrice`, `ATG.Graphs.typePrice`, `ATG.Graphs.laws_nonempty`, `ATG.Graphs.limit_edit`, `ATG.Graphs.approx_limit`, `ATG.Graphs.typePrice_edit`, `ATG.Graphs.typePrice_continuous`, `ATG.Graphs.typePrice_empirical`, `ATG.Graphs.typePrice_limit`, `ATG.Graphs.empirical_push`, `ATG.Graphs.typePrice_push`, `ATG.Graphs.entropy_approx` |
+| [RealMatching](ATG/Graphs/RealMatching.lean)<br>`Graphs/thm:continuous`, `Graphs/eq:realmatch` | Arbitrary real probabilities and either orientation of the shared observation.<br>`ATG.Graphs.information`, `ATG.Graphs.deficit`, `ATG.Graphs.gain`, `ATG.Graphs.typePrice_reverse`, `ATG.Graphs.continuous_information`, `ATG.Graphs.continuous_deficit`, `ATG.Graphs.continuous_gain`, `ATG.Graphs.type_match`, `ATG.Graphs.type_match_right`, `ATG.Graphs.deficit_match` |
+| [Bounds](ATG/Graphs/Bounds.lean)<br>`Graphs/thm:continuous` | The deficit and excess are nonnegative for all joint laws.<br>`ATG.Graphs.empirical_capacity`, `ATG.Graphs.gain_formula`, `ATG.Graphs.gain_empirical`, `ATG.Graphs.gain_flat`, `ATG.Graphs.deficit_nonneg`, `ATG.Graphs.gain_nonneg`, `ATG.Graphs.gain_le`, `ATG.Graphs.gain_zero` |
+| [Maximum](ATG/Graphs/Maximum.lean)<br>`Graphs/thm:continuous` | The maximum of the type price is attained and equals the tensor price.<br>`ATG.Graphs.classFee_to_limit`, `ATG.Graphs.typePrice_le_fee`, `ATG.Graphs.fee_le_of_types`, `ATG.Graphs.price_maximum` |
+| [Coarse](ATG/Graphs/Coarse.lean)<br>`Graphs/prop:coarse` | The deficit decreases under a local function of either observation.<br>`ATG.Graphs.fibre_extent`, `ATG.Graphs.fee_coarse`, `ATG.Graphs.empirical_coarse`, `ATG.Graphs.deficit_coarse`, `ATG.Graphs.deficit_reverse`, `ATG.Graphs.deficit_coarse_right` |
+| [Blend](ATG/Graphs/Blend.lean)<br>`Graphs/prop:channel` | Concavity of the type price and the entropy-corrected price on the closed simplex.<br>`ATG.Graphs.convex_laws`, `ATG.Graphs.empirical_merge`, `ATG.Graphs.Concatenates`, `ATG.Graphs.blend_empirical`, `ATG.Graphs.ratio_limit`, `ATG.Graphs.concat_concave`, `ATG.Graphs.batch_undivided`, `ATG.Graphs.empirical_concat`, `ATG.Graphs.corrected`, `ATG.Graphs.corrected_empirical`, `ATG.Graphs.comp_elim`, `ATG.Graphs.typePrice_concave`, `ATG.Graphs.corrected_concave` |
+| [Channel](ATG/Graphs/Channel.lean)<br>`Graphs/prop:channel` | Concavity of the excess on a slice with fixed conditional laws.<br>`ATG.Graphs.marginal_blend`, `ATG.Graphs.channelLaws`, `ATG.Graphs.convex_channel`, `ATG.Graphs.entropy_observe`, `ATG.Graphs.entropy_channel`, `ATG.Graphs.gain_channel`, `ATG.Graphs.channel_concave`, `ATG.Graphs.disclosure` |
+| [Transport](ATG/Graphs/Transport.lean)<br>`Graphs/thm:refine`, `Graphs/thm:join` | Pushforwards, identical fibres and reversal with simultaneous reversal of the price.<br>`ATG.Graphs.information_push`, `ATG.Graphs.deficit_push`, `ATG.Graphs.gain_push`, `ATG.Graphs.observe_congr`, `ATG.Graphs.information_congr`, `ATG.Graphs.typePrice_congr`, `ATG.Graphs.deficit_congr`, `ATG.Graphs.gain_congr`, `ATG.Graphs.information_reverse`, `ATG.Graphs.gain_reverse` |
+| [Kernel](ATG/Graphs/Kernel.lean)<br>`Graphs/thm:refine` | Conditional probabilities, with arbitrary completion on null fibres, and random deterministic maps.<br>`ATG.Graphs.joint_transform`, `ATG.Graphs.channel_transform`, `ATG.Graphs.channel_push`, `ATG.Graphs.marginal_refine`, `ATG.Graphs.marginal_select`, `ATG.Graphs.reverse_kernel`, `ATG.Graphs.decisionWeight`, `ATG.Graphs.decision_law`, `ATG.Graphs.decision_marginal` |
+| [Refinement](ATG/Graphs/Refinement.lean)<br>`Graphs/thm:refine` | Preservation of deficit and excess when the opposite conditional law is retained.<br>`ATG.Graphs.information_channel`, `ATG.Graphs.selection`, `ATG.Graphs.selected_channel`, `ATG.Graphs.decision_mix`, `ATG.Graphs.gain_refine`, `ATG.Graphs.deficit_refine`, `ATG.Graphs.gain_refine_right` |
+| [Cover](ATG/Graphs/Cover.lean)<br>`Graphs/lem:reverse` | Covering a finite group by translates with a logarithmic overhead.<br>`ATG.Graphs.few_misses`, `ATG.Graphs.choose_rounds`, `ATG.Graphs.translate_cover`, `ATG.Graphs.group_fraction`, `ATG.Graphs.fee_translate` |
+| [ReverseBound](ATG/Graphs/ReverseBound.lean)<br>`Graphs/lem:reverse` | The reverse restriction inequality obtained by taking powers.<br>`ATG.Graphs.log_affine_limit`, `ATG.Graphs.observed_homogeneous`, `ATG.Graphs.fee_translate_power`, `ATG.Graphs.reverse_orbit` |
+| [Join](ATG/Graphs/Join.lean)<br>`Graphs/thm:join`, `Graphs/sec:joint` | Bounds on joining two pairs and additivity on an independent product.<br>`ATG.Graphs.join_fees`, `ATG.Graphs.perm_pair_fibres`, `ATG.Graphs.join_classes`, `ATG.Graphs.join_empirical`, `ATG.Graphs.join_prices`, `ATG.Graphs.independent_prices`, `ATG.Graphs.information_factor`, `ATG.Graphs.productLaw`, `ATG.Graphs.product_law`, `ATG.Graphs.product_marginals`, `ATG.Graphs.product_push`, `ATG.Graphs.typePrice_product` |
+| [Triangle](ATG/Graphs/Triangle.lean)<br>`Graphs/thm:alpha` | Two-sided information estimates for a three-edge law.<br>`ATG.Graphs.three`, `ATG.Graphs.threeInfo`, `ATG.Graphs.threeGain`, `ATG.Graphs.threeDeficit`, `ATG.Graphs.three_law`, `ATG.Graphs.three_fst`, `ATG.Graphs.three_snd`, `ATG.Graphs.three_joint`, `ATG.Graphs.three_info_eq`, `ATG.Graphs.three_info_log`, `ATG.Graphs.three_info_lower`, `ATG.Graphs.neg_log_le`, `ATG.Graphs.three_info_upper`, `ATG.Graphs.three_info_bound`, `ATG.Graphs.three_bounds`, `ATG.Graphs.three_reverse` |
+| [Perspective](ATG/Graphs/Perspective.lean)<br>`Graphs/thm:alpha` | Separate concavity after normalization by the mass on the central edge.<br>`ATG.Graphs.pathLaw`, `ATG.Graphs.pathGain`, `ATG.Graphs.pathRatio`, `ATG.Graphs.pathChannel`, `ATG.Graphs.path_sum_lt`, `ATG.Graphs.path_law`, `ATG.Graphs.path_channel`, `ATG.Graphs.path_reverse`, `ATG.Graphs.path_nonneg`, `ATG.Graphs.path_scale`, `ATG.Graphs.path_concave`, `ATG.Graphs.path_ratio_bound`, `ATG.Graphs.path_ratio_left`, `ATG.Graphs.path_ratio_reverse`, `ATG.Graphs.path_ratio_mono` |
+| [Alpha](ATG/Graphs/Alpha.lean)<br>`Graphs/thm:alpha`, `Graphs/eq:three`, `Graphs/sec:alpha` | The two limits on the balanced path and the sharp bound on the open triangle.<br>`ATG.Graphs.ratios`, `ATG.Graphs.alpha`, `ATG.Graphs.coefficient`, `ATG.Graphs.ratios_nonempty`, `ATG.Graphs.ratios_half`, `ATG.Graphs.ratio_le`, `ATG.Graphs.alpha_bounds`, `ATG.Graphs.coefficient_bounds`, `ATG.Graphs.alpha_reverse`, `ATG.Graphs.ratio_limit_zero`, `ATG.Graphs.ratio_normalized`, `ATG.Graphs.three_upper`, `ATG.Graphs.balanced_limit`, `ATG.Graphs.balanced_information`, `ATG.Graphs.balanced_sharp`, `ATG.Graphs.best_lower` |
+| [Positive](ATG/Graphs/Positive.lean)<br>`Graphs/thm:alpha` | A common strictly positive lower bound from mixing an entropy and a price maximizer.<br>`ATG.Graphs.gain_score`, `ATG.Graphs.score_le_typePrice`, `ATG.Graphs.bits_path`, `ATG.Graphs.bits_simple`, `ATG.Graphs.bits_three`, `ATG.Graphs.bits_gain`, `ATG.Graphs.gain_witness`, `ATG.Graphs.alpha_uniform_positive`, `ATG.Graphs.alpha_positive` |
+| [Conditional](ATG/Graphs/Conditional.lean)<br>`Graphs/lem:or` | Conditional products and matching with no residual correlation term in the excess.<br>`ATG.Graphs.entropy_channel_sum`, `ATG.Graphs.gain_match`, `ATG.Graphs.channel_match`, `ATG.Graphs.marginal_id`, `ATG.Graphs.jointLaw`, `ATG.Graphs.joint_law`, `ATG.Graphs.joint_fst`, `ATG.Graphs.joint_channel`, `ATG.Graphs.joint_coordinates`, `ATG.Graphs.split_match` |
+| [Split](ATG/Graphs/Split.lean)<br>`Graphs/lem:or` | The logical OR of conditionally independent bits retains the relevant conditional law.<br>`ATG.Graphs.coin`, `ATG.Graphs.coin_law`, `ATG.Graphs.splitChannel`, `ATG.Graphs.split_channel`, `ATG.Graphs.splitLaw`, `ATG.Graphs.orBit`, `ATG.Graphs.split_three`, `ATG.Graphs.split_zero`, `ATG.Graphs.split_off`, `ATG.Graphs.split_law`, `ATG.Graphs.split_marginal`, `ATG.Graphs.row_pair_sum`, `ATG.Graphs.or_law`, `ATG.Graphs.split_reverse_channel`, `ATG.Graphs.or_gain` |
+| [Rare](ATG/Graphs/Rare.lean)<br>`Graphs/lem:or`, `Graphs/sec:rare` | A finite lower bound on the deficit and its limit after scaling one probability.<br>`ATG.Graphs.or_bound`, `ATG.Graphs.or_exponential`, `ATG.Graphs.or_logarithm`, `ATG.Graphs.rare_information`, `ATG.Graphs.rareBound`, `ATG.Graphs.rare_deficit`, `ATG.Graphs.rare_limit` |
+| [Dilute](ATG/Graphs/Dilute.lean)<br>`Graphs/lem:forbidden` | Independent erasure of the left observation and a quadratic total correlation bound.<br>`ATG.Graphs.deficit_blend`, `ATG.Graphs.constant_deficit`, `ATG.Graphs.liftedLaw`, `ATG.Graphs.erasedLaw`, `ATG.Graphs.dilute`, `ATG.Graphs.dilute_law`, `ATG.Graphs.dilute_right`, `ATG.Graphs.dilute_bound`, `ATG.Graphs.eraseMass`, `ATG.Graphs.dilute_left`, `ATG.Graphs.isRow`, `ATG.Graphs.rows_joint`, `ATG.Graphs.bool_mass`, `ATG.Graphs.dilute_row`, `ATG.Graphs.row_joint_entropy`, `ATG.Graphs.correlation_bound`, `ATG.Graphs.dilute_match` |
+| [Rows](ATG/Graphs/Rows.lean)<br>`Graphs/lem:forbidden` | A lower bound in terms of forbidden column sets for a fixed finite law.<br>`ATG.Graphs.bool_joint`, `ATG.Graphs.dilute_corner`, `ATG.Graphs.missingMass`, `ATG.Graphs.row_pair`, `ATG.Graphs.forbidden_row`, `ATG.Graphs.forbidden_sum`, `ATG.Graphs.forbidden_bound` |
+| [Regular](ATG/Graphs/Regular.lean)<br>`Graphs/thm:sharp` | Uniform masses on a homogeneous graph and the exact missing fraction of a type class.<br>`ATG.Graphs.Homogeneous.both`, `ATG.Graphs.Homogeneous.tally_eq`, `ATG.Graphs.regular_mass`, `ATG.Graphs.regular_entropy`, `ATG.Graphs.absent`, `ATG.Graphs.regular_absent`, `ATG.Graphs.regular_bound`, `ATG.Graphs.regular_transitive`, `ATG.Graphs.word_transitive`, `ATG.Graphs.class_bound` |
+| [Sharp](ATG/Graphs/Sharp.lean)<br>`Graphs/thm:sharp`, `Graphs/sec:sharp` | A least upper bound over all finite alphabets, with a lower bound uniform over planar systems.<br>`ATG.Graphs.empirical_sharp`, `ATG.Graphs.information_bound`, `ATG.Graphs.gain_bound`, `ATG.Graphs.informationRatios`, `ATG.Graphs.sharp_constant`, `ATG.Graphs.universal_coefficient` |
+| [Relative](ATG/Graphs/Relative.lean)<br>`Graphs/eq:test`, `Graphs/prop:uniformloss` | A quadratic test for relative entropy and a chi-squared upper bound.<br>`ATG.Graphs.relative`, `ATG.Graphs.relative_sum`, `ATG.Graphs.flat_pos`, `ATG.Graphs.tangent_test`, `ATG.Graphs.relative_test`, `ATG.Graphs.relative_nonneg`, `ATG.Graphs.chi_term`, `ATG.Graphs.relative_chi` |
+| [Holes](ATG/Graphs/Holes.lean)<br>`Graphs/sec:loss` | Missing fractions, mean squares, concentration and the uniform edge marginals.<br>`ATG.Graphs.holes`, `ATG.Graphs.rowMiss`, `ATG.Graphs.meanSquare`, `ATG.Graphs.scatter`, `ATG.Graphs.holes_comm`, `ATG.Graphs.holes_nonneg`, `ATG.Graphs.holes_lt`, `ATG.Graphs.rowMiss_nonneg`, `ATG.Graphs.rowMiss_le`, `ATG.Graphs.row_flat`, `ATG.Graphs.row_average`, `ATG.Graphs.variance_formula`, `ATG.Graphs.variance_nonneg`, `ATG.Graphs.scatter_identity`, `ATG.Graphs.scatter_lower` |
+| [Variance](ATG/Graphs/Variance.lean)<br>`Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | Cancellation of opposite tests for the edge law and a marginal.<br>`ATG.Graphs.opposite_tests`, `ATG.Graphs.swapped_simple`, `ATG.Graphs.variance_cost`, `ATG.Graphs.row_chi` |
+| [Loss](ATG/Graphs/Loss.lean)<br>`Graphs/thm:loss`, `Graphs/eq:lossmin`, `Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | The variational loss bound, the variance correction and the uniform edge estimate.<br>`ATG.Graphs.loss`, `ATG.Graphs.penalty`, `ATG.Graphs.relative_continuous`, `ATG.Graphs.penalty_continuous`, `ATG.Graphs.log_density`, `ATG.Graphs.loss_at_max`, `ATG.Graphs.loss_minimum`, `ATG.Graphs.penalty_variance`, `ATG.Graphs.loss_variance`, `ATG.Graphs.loss_uniform` |
+| [Necessary](ATG/Graphs/Necessary.lean)<br>`Graphs/thm:loss`, `Graphs/prop:uniformloss` | Bounds for the loss ratio and necessity when the loss coefficient is positive.<br>`ATG.Graphs.loss_ratio_lower`, `ATG.Graphs.loss_ratio_basic`, `ATG.Graphs.loss_ratio_upper`, `ATG.Graphs.holes_tendsto`, `ATG.Graphs.scatter_necessary` |
+| [Weighted](ATG/Graphs/Weighted.lean)<br>`Graphs/eq:weighted` | One-sided concavity on finite measures, including zero-weight branches.<br>`ATG.Graphs.total`, `ATG.Graphs.normalized`, `ATG.Graphs.weightedGain`, `ATG.Graphs.total_nonneg`, `ATG.Graphs.total_zero`, `ATG.Graphs.normalized_law`, `ATG.Graphs.weighted_nonneg`, `ATG.Graphs.weighted_reverse`, `ATG.Graphs.marginal_factor`, `ATG.Graphs.marginal_normalized`, `ATG.Graphs.weighted_channel`, `ATG.Graphs.weighted_disclose` |
+| [Draw](ATG/Graphs/Draw.lean)<br>`Graphs/prop:sample` | Sampling with replacement, retaining multiplicities and conditioning on each side.<br>`ATG.Graphs.independent_two`, `ATG.Graphs.tally_indicator`, `ATG.Graphs.draw_tally`, `ATG.Graphs.drawWeight`, `ATG.Graphs.counting_gain`, `ATG.Graphs.draw_bound` |
+| [Relabel](ATG/Graphs/Relabel.lean)<br>`Graphs/prop:sample` | Preservation under two relabellings through which the conditional laws factor.<br>`ATG.Graphs.channel_image`, `ATG.Graphs.gain_relabel` |
+| [Puncture](ATG/Graphs/Puncture.lean)<br>`Graphs/prop:sample`, `Graphs/fig:square` | A square sample with one missing pair gives the balanced three-edge law.<br>`ATG.Graphs.puncture`, `ATG.Graphs.isMark`, `ATG.Graphs.sideLength`, `ATG.Graphs.leafMass`, `ATG.Graphs.markedChannel`, `ATG.Graphs.puncture_total`, `ATG.Graphs.puncture_law`, `ATG.Graphs.puncture_row`, `ATG.Graphs.puncture_joint_swap`, `ATG.Graphs.puncture_col`, `ATG.Graphs.puncture_entry`, `ATG.Graphs.puncture_left`, `ATG.Graphs.puncture_right`, `ATG.Graphs.mark_mass`, `ATG.Graphs.puncture_three`, `ATG.Graphs.squareRate`, `ATG.Graphs.square_rate_formula`, `ATG.Graphs.square_nonneg`, `ATG.Graphs.square_limit`, `ATG.Graphs.puncture_price` |
+| [Single](ATG/Graphs/Single.lean)<br>`Graphs/prop:sample`, `Graphs/fig:square` | Equivalence of the sampled positions and edge multiplicities for one missing pair.<br>`ATG.Graphs.total_marginal`, `ATG.Graphs.weighted_push`, `ATG.Graphs.cellMiss`, `ATG.Graphs.support_push`, `ATG.Graphs.singleMiss`, `ATG.Graphs.single_push`, `ATG.Graphs.single_price` |
+| [DrawMean](ATG/Graphs/DrawMean.lean)<br>`Graphs/prop:sample` | First and second moments at distinct positions, including shared rows or columns.<br>`ATG.Graphs.cellMiss_flip`, `ATG.Graphs.cellMiss_binary`, `ATG.Graphs.miss_mean`, `ATG.Graphs.drawMean`, `ATG.Graphs.drawMean_flip`, `ATG.Graphs.drawMean_sum`, `ATG.Graphs.drawMean_sub`, `ATG.Graphs.drawMean_mul`, `ATG.Graphs.drawMean_le`, `ATG.Graphs.hit`, `ATG.Graphs.hit_mean`, `ATG.Graphs.hit_two_cols`, `ATG.Graphs.hit_two` |
+| [Sampling](ATG/Graphs/Sampling.lean)<br>`Graphs/prop:sample` | A finite estimate for every square sample size of at least two.<br>`ATG.Graphs.credit`, `ATG.Graphs.credit_unique`, `ATG.Graphs.credit_bound`, `ATG.Graphs.square_credit`, `ATG.Graphs.credit_mean`, `ATG.Graphs.sample_estimate` |
+| [Near](ATG/Graphs/Near.lean)<br>`Graphs/thm:near`, `Graphs/sec:sampling` | First-order asymptotics along arbitrary sequences and the conditional converse.<br>`ATG.Graphs.sample_upper`, `ATG.Graphs.first_order`, `ATG.Graphs.first_order_iff` |
+| [Diagonal](ATG/Graphs/Diagonal.lean)<br>`Graphs/cor:diagonal`, `Graphs/sec:examples` | Deleting a perfect matching, with q indexed by k + 2.<br>`ATG.Graphs.Side`, `ATG.Graphs.OffDiag`, `ATG.Graphs.diagLeft`, `ATG.Graphs.diagRight`, `ATG.Graphs.orderSize`, `ATG.Graphs.order_gt`, `ATG.Graphs.order_card`, `ATG.Graphs.order_grows`, `ATG.Graphs.diag_nonempty`, `ATG.Graphs.diag_simple`, `ATG.Graphs.diag_miss`, `ATG.Graphs.diag_rows`, `ATG.Graphs.diag_cols`, `ATG.Graphs.diag_holes`, `ATG.Graphs.diag_scatter`, `ATG.Graphs.diag_loss`, `ATG.Graphs.log_loss_ratio`, `ATG.Graphs.inverse_order`, `ATG.Graphs.inverse_order_pos`, `ATG.Graphs.inverse_order_lt`, `ATG.Graphs.diag_identity`, `ATG.Graphs.diagonal_limit` |
+| [RowExample](ATG/Graphs/RowExample.lean)<br>`Graphs/prop:row` | One edge in an exceptional row, with a complete rectangle on all remaining rows.<br>`ATG.Graphs.rectangle_lower`, `ATG.Graphs.Ordinary`, `ATG.Graphs.RowEdges`, `ATG.Graphs.rowLeft`, `ATG.Graphs.rowRight`, `ATG.Graphs.exceptional`, `ATG.Graphs.largeSize`, `ATG.Graphs.large_pos`, `ATG.Graphs.normal_card`, `ATG.Graphs.row_holes`, `ATG.Graphs.row_simple`, `ATG.Graphs.row_lower`, `ATG.Graphs.row_cost`, `ATG.Graphs.row_gain`, `ATG.Graphs.row_error`, `ATG.Graphs.row_gain_zero`, `ATG.Graphs.row_loss_identity`, `ATG.Graphs.row_loss_limit`, `ATG.Graphs.row_holes_limit` |
+
+## Cancellation. Catalyst cancellation for projective configurations
+
+[Preprint](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex) · [Lean sources](ATG/Cancellation/)
+
+The theorem concerns local changes on each grouped leg over the complex numbers. The one-term limit uses ordinary complex convergence. The catalyst is fixed throughout. The proof uses neither a nonsingular slice nor a decomposition theorem. The abstract and introduction summarize the two implications below. The final paragraph restricts the scope to single local images.
+
+### Recovering points from subspaces
+
+**[Basic](ATG/Cancellation/Basic.lean)** · `Cancellation/sec:question`, `Cancellation/thm:main`
+
+The common index set fixes the number of points. A permutation, one linear automorphism and a nonzero scale per label witness projective equivalence.
+
+`ATG.Cancellation.Simple`, `ATG.Cancellation.ProjectiveEquiv`
+
+**[Probe](ATG/Cancellation/Probe.lean)** · `Cancellation/sec:rec`, `Cancellation/eq:blocks`, `Cancellation/eq:probe`, `Cancellation/lem:probe`, `Cancellation/fig:probe`, `Cancellation/eq:totals`
+
+Each successful assignment of subspace indices is counted once. A single linear witness is used at every position. A functional avoiding finitely many hyperplanes gives a common map to the second list. Postcomposition preserves the subspace indices in the figure. Arbitrary block permutations preserve the totals.
+
+`ATG.Cancellation.Reaches`, `ATG.Cancellation.Probe`, `ATG.Cancellation.contractRight`, `ATG.Cancellation.contractRight_tmul`, `ATG.Cancellation.pure_ne_zero`, `ATG.Cancellation.probe_reaches`, `ATG.Cancellation.probe_post`, `ATG.Cancellation.probe_transfer`, `ATG.Cancellation.weight`, `ATG.Cancellation.weight_self`, `ATG.Cancellation.weight_reaches`, `ATG.Cancellation.weight_mono`, `ATG.Cancellation.invariant_totals`
+
+**[Triangular](ATG/Cancellation/Triangular.lean)** · `Cancellation/eq:totals`, `Cancellation/thm:rec`
+
+The maximal discrepancy argument in the proof of recover_columns compares counts at each distinct column. Its output finds a list on the source side that reaches the selected target.
+
+`ATG.Cancellation.recover_columns`
+
+**[Recovery](ATG/Cancellation/Recovery.lean)** · `Cancellation/thm:rec`, `Cancellation/eq:blocks`, `Cancellation/fig:route`
+
+Only the target must be simple and span. The auxiliary family is finite, nonempty and consists of nonzero subspaces. Its ambient space can have arbitrary dimension.
+
+`ATG.Cancellation.reaches_full`, `ATG.Cancellation.recover`
+
+### Cancelling an auxiliary tensor
+
+**[Mixed](ATG/Cancellation/Mixed.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main`, `Cancellation/cor:prod`
+
+Tensor notation here denotes bilinear maps on the dual input legs. The two inputs are lists of vectors and the single output lies in the grouped tensor product. Local equivalence uses two input isomorphisms and one output isomorphism. The labelled map is the bilinear form of the bare record. The two reverse constructions work with arbitrary catalyst and without a catalyst.
+
+`ATG.Cancellation.LocalEquiv`, `ATG.Cancellation.mixed`, `ATG.Cancellation.mixed_apply`, `ATG.Cancellation.labelled`, `ATG.Cancellation.rescaleLabels`, `ATG.Cancellation.rescaleLabels_apply`, `ATG.Cancellation.labelled_of_projective`, `ATG.Cancellation.mixed_of_projective`
+
+**[Central](ATG/Cancellation/Central.lean)** · `Cancellation/sec:iso`, `Cancellation/eq:central`, `Cancellation/lem:central`
+
+Adjoints and the projection identities are evaluated through the bilinear map. Products have support in both original supports. Conjugation transports the data.
+
+`ATG.Cancellation.AdjointPair`, `ATG.Cancellation.CentralProj`, `ATG.Cancellation.thirdSupport`, `ATG.Cancellation.central_id`, `ATG.Cancellation.central_comp`, `ATG.Cancellation.third_mem`, `ATG.Cancellation.third_ne_bot`, `ATG.Cancellation.third_comp_le`, `ATG.Cancellation.adjoint_transport`, `ATG.Cancellation.central_transport`, `ATG.Cancellation.third_transport`
+
+**[MinSupport](ATG/Cancellation/MinSupport.lean)** · `Cancellation/lem:central`
+
+The minimum is taken only over nonzero supports of central projections. Distinct minimum supports give orthogonal projections after evaluation. Linear independence gives finiteness in the first endomorphism space.
+
+`ATG.Cancellation.MinSupport`, `ATG.Cancellation.exists_minSupport`, `ATG.Cancellation.minSupport_orthogonal`, `ATG.Cancellation.minSupport_finite`
+
+**[BlockAdjoints](ATG/Cancellation/BlockAdjoints.lean)** · `Cancellation/eq:off`, `Cancellation/lem:extract`
+
+Different column directions separate the evaluated blocks. Diagonal insertion and extraction give adjoint pairs in both directions.
+
+`ATG.Cancellation.column_injective`, `ATG.Cancellation.column_disjoint`, `ATG.Cancellation.diagAt`, `ATG.Cancellation.placeAt`, `ATG.Cancellation.diagAt_apply`, `ATG.Cancellation.placeAt_apply`, `ATG.Cancellation.mixed_single_left`, `ATG.Cancellation.mixed_single_right`, `ATG.Cancellation.adjoint_place`, `ATG.Cancellation.adjoint_diag`, `ATG.Cancellation.adjoint_block_left`, `ATG.Cancellation.adjoint_block_right`
+
+**[BlockSupports](ATG/Cancellation/BlockSupports.lean)** · `Cancellation/eq:central`, `Cancellation/lem:extract`
+
+Central projections can be placed at one label. Their supports then tensor with that label. Every central projection of nonzero support contributes through a nonzero diagonal support. The evaluated block identity is applied to the first image to check the square.
+
+`ATG.Cancellation.central_place`, `ATG.Cancellation.central_diag`, `ATG.Cancellation.third_place`, `ATG.Cancellation.third_diag_le`, `ATG.Cancellation.third_diag_nonzero`
+
+**[SupportTransport](ATG/Cancellation/SupportTransport.lean)** · `Cancellation/lem:central`, `Cancellation/lem:extract`, `Cancellation/eq:blocks`, `Cancellation/thm:main`, `Cancellation/fig:route`
+
+Minimum supports in the mixed map are precisely the indicated tensor products. Distinct pairs give distinct subspaces. Transport under local equivalence yields one block permutation.
+
+`ATG.Cancellation.column_finrank`, `ATG.Cancellation.block_unique`, `ATG.Cancellation.minSupport_map`, `ATG.Cancellation.minSupport_map_iff`, `ATG.Cancellation.minSupport_mixed`, `ATG.Cancellation.minimum_transport`, `ATG.Cancellation.block_permutation`
+
+**[Isomorphism](ATG/Cancellation/Isomorphism.lean)** · `Cancellation/thm:main`
+
+Cancellation uses simplicity of both configurations and spanning of the target only. The second input may be infinite dimensional in the bilinear formulation.
+
+`ATG.Cancellation.cancel_local`, `ATG.Cancellation.mixed_iff_projective`
+
+### One-term degenerations
+
+**[DegComponents](ATG/Cancellation/DegComponents.lean)** · `Cancellation/sec:deg`, `Cancellation/lem:components`, `Cancellation/thm:main`
+
+The column classes are exactly the classes inseparable by a partition with disjoint spans. Their number is the dimension of the space of realizable eigenvalue lists.
+
+`ATG.Cancellation.lineAlgebra`, `ATG.Cancellation.lineAlgebra_one`, `ATG.Cancellation.lineAlgebra_mul`, `ATG.Cancellation.columnRelation`, `ATG.Cancellation.ColumnClass`, `ATG.Cancellation.columnClass`, `ATG.Cancellation.columnClass_out`, `ATG.Cancellation.columnClass_eq`, `ATG.Cancellation.lineAlgebra_indicator`, `ATG.Cancellation.lineAlgebra_finrank`, `ATG.Cancellation.columnSpan`, `ATG.Cancellation.indicator_iff_disjoint`, `ATG.Cancellation.columnClass_eq_iff_no_separation`
+
+**[DegStabilizer](ATG/Cancellation/DegStabilizer.lean)** · `Cancellation/sec:question`, `Cancellation/eq:tangent`, `Cancellation/eq:diag`, `Cancellation/prop:rank`
+
+In Section 1, ATG.Cancellation.Stab.function_dimension with J = I and E = A or B gives the input dimensions. The record on components is onto. Its kernel is independent of the spanning configuration, including unused directions. Equal component counts imply equal differential ranks for two simple spanning configurations.
+
+`ATG.Cancellation.Changes`, `ATG.Cancellation.onInputs`, `ATG.Cancellation.onInputs_apply`, `ATG.Cancellation.tangent`, `ATG.Cancellation.tangent_apply`, `ATG.Cancellation.effects`, `ATG.Cancellation.Stab.independent_terms`, `ATG.Cancellation.Stab.mixed_single_right`, `ATG.Cancellation.Stab.mixed_single_left`, `ATG.Cancellation.Stab.diag`, `ATG.Cancellation.Stab.diag_apply`, `ATG.Cancellation.Stab.diagonal_equation`, `ATG.Cancellation.Stab.diagonal_mem`, `ATG.Cancellation.Stab.diagonal_constant`, `ATG.Cancellation.Stab.record`, `ATG.Cancellation.Stab.record_surjective`, `ATG.Cancellation.Stab.off_diagonal`, `ATG.Cancellation.Stab.kernel_diag_zero`, `ATG.Cancellation.Stab.kernel_output_zero`, `ATG.Cancellation.Stab.transfer_kernel`, `ATG.Cancellation.Stab.residual`, `ATG.Cancellation.Stab.residual_le`, `ATG.Cancellation.Stab.function_dimension`, `ATG.Cancellation.Stab.dimension`, `ATG.Cancellation.tangent_rank_eq`
+
+**[DegIdentities](ATG/Cancellation/DegIdentities.lean)** · `Cancellation/lem:components`, `Cancellation/eq:diag`, `Cancellation/prop:rank`
+
+The indicator construction characterizes all componentwise constant lists. The residual kernel and its constant dimension give the uncompressed formula.
+
+`ATG.Cancellation.mem_lineAlgebra_iff`, `ATG.Cancellation.mem_effects_iff`, `ATG.Cancellation.Stab.mem_residual_iff`, `ATG.Cancellation.Stab.uniform_dimension`
+
+**[DegConcise](ATG/Cancellation/DegConcise.lean)** · `Cancellation/cor:concise`
+
+For trivial input radicals and spanning values, the residual kernel is a product of copies of the kernel of the third projection. Its image dimension gives the component coefficient.
+
+`ATG.Cancellation.Concise`, `ATG.Cancellation.thirdProjection`, `ATG.Cancellation.output_ext`, `ATG.Cancellation.outputEffect`, `ATG.Cancellation.effectEquiv`, `ATG.Cancellation.inputs_range`, `ATG.Cancellation.inputs_ker`, `ATG.Cancellation.input_effect_zero`, `ATG.Cancellation.putDiagonal`, `ATG.Cancellation.putDiagonal_injective`, `ATG.Cancellation.by_diagonal`, `ATG.Cancellation.diagonal_range_le`, `ATG.Cancellation.residual_eq_diagonal`, `ATG.Cancellation.concise_dimension`
+
+**[DegLimit](ATG/Cancellation/DegLimit.lean)** · `Cancellation/sec:question`, `Cancellation/sec:deg`, `Cancellation/thm:main`, `Cancellation/lem:orbit`
+
+Every linear test uses the same sequence of triples, possibly singular. In finite-dimensional normed coordinates this is exactly membership in the ordinary closure. Invertible equivalence gives a constant sequence with the inverse input maps and the original output map.
+
+`ATG.Cancellation.imageBy`, `ATG.Cancellation.imageBy_apply`, `ATG.Cancellation.Degenerates`, `ATG.Cancellation.LocalEquiv.degenerates`, `ATG.Cancellation.Degenerates.mem_closure`, `ATG.Cancellation.degenerates_iff_mem_closure`
+
+**[DegFiber](ATG/Cancellation/DegFiber.lean)** · `Cancellation/lem:orbit`
+
+Transcendence degree gives one algebraic relation per coordinate of the space of bilinear maps. Their product specializes to a nonzero univariate polynomial on a dense set of slices.
+
+`ATG.Cancellation.Slice.Poly`, `ATG.Cancellation.Slice.poly_const`, `ATG.Cancellation.Slice.poly_linear`, `ATG.Cancellation.Slice.Poly.add`, `ATG.Cancellation.Slice.Poly.linear`, `ATG.Cancellation.Slice.Poly.bilinear`, `ATG.Cancellation.Slice.relation`, `ATG.Cancellation.Slice.specialization`, `ATG.Cancellation.Slice.finite_fiber`
+
+**[DegOrbit](ATG/Cancellation/DegOrbit.lean)** · `Cancellation/lem:orbit`, `Cancellation/rem:action`
+
+For a polynomial linear action of a finite-dimensional complex algebra, exponentiating the differential kernel extends identities. At equal rank the target chart reaches a common finite slice. The unit used to reach it may depend on the point, and compactness preserves membership at the limit.
+
+`ATG.Cancellation.Slice.dense_units`, `ATG.Cancellation.Slice.chart_open`, `ATG.Cancellation.Slice.Action`, `ATG.Cancellation.Slice.Action.orbit`, `ATG.Cancellation.Slice.Action.closure_le`, `ATG.Cancellation.Slice.Action.exp_fixes`, `ATG.Cancellation.Slice.Action.identity_extension`, `ATG.Cancellation.Slice.Action.generic_slice`, `ATG.Cancellation.Slice.Action.slice_open`, `ATG.Cancellation.Slice.Action.slice_closed`, `ATG.Cancellation.Slice.Action.same_orbit`
+
+**[DegAction](ATG/Cancellation/DegAction.lean)** · `Cancellation/eq:tangent`, `Cancellation/lem:orbit`, `Cancellation/thm:main`, `Cancellation/rem:action`, `Cancellation/fig:route`
+
+The input slots use opposite composition. The differential agrees with the displayed tangent map in normed coordinates. The equal-rank test applies to arbitrary three-leg maps.
+
+`ATG.Cancellation.LocalAction.triple_deriv`, `ATG.Cancellation.LocalAction.Parameters`, `ATG.Cancellation.LocalAction.unbundle`, `ATG.Cancellation.LocalAction.inputA`, `ATG.Cancellation.LocalAction.inputB`, `ATG.Cancellation.LocalAction.output`, `ATG.Cancellation.LocalAction.transform`, `ATG.Cancellation.LocalAction.transform_eq`, `ATG.Cancellation.LocalAction.transform_one`, `ATG.Cancellation.LocalAction.transform_mul`, `ATG.Cancellation.LocalAction.derivative`, `ATG.Cancellation.LocalAction.bundle`, `ATG.Cancellation.LocalAction.transform_cont`, `ATG.Cancellation.LocalAction.transform_deriv`, `ATG.Cancellation.LocalAction.action`, `ATG.Cancellation.LocalAction.rank`, `ATG.Cancellation.LocalAction.local_of_unit`, `ATG.Cancellation.LocalAction.of_rank_normed`, `ATG.Cancellation.Degenerates.localEquiv_of_rank`, `ATG.Cancellation.mixed_local_of_degenerates`
+
+**[Degeneration](ATG/Cancellation/Degeneration.lean)** · `Cancellation/thm:main`
+
+Both configurations are simple and spanning and all spaces are finite dimensional. Only the number of components is equated. Both implications use one fixed nonzero catalyst.
+
+`ATG.Cancellation.degeneration_iff_projective`
+
+### Products of configurations on lines
+
+**[Digits](ATG/Cancellation/Digits.lean)** · `Cancellation/sec:prod`, `Cancellation/cor:prod`
+
+Finite digit sets can have unrelated sizes. Products of the spanning letters span the full tensor space.
+
+`ATG.Cancellation.Plane`, `ATG.Cancellation.WordSpace`, `ATG.Cancellation.Digits`, `ATG.Cancellation.words`, `ATG.Cancellation.insertDigit`, `ATG.Cancellation.insertDigit_letter`, `ATG.Cancellation.plane_pair`, `ATG.Cancellation.third_letter`, `ATG.Cancellation.letters_span`, `ATG.Cancellation.words_span`
+
+**[VectorTest](ATG/Cancellation/VectorTest.lean)** · `Cancellation/sec:prod`, `Cancellation/cor:prod`
+
+Products of functionals test nonzero words, distinct directions and constraints on three collinear words.
+
+`ATG.Cancellation.letter_test`, `ATG.Cancellation.word_test`, `ATG.Cancellation.words_simple`, `ATG.Cancellation.one_difference`, `ATG.Cancellation.insertDigit_injective`
+
+**[WordConnected](ATG/Cancellation/WordConnected.lean)** · `Cancellation/cor:prod`, `Cancellation/lem:components`
+
+A single endomorphism sends each word vector to a scalar multiple of itself. The scalar may be zero. A third point on each fiber identifies these scalars. Single-coordinate updates then make the entire eigenvalue list constant, also after reindexing.
+
+`ATG.Cancellation.word_eigenvalue`, `ATG.Cancellation.word_update_equal`, `ATG.Cancellation.word_constant`, `ATG.Cancellation.words_connected_reindex`, `ATG.Cancellation.words_connected`
+
+**[Fibers](ATG/Cancellation/Fibers.lean)** · `Cancellation/cor:prod`, `Cancellation/rem:multiplicity`
+
+A pair differing in one position determines the whole fiber as its collinear word set. Three different collinear words can differ in only one position.
+
+`ATG.Cancellation.Axis`, `ATG.Cancellation.axis_update`, `ATG.Cancellation.Axis.eq_update`, `ATG.Cancellation.Axis.ne`, `ATG.Cancellation.Axis.unique`, `ATG.Cancellation.choose_on_axis`, `ATG.Cancellation.OnLine`, `ATG.Cancellation.line_axis`, `ATG.Cancellation.line_iff_axis`
+
+**[AxisTransport](ATG/Cancellation/AxisTransport.lean)** · `Cancellation/cor:prod`, `Cancellation/rem:multiplicity`
+
+The lines through one word give a permutation of the digit positions. Restriction to each line yields the corresponding projective equivalence of the letter lists.
+
+`ATG.Cancellation.Matches`, `ATG.Cancellation.Matches.inverse`, `ATG.Cancellation.Matches.line`, `ATG.Cancellation.Matches.axis`, `ATG.Cancellation.Matches.axes`, `ATG.Cancellation.SameLine`, `ATG.Cancellation.Matches.factor`, `ATG.Cancellation.recover_factors`
+
+**[LineCounts](ATG/Cancellation/LineCounts.lean)** · `Cancellation/rem:multiplicity`
+
+Only maximal collinear sets of at least three words are counted. For a type of size k each such line is represented by k choices of base word and a unique digit. The count gives the exact quotient sk/M.
+
+`ATG.Cancellation.axes_eq`, `ATG.Cancellation.line_count`, `ATG.Cancellation.digit_multiplicity`
+
+**[Product](ATG/Cancellation/Product.lean)** · `Cancellation/cor:prod`
+
+Both products use one finite position set D. The bijection τ of word sets is fixed arbitrarily. The matching permutation p of D is then obtained from the maximal lines. Permuting positions and tensoring the letter maps gives the converse and the invertible characterization.
+
+`ATG.Cancellation.match_of_factors`, `ATG.Cancellation.product_iff`, `ATG.Cancellation.words_reindex_simple`, `ATG.Cancellation.words_reindex_span`, `ATG.Cancellation.product_local_iff`
+
+**[ProductDegeneration](ATG/Cancellation/ProductDegeneration.lean)** · `Cancellation/cor:prod`
+
+For nonzero finite-dimensional catalysts, the one-term degeneration criterion is exactly the existence of a matching of projective digit types.
+
+`ATG.Cancellation.product_degeneration_iff`
