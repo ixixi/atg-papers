@@ -193,10 +193,10 @@ In the order $(X,Z,\text{edge})$ and in both
 orders with the edge site listed in the middle, we use the local
 rules of \cite[Section~1]{A}. The value $f$ is monotone under
 independent linear maps, multiplicative on tensor products and
-additive on direct sums, with $f(0)=0$. Sharing an index of size $r$
-between two sites costs $\ln r$, and sharing it among all three costs
-$\tfrac32\ln r$. When reordering tensor factors we keep the sites
-fixed. No symmetry under exchanging sites is assumed.
+additive on direct sums, with $f(0)=0$. In bits, sharing an index of
+size $r$ costs $\lb r$ for two sites and $\tfrac32\lb r$ for all three.
+When reordering tensor factors we keep the sites fixed.
+No symmetry under exchanging sites is assumed.
 
 We use two consequences of the local rules. An ordinary sum of $r$
 tensors has price at most the largest summand price plus
@@ -1444,8 +1444,8 @@ To compare with a list, we apply the Fourier construction to many
 cycles together, paying for the doubling of the modulus only once.
 
 \begin{proof}[The limit]
-For an edge-transitive graph $G$ with $M$ edges and any nonempty
-subset $S$ of edges,
+Let $G$ have $M$ edges and admit an edge-transitive action preserving
+both sides. For any nonempty set $S$ of edges,
 \[
  H(\T_G)\le H(\T_{G|S})+\tfrac32\ln(M/|S|).
 \]
@@ -1940,22 +1940,27 @@ system satisfies $\alpha_H<1/2$, or whether different systems give
 different values of $\alpha_H$.
 
 \paragraph{Formal proofs and scope.}
-The \href{https://github.com/ixixi/atg-papers}{Lean 4 repository}
-pairs the TeX source with a proof index in \texttt{FORMALIZATION.md}.
-Use the index and the directory \texttt{ATG/Graphs} at the same
-revision as this paper. In the namespace \texttt{ATG.Graphs},
-the earlier proofs of
-\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Classification.lean\#L51}{\texttt{graph\_classification}},
-\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Sharp.lean\#L58}{\texttt{universal\_coefficient}},
-\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Near.lean\#L37}{\texttt{first\_order}}
-and
-\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Near.lean\#L51}{\texttt{first\_order\_iff}}
-are linked at revision \texttt{fe6d751}. The code also
-includes \texttt{support\_equality}, \texttt{residual\_sharp},
-\texttt{cycle\_limit}, \texttt{binary\_nonzero}, \texttt{alpha\_number},
-\texttt{graph\_number}, \texttt{loss\_spread} and
-\texttt{sample\_refined}. The planar system is an input to the
-formalization. We do not prove its existence.
+\newcommand{\graphproof}[3]{\href{https://github.com/ixixi/atg-papers/blob/5c448b86f4656ecbb4e0800ebbd3e125cff7b97a/ATG/Graphs/#1.lean\#L#2}{\texttt{#3}}}
+The \href{https://github.com/ixixi/atg-papers}{Lean 4 repository} contains the
+\href{https://github.com/ixixi/atg-papers/blob/5c448b86f4656ecbb4e0800ebbd3e125cff7b97a/FORMALIZATION.md\#graphs-equality-and-sharp-information-bounds-for-bipartite-graph-tensor-prices}{proof index} and the
+\href{https://github.com/ixixi/atg-papers/tree/5c448b86f4656ecbb4e0800ebbd3e125cff7b97a/ATG/Graphs}{\texttt{ATG/Graphs}}
+sources at revision \texttt{5c448b8}.
+In the namespace \texttt{ATG.Graphs}, the graph classification and gap
+are given by \graphproof{Classification}{51}{graph\_classification} and
+\graphproof{PathNumber}{51}{graph\_number}. For the information bounds see
+\graphproof{Sharp}{58}{universal\_coefficient},
+\graphproof{SupportLaw}{62}{support\_equality} and
+\graphproof{Individual}{65}{residual\_sharp}.
+For cycles and the numerical bound see
+\graphproof{Limit}{36}{cycle\_limit},
+\graphproof{ListInputs}{74}{binary\_nonzero} and
+\graphproof{CycleNumber}{44}{alpha\_number}.
+For missing pairs see
+\graphproof{Spread}{64}{loss\_spread},
+\graphproof{PairCount}{65}{sample\_refined},
+\graphproof{Near}{37}{first\_order} and
+\graphproof{Near}{51}{first\_order\_iff}.
+The planar system is an input to the formalization. We do not prove its existence.
 
 \paragraph{AI assistance.}
 AI systems contributed mathematical arguments, drafting, Lean
