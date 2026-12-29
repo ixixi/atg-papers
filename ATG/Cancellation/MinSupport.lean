@@ -10,20 +10,21 @@ namespace ATG.Cancellation
 
 open Module
 
-variable {A B C : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
-  [AddCommGroup C] [Module ℂ C] {R : A →ₗ[ℂ] B →ₗ[ℂ] C}
+variable {𝕜 : Type} [Field 𝕜]
+variable {A B C : Type} [AddCommGroup A] [Module 𝕜 A] [AddCommGroup B] [Module 𝕜 B]
+  [AddCommGroup C] [Module 𝕜 C] {R : A →ₗ[𝕜] B →ₗ[𝕜] C}
 
 /-- Equal-dimensional supports are recorded without multiplicities. -/
-def MinSupport (R : A →ₗ[ℂ] B →ₗ[ℂ] C) (U : Submodule ℂ C) : Prop :=
+def MinSupport (R : A →ₗ[𝕜] B →ₗ[𝕜] C) (U : Submodule 𝕜 C) : Prop :=
   U ≠ ⊥ ∧ (∃ p, CentralProj R p ∧ thirdSupport R p = U) ∧
     ∀ p, CentralProj R p → thirdSupport R p ≠ ⊥ →
-      finrank ℂ U ≤ finrank ℂ (thirdSupport R p)
+      finrank 𝕜 U ≤ finrank 𝕜 (thirdSupport R p)
 
 theorem exists_minSupport (hR : R ≠ 0) :
     ∃ U, MinSupport R U := by
   classical
   let P := fun n : ℕ => ∃ p, CentralProj R p ∧ thirdSupport R p ≠ ⊥ ∧
-    finrank ℂ (thirdSupport R p) = n
+    finrank 𝕜 (thirdSupport R p) = n
   have hex : ∃ n, P n := by
     refine ⟨_, LinearMap.id, central_id _, third_ne_bot.mpr ?_, rfl⟩
     by_contra! hz
@@ -33,12 +34,12 @@ theorem exists_minSupport (hR : R ≠ 0) :
   rw [hr]
   exact Nat.find_min' hex ⟨q, hq, hqn, rfl⟩
 
-variable [FiniteDimensional ℂ C]
+variable [FiniteDimensional 𝕜 C]
 
 /-- Representatives for two different minimum supports multiply to zero after testing by R. -/
-theorem minSupport_orthogonal {U W : Submodule ℂ C} (hU : MinSupport R U)
+theorem minSupport_orthogonal {U W : Submodule 𝕜 C} (hU : MinSupport R U)
     (hW : MinSupport R W) (hd : U ≠ W)
-    {p u : Module.End ℂ A} (hp : CentralProj R p) (hu : CentralProj R u)
+    {p u : Module.End 𝕜 A} (hp : CentralProj R p) (hu : CentralProj R u)
     (hep : thirdSupport R p = U) (heu : thirdSupport R u = W) (a : A) (b : B) :
     R (p (u a)) b = 0 := by
   by_contra hn
@@ -50,16 +51,16 @@ theorem minSupport_orthogonal {U W : Submodule ℂ C} (hU : MinSupport R U)
   have eW := Submodule.eq_of_le_of_finrank_le (hl.trans inf_le_right) (hW.2.2 _ hc hne)
   exact hd (eU.symm.trans eW)
 
-theorem minSupport_finite [FiniteDimensional ℂ A] (R : A →ₗ[ℂ] B →ₗ[ℂ] C) :
+theorem minSupport_finite [FiniteDimensional 𝕜 A] (R : A →ₗ[𝕜] B →ₗ[𝕜] C) :
     Set.Finite {U | MinSupport R U} := by
   classical
-  let J := {U : Submodule ℂ C // MinSupport R U}
+  let J := {U : Submodule 𝕜 C // MinSupport R U}
   choose p hp he using fun j : J => j.property.2.1
-  have hli : LinearIndependent ℂ p := by
+  have hli : LinearIndependent 𝕜 p := by
     refine linearIndependent_iff'.mpr fun s f h k hk => ?_
     have hk' : thirdSupport R (p k) ≠ ⊥ := (he k).symm ▸ k.property.1
     obtain ⟨a, b, hn⟩ := third_ne_bot.mp hk'
-    have hv := congrArg (fun F : Module.End ℂ A => R (F (p k a)) b) h
+    have hv := congrArg (fun F : Module.End 𝕜 A => R (F (p k a)) b) h
     simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply, map_sum,
       map_zero, map_smul] at hv
     rw [Finset.sum_eq_single_of_mem k hk] at hv

@@ -10,24 +10,25 @@ the tensor, so no nondegeneracy of either input is required. -/
 noncomputable section
 namespace ATG.Cancellation
 
-variable {A B C : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
-  [AddCommGroup C] [Module ℂ C]
+variable {𝕜 : Type} [Field 𝕜]
+variable {A B C : Type} [AddCommGroup A] [Module 𝕜 A] [AddCommGroup B] [Module 𝕜 B]
+  [AddCommGroup C] [Module 𝕜 C]
 
-def AdjointPair (R : A →ₗ[ℂ] B →ₗ[ℂ] C) (p : Module.End ℂ A) (q : Module.End ℂ B) : Prop :=
+def AdjointPair (R : A →ₗ[𝕜] B →ₗ[𝕜] C) (p : Module.End 𝕜 A) (q : Module.End 𝕜 B) : Prop :=
   ∀ a b, R (p a) b = R a (q b)
 
 /-- A central idempotent modulo the left radical. -/
-def CentralProj (R : A →ₗ[ℂ] B →ₗ[ℂ] C) (p : Module.End ℂ A) : Prop :=
+def CentralProj (R : A →ₗ[𝕜] B →ₗ[𝕜] C) (p : Module.End 𝕜 A) : Prop :=
   (∃ q, AdjointPair R p q) ∧ (∀ a b, R (p (p a)) b = R (p a) b) ∧
     ∀ u v, AdjointPair R u v → ∀ a b, R (p (u a)) b = R (p a) (v b)
 
 /-- The third support after applying a left endomorphism. -/
-def thirdSupport (R : A →ₗ[ℂ] B →ₗ[ℂ] C) (p : Module.End ℂ A) : Submodule ℂ C :=
-  Submodule.span ℂ {z | ∃ a b, R (p a) b = z}
+def thirdSupport (R : A →ₗ[𝕜] B →ₗ[𝕜] C) (p : Module.End 𝕜 A) : Submodule 𝕜 C :=
+  Submodule.span 𝕜 {z | ∃ a b, R (p a) b = z}
 
-variable {R S : A →ₗ[ℂ] B →ₗ[ℂ] C} {p u : Module.End ℂ A}
+variable {R S : A →ₗ[𝕜] B →ₗ[𝕜] C} {p u : Module.End 𝕜 A}
 
-theorem central_id (R : A →ₗ[ℂ] B →ₗ[ℂ] C) : CentralProj R LinearMap.id :=
+theorem central_id (R : A →ₗ[𝕜] B →ₗ[𝕜] C) : CentralProj R LinearMap.id :=
   ⟨⟨LinearMap.id, fun _ _ => rfl⟩, fun _ _ => rfl, fun _ _ h => h⟩
 
 theorem central_comp (hp : CentralProj R p) (hu : CentralProj R u) :
@@ -44,7 +45,7 @@ theorem central_comp (hp : CentralProj R p) (hu : CentralProj R u) :
     rw [hv, h, hv] at hc
     rw [hp.2.2 u v hv, hp.2.2 F G h, hc, hp.2.2 u v hv]
 
-theorem third_mem (R : A →ₗ[ℂ] B →ₗ[ℂ] C) (p : Module.End ℂ A) (a : A) (b : B) :
+theorem third_mem (R : A →ₗ[𝕜] B →ₗ[𝕜] C) (p : Module.End 𝕜 A) (a : A) (b : B) :
     R (p a) b ∈ thirdSupport R p := Submodule.subset_span ⟨a, b, rfl⟩
 
 theorem third_ne_bot : thirdSupport R p ≠ ⊥ ↔ ∃ a b, R (p a) b ≠ 0 := by
@@ -57,7 +58,7 @@ theorem third_ne_bot : thirdSupport R p ≠ ⊥ ↔ ∃ a b, R (p a) b ≠ 0 := 
     rintro z ⟨a, b, rfl⟩
     exact h0 a b
   · rintro ⟨a, b, hab⟩ h
-    exact hab (show R (p a) b ∈ (⊥ : Submodule ℂ C) from h ▸ third_mem R p a b)
+    exact hab (show R (p a) b ∈ (⊥ : Submodule 𝕜 C) from h ▸ third_mem R p a b)
 
 theorem third_comp_le (hp : CentralProj R p) :
     thirdSupport R (p.comp u) ≤ thirdSupport R p ⊓ thirdSupport R u := by
@@ -68,10 +69,10 @@ theorem third_comp_le (hp : CentralProj R p) :
   rw [LinearMap.comp_apply, hq]
   exact third_mem R u a (q b)
 
-variable {α : A ≃ₗ[ℂ] A} {β : B ≃ₗ[ℂ] B} {γ : C ≃ₗ[ℂ] C}
+variable {α : A ≃ₗ[𝕜] A} {β : B ≃ₗ[𝕜] B} {γ : C ≃ₗ[𝕜] C}
 
 theorem adjoint_transport (h : ∀ a b, γ (R a b) = S (α a) (β b))
-    {q : Module.End ℂ B} (hp : AdjointPair R p q) :
+    {q : Module.End 𝕜 B} (hp : AdjointPair R p q) :
     AdjointPair S (α.conj p) (β.conj q) := by
   intro a b
   obtain ⟨x, rfl⟩ := α.surjective a
@@ -96,7 +97,7 @@ theorem central_transport (h : ∀ a b, γ (R a b) = S (α a) (β b))
     simpa only [LinearEquiv.conj_apply_apply, LinearEquiv.symm_symm, h,
       LinearEquiv.apply_symm_apply] using congrArg γ hx
 
-theorem third_transport (h : ∀ a b, γ (R a b) = S (α a) (β b)) (p : Module.End ℂ A) :
+theorem third_transport (h : ∀ a b, γ (R a b) = S (α a) (β b)) (p : Module.End 𝕜 A) :
     (thirdSupport R p).map γ.toLinearMap = thirdSupport S (α.conj p) := by
   unfold thirdSupport
   rw [Submodule.map_span]

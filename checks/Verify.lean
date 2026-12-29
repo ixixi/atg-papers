@@ -252,7 +252,53 @@ import all ATG.Graphs.Variance
 import all ATG.Graphs.Weighted
 import all ATG.Graphs.WordEntropy
 import all ATG.Graphs.Words
+import all ATG.Graphs.Arc
+import all ATG.Graphs.BinaryLimit
+import all ATG.Graphs.BitMix
+import all ATG.Graphs.Common
+import all ATG.Graphs.Coprime
+import all ATG.Graphs.CycleLimit
+import all ATG.Graphs.CycleNumber
+import all ATG.Graphs.Dual
+import all ATG.Graphs.Effective
+import all ATG.Graphs.Erase
+import all ATG.Graphs.ErasureMatch
+import all ATG.Graphs.Even
+import all ATG.Graphs.Filters
+import all ATG.Graphs.Gray
+import all ATG.Graphs.Individual
+import all ATG.Graphs.Limit
+import all ATG.Graphs.Mass
+import all ATG.Graphs.Minor
+import all ATG.Graphs.Mixture
+import all ATG.Graphs.Obstruction
+import all ATG.Graphs.OneBit
+import all ATG.Graphs.PairCount
+import all ATG.Graphs.Parity
+import all ATG.Graphs.PathNumber
+import all ATG.Graphs.Powers
+import all ATG.Graphs.ProductCycle
+import all ATG.Graphs.RankOne
+import all ATG.Graphs.Residual
+import all ATG.Graphs.SliceEdges
+import all ATG.Graphs.Slope
+import all ATG.Graphs.Spread
+import all ATG.Graphs.Endpoints
+import all ATG.Graphs.ExactCounts
+import all ATG.Graphs.FiniteLoss
+import all ATG.Graphs.FiniteSteps
+import all ATG.Graphs.GraphWitness
+import all ATG.Graphs.ListInputs
+import all ATG.Graphs.LocalBounds
+import all ATG.Graphs.ManyCycles
+import all ATG.Graphs.OptimalLaw
+import all ATG.Graphs.PowerEquality
+import all ATG.Graphs.ResidueFamily
+import all ATG.Graphs.SupportLaw
+import all ATG.Graphs.TrialCounts
+import all ATG.Graphs.TupleChannel
 import all ATG.Cancellation.AxisTransport
+import all ATG.Cancellation.Bare
 import all ATG.Cancellation.Basic
 import all ATG.Cancellation.BlockAdjoints
 import all ATG.Cancellation.BlockSupports
@@ -264,17 +310,77 @@ import all ATG.Cancellation.DegFiber
 import all ATG.Cancellation.DegIdentities
 import all ATG.Cancellation.DegLimit
 import all ATG.Cancellation.DegOrbit
+import all ATG.Cancellation.DegRank
 import all ATG.Cancellation.DegStabilizer
+import all ATG.Cancellation.DegStrict
+import all ATG.Cancellation.DegSupport
 import all ATG.Cancellation.Degeneration
 import all ATG.Cancellation.Digits
+import all ATG.Cancellation.Endpoints
 import all ATG.Cancellation.Fibers
+import all ATG.Cancellation.GhzBoundary
+import all ATG.Cancellation.GhzCenter
+import all ATG.Cancellation.GhzComponents
+import all ATG.Cancellation.GhzConjugate
+import all ATG.Cancellation.GhzCopies
+import all ATG.Cancellation.GhzCorrect
+import all ATG.Cancellation.GhzCounting
+import all ATG.Cancellation.GhzDet
+import all ATG.Cancellation.GhzDetails
+import all ATG.Cancellation.GhzDivisor
+import all ATG.Cancellation.GhzDot
+import all ATG.Cancellation.GhzFactors
+import all ATG.Cancellation.GhzFrameBasis
+import all ATG.Cancellation.GhzFrames
+import all ATG.Cancellation.GhzLabel
+import all ATG.Cancellation.GhzLift
+import all ATG.Cancellation.GhzLiftDetails
+import all ATG.Cancellation.GhzLiftFrames
+import all ATG.Cancellation.GhzMarkImage
+import all ATG.Cancellation.GhzMoving
+import all ATG.Cancellation.GhzNecessity
+import all ATG.Cancellation.GhzPackUtil
+import all ATG.Cancellation.GhzPacking
+import all ATG.Cancellation.GhzPresentation
+import all ATG.Cancellation.GhzRank
+import all ATG.Cancellation.GhzRecover
+import all ATG.Cancellation.GhzRelations
+import all ATG.Cancellation.GhzRepeat
+import all ATG.Cancellation.GhzRoute
+import all ATG.Cancellation.GhzScaled
+import all ATG.Cancellation.GhzSequence
+import all ATG.Cancellation.GhzSizes
+import all ATG.Cancellation.GhzSlice
+import all ATG.Cancellation.GhzSufficiency
+import all ATG.Cancellation.GhzThirty
+import all ATG.Cancellation.GhzTypes
+import all ATG.Cancellation.GhzWeak
+import all ATG.Cancellation.InjectiveProfiles
 import all ATG.Cancellation.Isomorphism
 import all ATG.Cancellation.LineCounts
 import all ATG.Cancellation.MinSupport
 import all ATG.Cancellation.Mixed
+import all ATG.Cancellation.MultiBasis
+import all ATG.Cancellation.MultiBlock
+import all ATG.Cancellation.MultiBlocks
+import all ATG.Cancellation.MultiBridge
+import all ATG.Cancellation.MultiCancel
+import all ATG.Cancellation.MultiCoordinates
+import all ATG.Cancellation.MultiEquations
+import all ATG.Cancellation.MultiGrouped
+import all ATG.Cancellation.MultiMaps
+import all ATG.Cancellation.MultiMultiplicity
+import all ATG.Cancellation.MultiPairs
+import all ATG.Cancellation.MultiStrata
+import all ATG.Cancellation.MultiSupplement
+import all ATG.Cancellation.MultiTensor
+import all ATG.Cancellation.MultiTuple
+import all ATG.Cancellation.MultiWeight
 import all ATG.Cancellation.Probe
 import all ATG.Cancellation.Product
 import all ATG.Cancellation.ProductDegeneration
+import all ATG.Cancellation.ProductLines
+import all ATG.Cancellation.Profiles
 import all ATG.Cancellation.Recovery
 import all ATG.Cancellation.SupportTransport
 import all ATG.Cancellation.Triangular
@@ -10907,6 +11013,938 @@ import all ATG.Cancellation.WordConnected
 #print ATG.Graphs.perm_volume
 #print axioms ATG.Graphs.perm_volume
 
+#check ATG.Graphs.Arc
+#print ATG.Graphs.Arc
+#print axioms ATG.Graphs.Arc
+
+#check ATG.Graphs.arcL
+#print ATG.Graphs.arcL
+#print axioms ATG.Graphs.arcL
+
+#check ATG.Graphs.arcR
+#print ATG.Graphs.arcR
+#print axioms ATG.Graphs.arcR
+
+#check ATG.Graphs.arcBit
+#print ATG.Graphs.arcBit
+#print axioms ATG.Graphs.arcBit
+
+#check ATG.Graphs.arcMap
+#print ATG.Graphs.arcMap
+#print axioms ATG.Graphs.arcMap
+
+#check ATG.Graphs.arc_left
+#print ATG.Graphs.arc_left
+#print axioms ATG.Graphs.arc_left
+
+#check ATG.Graphs.arc_right
+#print ATG.Graphs.arc_right
+#print axioms ATG.Graphs.arc_right
+
+#check ATG.Graphs.arc_step
+#print ATG.Graphs.arc_step
+#print axioms ATG.Graphs.arc_step
+
+#check ATG.Graphs.cast_under
+#print ATG.Graphs.cast_under
+#print axioms ATG.Graphs.cast_under
+
+#check ATG.Graphs.arc_simple
+#print ATG.Graphs.arc_simple
+#print axioms ATG.Graphs.arc_simple
+
+#check ATG.Graphs.arc_slice
+#print ATG.Graphs.arc_slice
+#print axioms ATG.Graphs.arc_slice
+
+#check ATG.Graphs.block_decode
+#print ATG.Graphs.block_decode
+#print axioms ATG.Graphs.block_decode
+
+#check ATG.Graphs.arc_pack
+#print ATG.Graphs.arc_pack
+#print axioms ATG.Graphs.arc_pack
+
+#check ATG.Graphs.binary_cost
+#print ATG.Graphs.binary_cost
+#print axioms ATG.Graphs.binary_cost
+
+#check ATG.Graphs.binary_limit
+#print ATG.Graphs.binary_limit
+#print axioms ATG.Graphs.binary_limit
+
+#check ATG.Graphs.bitJoint
+#print ATG.Graphs.bitJoint
+#print axioms ATG.Graphs.bitJoint
+
+#check ATG.Graphs.symJoint
+#print ATG.Graphs.symJoint
+#print axioms ATG.Graphs.symJoint
+
+#check ATG.Graphs.maskJoint
+#print ATG.Graphs.maskJoint
+#print axioms ATG.Graphs.maskJoint
+
+#check ATG.Graphs.mask_erased
+#print ATG.Graphs.mask_erased
+#print axioms ATG.Graphs.mask_erased
+
+#check ATG.Graphs.mask_half
+#print ATG.Graphs.mask_half
+#print axioms ATG.Graphs.mask_half
+
+#check ATG.Graphs.sym_channel
+#print ATG.Graphs.sym_channel
+#print axioms ATG.Graphs.sym_channel
+
+#check ATG.Graphs.sym_gain
+#print ATG.Graphs.sym_gain
+#print axioms ATG.Graphs.sym_gain
+
+#check ATG.Graphs.sym_value
+#print ATG.Graphs.sym_value
+#print axioms ATG.Graphs.sym_value
+
+#check ATG.Graphs.branch
+#print ATG.Graphs.branch
+#print axioms ATG.Graphs.branch
+
+#check ATG.Graphs.branch_law
+#print ATG.Graphs.branch_law
+#print axioms ATG.Graphs.branch_law
+
+#check ATG.Graphs.branch_sum
+#print ATG.Graphs.branch_sum
+#print axioms ATG.Graphs.branch_sum
+
+#check ATG.Graphs.branch_disclosure
+#print ATG.Graphs.branch_disclosure
+#print axioms ATG.Graphs.branch_disclosure
+
+#check ATG.Graphs.componentFinite
+#print ATG.Graphs.componentFinite
+#print axioms ATG.Graphs.componentFinite
+
+#check ATG.Graphs.component_mass
+#print ATG.Graphs.component_mass
+#print axioms ATG.Graphs.component_mass
+
+#check ATG.Graphs.residual_bound
+#print ATG.Graphs.residual_bound
+#print axioms ATG.Graphs.residual_bound
+
+#check ATG.Graphs.combineMod
+#print ATG.Graphs.combineMod
+#print axioms ATG.Graphs.combineMod
+
+#check ATG.Graphs.crt_combine
+#print ATG.Graphs.crt_combine
+#print axioms ATG.Graphs.crt_combine
+
+#check ATG.Graphs.combine_add
+#print ATG.Graphs.combine_add
+#print axioms ATG.Graphs.combine_add
+
+#check ATG.Graphs.combine_injective
+#print ATG.Graphs.combine_injective
+#print axioms ATG.Graphs.combine_injective
+
+#check ATG.Graphs.combine_bijective
+#print ATG.Graphs.combine_bijective
+#print axioms ATG.Graphs.combine_bijective
+
+#check ATG.Graphs.phase_combine
+#print ATG.Graphs.phase_combine
+#print axioms ATG.Graphs.phase_combine
+
+#check ATG.Graphs.opening
+#print ATG.Graphs.opening
+#print axioms ATG.Graphs.opening
+
+#check ATG.Graphs.opening_bound
+#print ATG.Graphs.opening_bound
+#print axioms ATG.Graphs.opening_bound
+
+#check ATG.Graphs.opening_limit
+#print ATG.Graphs.opening_limit
+#print axioms ATG.Graphs.opening_limit
+
+#check ATG.Graphs.cycle_upper
+#print ATG.Graphs.cycle_upper
+#print axioms ATG.Graphs.cycle_upper
+
+#check ATG.Graphs.cycle_lower
+#print ATG.Graphs.cycle_lower
+#print axioms ATG.Graphs.cycle_lower
+
+#check ATG.Graphs.harmonic_limit
+#print ATG.Graphs.harmonic_limit
+#print axioms ATG.Graphs.harmonic_limit
+
+#check ATG.Graphs.cycle_number
+#print ATG.Graphs.cycle_number
+#print axioms ATG.Graphs.cycle_number
+
+#check ATG.Graphs.cycle_alpha
+#print ATG.Graphs.cycle_alpha
+#print axioms ATG.Graphs.cycle_alpha
+
+#check ATG.Graphs.alpha_number
+#print ATG.Graphs.alpha_number
+#print axioms ATG.Graphs.alpha_number
+
+#check ATG.Graphs.exponential_test
+#print ATG.Graphs.exponential_test
+#print axioms ATG.Graphs.exponential_test
+
+#check ATG.Graphs.exponential_remainder
+#print ATG.Graphs.exponential_remainder
+#print axioms ATG.Graphs.exponential_remainder
+
+#check ATG.Graphs.dual_pair
+#print ATG.Graphs.dual_pair
+#print axioms ATG.Graphs.dual_pair
+
+#check ATG.Graphs.scaled_path
+#print ATG.Graphs.scaled_path
+#print axioms ATG.Graphs.scaled_path
+
+#check ATG.Graphs.degree_cube
+#print ATG.Graphs.degree_cube
+#print axioms ATG.Graphs.degree_cube
+
+#check ATG.Graphs.effective_gain
+#print ATG.Graphs.effective_gain
+#print axioms ATG.Graphs.effective_gain
+
+#check ATG.Graphs.polynomial_gap
+#print ATG.Graphs.polynomial_gap
+#print axioms ATG.Graphs.polynomial_gap
+
+#check ATG.Graphs.erased
+#print ATG.Graphs.erased
+#print axioms ATG.Graphs.erased
+
+#check ATG.Graphs.halfLaw
+#print ATG.Graphs.halfLaw
+#print axioms ATG.Graphs.halfLaw
+
+#check ATG.Graphs.flash
+#print ATG.Graphs.flash
+#print axioms ATG.Graphs.flash
+
+#check ATG.Graphs.path_mixture
+#print ATG.Graphs.path_mixture
+#print axioms ATG.Graphs.path_mixture
+
+#check ATG.Graphs.half_gain
+#print ATG.Graphs.half_gain
+#print axioms ATG.Graphs.half_gain
+
+#check ATG.Graphs.mask_sum
+#print ATG.Graphs.mask_sum
+#print axioms ATG.Graphs.mask_sum
+
+#check ATG.Graphs.erase_match
+#print ATG.Graphs.erase_match
+#print axioms ATG.Graphs.erase_match
+
+#check ATG.Graphs.stepEnd
+#print ATG.Graphs.stepEnd
+#print axioms ATG.Graphs.stepEnd
+
+#check ATG.Graphs.stepFee
+#print ATG.Graphs.stepFee
+#print axioms ATG.Graphs.stepFee
+
+#check ATG.Graphs.bitStep
+#print ATG.Graphs.bitStep
+#print axioms ATG.Graphs.bitStep
+
+#check ATG.Graphs.cycleFee
+#print ATG.Graphs.cycleFee
+#print axioms ATG.Graphs.cycleFee
+
+#check ATG.Graphs.cycleGain
+#print ATG.Graphs.cycleGain
+#print axioms ATG.Graphs.cycleGain
+
+#check ATG.Graphs.cycleFee_eq
+#print ATG.Graphs.cycleFee_eq
+#print axioms ATG.Graphs.cycleFee_eq
+
+#check ATG.Graphs.cycle_simple
+#print ATG.Graphs.cycle_simple
+#print axioms ATG.Graphs.cycle_simple
+
+#check ATG.Graphs.cycle_moves
+#print ATG.Graphs.cycle_moves
+#print axioms ATG.Graphs.cycle_moves
+
+#check ATG.Graphs.cycle_flat
+#print ATG.Graphs.cycle_flat
+#print axioms ATG.Graphs.cycle_flat
+
+#check ATG.Graphs.diagonal_fee
+#print ATG.Graphs.diagonal_fee
+#print axioms ATG.Graphs.diagonal_fee
+
+#check ATG.Graphs.join_saturated
+#print ATG.Graphs.join_saturated
+#print axioms ATG.Graphs.join_saturated
+
+#check ATG.Graphs.accept_left
+#print ATG.Graphs.accept_left
+#print axioms ATG.Graphs.accept_left
+
+#check ATG.Graphs.filtered_gain
+#print ATG.Graphs.filtered_gain
+#print axioms ATG.Graphs.filtered_gain
+
+#check ATG.Graphs.restrict_gain
+#print ATG.Graphs.restrict_gain
+#print axioms ATG.Graphs.restrict_gain
+
+#check ATG.Graphs.mirror
+#print ATG.Graphs.mirror
+#print axioms ATG.Graphs.mirror
+
+#check ATG.Graphs.reflectBits
+#print ATG.Graphs.reflectBits
+#print axioms ATG.Graphs.reflectBits
+
+#check ATG.Graphs.oneChange
+#print ATG.Graphs.oneChange
+#print axioms ATG.Graphs.oneChange
+
+#check ATG.Graphs.reflect_injective
+#print ATG.Graphs.reflect_injective
+#print axioms ATG.Graphs.reflect_injective
+
+#check ATG.Graphs.reflect_joint
+#print ATG.Graphs.reflect_joint
+#print axioms ATG.Graphs.reflect_joint
+
+#check ATG.Graphs.reflect_next
+#print ATG.Graphs.reflect_next
+#print axioms ATG.Graphs.reflect_next
+
+#check ATG.Graphs.reflected_code
+#print ATG.Graphs.reflected_code
+#print axioms ATG.Graphs.reflected_code
+
+#check ATG.Graphs.cyclic_code
+#print ATG.Graphs.cyclic_code
+#print axioms ATG.Graphs.cyclic_code
+
+#check ATG.Graphs.law_strict
+#print ATG.Graphs.law_strict
+#print axioms ATG.Graphs.law_strict
+
+#check ATG.Graphs.individual_equality
+#print ATG.Graphs.individual_equality
+#print axioms ATG.Graphs.individual_equality
+
+#check ATG.Graphs.path_common
+#print ATG.Graphs.path_common
+#print axioms ATG.Graphs.path_common
+
+#check ATG.Graphs.residual_sharp
+#print ATG.Graphs.residual_sharp
+#print axioms ATG.Graphs.residual_sharp
+
+#check ATG.Graphs.packing_limit
+#print ATG.Graphs.packing_limit
+#print axioms ATG.Graphs.packing_limit
+
+#check ATG.Graphs.cycle_cauchy
+#print ATG.Graphs.cycle_cauchy
+#print axioms ATG.Graphs.cycle_cauchy
+
+#check ATG.Graphs.cycle_limit
+#print ATG.Graphs.cycle_limit
+#print axioms ATG.Graphs.cycle_limit
+
+#check ATG.Graphs.row_cube
+#print ATG.Graphs.row_cube
+#print axioms ATG.Graphs.row_cube
+
+#check ATG.Graphs.largest_mass
+#print ATG.Graphs.largest_mass
+#print axioms ATG.Graphs.largest_mass
+
+#check ATG.Graphs.pathDegree
+#print ATG.Graphs.pathDegree
+#print axioms ATG.Graphs.pathDegree
+
+#check ATG.Graphs.pathMass
+#print ATG.Graphs.pathMass
+#print axioms ATG.Graphs.pathMass
+
+#check ATG.Graphs.path_degree
+#print ATG.Graphs.path_degree
+#print axioms ATG.Graphs.path_degree
+
+#check ATG.Graphs.path_cube
+#print ATG.Graphs.path_cube
+#print axioms ATG.Graphs.path_cube
+
+#check ATG.Graphs.tilted
+#print ATG.Graphs.tilted
+#print axioms ATG.Graphs.tilted
+
+#check ATG.Graphs.tilted_law
+#print ATG.Graphs.tilted_law
+#print axioms ATG.Graphs.tilted_law
+
+#check ATG.Graphs.tilted_zero
+#print ATG.Graphs.tilted_zero
+#print axioms ATG.Graphs.tilted_zero
+
+#check ATG.Graphs.tilt_cost
+#print ATG.Graphs.tilt_cost
+#print axioms ATG.Graphs.tilt_cost
+
+#check ATG.Graphs.commonWeight
+#print ATG.Graphs.commonWeight
+#print axioms ATG.Graphs.commonWeight
+
+#check ATG.Graphs.weight_pos
+#print ATG.Graphs.weight_pos
+#print axioms ATG.Graphs.weight_pos
+
+#check ATG.Graphs.keep
+#print ATG.Graphs.keep
+#print axioms ATG.Graphs.keep
+
+#check ATG.Graphs.keep_le
+#print ATG.Graphs.keep_le
+#print axioms ATG.Graphs.keep_le
+
+#check ATG.Graphs.minor_power
+#print ATG.Graphs.minor_power
+#print axioms ATG.Graphs.minor_power
+
+#check ATG.Graphs.disclosureInfo
+#print ATG.Graphs.disclosureInfo
+#print axioms ATG.Graphs.disclosureInfo
+
+#check ATG.Graphs.mixture_lower
+#print ATG.Graphs.mixture_lower
+#print axioms ATG.Graphs.mixture_lower
+
+#check ATG.Graphs.mixture_upper
+#print ATG.Graphs.mixture_upper
+#print axioms ATG.Graphs.mixture_upper
+
+#check ATG.Graphs.auxiliary_bound
+#print ATG.Graphs.auxiliary_bound
+#print axioms ATG.Graphs.auxiliary_bound
+
+#check ATG.Graphs.common_mixture
+#print ATG.Graphs.common_mixture
+#print axioms ATG.Graphs.common_mixture
+
+#check ATG.Graphs.tilted_limit
+#print ATG.Graphs.tilted_limit
+#print axioms ATG.Graphs.tilted_limit
+
+#check ATG.Graphs.tilted_positive
+#print ATG.Graphs.tilted_positive
+#print axioms ATG.Graphs.tilted_positive
+
+#check ATG.Graphs.Obstruction
+#print ATG.Graphs.Obstruction
+#print axioms ATG.Graphs.Obstruction
+
+#check ATG.Graphs.law_separation
+#print ATG.Graphs.law_separation
+#print axioms ATG.Graphs.law_separation
+
+#check ATG.Graphs.posterior
+#print ATG.Graphs.posterior
+#print axioms ATG.Graphs.posterior
+
+#check ATG.Graphs.symbol
+#print ATG.Graphs.symbol
+#print axioms ATG.Graphs.symbol
+
+#check ATG.Graphs.bit_channel
+#print ATG.Graphs.bit_channel
+#print axioms ATG.Graphs.bit_channel
+
+#check ATG.Graphs.bit_posterior
+#print ATG.Graphs.bit_posterior
+#print axioms ATG.Graphs.bit_posterior
+
+#check ATG.Graphs.one_match
+#print ATG.Graphs.one_match
+#print axioms ATG.Graphs.one_match
+
+#check ATG.Graphs.pair_cols
+#print ATG.Graphs.pair_cols
+#print axioms ATG.Graphs.pair_cols
+
+#check ATG.Graphs.credit_exact
+#print ATG.Graphs.credit_exact
+#print axioms ATG.Graphs.credit_exact
+
+#check ATG.Graphs.sample_refined
+#print ATG.Graphs.sample_refined
+#print axioms ATG.Graphs.sample_refined
+
+#check ATG.Graphs.parityVertex
+#print ATG.Graphs.parityVertex
+#print axioms ATG.Graphs.parityVertex
+
+#check ATG.Graphs.parity_bijective
+#print ATG.Graphs.parity_bijective
+#print axioms ATG.Graphs.parity_bijective
+
+#check ATG.Graphs.parity_add
+#print ATG.Graphs.parity_add
+#print axioms ATG.Graphs.parity_add
+
+#check ATG.Graphs.parity_fee
+#print ATG.Graphs.parity_fee
+#print axioms ATG.Graphs.parity_fee
+
+#check ATG.Graphs.discrepancy
+#print ATG.Graphs.discrepancy
+#print axioms ATG.Graphs.discrepancy
+
+#check ATG.Graphs.discrepancy_le
+#print ATG.Graphs.discrepancy_le
+#print axioms ATG.Graphs.discrepancy_le
+
+#check ATG.Graphs.cycle_to_path
+#print ATG.Graphs.cycle_to_path
+#print axioms ATG.Graphs.cycle_to_path
+
+#check ATG.Graphs.path_number
+#print ATG.Graphs.path_number
+#print axioms ATG.Graphs.path_number
+
+#check ATG.Graphs.graph_number
+#print ATG.Graphs.graph_number
+#print axioms ATG.Graphs.graph_number
+
+#check ATG.Graphs.corner_number
+#print ATG.Graphs.corner_number
+#print axioms ATG.Graphs.corner_number
+
+#check ATG.Graphs.price_list
+#print ATG.Graphs.price_list
+#print axioms ATG.Graphs.price_list
+
+#check ATG.Graphs.gain_power
+#print ATG.Graphs.gain_power
+#print axioms ATG.Graphs.gain_power
+
+#check ATG.Graphs.uniform_path_gap
+#print ATG.Graphs.uniform_path_gap
+#print axioms ATG.Graphs.uniform_path_gap
+
+#check ATG.Graphs.combined
+#print ATG.Graphs.combined
+#print axioms ATG.Graphs.combined
+
+#check ATG.Graphs.combined_fee
+#print ATG.Graphs.combined_fee
+#print axioms ATG.Graphs.combined_fee
+
+#check ATG.Graphs.combined_list
+#print ATG.Graphs.combined_list
+#print axioms ATG.Graphs.combined_list
+
+#check ATG.Graphs.combined_discrepancy
+#print ATG.Graphs.combined_discrepancy
+#print axioms ATG.Graphs.combined_discrepancy
+
+#check ATG.Graphs.discrepancy_small
+#print ATG.Graphs.discrepancy_small
+#print axioms ATG.Graphs.discrepancy_small
+
+#check ATG.Graphs.shared_column
+#print ATG.Graphs.shared_column
+#print axioms ATG.Graphs.shared_column
+
+#check ATG.Graphs.rowLaw
+#print ATG.Graphs.rowLaw
+#print axioms ATG.Graphs.rowLaw
+
+#check ATG.Graphs.common_row
+#print ATG.Graphs.common_row
+#print axioms ATG.Graphs.common_row
+
+#check ATG.Graphs.ComponentProduct
+#print ATG.Graphs.ComponentProduct
+#print axioms ATG.Graphs.ComponentProduct
+
+#check ATG.Graphs.rank_one
+#print ATG.Graphs.rank_one
+#print axioms ATG.Graphs.rank_one
+
+#check ATG.Graphs.room
+#print ATG.Graphs.room
+#print axioms ATG.Graphs.room
+
+#check ATG.Graphs.room_concat
+#print ATG.Graphs.room_concat
+#print axioms ATG.Graphs.room_concat
+
+#check ATG.Graphs.slack
+#print ATG.Graphs.slack
+#print axioms ATG.Graphs.slack
+
+#check ATG.Graphs.room_limit
+#print ATG.Graphs.room_limit
+#print axioms ATG.Graphs.room_limit
+
+#check ATG.Graphs.slack_concave
+#print ATG.Graphs.slack_concave
+#print axioms ATG.Graphs.slack_concave
+
+#check ATG.Graphs.movement
+#print ATG.Graphs.movement
+#print axioms ATG.Graphs.movement
+
+#check ATG.Graphs.extent_simple
+#print ATG.Graphs.extent_simple
+#print axioms ATG.Graphs.extent_simple
+
+#check ATG.Graphs.extent_onto
+#print ATG.Graphs.extent_onto
+#print axioms ATG.Graphs.extent_onto
+
+#check ATG.Graphs.slice_edges
+#print ATG.Graphs.slice_edges
+#print axioms ATG.Graphs.slice_edges
+
+#check ATG.Graphs.slope
+#print ATG.Graphs.slope
+#print axioms ATG.Graphs.slope
+
+#check ATG.Graphs.chart
+#print ATG.Graphs.chart
+#print axioms ATG.Graphs.chart
+
+#check ATG.Graphs.interpolate_slope
+#print ATG.Graphs.interpolate_slope
+#print axioms ATG.Graphs.interpolate_slope
+
+#check ATG.Graphs.slope_bound
+#print ATG.Graphs.slope_bound
+#print axioms ATG.Graphs.slope_bound
+
+#check ATG.Graphs.density_cost
+#print ATG.Graphs.density_cost
+#print axioms ATG.Graphs.density_cost
+
+#check ATG.Graphs.spreadCost
+#print ATG.Graphs.spreadCost
+#print axioms ATG.Graphs.spreadCost
+
+#check ATG.Graphs.spread_row
+#print ATG.Graphs.spread_row
+#print axioms ATG.Graphs.spread_row
+
+#check ATG.Graphs.loss_spread
+#print ATG.Graphs.loss_spread
+#print axioms ATG.Graphs.loss_spread
+
+#check ATG.Graphs.spread_le
+#print ATG.Graphs.spread_le
+#print axioms ATG.Graphs.spread_le
+
+#check ATG.Graphs.alpha_path
+#print ATG.Graphs.alpha_path
+#print axioms ATG.Graphs.alpha_path
+
+#check ATG.Graphs.uniform_from_path
+#print ATG.Graphs.uniform_from_path
+#print axioms ATG.Graphs.uniform_from_path
+
+#check ATG.Graphs.coefficient_strict
+#print ATG.Graphs.coefficient_strict
+#print axioms ATG.Graphs.coefficient_strict
+
+#check ATG.Graphs.cycle_ratio
+#print ATG.Graphs.cycle_ratio
+#print axioms ATG.Graphs.cycle_ratio
+
+#check ATG.Graphs.auxiliary_interval
+#print ATG.Graphs.auxiliary_interval
+#print axioms ATG.Graphs.auxiliary_interval
+
+#check ATG.Graphs.auxiliary_variable
+#print ATG.Graphs.auxiliary_variable
+#print axioms ATG.Graphs.auxiliary_variable
+
+#check ATG.Graphs.strict_collision
+#print ATG.Graphs.strict_collision
+#print axioms ATG.Graphs.strict_collision
+
+#check ATG.Graphs.fibre_size
+#print ATG.Graphs.fibre_size
+#print axioms ATG.Graphs.fibre_size
+
+#check ATG.Graphs.fraction_exact
+#print ATG.Graphs.fraction_exact
+#print axioms ATG.Graphs.fraction_exact
+
+#check ATG.Graphs.translates_exact
+#print ATG.Graphs.translates_exact
+#print axioms ATG.Graphs.translates_exact
+
+#check ATG.Graphs.width_exact
+#print ATG.Graphs.width_exact
+#print axioms ATG.Graphs.width_exact
+
+#check ATG.Graphs.penalty_spread
+#print ATG.Graphs.penalty_spread
+#print axioms ATG.Graphs.penalty_spread
+
+#check ATG.Graphs.sixth_factor
+#print ATG.Graphs.sixth_factor
+#print axioms ATG.Graphs.sixth_factor
+
+#check ATG.Graphs.loss_ratio_sixth
+#print ATG.Graphs.loss_ratio_sixth
+#print axioms ATG.Graphs.loss_ratio_sixth
+
+#check ATG.Graphs.sample_comparison
+#print ATG.Graphs.sample_comparison
+#print axioms ATG.Graphs.sample_comparison
+
+#check ATG.Graphs.cycle_chain
+#print ATG.Graphs.cycle_chain
+#print axioms ATG.Graphs.cycle_chain
+
+#check ATG.Graphs.cycle_information
+#print ATG.Graphs.cycle_information
+#print axioms ATG.Graphs.cycle_information
+
+#check ATG.Graphs.row_log_gain
+#print ATG.Graphs.row_log_gain
+#print axioms ATG.Graphs.row_log_gain
+
+#check ATG.Graphs.uniform_chi_identity
+#print ATG.Graphs.uniform_chi_identity
+#print axioms ATG.Graphs.uniform_chi_identity
+
+#check ATG.Graphs.puncture_counts
+#print ATG.Graphs.puncture_counts
+#print axioms ATG.Graphs.puncture_counts
+
+#check ATG.Graphs.credit_total
+#print ATG.Graphs.credit_total
+#print axioms ATG.Graphs.credit_total
+
+#check ATG.Graphs.credit_cases
+#print ATG.Graphs.credit_cases
+#print axioms ATG.Graphs.credit_cases
+
+#check ATG.Graphs.harmonic_usage
+#print ATG.Graphs.harmonic_usage
+#print axioms ATG.Graphs.harmonic_usage
+
+#check ATG.Graphs.harmonic_normalization
+#print ATG.Graphs.harmonic_normalization
+#print axioms ATG.Graphs.harmonic_normalization
+
+#check ATG.Graphs.translate_count
+#print ATG.Graphs.translate_count
+#print axioms ATG.Graphs.translate_count
+
+#check ATG.Graphs.two_frequencies_collide
+#print ATG.Graphs.two_frequencies_collide
+#print axioms ATG.Graphs.two_frequencies_collide
+
+#check ATG.Graphs.specified_circulant
+#print ATG.Graphs.specified_circulant
+#print axioms ATG.Graphs.specified_circulant
+
+#check ATG.Graphs.nonzero_list
+#print ATG.Graphs.nonzero_list
+#print axioms ATG.Graphs.nonzero_list
+
+#check ATG.Graphs.multiplicity_cover
+#print ATG.Graphs.multiplicity_cover
+#print axioms ATG.Graphs.multiplicity_cover
+
+#check ATG.Graphs.nonzero_transfer
+#print ATG.Graphs.nonzero_transfer
+#print axioms ATG.Graphs.nonzero_transfer
+
+#check ATG.Graphs.binary_orbit
+#print ATG.Graphs.binary_orbit
+#print axioms ATG.Graphs.binary_orbit
+
+#check ATG.Graphs.binary_nonzero
+#print ATG.Graphs.binary_nonzero
+#print axioms ATG.Graphs.binary_nonzero
+
+#check ATG.Graphs.log_copy
+#print ATG.Graphs.log_copy
+#print axioms ATG.Graphs.log_copy
+
+#check ATG.Graphs.positions_card
+#print ATG.Graphs.positions_card
+#print axioms ATG.Graphs.positions_card
+
+#check ATG.Graphs.exponential_point
+#print ATG.Graphs.exponential_point
+#print axioms ATG.Graphs.exponential_point
+
+#check ATG.Graphs.parity_exact
+#print ATG.Graphs.parity_exact
+#print axioms ATG.Graphs.parity_exact
+
+#check ATG.Graphs.combined_exact
+#print ATG.Graphs.combined_exact
+#print axioms ATG.Graphs.combined_exact
+
+#check ATG.Graphs.discrepancy_sum
+#print ATG.Graphs.discrepancy_sum
+#print axioms ATG.Graphs.discrepancy_sum
+
+#check ATG.Graphs.listDifference
+#print ATG.Graphs.listDifference
+#print axioms ATG.Graphs.listDifference
+
+#check ATG.Graphs.bit_discrepancy
+#print ATG.Graphs.bit_discrepancy
+#print axioms ATG.Graphs.bit_discrepancy
+
+#check ATG.Graphs.many_cycles
+#print ATG.Graphs.many_cycles
+#print axioms ATG.Graphs.many_cycles
+
+#check ATG.Graphs.gray_bijection
+#print ATG.Graphs.gray_bijection
+#print axioms ATG.Graphs.gray_bijection
+
+#check ATG.Graphs.componentTotal
+#print ATG.Graphs.componentTotal
+#print axioms ATG.Graphs.componentTotal
+
+#check ATG.Graphs.component_sum
+#print ATG.Graphs.component_sum
+#print axioms ATG.Graphs.component_sum
+
+#check ATG.Graphs.optimal_law
+#print ATG.Graphs.optimal_law
+#print axioms ATG.Graphs.optimal_law
+
+#check ATG.Graphs.equiv_law
+#print ATG.Graphs.equiv_law
+#print axioms ATG.Graphs.equiv_law
+
+#check ATG.Graphs.word_price
+#print ATG.Graphs.word_price
+#print axioms ATG.Graphs.word_price
+
+#check ATG.Graphs.gain_power_eq
+#print ATG.Graphs.gain_power_eq
+#print axioms ATG.Graphs.gain_power_eq
+
+#check ATG.Graphs.otherFactors
+#print ATG.Graphs.otherFactors
+#print axioms ATG.Graphs.otherFactors
+
+#check ATG.Graphs.times_other
+#print ATG.Graphs.times_other
+#print axioms ATG.Graphs.times_other
+
+#check ATG.Graphs.aggregate
+#print ATG.Graphs.aggregate
+#print axioms ATG.Graphs.aggregate
+
+#check ATG.Graphs.aggregate_coordinate
+#print ATG.Graphs.aggregate_coordinate
+#print axioms ATG.Graphs.aggregate_coordinate
+
+#check ATG.Graphs.aggregate_bijective
+#print ATG.Graphs.aggregate_bijective
+#print axioms ATG.Graphs.aggregate_bijective
+
+#check ATG.Graphs.family_shifts
+#print ATG.Graphs.family_shifts
+#print axioms ATG.Graphs.family_shifts
+
+#check ATG.Graphs.aggregate_phase
+#print ATG.Graphs.aggregate_phase
+#print axioms ATG.Graphs.aggregate_phase
+
+#check ATG.Graphs.edge_labels_distinct
+#print ATG.Graphs.edge_labels_distinct
+#print axioms ATG.Graphs.edge_labels_distinct
+
+#check ATG.Graphs.common_factor
+#print ATG.Graphs.common_factor
+#print axioms ATG.Graphs.common_factor
+
+#check ATG.Graphs.positiveLaw
+#print ATG.Graphs.positiveLaw
+#print axioms ATG.Graphs.positiveLaw
+
+#check ATG.Graphs.positive_push
+#print ATG.Graphs.positive_push
+#print axioms ATG.Graphs.positive_push
+
+#check ATG.Graphs.positive_law
+#print ATG.Graphs.positive_law
+#print axioms ATG.Graphs.positive_law
+
+#check ATG.Graphs.support_equality
+#print ATG.Graphs.support_equality
+#print axioms ATG.Graphs.support_equality
+
+#check ATG.Graphs.deficit_refine_right
+#print ATG.Graphs.deficit_refine_right
+#print axioms ATG.Graphs.deficit_refine_right
+
+#check ATG.Graphs.support_decomposition
+#print ATG.Graphs.support_decomposition
+#print axioms ATG.Graphs.support_decomposition
+
+#check ATG.Graphs.support_separation
+#print ATG.Graphs.support_separation
+#print axioms ATG.Graphs.support_separation
+
+#check ATG.Graphs.pair_collision
+#print ATG.Graphs.pair_collision
+#print axioms ATG.Graphs.pair_collision
+
+#check ATG.Graphs.missed_rounds
+#print ATG.Graphs.missed_rounds
+#print axioms ATG.Graphs.missed_rounds
+
+#check ATG.Graphs.missed_translates
+#print ATG.Graphs.missed_translates
+#print axioms ATG.Graphs.missed_translates
+
+#check ATG.Graphs.missed_cover
+#print ATG.Graphs.missed_cover
+#print axioms ATG.Graphs.missed_cover
+
+#check ATG.Graphs.coordinate_expectation
+#print ATG.Graphs.coordinate_expectation
+#print axioms ATG.Graphs.coordinate_expectation
+
+#check ATG.Graphs.product_entropy
+#print ATG.Graphs.product_entropy
+#print axioms ATG.Graphs.product_entropy
+
+#check ATG.Graphs.tuple_disclosure
+#print ATG.Graphs.tuple_disclosure
+#print axioms ATG.Graphs.tuple_disclosure
+
+#check ATG.Graphs.tuple_disclosure_right
+#print ATG.Graphs.tuple_disclosure_right
+#print axioms ATG.Graphs.tuple_disclosure_right
+
 #check ATG.Cancellation.Matches
 #print ATG.Cancellation.Matches
 #print axioms ATG.Cancellation.Matches
@@ -10931,6 +11969,30 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.recover_factors
 #print ATG.Cancellation.recover_factors
 #print axioms ATG.Cancellation.recover_factors
+#check ATG.Cancellation.scalar_ne_zero
+#print ATG.Cancellation.scalar_ne_zero
+#print axioms ATG.Cancellation.scalar_ne_zero
+#check ATG.Cancellation.mixed_scalar
+#print ATG.Cancellation.mixed_scalar
+#print axioms ATG.Cancellation.mixed_scalar
+#check ATG.Cancellation.scalar_of_labelled
+#print ATG.Cancellation.scalar_of_labelled
+#print axioms ATG.Cancellation.scalar_of_labelled
+#check ATG.Cancellation.swapLabels
+#print ATG.Cancellation.swapLabels
+#print axioms ATG.Cancellation.swapLabels
+#check ATG.Cancellation.mixed_self_flip
+#print ATG.Cancellation.mixed_self_flip
+#print axioms ATG.Cancellation.mixed_self_flip
+#check ATG.Cancellation.labelled_iff_projective
+#print ATG.Cancellation.labelled_iff_projective
+#print axioms ATG.Cancellation.labelled_iff_projective
+#check ATG.Cancellation.SimpleOver
+#print ATG.Cancellation.SimpleOver
+#print axioms ATG.Cancellation.SimpleOver
+#check ATG.Cancellation.ProjectiveEquivOver
+#print ATG.Cancellation.ProjectiveEquivOver
+#print axioms ATG.Cancellation.ProjectiveEquivOver
 #check ATG.Cancellation.Simple
 #print ATG.Cancellation.Simple
 #print axioms ATG.Cancellation.Simple
@@ -10973,21 +12035,27 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.adjoint_block_right
 #print ATG.Cancellation.adjoint_block_right
 #print axioms ATG.Cancellation.adjoint_block_right
-#check ATG.Cancellation.central_place
-#print ATG.Cancellation.central_place
-#print axioms ATG.Cancellation.central_place
+#check ATG.Cancellation.central_block
+#print ATG.Cancellation.central_block
+#print axioms ATG.Cancellation.central_block
+#check ATG.Cancellation.central_diag_nonzero
+#print ATG.Cancellation.central_diag_nonzero
+#print axioms ATG.Cancellation.central_diag_nonzero
 #check ATG.Cancellation.central_diag
 #print ATG.Cancellation.central_diag
 #print axioms ATG.Cancellation.central_diag
-#check ATG.Cancellation.third_place
-#print ATG.Cancellation.third_place
-#print axioms ATG.Cancellation.third_place
 #check ATG.Cancellation.third_diag_le
 #print ATG.Cancellation.third_diag_le
 #print axioms ATG.Cancellation.third_diag_le
+#check ATG.Cancellation.third_iSup
+#print ATG.Cancellation.third_iSup
+#print axioms ATG.Cancellation.third_iSup
 #check ATG.Cancellation.third_diag_nonzero
 #print ATG.Cancellation.third_diag_nonzero
 #print axioms ATG.Cancellation.third_diag_nonzero
+#check ATG.Cancellation.third_linePlace
+#print ATG.Cancellation.third_linePlace
+#print axioms ATG.Cancellation.third_linePlace
 #check ATG.Cancellation.AdjointPair
 #print ATG.Cancellation.AdjointPair
 #print axioms ATG.Cancellation.AdjointPair
@@ -11252,6 +12320,21 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.Slice.Action.same_orbit
 #print ATG.Cancellation.Slice.Action.same_orbit
 #print axioms ATG.Cancellation.Slice.Action.same_orbit
+#check ATG.Cancellation.LocalAction.sequence_normed
+#print ATG.Cancellation.LocalAction.sequence_normed
+#print axioms ATG.Cancellation.LocalAction.sequence_normed
+#check ATG.Cancellation.Degenerates.equiv_sequence
+#print ATG.Cancellation.Degenerates.equiv_sequence
+#print axioms ATG.Cancellation.Degenerates.equiv_sequence
+#check ATG.Cancellation.LocalEquiv.tangent_rank_le
+#print ATG.Cancellation.LocalEquiv.tangent_rank_le
+#print axioms ATG.Cancellation.LocalEquiv.tangent_rank_le
+#check ATG.Cancellation.LocalEquiv.tangent_rank_eq
+#print ATG.Cancellation.LocalEquiv.tangent_rank_eq
+#print axioms ATG.Cancellation.LocalEquiv.tangent_rank_eq
+#check ATG.Cancellation.Degenerates.tangent_rank_le
+#print ATG.Cancellation.Degenerates.tangent_rank_le
+#print axioms ATG.Cancellation.Degenerates.tangent_rank_le
 #check ATG.Cancellation.Changes
 #print ATG.Cancellation.Changes
 #print axioms ATG.Cancellation.Changes
@@ -11327,6 +12410,51 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.tangent_rank_eq
 #print ATG.Cancellation.tangent_rank_eq
 #print axioms ATG.Cancellation.tangent_rank_eq
+#check ATG.Cancellation.effects_pos
+#print ATG.Cancellation.effects_pos
+#print axioms ATG.Cancellation.effects_pos
+#check ATG.Cancellation.tangent_rank_balance
+#print ATG.Cancellation.tangent_rank_balance
+#print axioms ATG.Cancellation.tangent_rank_balance
+#check ATG.Cancellation.Degenerates.component_le
+#print ATG.Cancellation.Degenerates.component_le
+#print axioms ATG.Cancellation.Degenerates.component_le
+#check ATG.Cancellation.Degenerates.rank_drop
+#print ATG.Cancellation.Degenerates.rank_drop
+#print axioms ATG.Cancellation.Degenerates.rank_drop
+#check ATG.Cancellation.Degenerates.strict_components
+#print ATG.Cancellation.Degenerates.strict_components
+#print axioms ATG.Cancellation.Degenerates.strict_components
+#check ATG.Cancellation.degeneration_iff_of_component_le
+#print ATG.Cancellation.degeneration_iff_of_component_le
+#print axioms ATG.Cancellation.degeneration_iff_of_component_le
+#check ATG.Cancellation.degeneration_iff_of_connected
+#print ATG.Cancellation.degeneration_iff_of_connected
+#print axioms ATG.Cancellation.degeneration_iff_of_connected
+#check ATG.Cancellation.thirdSupport_eq
+#print ATG.Cancellation.thirdSupport_eq
+#print axioms ATG.Cancellation.thirdSupport_eq
+#check ATG.Cancellation.Degenerates.output_rank_le
+#print ATG.Cancellation.Degenerates.output_rank_le
+#print axioms ATG.Cancellation.Degenerates.output_rank_le
+#check ATG.Cancellation.tensor_subtype_injective
+#print ATG.Cancellation.tensor_subtype_injective
+#print axioms ATG.Cancellation.tensor_subtype_injective
+#check ATG.Cancellation.mixed_tmul_mem
+#print ATG.Cancellation.mixed_tmul_mem
+#print axioms ATG.Cancellation.mixed_tmul_mem
+#check ATG.Cancellation.mixed_support_eq
+#print ATG.Cancellation.mixed_support_eq
+#print axioms ATG.Cancellation.mixed_support_eq
+#check ATG.Cancellation.mixed_output_rank
+#print ATG.Cancellation.mixed_output_rank
+#print axioms ATG.Cancellation.mixed_output_rank
+#check ATG.Cancellation.Degenerates.column_rank_le
+#print ATG.Cancellation.Degenerates.column_rank_le
+#print axioms ATG.Cancellation.Degenerates.column_rank_le
+#check ATG.Cancellation.Degenerates.source_spans
+#print ATG.Cancellation.Degenerates.source_spans
+#print axioms ATG.Cancellation.Degenerates.source_spans
 #check ATG.Cancellation.degeneration_iff_projective
 #print ATG.Cancellation.degeneration_iff_projective
 #print axioms ATG.Cancellation.degeneration_iff_projective
@@ -11360,6 +12488,24 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.words_span
 #print ATG.Cancellation.words_span
 #print axioms ATG.Cancellation.words_span
+#check ATG.Cancellation.reversible_chain
+#print ATG.Cancellation.reversible_chain
+#print axioms ATG.Cancellation.reversible_chain
+#check ATG.Cancellation.reversible_preserves_bare
+#print ATG.Cancellation.reversible_preserves_bare
+#print axioms ATG.Cancellation.reversible_preserves_bare
+#check ATG.Cancellation.arbitrary_output
+#print ATG.Cancellation.arbitrary_output
+#print axioms ATG.Cancellation.arbitrary_output
+#check ATG.Cancellation.ghz_eq_labelled
+#print ATG.Cancellation.ghz_eq_labelled
+#print axioms ATG.Cancellation.ghz_eq_labelled
+#check ATG.Cancellation.separate_finite_lists
+#print ATG.Cancellation.separate_finite_lists
+#print axioms ATG.Cancellation.separate_finite_lists
+#check ATG.Cancellation.labelled_scaled_rank_iff
+#print ATG.Cancellation.labelled_scaled_rank_iff
+#print axioms ATG.Cancellation.labelled_scaled_rank_iff
 #check ATG.Cancellation.Axis
 #print ATG.Cancellation.Axis
 #print axioms ATG.Cancellation.Axis
@@ -11387,6 +12533,780 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.line_iff_axis
 #print ATG.Cancellation.line_iff_axis
 #print axioms ATG.Cancellation.line_iff_axis
+#check ATG.Cancellation.centralProj_iff_commute
+#print ATG.Cancellation.centralProj_iff_commute
+#print axioms ATG.Cancellation.centralProj_iff_commute
+#check ATG.Cancellation.mixedColumn
+#print ATG.Cancellation.mixedColumn
+#print axioms ATG.Cancellation.mixedColumn
+#check ATG.Cancellation.mixedColumn_sum
+#print ATG.Cancellation.mixedColumn_sum
+#print axioms ATG.Cancellation.mixedColumn_sum
+#check ATG.Cancellation.mixed_degenerates_of_labelled
+#print ATG.Cancellation.mixed_degenerates_of_labelled
+#print axioms ATG.Cancellation.mixed_degenerates_of_labelled
+#check ATG.Cancellation.mixed_iff_labelled_of_central
+#print ATG.Cancellation.mixed_iff_labelled_of_central
+#print axioms ATG.Cancellation.mixed_iff_labelled_of_central
+#check ATG.Cancellation.Moving.Pair
+#print ATG.Cancellation.Moving.Pair
+#print axioms ATG.Cancellation.Moving.Pair
+#check ATG.Cancellation.Moving.adj
+#print ATG.Cancellation.Moving.adj
+#print axioms ATG.Cancellation.Moving.adj
+#check ATG.Cancellation.Moving.center
+#print ATG.Cancellation.Moving.center
+#print axioms ATG.Cancellation.Moving.center
+#check ATG.Cancellation.Moving.one_mem
+#print ATG.Cancellation.Moving.one_mem
+#print axioms ATG.Cancellation.Moving.one_mem
+#check ATG.Cancellation.Moving.center_mul
+#print ATG.Cancellation.Moving.center_mul
+#print axioms ATG.Cancellation.Moving.center_mul
+#check ATG.Cancellation.Moving.center_step
+#print ATG.Cancellation.Moving.center_step
+#print axioms ATG.Cancellation.Moving.center_step
+#check ATG.Cancellation.Moving.central_left
+#print ATG.Cancellation.Moving.central_left
+#print axioms ATG.Cancellation.Moving.central_left
+#check ATG.Cancellation.Moving.Converges
+#print ATG.Cancellation.Moving.Converges
+#print axioms ATG.Cancellation.Moving.Converges
+#check ATG.Cancellation.Moving.Converges.adj_upper
+#print ATG.Cancellation.Moving.Converges.adj_upper
+#print axioms ATG.Cancellation.Moving.Converges.adj_upper
+#check ATG.Cancellation.Moving.Converges.center_upper
+#print ATG.Cancellation.Moving.Converges.center_upper
+#print axioms ATG.Cancellation.Moving.Converges.center_upper
+#check ATG.Cancellation.GHZ.multiplier_iff
+#print ATG.Cancellation.GHZ.multiplier_iff
+#print axioms ATG.Cancellation.GHZ.multiplier_iff
+#check ATG.Cancellation.GHZ.Circuits.components
+#print ATG.Cancellation.GHZ.Circuits.components
+#print axioms ATG.Cancellation.GHZ.Circuits.components
+#check ATG.Cancellation.GHZ.triple_constant
+#print ATG.Cancellation.GHZ.triple_constant
+#print axioms ATG.Cancellation.GHZ.triple_constant
+#check ATG.Cancellation.GHZ.Blocks.components
+#print ATG.Cancellation.GHZ.Blocks.components
+#print axioms ATG.Cancellation.GHZ.Blocks.components
+#check ATG.Cancellation.Moving.conjugate
+#print ATG.Cancellation.Moving.conjugate
+#print axioms ATG.Cancellation.Moving.conjugate
+#check ATG.Cancellation.Moving.conjugate_mul
+#print ATG.Cancellation.Moving.conjugate_mul
+#print axioms ATG.Cancellation.Moving.conjugate_mul
+#check ATG.Cancellation.Moving.conjugate_adj
+#print ATG.Cancellation.Moving.conjugate_adj
+#print axioms ATG.Cancellation.Moving.conjugate_adj
+#check ATG.Cancellation.Moving.conjugate_center
+#print ATG.Cancellation.Moving.conjugate_center
+#print axioms ATG.Cancellation.Moving.conjugate_center
+#check ATG.Cancellation.Moving.dim_conjugate
+#print ATG.Cancellation.Moving.dim_conjugate
+#print axioms ATG.Cancellation.Moving.dim_conjugate
+#check ATG.Cancellation.Moving.adj_mixed_le
+#print ATG.Cancellation.Moving.adj_mixed_le
+#print axioms ATG.Cancellation.Moving.adj_mixed_le
+#check ATG.Cancellation.Moving.endpoints
+#print ATG.Cancellation.Moving.endpoints
+#print axioms ATG.Cancellation.Moving.endpoints
+#check ATG.Cancellation.Degenerates.transport
+#print ATG.Cancellation.Degenerates.transport
+#print axioms ATG.Cancellation.Degenerates.transport
+#check ATG.Cancellation.ghz
+#print ATG.Cancellation.ghz
+#print axioms ATG.Cancellation.ghz
+#check ATG.Cancellation.copies
+#print ATG.Cancellation.copies
+#print axioms ATG.Cancellation.copies
+#check ATG.Cancellation.Simple.copies
+#print ATG.Cancellation.Simple.copies
+#print axioms ATG.Cancellation.Simple.copies
+#check ATG.Cancellation.reorder
+#print ATG.Cancellation.reorder
+#print axioms ATG.Cancellation.reorder
+#check ATG.Cancellation.mixed_ghz
+#print ATG.Cancellation.mixed_ghz
+#print axioms ATG.Cancellation.mixed_ghz
+#check ATG.Cancellation.mixed_ghz_iff
+#print ATG.Cancellation.mixed_ghz_iff
+#print axioms ATG.Cancellation.mixed_ghz_iff
+#check ATG.Cancellation.Moving.err
+#print ATG.Cancellation.Moving.err
+#print axioms ATG.Cancellation.Moving.err
+#check ATG.Cancellation.Moving.step
+#print ATG.Cancellation.Moving.step
+#print axioms ATG.Cancellation.Moving.step
+#check ATG.Cancellation.Moving.err_step
+#print ATG.Cancellation.Moving.err_step
+#print axioms ATG.Cancellation.Moving.err_step
+#check ATG.Cancellation.Moving.correct
+#print ATG.Cancellation.Moving.correct
+#print axioms ATG.Cancellation.Moving.correct
+#check ATG.Cancellation.Moving.Upper.idempotent
+#print ATG.Cancellation.Moving.Upper.idempotent
+#print axioms ATG.Cancellation.Moving.Upper.idempotent
+#check ATG.Cancellation.GHZ.part_short
+#print ATG.Cancellation.GHZ.part_short
+#print axioms ATG.Cancellation.GHZ.part_short
+#check ATG.Cancellation.GHZ.dimension_arithmetic
+#print ATG.Cancellation.GHZ.dimension_arithmetic
+#print axioms ATG.Cancellation.GHZ.dimension_arithmetic
+#check ATG.Cancellation.GHZ.tent_edges
+#print ATG.Cancellation.GHZ.tent_edges
+#print axioms ATG.Cancellation.GHZ.tent_edges
+#check ATG.Cancellation.GHZ.unequal_change
+#print ATG.Cancellation.GHZ.unequal_change
+#print axioms ATG.Cancellation.GHZ.unequal_change
+#check ATG.Cancellation.GHZ.target_change
+#print ATG.Cancellation.GHZ.target_change
+#print axioms ATG.Cancellation.GHZ.target_change
+#check ATG.Cancellation.GHZ.prescribed_count
+#print ATG.Cancellation.GHZ.prescribed_count
+#print axioms ATG.Cancellation.GHZ.prescribed_count
+#check ATG.Cancellation.GHZ.four_pairs
+#print ATG.Cancellation.GHZ.four_pairs
+#print axioms ATG.Cancellation.GHZ.four_pairs
+#check ATG.Cancellation.GHZ.thirty_lengths
+#print ATG.Cancellation.GHZ.thirty_lengths
+#print axioms ATG.Cancellation.GHZ.thirty_lengths
+#check ATG.Cancellation.GHZ.four_count
+#print ATG.Cancellation.GHZ.four_count
+#print axioms ATG.Cancellation.GHZ.four_count
+#check ATG.Cancellation.GHZ.thirty_schedule
+#print ATG.Cancellation.GHZ.thirty_schedule
+#print axioms ATG.Cancellation.GHZ.thirty_schedule
+#check ATG.Cancellation.GHZ.thirty_supplied
+#print ATG.Cancellation.GHZ.thirty_supplied
+#print axioms ATG.Cancellation.GHZ.thirty_supplied
+#check ATG.Cancellation.Slices.cross_limit
+#print ATG.Cancellation.Slices.cross_limit
+#print axioms ATG.Cancellation.Slices.cross_limit
+#check ATG.Cancellation.Slices.normalized_subseq
+#print ATG.Cancellation.Slices.normalized_subseq
+#print axioms ATG.Cancellation.Slices.normalized_subseq
+#check ATG.Cancellation.Slices.scaled_of_products
+#print ATG.Cancellation.Slices.scaled_of_products
+#print axioms ATG.Cancellation.Slices.scaled_of_products
+#check ATG.Cancellation.labelled_degenerates_iff
+#print ATG.Cancellation.labelled_degenerates_iff
+#print axioms ATG.Cancellation.labelled_degenerates_iff
+#check ATG.Cancellation.rank_of_degenerates
+#print ATG.Cancellation.rank_of_degenerates
+#print axioms ATG.Cancellation.rank_of_degenerates
+#check ATG.Cancellation.dependent_of_degenerates
+#print ATG.Cancellation.dependent_of_degenerates
+#print axioms ATG.Cancellation.dependent_of_degenerates
+#check ATG.Cancellation.GHZ.present_lists
+#print ATG.Cancellation.GHZ.present_lists
+#print axioms ATG.Cancellation.GHZ.present_lists
+#check ATG.Cancellation.GHZ.Circuits.dependent_iff_contains
+#print ATG.Cancellation.GHZ.Circuits.dependent_iff_contains
+#print axioms ATG.Cancellation.GHZ.Circuits.dependent_iff_contains
+#check ATG.Cancellation.GHZ.Circuits.minimal_iff
+#print ATG.Cancellation.GHZ.Circuits.minimal_iff
+#print axioms ATG.Cancellation.GHZ.Circuits.minimal_iff
+#check ATG.Cancellation.GHZ.Blocks.test_multiplier
+#print ATG.Cancellation.GHZ.Blocks.test_multiplier
+#print axioms ATG.Cancellation.GHZ.Blocks.test_multiplier
+#check ATG.Cancellation.GHZ.Blocks.eq_by_tests
+#print ATG.Cancellation.GHZ.Blocks.eq_by_tests
+#print axioms ATG.Cancellation.GHZ.Blocks.eq_by_tests
+#check ATG.Cancellation.GHZ.contained_circuit
+#print ATG.Cancellation.GHZ.contained_circuit
+#print axioms ATG.Cancellation.GHZ.contained_circuit
+#check ATG.Cancellation.GHZ.adjust_chosen
+#print ATG.Cancellation.GHZ.adjust_chosen
+#print axioms ATG.Cancellation.GHZ.adjust_chosen
+#check ATG.Cancellation.GHZ.representative_offset
+#print ATG.Cancellation.GHZ.representative_offset
+#print axioms ATG.Cancellation.GHZ.representative_offset
+#check ATG.Cancellation.GHZ.other_chosen_offset
+#print ATG.Cancellation.GHZ.other_chosen_offset
+#print axioms ATG.Cancellation.GHZ.other_chosen_offset
+#check ATG.Cancellation.GHZ.split_iff
+#print ATG.Cancellation.GHZ.split_iff
+#print axioms ATG.Cancellation.GHZ.split_iff
+#check ATG.Cancellation.GHZ.ghz_split_iff
+#print ATG.Cancellation.GHZ.ghz_split_iff
+#print axioms ATG.Cancellation.GHZ.ghz_split_iff
+#check ATG.Cancellation.GHZ.divisor
+#print ATG.Cancellation.GHZ.divisor
+#print axioms ATG.Cancellation.GHZ.divisor
+#check ATG.Cancellation.GHZ.standard_divisor
+#print ATG.Cancellation.GHZ.standard_divisor
+#print axioms ATG.Cancellation.GHZ.standard_divisor
+#check ATG.Cancellation.GHZ.nonmonotone
+#print ATG.Cancellation.GHZ.nonmonotone
+#print axioms ATG.Cancellation.GHZ.nonmonotone
+#check ATG.Cancellation.ghz_ne_zero
+#print ATG.Cancellation.ghz_ne_zero
+#print axioms ATG.Cancellation.ghz_ne_zero
+#check ATG.Cancellation.mixed_ghz_one_iff
+#print ATG.Cancellation.mixed_ghz_one_iff
+#print axioms ATG.Cancellation.mixed_ghz_one_iff
+#check ATG.Cancellation.repeated
+#print ATG.Cancellation.repeated
+#print axioms ATG.Cancellation.repeated
+#check ATG.Cancellation.repeated_iff
+#print ATG.Cancellation.repeated_iff
+#print axioms ATG.Cancellation.repeated_iff
+#check ATG.Cancellation.ghzDot
+#print ATG.Cancellation.ghzDot
+#print axioms ATG.Cancellation.ghzDot
+#check ATG.Cancellation.ghzDot_ne_zero
+#print ATG.Cancellation.ghzDot_ne_zero
+#print axioms ATG.Cancellation.ghzDot_ne_zero
+#check ATG.Cancellation.reorderDot
+#print ATG.Cancellation.reorderDot
+#print axioms ATG.Cancellation.reorderDot
+#check ATG.Cancellation.mixed_ghzDot
+#print ATG.Cancellation.mixed_ghzDot
+#print axioms ATG.Cancellation.mixed_ghzDot
+#check ATG.Cancellation.mixed_ghzDot_iff
+#print ATG.Cancellation.mixed_ghzDot_iff
+#print axioms ATG.Cancellation.mixed_ghzDot_iff
+#check ATG.Cancellation.Slices.product_roots
+#print ATG.Cancellation.Slices.product_roots
+#print axioms ATG.Cancellation.Slices.product_roots
+#check ATG.Cancellation.Slices.perm_of_products
+#print ATG.Cancellation.Slices.perm_of_products
+#print axioms ATG.Cancellation.Slices.perm_of_products
+#check ATG.Cancellation.Slices.perm_of_normalized
+#print ATG.Cancellation.Slices.perm_of_normalized
+#print axioms ATG.Cancellation.Slices.perm_of_normalized
+#check ATG.Cancellation.Slices.perm_of_cross
+#print ATG.Cancellation.Slices.perm_of_cross
+#print axioms ATG.Cancellation.Slices.perm_of_cross
+#check ATG.Cancellation.frameMap_basis
+#print ATG.Cancellation.frameMap_basis
+#print axioms ATG.Cancellation.frameMap_basis
+#check ATG.Cancellation.frameMap_bijective_blocks
+#print ATG.Cancellation.frameMap_bijective_blocks
+#print axioms ATG.Cancellation.frameMap_bijective_blocks
+#check ATG.Cancellation.frameMap_eventually
+#print ATG.Cancellation.frameMap_eventually
+#print axioms ATG.Cancellation.frameMap_eventually
+#check ATG.Cancellation.frame_scale_basis
+#print ATG.Cancellation.frame_scale_basis
+#print axioms ATG.Cancellation.frame_scale_basis
+#check ATG.Cancellation.frame_denominator
+#print ATG.Cancellation.frame_denominator
+#print axioms ATG.Cancellation.frame_denominator
+#check ATG.Cancellation.frameCoord
+#print ATG.Cancellation.frameCoord
+#print axioms ATG.Cancellation.frameCoord
+#check ATG.Cancellation.frameCoord_tmul
+#print ATG.Cancellation.frameCoord_tmul
+#print axioms ATG.Cancellation.frameCoord_tmul
+#check ATG.Cancellation.frameMap
+#print ATG.Cancellation.frameMap
+#print axioms ATG.Cancellation.frameMap
+#check ATG.Cancellation.frameMap_apply
+#print ATG.Cancellation.frameMap_apply
+#print axioms ATG.Cancellation.frameMap_apply
+#check ATG.Cancellation.frameMap_id
+#print ATG.Cancellation.frameMap_id
+#print axioms ATG.Cancellation.frameMap_id
+#check ATG.Cancellation.frameMap_limit
+#print ATG.Cancellation.frameMap_limit
+#print axioms ATG.Cancellation.frameMap_limit
+#check ATG.Cancellation.frameMap_dual
+#print ATG.Cancellation.frameMap_dual
+#print axioms ATG.Cancellation.frameMap_dual
+#check ATG.Cancellation.frameMap_coord
+#print ATG.Cancellation.frameMap_coord
+#print axioms ATG.Cancellation.frameMap_coord
+#check ATG.Cancellation.frameMap_nonzero
+#print ATG.Cancellation.frameMap_nonzero
+#print axioms ATG.Cancellation.frameMap_nonzero
+#check ATG.Cancellation.frame_transitions
+#print ATG.Cancellation.frame_transitions
+#print axioms ATG.Cancellation.frame_transitions
+#check ATG.Cancellation.Moving.mark
+#print ATG.Cancellation.Moving.mark
+#print axioms ATG.Cancellation.Moving.mark
+#check ATG.Cancellation.Moving.mark_squared
+#print ATG.Cancellation.Moving.mark_squared
+#print axioms ATG.Cancellation.Moving.mark_squared
+#check ATG.Cancellation.Moving.mark_orthogonal
+#print ATG.Cancellation.Moving.mark_orthogonal
+#print axioms ATG.Cancellation.Moving.mark_orthogonal
+#check ATG.Cancellation.Moving.mark_ne_zero
+#print ATG.Cancellation.Moving.mark_ne_zero
+#print axioms ATG.Cancellation.Moving.mark_ne_zero
+#check ATG.Cancellation.Moving.block_left
+#print ATG.Cancellation.Moving.block_left
+#print axioms ATG.Cancellation.Moving.block_left
+#check ATG.Cancellation.Moving.block_right
+#print ATG.Cancellation.Moving.block_right
+#print axioms ATG.Cancellation.Moving.block_right
+#check ATG.Cancellation.Moving.mark_mem
+#print ATG.Cancellation.Moving.mark_mem
+#print axioms ATG.Cancellation.Moving.mark_mem
+#check ATG.Cancellation.Moving.matching
+#print ATG.Cancellation.Moving.matching
+#print axioms ATG.Cancellation.Moving.matching
+#check ATG.Cancellation.Moving.fix_pair
+#print ATG.Cancellation.Moving.fix_pair
+#print axioms ATG.Cancellation.Moving.fix_pair
+#check ATG.Cancellation.Moving.small_idempotent
+#print ATG.Cancellation.Moving.small_idempotent
+#print axioms ATG.Cancellation.Moving.small_idempotent
+#check ATG.Cancellation.Moving.lift_marks
+#print ATG.Cancellation.Moving.lift_marks
+#print axioms ATG.Cancellation.Moving.lift_marks
+#check ATG.Cancellation.FrameLimit.iff_tendsto
+#print ATG.Cancellation.FrameLimit.iff_tendsto
+#print axioms ATG.Cancellation.FrameLimit.iff_tendsto
+#check ATG.Cancellation.degenerates_iff_tendsto
+#print ATG.Cancellation.degenerates_iff_tendsto
+#print axioms ATG.Cancellation.degenerates_iff_tendsto
+#check ATG.Cancellation.labelled_scaled_tendsto_iff
+#print ATG.Cancellation.labelled_scaled_tendsto_iff
+#print axioms ATG.Cancellation.labelled_scaled_tendsto_iff
+#check ATG.Cancellation.Moving.Upper.projection_norm
+#print ATG.Cancellation.Moving.Upper.projection_norm
+#print axioms ATG.Cancellation.Moving.Upper.projection_norm
+#check ATG.Cancellation.Moving.Upper.projection_inverse
+#print ATG.Cancellation.Moving.Upper.projection_inverse
+#print axioms ATG.Cancellation.Moving.Upper.projection_inverse
+#check ATG.Cancellation.Moving.stable_correction
+#print ATG.Cancellation.Moving.stable_correction
+#print axioms ATG.Cancellation.Moving.stable_correction
+#check ATG.Cancellation.Moving.basis_from_values
+#print ATG.Cancellation.Moving.basis_from_values
+#print axioms ATG.Cancellation.Moving.basis_from_values
+#check ATG.Cancellation.Moving.upper_of_limit
+#print ATG.Cancellation.Moving.upper_of_limit
+#print axioms ATG.Cancellation.Moving.upper_of_limit
+#check ATG.Cancellation.Moving.lift_of_limit
+#print ATG.Cancellation.Moving.lift_of_limit
+#print axioms ATG.Cancellation.Moving.lift_of_limit
+#check ATG.Cancellation.Moving.marked_formula
+#print ATG.Cancellation.Moving.marked_formula
+#print axioms ATG.Cancellation.Moving.marked_formula
+#check ATG.Cancellation.Moving.block_limits
+#print ATG.Cancellation.Moving.block_limits
+#print axioms ATG.Cancellation.Moving.block_limits
+#check ATG.Cancellation.Moving.block_frames
+#print ATG.Cancellation.Moving.block_frames
+#print axioms ATG.Cancellation.Moving.block_frames
+#check ATG.Cancellation.Moving.extend_values
+#print ATG.Cancellation.Moving.extend_values
+#print axioms ATG.Cancellation.Moving.extend_values
+#check ATG.Cancellation.Moving.frames
+#print ATG.Cancellation.Moving.frames
+#print axioms ATG.Cancellation.Moving.frames
+#check ATG.Cancellation.Moving.marked_image
+#print ATG.Cancellation.Moving.marked_image
+#print axioms ATG.Cancellation.Moving.marked_image
+#check ATG.Cancellation.Moving.Upper
+#print ATG.Cancellation.Moving.Upper
+#print axioms ATG.Cancellation.Moving.Upper
+#check ATG.Cancellation.Moving.Upper.estimate
+#print ATG.Cancellation.Moving.Upper.estimate
+#print axioms ATG.Cancellation.Moving.Upper.estimate
+#check ATG.Cancellation.Moving.Upper.lift
+#print ATG.Cancellation.Moving.Upper.lift
+#print axioms ATG.Cancellation.Moving.Upper.lift
+#check ATG.Cancellation.GHZ.two_fibers
+#print ATG.Cancellation.GHZ.two_fibers
+#print axioms ATG.Cancellation.GHZ.two_fibers
+#check ATG.Cancellation.GHZ.assign_fibers
+#print ATG.Cancellation.GHZ.assign_fibers
+#print axioms ATG.Cancellation.GHZ.assign_fibers
+#check ATG.Cancellation.GHZ.part_assignment
+#print ATG.Cancellation.GHZ.part_assignment
+#print axioms ATG.Cancellation.GHZ.part_assignment
+#check ATG.Cancellation.GHZ.three_to_two
+#print ATG.Cancellation.GHZ.three_to_two
+#print axioms ATG.Cancellation.GHZ.three_to_two
+#check ATG.Cancellation.GHZ.three_split
+#print ATG.Cancellation.GHZ.three_split
+#print axioms ATG.Cancellation.GHZ.three_split
+#check ATG.Cancellation.GHZ.packing_of_deg
+#print ATG.Cancellation.GHZ.packing_of_deg
+#print axioms ATG.Cancellation.GHZ.packing_of_deg
+#check ATG.Cancellation.GHZ.tent
+#print ATG.Cancellation.GHZ.tent
+#print axioms ATG.Cancellation.GHZ.tent
+#check ATG.Cancellation.GHZ.tent_le
+#print ATG.Cancellation.GHZ.tent_le
+#print axioms ATG.Cancellation.GHZ.tent_le
+#check ATG.Cancellation.GHZ.secondDiff
+#print ATG.Cancellation.GHZ.secondDiff
+#print axioms ATG.Cancellation.GHZ.secondDiff
+#check ATG.Cancellation.GHZ.endpointDiff
+#print ATG.Cancellation.GHZ.endpointDiff
+#print axioms ATG.Cancellation.GHZ.endpointDiff
+#check ATG.Cancellation.GHZ.tent_second
+#print ATG.Cancellation.GHZ.tent_second
+#print axioms ATG.Cancellation.GHZ.tent_second
+#check ATG.Cancellation.GHZ.tent_endpoint
+#print ATG.Cancellation.GHZ.tent_endpoint
+#print axioms ATG.Cancellation.GHZ.tent_endpoint
+#check ATG.Cancellation.GHZ.boundary
+#print ATG.Cancellation.GHZ.boundary
+#print axioms ATG.Cancellation.GHZ.boundary
+#check ATG.Cancellation.GHZ.weighted_step
+#print ATG.Cancellation.GHZ.weighted_step
+#print axioms ATG.Cancellation.GHZ.weighted_step
+#check ATG.Cancellation.GHZ.sum_middle
+#print ATG.Cancellation.GHZ.sum_middle
+#print axioms ATG.Cancellation.GHZ.sum_middle
+#check ATG.Cancellation.GHZ.weighted_second
+#print ATG.Cancellation.GHZ.weighted_second
+#print axioms ATG.Cancellation.GHZ.weighted_second
+#check ATG.Cancellation.GHZ.sum_threshold
+#print ATG.Cancellation.GHZ.sum_threshold
+#print axioms ATG.Cancellation.GHZ.sum_threshold
+#check ATG.Cancellation.GHZ.match_by_sums
+#print ATG.Cancellation.GHZ.match_by_sums
+#print axioms ATG.Cancellation.GHZ.match_by_sums
+#check ATG.Cancellation.GHZ.splitLengths
+#print ATG.Cancellation.GHZ.splitLengths
+#print axioms ATG.Cancellation.GHZ.splitLengths
+#check ATG.Cancellation.GHZ.discrepancy
+#print ATG.Cancellation.GHZ.discrepancy
+#print axioms ATG.Cancellation.GHZ.discrepancy
+#check ATG.Cancellation.GHZ.shifted
+#print ATG.Cancellation.GHZ.shifted
+#print axioms ATG.Cancellation.GHZ.shifted
+#check ATG.Cancellation.GHZ.equal_split
+#print ATG.Cancellation.GHZ.equal_split
+#print axioms ATG.Cancellation.GHZ.equal_split
+#check ATG.Cancellation.GHZ.ordinary_split
+#print ATG.Cancellation.GHZ.ordinary_split
+#print axioms ATG.Cancellation.GHZ.ordinary_split
+#check ATG.Cancellation.GHZ.central_split
+#print ATG.Cancellation.GHZ.central_split
+#print axioms ATG.Cancellation.GHZ.central_split
+#check ATG.Cancellation.GHZ.allowed_split
+#print ATG.Cancellation.GHZ.allowed_split
+#print axioms ATG.Cancellation.GHZ.allowed_split
+#check ATG.Cancellation.GHZ.discrepancy_one
+#print ATG.Cancellation.GHZ.discrepancy_one
+#print axioms ATG.Cancellation.GHZ.discrepancy_one
+#check ATG.Cancellation.GHZ.discrepancy_zero
+#print ATG.Cancellation.GHZ.discrepancy_zero
+#print axioms ATG.Cancellation.GHZ.discrepancy_zero
+#check ATG.Cancellation.GHZ.discrepancy_sum
+#print ATG.Cancellation.GHZ.discrepancy_sum
+#print axioms ATG.Cancellation.GHZ.discrepancy_sum
+#check ATG.Cancellation.GHZ.weightTest
+#print ATG.Cancellation.GHZ.weightTest
+#print axioms ATG.Cancellation.GHZ.weightTest
+#check ATG.Cancellation.GHZ.weight_discrepancy
+#print ATG.Cancellation.GHZ.weight_discrepancy
+#print axioms ATG.Cancellation.GHZ.weight_discrepancy
+#check ATG.Cancellation.GHZ.central_count
+#print ATG.Cancellation.GHZ.central_count
+#print axioms ATG.Cancellation.GHZ.central_count
+#check ATG.Cancellation.GHZ.switches
+#print ATG.Cancellation.GHZ.switches
+#print axioms ATG.Cancellation.GHZ.switches
+#check ATG.Cancellation.GHZ.switches_le
+#print ATG.Cancellation.GHZ.switches_le
+#print axioms ATG.Cancellation.GHZ.switches_le
+#check ATG.Cancellation.GHZ.schedule
+#print ATG.Cancellation.GHZ.schedule
+#print axioms ATG.Cancellation.GHZ.schedule
+#check ATG.Cancellation.GHZ.schedule_count
+#print ATG.Cancellation.GHZ.schedule_count
+#print axioms ATG.Cancellation.GHZ.schedule_count
+#check ATG.Cancellation.GHZ.schedule_discrepancy
+#print ATG.Cancellation.GHZ.schedule_discrepancy
+#print axioms ATG.Cancellation.GHZ.schedule_discrepancy
+#check ATG.Cancellation.GHZ.schedule_exact
+#print ATG.Cancellation.GHZ.schedule_exact
+#print axioms ATG.Cancellation.GHZ.schedule_exact
+#check ATG.Cancellation.GHZ.packing_iff
+#print ATG.Cancellation.GHZ.packing_iff
+#print axioms ATG.Cancellation.GHZ.packing_iff
+#check ATG.Cancellation.GHZ.count
+#print ATG.Cancellation.GHZ.count
+#print axioms ATG.Cancellation.GHZ.count
+#check ATG.Cancellation.GHZ.count_surj
+#print ATG.Cancellation.GHZ.count_surj
+#print axioms ATG.Cancellation.GHZ.count_surj
+#check ATG.Cancellation.GHZ.partition_exists
+#print ATG.Cancellation.GHZ.partition_exists
+#print axioms ATG.Cancellation.GHZ.partition_exists
+#check ATG.Cancellation.GHZ.pull
+#print ATG.Cancellation.GHZ.pull
+#print axioms ATG.Cancellation.GHZ.pull
+#check ATG.Cancellation.GHZ.pull_injective
+#print ATG.Cancellation.GHZ.pull_injective
+#print axioms ATG.Cancellation.GHZ.pull_injective
+#check ATG.Cancellation.GHZ.blockMap
+#print ATG.Cancellation.GHZ.blockMap
+#print axioms ATG.Cancellation.GHZ.blockMap
+#check ATG.Cancellation.GHZ.blockMap_apply
+#print ATG.Cancellation.GHZ.blockMap_apply
+#print axioms ATG.Cancellation.GHZ.blockMap_apply
+#check ATG.Cancellation.GHZ.blockMap_injective
+#print ATG.Cancellation.GHZ.blockMap_injective
+#print axioms ATG.Cancellation.GHZ.blockMap_injective
+#check ATG.Cancellation.GHZ.blockMap_range
+#print ATG.Cancellation.GHZ.blockMap_range
+#print axioms ATG.Cancellation.GHZ.blockMap_range
+#check ATG.Cancellation.GHZ.combine
+#print ATG.Cancellation.GHZ.combine
+#print axioms ATG.Cancellation.GHZ.combine
+#check ATG.Cancellation.GHZ.combine_single
+#print ATG.Cancellation.GHZ.combine_single
+#print axioms ATG.Cancellation.GHZ.combine_single
+#check ATG.Cancellation.GHZ.combine_span
+#print ATG.Cancellation.GHZ.combine_span
+#print axioms ATG.Cancellation.GHZ.combine_span
+#check ATG.Cancellation.GHZ.realize
+#print ATG.Cancellation.GHZ.realize
+#print axioms ATG.Cancellation.GHZ.realize
+#check ATG.Cancellation.GHZ.descend
+#print ATG.Cancellation.GHZ.descend
+#print axioms ATG.Cancellation.GHZ.descend
+#check ATG.Cancellation.finrank_span_limit_le
+#print ATG.Cancellation.finrank_span_limit_le
+#print axioms ATG.Cancellation.finrank_span_limit_le
+#check ATG.Cancellation.finrank_range_limit_le
+#print ATG.Cancellation.finrank_range_limit_le
+#print axioms ATG.Cancellation.finrank_range_limit_le
+#check ATG.Cancellation.rank_le_of_scaled
+#print ATG.Cancellation.rank_le_of_scaled
+#print axioms ATG.Cancellation.rank_le_of_scaled
+#check ATG.Cancellation.frame_ratios
+#print ATG.Cancellation.frame_ratios
+#print axioms ATG.Cancellation.frame_ratios
+#check ATG.Cancellation.frame_rescaled
+#print ATG.Cancellation.frame_rescaled
+#print axioms ATG.Cancellation.frame_rescaled
+#check ATG.Cancellation.labelled_of_frames
+#print ATG.Cancellation.labelled_of_frames
+#print axioms ATG.Cancellation.labelled_of_frames
+#check ATG.Cancellation.GHZ.Blocks
+#print ATG.Cancellation.GHZ.Blocks
+#print axioms ATG.Cancellation.GHZ.Blocks
+#check ATG.Cancellation.GHZ.Circuits
+#print ATG.Cancellation.GHZ.Circuits
+#print axioms ATG.Cancellation.GHZ.Circuits
+#check ATG.Cancellation.GHZ.count_le
+#print ATG.Cancellation.GHZ.count_le
+#print axioms ATG.Cancellation.GHZ.count_le
+#check ATG.Cancellation.GHZ.count_two
+#print ATG.Cancellation.GHZ.count_two
+#print axioms ATG.Cancellation.GHZ.count_two
+#check ATG.Cancellation.GHZ.simple_of_small
+#print ATG.Cancellation.GHZ.simple_of_small
+#print axioms ATG.Cancellation.GHZ.simple_of_small
+#check ATG.Cancellation.GHZ.Circuits.simple
+#print ATG.Cancellation.GHZ.Circuits.simple
+#print axioms ATG.Cancellation.GHZ.Circuits.simple
+#check ATG.Cancellation.GHZ.Blocks.simple
+#print ATG.Cancellation.GHZ.Blocks.simple
+#print axioms ATG.Cancellation.GHZ.Blocks.simple
+#check ATG.Cancellation.GHZ.dependent_iff
+#print ATG.Cancellation.GHZ.dependent_iff
+#print axioms ATG.Cancellation.GHZ.dependent_iff
+#check ATG.Cancellation.GHZ.Blocks.dependent
+#print ATG.Cancellation.GHZ.Blocks.dependent
+#print axioms ATG.Cancellation.GHZ.Blocks.dependent
+#check ATG.Cancellation.GHZ.Circuits.contains
+#print ATG.Cancellation.GHZ.Circuits.contains
+#print axioms ATG.Cancellation.GHZ.Circuits.contains
+#check ATG.Cancellation.GHZ.repeatBlock
+#print ATG.Cancellation.GHZ.repeatBlock
+#print axioms ATG.Cancellation.GHZ.repeatBlock
+#check ATG.Cancellation.GHZ.repeatCircuit
+#print ATG.Cancellation.GHZ.repeatCircuit
+#print axioms ATG.Cancellation.GHZ.repeatCircuit
+#check ATG.Cancellation.GHZ.count_repeatBlock
+#print ATG.Cancellation.GHZ.count_repeatBlock
+#print axioms ATG.Cancellation.GHZ.count_repeatBlock
+#check ATG.Cancellation.GHZ.count_repeatCircuit
+#print ATG.Cancellation.GHZ.count_repeatCircuit
+#print axioms ATG.Cancellation.GHZ.count_repeatCircuit
+#check ATG.Cancellation.GHZ.combine_copies
+#print ATG.Cancellation.GHZ.combine_copies
+#print axioms ATG.Cancellation.GHZ.combine_copies
+#check ATG.Cancellation.GHZ.span_copies
+#print ATG.Cancellation.GHZ.span_copies
+#print axioms ATG.Cancellation.GHZ.span_copies
+#check ATG.Cancellation.GHZ.Blocks.repeat
+#print ATG.Cancellation.GHZ.Blocks.repeat
+#print axioms ATG.Cancellation.GHZ.Blocks.repeat
+#check ATG.Cancellation.GHZ.Circuits.repeat
+#print ATG.Cancellation.GHZ.Circuits.repeat
+#print axioms ATG.Cancellation.GHZ.Circuits.repeat
+#check ATG.Cancellation.GHZ.route
+#print ATG.Cancellation.GHZ.route
+#print axioms ATG.Cancellation.GHZ.route
+#check ATG.Cancellation.GHZ.count_block
+#print ATG.Cancellation.GHZ.count_block
+#print axioms ATG.Cancellation.GHZ.count_block
+#check ATG.Cancellation.GHZ.count_route
+#print ATG.Cancellation.GHZ.count_route
+#print axioms ATG.Cancellation.GHZ.count_route
+#check ATG.Cancellation.GHZ.route_iff
+#print ATG.Cancellation.GHZ.route_iff
+#print axioms ATG.Cancellation.GHZ.route_iff
+#check ATG.Cancellation.columnMap
+#print ATG.Cancellation.columnMap
+#print axioms ATG.Cancellation.columnMap
+#check ATG.Cancellation.columnMap_sum
+#print ATG.Cancellation.columnMap_sum
+#print axioms ATG.Cancellation.columnMap_sum
+#check ATG.Cancellation.degenerates_of_scaled
+#print ATG.Cancellation.degenerates_of_scaled
+#print axioms ATG.Cancellation.degenerates_of_scaled
+#check ATG.Cancellation.Moving.sequence
+#print ATG.Cancellation.Moving.sequence
+#print axioms ATG.Cancellation.Moving.sequence
+#check ATG.Cancellation.Moving.weak_sequence
+#print ATG.Cancellation.Moving.weak_sequence
+#print axioms ATG.Cancellation.Moving.weak_sequence
+#check ATG.Cancellation.GHZ.BlockIdx
+#print ATG.Cancellation.GHZ.BlockIdx
+#print axioms ATG.Cancellation.GHZ.BlockIdx
+#check ATG.Cancellation.GHZ.CircuitIdx
+#print ATG.Cancellation.GHZ.CircuitIdx
+#print axioms ATG.Cancellation.GHZ.CircuitIdx
+#check ATG.Cancellation.GHZ.parts
+#print ATG.Cancellation.GHZ.parts
+#print axioms ATG.Cancellation.GHZ.parts
+#check ATG.Cancellation.GHZ.lengths
+#print ATG.Cancellation.GHZ.lengths
+#print axioms ATG.Cancellation.GHZ.lengths
+#check ATG.Cancellation.GHZ.card_blocks
+#print ATG.Cancellation.GHZ.card_blocks
+#print axioms ATG.Cancellation.GHZ.card_blocks
+#check ATG.Cancellation.GHZ.card_circuits
+#print ATG.Cancellation.GHZ.card_circuits
+#print axioms ATG.Cancellation.GHZ.card_circuits
+#check ATG.Cancellation.GHZ.parts_pos
+#print ATG.Cancellation.GHZ.parts_pos
+#print axioms ATG.Cancellation.GHZ.parts_pos
+#check ATG.Cancellation.GHZ.parts_pair
+#print ATG.Cancellation.GHZ.parts_pair
+#print axioms ATG.Cancellation.GHZ.parts_pair
+#check ATG.Cancellation.GHZ.lengths_bound
+#print ATG.Cancellation.GHZ.lengths_bound
+#print axioms ATG.Cancellation.GHZ.lengths_bound
+#check ATG.Cancellation.GHZ.lengths_min
+#print ATG.Cancellation.GHZ.lengths_min
+#print axioms ATG.Cancellation.GHZ.lengths_min
+#check ATG.Cancellation.GHZ.parts_sum
+#print ATG.Cancellation.GHZ.parts_sum
+#print axioms ATG.Cancellation.GHZ.parts_sum
+#check ATG.Cancellation.GHZ.lengths_sum
+#print ATG.Cancellation.GHZ.lengths_sum
+#print axioms ATG.Cancellation.GHZ.lengths_sum
+#check ATG.Cancellation.GHZ.double_sum
+#print ATG.Cancellation.GHZ.double_sum
+#print axioms ATG.Cancellation.GHZ.double_sum
+#check ATG.Cancellation.GHZ.parts_total
+#print ATG.Cancellation.GHZ.parts_total
+#print axioms ATG.Cancellation.GHZ.parts_total
+#check ATG.Cancellation.GHZ.lengths_total
+#print ATG.Cancellation.GHZ.lengths_total
+#print axioms ATG.Cancellation.GHZ.lengths_total
+#check ATG.Cancellation.GHZ.parts_rank_total
+#print ATG.Cancellation.GHZ.parts_rank_total
+#print axioms ATG.Cancellation.GHZ.parts_rank_total
+#check ATG.Cancellation.GHZ.lengths_rank_total
+#print ATG.Cancellation.GHZ.lengths_rank_total
+#print axioms ATG.Cancellation.GHZ.lengths_rank_total
+#check ATG.Cancellation.Slices.inputMatrix
+#print ATG.Cancellation.Slices.inputMatrix
+#print axioms ATG.Cancellation.Slices.inputMatrix
+#check ATG.Cancellation.Slices.contract
+#print ATG.Cancellation.Slices.contract
+#print axioms ATG.Cancellation.Slices.contract
+#check ATG.Cancellation.Slices.contract_labelled
+#print ATG.Cancellation.Slices.contract_labelled
+#print axioms ATG.Cancellation.Slices.contract_labelled
+#check ATG.Cancellation.Slices.contract_image
+#print ATG.Cancellation.Slices.contract_image
+#print axioms ATG.Cancellation.Slices.contract_image
+#check ATG.Cancellation.Slices.det_image
+#print ATG.Cancellation.Slices.det_image
+#print axioms ATG.Cancellation.Slices.det_image
+#check ATG.Cancellation.Slices.det_limit
+#print ATG.Cancellation.Slices.det_limit
+#print axioms ATG.Cancellation.Slices.det_limit
+#check ATG.Cancellation.GHZ.project
+#print ATG.Cancellation.GHZ.project
+#print axioms ATG.Cancellation.GHZ.project
+#check ATG.Cancellation.GHZ.adjust
+#print ATG.Cancellation.GHZ.adjust
+#print axioms ATG.Cancellation.GHZ.adjust
+#check ATG.Cancellation.GHZ.adjust_eq
+#print ATG.Cancellation.GHZ.adjust_eq
+#print axioms ATG.Cancellation.GHZ.adjust_eq
+#check ATG.Cancellation.GHZ.project_single
+#print ATG.Cancellation.GHZ.project_single
+#print axioms ATG.Cancellation.GHZ.project_single
+#check ATG.Cancellation.GHZ.adjust_single
+#print ATG.Cancellation.GHZ.adjust_single
+#print axioms ATG.Cancellation.GHZ.adjust_single
+#check ATG.Cancellation.GHZ.Circuits.reindex
+#print ATG.Cancellation.GHZ.Circuits.reindex
+#print axioms ATG.Cancellation.GHZ.Circuits.reindex
+#check ATG.Cancellation.GHZ.split_maps
+#print ATG.Cancellation.GHZ.split_maps
+#print axioms ATG.Cancellation.GHZ.split_maps
+#check ATG.Cancellation.GHZ.deg_of_packing
+#print ATG.Cancellation.GHZ.deg_of_packing
+#print axioms ATG.Cancellation.GHZ.deg_of_packing
+#check ATG.Cancellation.GHZ.tableRow
+#print ATG.Cancellation.GHZ.tableRow
+#print axioms ATG.Cancellation.GHZ.tableRow
+#check ATG.Cancellation.GHZ.table_thirty
+#print ATG.Cancellation.GHZ.table_thirty
+#print axioms ATG.Cancellation.GHZ.table_thirty
+#check ATG.Cancellation.GHZ.thirty
+#print ATG.Cancellation.GHZ.thirty
+#print axioms ATG.Cancellation.GHZ.thirty
+#check ATG.Cancellation.GHZ.Packing
+#print ATG.Cancellation.GHZ.Packing
+#print axioms ATG.Cancellation.GHZ.Packing
+#check ATG.Cancellation.FrameLimit
+#print ATG.Cancellation.FrameLimit
+#print axioms ATG.Cancellation.FrameLimit
+#check ATG.Cancellation.FrameLimit.map
+#print ATG.Cancellation.FrameLimit.map
+#print axioms ATG.Cancellation.FrameLimit.map
+#check ATG.Cancellation.FrameLimit.tendsto
+#print ATG.Cancellation.FrameLimit.tendsto
+#print axioms ATG.Cancellation.FrameLimit.tendsto
+#check ATG.Cancellation.FrameLimit.pointwise
+#print ATG.Cancellation.FrameLimit.pointwise
+#print axioms ATG.Cancellation.FrameLimit.pointwise
+#check ATG.Cancellation.FrameLimit.eval
+#print ATG.Cancellation.FrameLimit.eval
+#print axioms ATG.Cancellation.FrameLimit.eval
+#check ATG.Cancellation.FrameLimit.comp
+#print ATG.Cancellation.FrameLimit.comp
+#print axioms ATG.Cancellation.FrameLimit.comp
+#check ATG.Cancellation.FrameLimit.correction
+#print ATG.Cancellation.FrameLimit.correction
+#print axioms ATG.Cancellation.FrameLimit.correction
+#check ATG.Cancellation.sum_collapse
+#print ATG.Cancellation.sum_collapse
+#print axioms ATG.Cancellation.sum_collapse
+#check ATG.Cancellation.respectsPairs
+#print ATG.Cancellation.respectsPairs
+#print axioms ATG.Cancellation.respectsPairs
+#check ATG.Cancellation.sum_avoiding
+#print ATG.Cancellation.sum_avoiding
+#print axioms ATG.Cancellation.sum_avoiding
+#check ATG.Cancellation.permutation_profile
+#print ATG.Cancellation.permutation_profile
+#print axioms ATG.Cancellation.permutation_profile
+#check ATG.Cancellation.mixed_iff_projective_over
+#print ATG.Cancellation.mixed_iff_projective_over
+#print axioms ATG.Cancellation.mixed_iff_projective_over
 #check ATG.Cancellation.cancel_local
 #print ATG.Cancellation.cancel_local
 #print axioms ATG.Cancellation.cancel_local
@@ -11423,6 +13343,9 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.mixed_apply
 #print ATG.Cancellation.mixed_apply
 #print axioms ATG.Cancellation.mixed_apply
+#check ATG.Cancellation.labelledOver
+#print ATG.Cancellation.labelledOver
+#print axioms ATG.Cancellation.labelledOver
 #check ATG.Cancellation.labelled
 #print ATG.Cancellation.labelled
 #print axioms ATG.Cancellation.labelled
@@ -11438,6 +13361,504 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.mixed_of_projective
 #print ATG.Cancellation.mixed_of_projective
 #print axioms ATG.Cancellation.mixed_of_projective
+#check ATG.Cancellation.common_scalars
+#print ATG.Cancellation.common_scalars
+#print axioms ATG.Cancellation.common_scalars
+#check ATG.Cancellation.Reaches.independent
+#print ATG.Cancellation.Reaches.independent
+#print axioms ATG.Cancellation.Reaches.independent
+#check ATG.Cancellation.Reaches.coordinates
+#print ATG.Cancellation.Reaches.coordinates
+#print axioms ATG.Cancellation.Reaches.coordinates
+#check ATG.Cancellation.Reaches.extend
+#print ATG.Cancellation.Reaches.extend
+#print axioms ATG.Cancellation.Reaches.extend
+#check ATG.Cancellation.onLine
+#print ATG.Cancellation.onLine
+#print axioms ATG.Cancellation.onLine
+#check ATG.Cancellation.onLine_scale
+#print ATG.Cancellation.onLine_scale
+#print axioms ATG.Cancellation.onLine_scale
+#check ATG.Cancellation.onLine_of_tmul
+#print ATG.Cancellation.onLine_of_tmul
+#print axioms ATG.Cancellation.onLine_of_tmul
+#check ATG.Cancellation.lineGate
+#print ATG.Cancellation.lineGate
+#print axioms ATG.Cancellation.lineGate
+#check ATG.Cancellation.central_gate
+#print ATG.Cancellation.central_gate
+#print axioms ATG.Cancellation.central_gate
+#check ATG.Cancellation.linePlace
+#print ATG.Cancellation.linePlace
+#print axioms ATG.Cancellation.linePlace
+#check ATG.Cancellation.linePlace_apply
+#print ATG.Cancellation.linePlace_apply
+#print axioms ATG.Cancellation.linePlace_apply
+#check ATG.Cancellation.linePlace_single
+#print ATG.Cancellation.linePlace_single
+#print axioms ATG.Cancellation.linePlace_single
+#check ATG.Cancellation.central_linePlace
+#print ATG.Cancellation.central_linePlace
+#print axioms ATG.Cancellation.central_linePlace
+#check ATG.Cancellation.Multi.diff
+#print ATG.Cancellation.Multi.diff
+#print axioms ATG.Cancellation.Multi.diff
+#check ATG.Cancellation.Multi.diff_apply
+#print ATG.Cancellation.Multi.diff_apply
+#print axioms ATG.Cancellation.Multi.diff_apply
+#check ATG.Cancellation.Multi.diff_ker
+#print ATG.Cancellation.Multi.diff_ker
+#print axioms ATG.Cancellation.Multi.diff_ker
+#check ATG.Cancellation.Multi.count
+#print ATG.Cancellation.Multi.count
+#print axioms ATG.Cancellation.Multi.count
+#check ATG.Cancellation.Multi.entry
+#print ATG.Cancellation.Multi.entry
+#print axioms ATG.Cancellation.Multi.entry
+#check ATG.Cancellation.Multi.assemble
+#print ATG.Cancellation.Multi.assemble
+#print axioms ATG.Cancellation.Multi.assemble
+#check ATG.Cancellation.Multi.entry_assemble
+#print ATG.Cancellation.Multi.entry_assemble
+#print axioms ATG.Cancellation.Multi.entry_assemble
+#check ATG.Cancellation.Multi.assemble_entry
+#print ATG.Cancellation.Multi.assemble_entry
+#print axioms ATG.Cancellation.Multi.assemble_entry
+#check ATG.Cancellation.Multi.blocks
+#print ATG.Cancellation.Multi.blocks
+#print axioms ATG.Cancellation.Multi.blocks
+#check ATG.Cancellation.Multi.blockEquiv
+#print ATG.Cancellation.Multi.blockEquiv
+#print axioms ATG.Cancellation.Multi.blockEquiv
+#check ATG.Cancellation.Multi.diff_block
+#print ATG.Cancellation.Multi.diff_block
+#print axioms ATG.Cancellation.Multi.diff_block
+#check ATG.Cancellation.Multi.diff_dimension
+#print ATG.Cancellation.Multi.diff_dimension
+#print axioms ATG.Cancellation.Multi.diff_dimension
+#check ATG.Cancellation.block_permutation
+#print ATG.Cancellation.block_permutation
+#print axioms ATG.Cancellation.block_permutation
+#check ATG.Cancellation.Multi.projective_iff_of_counts
+#print ATG.Cancellation.Multi.projective_iff_of_counts
+#print axioms ATG.Cancellation.Multi.projective_iff_of_counts
+#check ATG.Cancellation.Multi.strict_of_not_projective
+#print ATG.Cancellation.Multi.strict_of_not_projective
+#print axioms ATG.Cancellation.Multi.strict_of_not_projective
+#check ATG.Cancellation.Multi.strict_simple_target
+#print ATG.Cancellation.Multi.strict_simple_target
+#print axioms ATG.Cancellation.Multi.strict_simple_target
+#check ATG.Cancellation.Multi.projective_iff_of_simple_target
+#print ATG.Cancellation.Multi.projective_iff_of_simple_target
+#print axioms ATG.Cancellation.Multi.projective_iff_of_simple_target
+#check ATG.Cancellation.grouped_iff_projective
+#print ATG.Cancellation.grouped_iff_projective
+#print axioms ATG.Cancellation.grouped_iff_projective
+#check ATG.Cancellation.labelTensor_iff_projective
+#print ATG.Cancellation.labelTensor_iff_projective
+#print axioms ATG.Cancellation.labelTensor_iff_projective
+#check ATG.Cancellation.TensorDegenerates
+#print ATG.Cancellation.TensorDegenerates
+#print axioms ATG.Cancellation.TensorDegenerates
+#check ATG.Cancellation.tensorDegenerates_iff
+#print ATG.Cancellation.tensorDegenerates_iff
+#print axioms ATG.Cancellation.tensorDegenerates_iff
+#check ATG.Cancellation.grouped_degenerates_iff
+#print ATG.Cancellation.grouped_degenerates_iff
+#print axioms ATG.Cancellation.grouped_degenerates_iff
+#check ATG.Cancellation.labelTensor_degenerates_iff
+#print ATG.Cancellation.labelTensor_degenerates_iff
+#print axioms ATG.Cancellation.labelTensor_degenerates_iff
+#check ATG.Cancellation.Multi.adjoint_iff
+#print ATG.Cancellation.Multi.adjoint_iff
+#print axioms ATG.Cancellation.Multi.adjoint_iff
+#check ATG.Cancellation.Multi.triple_iff
+#print ATG.Cancellation.Multi.triple_iff
+#print axioms ATG.Cancellation.Multi.triple_iff
+#check ATG.Cancellation.Multi.triple_cross
+#print ATG.Cancellation.Multi.triple_cross
+#print axioms ATG.Cancellation.Multi.triple_cross
+#check ATG.Cancellation.Multi.simple_formula
+#print ATG.Cancellation.Multi.simple_formula
+#print axioms ATG.Cancellation.Multi.simple_formula
+#check ATG.Cancellation.Multi.rank_difference
+#print ATG.Cancellation.Multi.rank_difference
+#print axioms ATG.Cancellation.Multi.rank_difference
+#check ATG.Cancellation.Multi.simple_difference
+#print ATG.Cancellation.Multi.simple_difference
+#print axioms ATG.Cancellation.Multi.simple_difference
+#check ATG.Cancellation.Multi.diagonal_adjoint
+#print ATG.Cancellation.Multi.diagonal_adjoint
+#print axioms ATG.Cancellation.Multi.diagonal_adjoint
+#check ATG.Cancellation.Multi.adjointEquiv
+#print ATG.Cancellation.Multi.adjointEquiv
+#print axioms ATG.Cancellation.Multi.adjointEquiv
+#check ATG.Cancellation.pairLegs
+#print ATG.Cancellation.pairLegs
+#print axioms ATG.Cancellation.pairLegs
+#check ATG.Cancellation.pairLegs_pure
+#print ATG.Cancellation.pairLegs_pure
+#print axioms ATG.Cancellation.pairLegs_pure
+#check ATG.Cancellation.dualLabel
+#print ATG.Cancellation.dualLabel
+#print axioms ATG.Cancellation.dualLabel
+#check ATG.Cancellation.dualLabel_pure
+#print ATG.Cancellation.dualLabel_pure
+#print axioms ATG.Cancellation.dualLabel_pure
+#check ATG.Cancellation.dualLabel_surjective
+#print ATG.Cancellation.dualLabel_surjective
+#print axioms ATG.Cancellation.dualLabel_surjective
+#check ATG.Cancellation.dualLabelEquiv
+#print ATG.Cancellation.dualLabelEquiv
+#print axioms ATG.Cancellation.dualLabelEquiv
+#check ATG.Cancellation.groupedTensor
+#print ATG.Cancellation.groupedTensor
+#print axioms ATG.Cancellation.groupedTensor
+#check ATG.Cancellation.groupedTensor_pure
+#print ATG.Cancellation.groupedTensor_pure
+#print axioms ATG.Cancellation.groupedTensor_pure
+#check ATG.Cancellation.tensorEval_diagonal
+#print ATG.Cancellation.tensorEval_diagonal
+#print axioms ATG.Cancellation.tensorEval_diagonal
+#check ATG.Cancellation.tensorEval_grouped
+#print ATG.Cancellation.tensorEval_grouped
+#print axioms ATG.Cancellation.tensorEval_grouped
+#check ATG.Cancellation.Multi.L
+#print ATG.Cancellation.Multi.L
+#print axioms ATG.Cancellation.Multi.L
+#check ATG.Cancellation.Multi.M
+#print ATG.Cancellation.Multi.M
+#print axioms ATG.Cancellation.Multi.M
+#check ATG.Cancellation.Multi.N
+#print ATG.Cancellation.Multi.N
+#print axioms ATG.Cancellation.Multi.N
+#check ATG.Cancellation.Multi.delta
+#print ATG.Cancellation.Multi.delta
+#print axioms ATG.Cancellation.Multi.delta
+#check ATG.Cancellation.Multi.h
+#print ATG.Cancellation.Multi.h
+#print axioms ATG.Cancellation.Multi.h
+#check ATG.Cancellation.Multi.common
+#print ATG.Cancellation.Multi.common
+#print axioms ATG.Cancellation.Multi.common
+#check ATG.Cancellation.Multi.z
+#print ATG.Cancellation.Multi.z
+#print axioms ATG.Cancellation.Multi.z
+#check ATG.Cancellation.Multi.effects_eq
+#print ATG.Cancellation.Multi.effects_eq
+#print axioms ATG.Cancellation.Multi.effects_eq
+#check ATG.Cancellation.Multi.left_ker_iff
+#print ATG.Cancellation.Multi.left_ker_iff
+#print axioms ATG.Cancellation.Multi.left_ker_iff
+#check ATG.Cancellation.Multi.right_ker_iff
+#print ATG.Cancellation.Multi.right_ker_iff
+#print axioms ATG.Cancellation.Multi.right_ker_iff
+#check ATG.Cancellation.Multi.output_ker_iff
+#print ATG.Cancellation.Multi.output_ker_iff
+#print axioms ATG.Cancellation.Multi.output_ker_iff
+#check ATG.Cancellation.Multi.input_dimension
+#print ATG.Cancellation.Multi.input_dimension
+#print axioms ATG.Cancellation.Multi.input_dimension
+#check ATG.Cancellation.Multi.input_freedom
+#print ATG.Cancellation.Multi.input_freedom
+#print axioms ATG.Cancellation.Multi.input_freedom
+#check ATG.Cancellation.Multi.output_freedom
+#print ATG.Cancellation.Multi.output_freedom
+#print axioms ATG.Cancellation.Multi.output_freedom
+#check ATG.Cancellation.column_eq_iff
+#print ATG.Cancellation.column_eq_iff
+#print axioms ATG.Cancellation.column_eq_iff
+#check ATG.Cancellation.supportCount_column
+#print ATG.Cancellation.supportCount_column
+#print axioms ATG.Cancellation.supportCount_column
+#check ATG.Cancellation.Multi.block
+#print ATG.Cancellation.Multi.block
+#print axioms ATG.Cancellation.Multi.block
+#check ATG.Cancellation.Multi.value
+#print ATG.Cancellation.Multi.value
+#print axioms ATG.Cancellation.Multi.value
+#check ATG.Cancellation.Multi.value_null
+#print ATG.Cancellation.Multi.value_null
+#print axioms ATG.Cancellation.Multi.value_null
+#check ATG.Cancellation.Multi.valueKerEquiv
+#print ATG.Cancellation.Multi.valueKerEquiv
+#print axioms ATG.Cancellation.Multi.valueKerEquiv
+#check ATG.Cancellation.Multi.value_range
+#print ATG.Cancellation.Multi.value_range
+#print axioms ATG.Cancellation.Multi.value_range
+#check ATG.Cancellation.Multi.value_zero
+#print ATG.Cancellation.Multi.value_zero
+#print axioms ATG.Cancellation.Multi.value_zero
+#check ATG.Cancellation.Multi.block_dimension
+#print ATG.Cancellation.Multi.block_dimension
+#print axioms ATG.Cancellation.Multi.block_dimension
+#check ATG.Cancellation.Multi.diagonal_mem
+#print ATG.Cancellation.Multi.diagonal_mem
+#print axioms ATG.Cancellation.Multi.diagonal_mem
+#check ATG.Cancellation.Multi.record
+#print ATG.Cancellation.Multi.record
+#print axioms ATG.Cancellation.Multi.record
+#check ATG.Cancellation.Multi.record_surjective
+#print ATG.Cancellation.Multi.record_surjective
+#print axioms ATG.Cancellation.Multi.record_surjective
+#check ATG.Cancellation.Multi.record_zero_iff
+#print ATG.Cancellation.Multi.record_zero_iff
+#print axioms ATG.Cancellation.Multi.record_zero_iff
+#check ATG.Cancellation.Multi.tangent_eq
+#print ATG.Cancellation.Multi.tangent_eq
+#print axioms ATG.Cancellation.Multi.tangent_eq
+#check ATG.Cancellation.Multi.tangent_parts
+#print ATG.Cancellation.Multi.tangent_parts
+#print axioms ATG.Cancellation.Multi.tangent_parts
+#check ATG.Cancellation.Multi.recordEquiv
+#print ATG.Cancellation.Multi.recordEquiv
+#print axioms ATG.Cancellation.Multi.recordEquiv
+#check ATG.Cancellation.Multi.outputCount
+#print ATG.Cancellation.Multi.outputCount
+#print axioms ATG.Cancellation.Multi.outputCount
+#check ATG.Cancellation.Multi.product_dimension
+#print ATG.Cancellation.Multi.product_dimension
+#print axioms ATG.Cancellation.Multi.product_dimension
+#check ATG.Cancellation.Multi.tangent_dimension
+#print ATG.Cancellation.Multi.tangent_dimension
+#print axioms ATG.Cancellation.Multi.tangent_dimension
+#check ATG.Cancellation.Multi.triple
+#print ATG.Cancellation.Multi.triple
+#print axioms ATG.Cancellation.Multi.triple
+#check ATG.Cancellation.Multi.triple_ker
+#print ATG.Cancellation.Multi.triple_ker
+#print axioms ATG.Cancellation.Multi.triple_ker
+#check ATG.Cancellation.Multi.triple_apply
+#print ATG.Cancellation.Multi.triple_apply
+#print axioms ATG.Cancellation.Multi.triple_apply
+#check ATG.Cancellation.Multi.radical_power
+#print ATG.Cancellation.Multi.radical_power
+#print axioms ATG.Cancellation.Multi.radical_power
+#check ATG.Cancellation.Multi.left_radical
+#print ATG.Cancellation.Multi.left_radical
+#print axioms ATG.Cancellation.Multi.left_radical
+#check ATG.Cancellation.Multi.right_radical
+#print ATG.Cancellation.Multi.right_radical
+#print axioms ATG.Cancellation.Multi.right_radical
+#check ATG.Cancellation.Multi.delta_mixed
+#print ATG.Cancellation.Multi.delta_mixed
+#print axioms ATG.Cancellation.Multi.delta_mixed
+#check ATG.Cancellation.Multi.project
+#print ATG.Cancellation.Multi.project
+#print axioms ATG.Cancellation.Multi.project
+#check ATG.Cancellation.Multi.projected_input
+#print ATG.Cancellation.Multi.projected_input
+#print axioms ATG.Cancellation.Multi.projected_input
+#check ATG.Cancellation.Multi.projected_common
+#print ATG.Cancellation.Multi.projected_common
+#print axioms ATG.Cancellation.Multi.projected_common
+#check ATG.Cancellation.Multi.tripleRecord
+#print ATG.Cancellation.Multi.tripleRecord
+#print axioms ATG.Cancellation.Multi.tripleRecord
+#check ATG.Cancellation.Multi.triple_zero_iff
+#print ATG.Cancellation.Multi.triple_zero_iff
+#print axioms ATG.Cancellation.Multi.triple_zero_iff
+#check ATG.Cancellation.Multi.triple_surjective
+#print ATG.Cancellation.Multi.triple_surjective
+#print axioms ATG.Cancellation.Multi.triple_surjective
+#check ATG.Cancellation.Multi.tripleEquiv
+#print ATG.Cancellation.Multi.tripleEquiv
+#print axioms ATG.Cancellation.Multi.tripleEquiv
+#check ATG.Cancellation.Multi.triple_dimension
+#print ATG.Cancellation.Multi.triple_dimension
+#print axioms ATG.Cancellation.Multi.triple_dimension
+#check ATG.Cancellation.Multi.transport
+#print ATG.Cancellation.Multi.transport
+#print axioms ATG.Cancellation.Multi.transport
+#check ATG.Cancellation.Multi.diff_rank
+#print ATG.Cancellation.Multi.diff_rank
+#print axioms ATG.Cancellation.Multi.diff_rank
+#check ATG.Cancellation.Multi.triple_rank
+#print ATG.Cancellation.Multi.triple_rank
+#print axioms ATG.Cancellation.Multi.triple_rank
+#check ATG.Cancellation.Multi.diff_le
+#print ATG.Cancellation.Multi.diff_le
+#print axioms ATG.Cancellation.Multi.diff_le
+#check ATG.Cancellation.Multi.triple_le
+#print ATG.Cancellation.Multi.triple_le
+#print axioms ATG.Cancellation.Multi.triple_le
+#check ATG.Cancellation.Multi.three_le
+#print ATG.Cancellation.Multi.three_le
+#print axioms ATG.Cancellation.Multi.three_le
+#check ATG.Cancellation.Multi.three_eq
+#print ATG.Cancellation.Multi.three_eq
+#print axioms ATG.Cancellation.Multi.three_eq
+#check ATG.Cancellation.Multi.pairs
+#print ATG.Cancellation.Multi.pairs
+#print axioms ATG.Cancellation.Multi.pairs
+#check ATG.Cancellation.Multi.diag_subset
+#print ATG.Cancellation.Multi.diag_subset
+#print axioms ATG.Cancellation.Multi.diag_subset
+#check ATG.Cancellation.Multi.count_ge
+#print ATG.Cancellation.Multi.count_ge
+#print axioms ATG.Cancellation.Multi.count_ge
+#check ATG.Cancellation.Multi.simple_iff
+#print ATG.Cancellation.Multi.simple_iff
+#print axioms ATG.Cancellation.Multi.simple_iff
+#check ATG.Cancellation.Multi.pair_iff
+#print ATG.Cancellation.Multi.pair_iff
+#print axioms ATG.Cancellation.Multi.pair_iff
+#check ATG.Cancellation.Multi.direction_count
+#print ATG.Cancellation.Multi.direction_count
+#print axioms ATG.Cancellation.Multi.direction_count
+#check ATG.Cancellation.Multi.count_eq_sum
+#print ATG.Cancellation.Multi.count_eq_sum
+#print axioms ATG.Cancellation.Multi.count_eq_sum
+#check ATG.Cancellation.Multi.coeff_pos
+#print ATG.Cancellation.Multi.coeff_pos
+#print axioms ATG.Cancellation.Multi.coeff_pos
+#check ATG.Cancellation.Multi.count_le
+#print ATG.Cancellation.Multi.count_le
+#print axioms ATG.Cancellation.Multi.count_le
+#check ATG.Cancellation.Multi.source_simple
+#print ATG.Cancellation.Multi.source_simple
+#print axioms ATG.Cancellation.Multi.source_simple
+#check ATG.Cancellation.Multi.components_le
+#print ATG.Cancellation.Multi.components_le
+#print axioms ATG.Cancellation.Multi.components_le
+#check ATG.Cancellation.Multi.balance
+#print ATG.Cancellation.Multi.balance
+#print axioms ATG.Cancellation.Multi.balance
+#check ATG.Cancellation.Multi.drop
+#print ATG.Cancellation.Multi.drop
+#print axioms ATG.Cancellation.Multi.drop
+#check ATG.Cancellation.Multi.local_of_counts
+#print ATG.Cancellation.Multi.local_of_counts
+#print axioms ATG.Cancellation.Multi.local_of_counts
+#check ATG.Cancellation.Multi.proper
+#print ATG.Cancellation.Multi.proper
+#print axioms ATG.Cancellation.Multi.proper
+#check ATG.Cancellation.Multi.target_simple_local
+#print ATG.Cancellation.Multi.target_simple_local
+#print axioms ATG.Cancellation.Multi.target_simple_local
+#check ATG.Cancellation.Multi.simple_spanning
+#print ATG.Cancellation.Multi.simple_spanning
+#print axioms ATG.Cancellation.Multi.simple_spanning
+#check ATG.Cancellation.probe_iff_mem
+#print ATG.Cancellation.probe_iff_mem
+#print axioms ATG.Cancellation.probe_iff_mem
+#check ATG.Cancellation.coordinate_zeros
+#print ATG.Cancellation.coordinate_zeros
+#print axioms ATG.Cancellation.coordinate_zeros
+#check ATG.Cancellation.supportCount_pos_of_ne_bot
+#print ATG.Cancellation.supportCount_pos_of_ne_bot
+#print axioms ATG.Cancellation.supportCount_pos_of_ne_bot
+#check ATG.Cancellation.scaled_adjoint
+#print ATG.Cancellation.scaled_adjoint
+#print axioms ATG.Cancellation.scaled_adjoint
+#check ATG.Cancellation.disjoint_directions
+#print ATG.Cancellation.disjoint_directions
+#print axioms ATG.Cancellation.disjoint_directions
+#check ATG.Cancellation.minSupport_inf_lt
+#print ATG.Cancellation.minSupport_inf_lt
+#print axioms ATG.Cancellation.minSupport_inf_lt
+#check ATG.Cancellation.third_comp_minSupport_eq_bot
+#print ATG.Cancellation.third_comp_minSupport_eq_bot
+#print axioms ATG.Cancellation.third_comp_minSupport_eq_bot
+#check ATG.Cancellation.independent_representatives
+#print ATG.Cancellation.independent_representatives
+#print axioms ATG.Cancellation.independent_representatives
+#check ATG.Cancellation.minSupport_rank_mixed
+#print ATG.Cancellation.minSupport_rank_mixed
+#print axioms ATG.Cancellation.minSupport_rank_mixed
+#check ATG.Cancellation.minimum_summand
+#print ATG.Cancellation.minimum_summand
+#print axioms ATG.Cancellation.minimum_summand
+#check ATG.Cancellation.off_diagonal_equation
+#print ATG.Cancellation.off_diagonal_equation
+#print axioms ATG.Cancellation.off_diagonal_equation
+#check ATG.Cancellation.projective_empty
+#print ATG.Cancellation.projective_empty
+#print axioms ATG.Cancellation.projective_empty
+#check ATG.Cancellation.ThreeTensor
+#print ATG.Cancellation.ThreeTensor
+#print axioms ATG.Cancellation.ThreeTensor
+#check ATG.Cancellation.tensorEval
+#print ATG.Cancellation.tensorEval
+#print axioms ATG.Cancellation.tensorEval
+#check ATG.Cancellation.tensorEval_pure
+#print ATG.Cancellation.tensorEval_pure
+#print axioms ATG.Cancellation.tensorEval_pure
+#check ATG.Cancellation.labelTensor
+#print ATG.Cancellation.labelTensor
+#print axioms ATG.Cancellation.labelTensor
+#check ATG.Cancellation.tensorEval_label
+#print ATG.Cancellation.tensorEval_label
+#print axioms ATG.Cancellation.tensorEval_label
+#check ATG.Cancellation.tensorImage
+#print ATG.Cancellation.tensorImage
+#print axioms ATG.Cancellation.tensorImage
+#check ATG.Cancellation.tensorEval_image
+#print ATG.Cancellation.tensorEval_image
+#print axioms ATG.Cancellation.tensorEval_image
+#check ATG.Cancellation.exists_transpose
+#print ATG.Cancellation.exists_transpose
+#print axioms ATG.Cancellation.exists_transpose
+#check ATG.Cancellation.exists_transpose_equiv
+#print ATG.Cancellation.exists_transpose_equiv
+#print axioms ATG.Cancellation.exists_transpose_equiv
+#check ATG.Cancellation.tensorEval_surjective
+#print ATG.Cancellation.tensorEval_surjective
+#print axioms ATG.Cancellation.tensorEval_surjective
+#check ATG.Cancellation.tensorEval_bijective
+#print ATG.Cancellation.tensorEval_bijective
+#print axioms ATG.Cancellation.tensorEval_bijective
+#check ATG.Cancellation.tensorBilinear
+#print ATG.Cancellation.tensorBilinear
+#print axioms ATG.Cancellation.tensorBilinear
+#check ATG.Cancellation.tensorEval_ne_zero
+#print ATG.Cancellation.tensorEval_ne_zero
+#print axioms ATG.Cancellation.tensorEval_ne_zero
+#check ATG.Cancellation.TensorLocalEquiv
+#print ATG.Cancellation.TensorLocalEquiv
+#print axioms ATG.Cancellation.TensorLocalEquiv
+#check ATG.Cancellation.tensorLocalEquiv_iff
+#print ATG.Cancellation.tensorLocalEquiv_iff
+#print axioms ATG.Cancellation.tensorLocalEquiv_iff
+#check ATG.Cancellation.column_map_le
+#print ATG.Cancellation.column_map_le
+#print axioms ATG.Cancellation.column_map_le
+#check ATG.Cancellation.slice_column
+#print ATG.Cancellation.slice_column
+#print axioms ATG.Cancellation.slice_column
+#check ATG.Cancellation.supportCount_label
+#print ATG.Cancellation.supportCount_label
+#print axioms ATG.Cancellation.supportCount_label
+#check ATG.Cancellation.supportCount_fiber
+#print ATG.Cancellation.supportCount_fiber
+#print axioms ATG.Cancellation.supportCount_fiber
+#check ATG.Cancellation.leftOn
+#print ATG.Cancellation.leftOn
+#print axioms ATG.Cancellation.leftOn
+#check ATG.Cancellation.supportCount
+#print ATG.Cancellation.supportCount
+#print axioms ATG.Cancellation.supportCount
+#check ATG.Cancellation.leftOn_transport
+#print ATG.Cancellation.leftOn_transport
+#print axioms ATG.Cancellation.leftOn_transport
+#check ATG.Cancellation.supportCount_transport
+#print ATG.Cancellation.supportCount_transport
+#print axioms ATG.Cancellation.supportCount_transport
+#check ATG.Cancellation.supportCount_add
+#print ATG.Cancellation.supportCount_add
+#print axioms ATG.Cancellation.supportCount_add
+#check ATG.Cancellation.supportCount_pos
+#print ATG.Cancellation.supportCount_pos
+#print axioms ATG.Cancellation.supportCount_pos
+#check ATG.Cancellation.leftOn_mixed
+#print ATG.Cancellation.leftOn_mixed
+#print axioms ATG.Cancellation.leftOn_mixed
+#check ATG.Cancellation.leftOn_finrank
+#print ATG.Cancellation.leftOn_finrank
+#print axioms ATG.Cancellation.leftOn_finrank
+#check ATG.Cancellation.supportCount_mixed
+#print ATG.Cancellation.supportCount_mixed
+#print axioms ATG.Cancellation.supportCount_mixed
 #check ATG.Cancellation.Reaches
 #print ATG.Cancellation.Reaches
 #print axioms ATG.Cancellation.Reaches
@@ -11459,6 +13880,9 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.probe_post
 #print ATG.Cancellation.probe_post
 #print axioms ATG.Cancellation.probe_post
+#check ATG.Cancellation.probe_map
+#print ATG.Cancellation.probe_map
+#print axioms ATG.Cancellation.probe_map
 #check ATG.Cancellation.probe_transfer
 #print ATG.Cancellation.probe_transfer
 #print axioms ATG.Cancellation.probe_transfer
@@ -11495,18 +13919,54 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.product_degeneration_iff
 #print ATG.Cancellation.product_degeneration_iff
 #print axioms ATG.Cancellation.product_degeneration_iff
-#check ATG.Cancellation.reaches_full
-#print ATG.Cancellation.reaches_full
-#print axioms ATG.Cancellation.reaches_full
+#check ATG.Cancellation.CollinearWords
+#print ATG.Cancellation.CollinearWords
+#print axioms ATG.Cancellation.CollinearWords
+#check ATG.Cancellation.MaximalWordLine
+#print ATG.Cancellation.MaximalWordLine
+#print axioms ATG.Cancellation.MaximalWordLine
+#check ATG.Cancellation.WordLineType
+#print ATG.Cancellation.WordLineType
+#print axioms ATG.Cancellation.WordLineType
+#check ATG.Cancellation.axisEquiv
+#print ATG.Cancellation.axisEquiv
+#print axioms ATG.Cancellation.axisEquiv
+#check ATG.Cancellation.axis_collinear
+#print ATG.Cancellation.axis_collinear
+#print axioms ATG.Cancellation.axis_collinear
+#check ATG.Cancellation.maximal_word_line_iff
+#print ATG.Cancellation.maximal_word_line_iff
+#print axioms ATG.Cancellation.maximal_word_line_iff
+#check ATG.Cancellation.axis_type_iff
+#print ATG.Cancellation.axis_type_iff
+#print axioms ATG.Cancellation.axis_type_iff
+#check ATG.Cancellation.typed_lines
+#print ATG.Cancellation.typed_lines
+#print axioms ATG.Cancellation.typed_lines
+#check ATG.Cancellation.product_bare_iff
+#print ATG.Cancellation.product_bare_iff
+#print axioms ATG.Cancellation.product_bare_iff
+#check ATG.Cancellation.Reaches.precomp
+#print ATG.Cancellation.Reaches.precomp
+#print axioms ATG.Cancellation.Reaches.precomp
+#check ATG.Cancellation.Reaches.of_equiv
+#print ATG.Cancellation.Reaches.of_equiv
+#print axioms ATG.Cancellation.Reaches.of_equiv
+#check ATG.Cancellation.weight_pos_iff
+#print ATG.Cancellation.weight_pos_iff
+#print axioms ATG.Cancellation.weight_pos_iff
+#check ATG.Cancellation.profile_le_iff
+#print ATG.Cancellation.profile_le_iff
+#print axioms ATG.Cancellation.profile_le_iff
+#check ATG.Cancellation.profile_eq_iff
+#print ATG.Cancellation.profile_eq_iff
+#print axioms ATG.Cancellation.profile_eq_iff
 #check ATG.Cancellation.recover
 #print ATG.Cancellation.recover
 #print axioms ATG.Cancellation.recover
 #check ATG.Cancellation.column_finrank
 #print ATG.Cancellation.column_finrank
 #print axioms ATG.Cancellation.column_finrank
-#check ATG.Cancellation.block_unique
-#print ATG.Cancellation.block_unique
-#print axioms ATG.Cancellation.block_unique
 #check ATG.Cancellation.minSupport_map
 #print ATG.Cancellation.minSupport_map
 #print axioms ATG.Cancellation.minSupport_map
@@ -11519,12 +13979,9 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Cancellation.minimum_transport
 #print ATG.Cancellation.minimum_transport
 #print axioms ATG.Cancellation.minimum_transport
-#check ATG.Cancellation.block_permutation
-#print ATG.Cancellation.block_permutation
-#print axioms ATG.Cancellation.block_permutation
-#check ATG.Cancellation.recover_columns
-#print ATG.Cancellation.recover_columns
-#print axioms ATG.Cancellation.recover_columns
+#check ATG.Cancellation.profile_counts
+#print ATG.Cancellation.profile_counts
+#print axioms ATG.Cancellation.profile_counts
 #check ATG.Cancellation.letter_test
 #print ATG.Cancellation.letter_test
 #print axioms ATG.Cancellation.letter_test

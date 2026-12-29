@@ -12,14 +12,23 @@ noncomputable section
 
 namespace ATG.Cancellation
 
-variable {I V : Type} [AddCommGroup V] [Module ℂ V]
+variable (𝕜 : Type) [Field 𝕜]
+variable {I V : Type} [AddCommGroup V] [Module 𝕜 V]
 
 /-- The columns are nonzero and have distinct projective directions. -/
-def Simple (X : I → V) : Prop :=
-  (∀ i, X i ≠ 0) ∧ ∀ i j, i ≠ j → ∀ c : ℂ, X i ≠ c • X j
+def SimpleOver (X : I → V) : Prop :=
+  (∀ i, X i ≠ 0) ∧ ∀ i j, i ≠ j → ∀ c : 𝕜, X i ≠ c • X j
 
 /-- Unordered projective equivalence, with all rescalings explicit. -/
-def ProjectiveEquiv (X Y : I → V) : Prop :=
-  ∃ (σ : Equiv.Perm I) (e : V ≃ₗ[ℂ] V), ∀ i, ∃ c : ℂ, c ≠ 0 ∧ e (X i) = c • Y (σ i)
+def ProjectiveEquivOver (X Y : I → V) : Prop :=
+  ∃ (σ : Equiv.Perm I) (e : V ≃ₗ[𝕜] V), ∀ i, ∃ c : 𝕜, c ≠ 0 ∧ e (X i) = c • Y (σ i)
+
+/-- Complex simple configurations. -/
+abbrev Simple {W : Type} [AddCommGroup W] [Module ℂ W] (X : I → W) : Prop :=
+  SimpleOver ℂ X
+
+/-- Complex projective equivalence. -/
+abbrev ProjectiveEquiv {W : Type} [AddCommGroup W] [Module ℂ W] (X Y : I → W) : Prop :=
+  ProjectiveEquivOver ℂ X Y
 
 end ATG.Cancellation

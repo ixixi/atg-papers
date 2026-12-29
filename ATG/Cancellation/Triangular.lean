@@ -10,15 +10,18 @@ public import Mathlib.Data.Fintype.Pi
 
 namespace ATG.Cancellation
 
+open scoped Classical
+
 open Finset
 
 /-- The test indexed by a column is positive there and can only detect
 columns dominating it. Hence equal test totals give equal multiplicities. -/
-theorem recover_columns {D A : Type} [Fintype A] (k : D → D → ℕ) (x y : A → D)
+theorem profile_counts {D A : Type} [Fintype A] (k : D → D → ℕ) (x y : A → D)
     (hx : ∀ i, 0 < k (x i) (x i)) (hy : ∀ i, 0 < k (y i) (y i))
     (hmono : ∀ p q, 0 < k p q → ∀ r, k r p ≤ k r q)
-    (hs : ∀ p, ∑ i, k p (x i) = ∑ i, k p (y i)) (a : A) :
-    ∃ b, 0 < k (x b) (y a) := by
+    (hs : ∀ p, ∑ i, k p (x i) = ∑ i, k p (y i)) (c : D → ℕ) :
+    (univ.filter fun i ↦ (fun p ↦ k p (x i)) = c).card =
+      (univ.filter fun i ↦ (fun p ↦ k p (y i)) = c).card := by
   classical
   let col : D → D → ℕ := fun q p ↦ k p q
   let s : Finset (D → ℕ) := univ.image (col ∘ x) ∪ univ.image (col ∘ y)
@@ -60,11 +63,11 @@ theorem recover_columns {D A : Type} [Fintype A] (k : D → D → ℕ) (x y : A 
     rw [← sum_erase_add _ _ hvs, ← sum_erase_add s (fun c ↦ n y c * c p) hvs,
       other] at sum_eq
     exact hvn (Nat.eq_of_mul_eq_mul_right hp (add_left_cancel sum_eq))
-  have ha : 0 < n y (col (y a)) :=
-    card_pos.mpr ⟨a, mem_filter.mpr ⟨mem_univ a, rfl⟩⟩
-  rw [← counts _ (inY a)] at ha
-  obtain ⟨b, hb⟩ := card_pos.mp ha
-  have eq : col (x b) = col (y a) := (mem_filter.mp hb).2
-  exact ⟨b, show 0 < col (y a) (x b) by rw [← eq]; exact hx b⟩
+  by_cases hc : c ∈ s
+  · exact counts c hc
+  · have hx' (i : A) : col (x i) ≠ c := fun he => hc (he ▸ inX i)
+    have hy' (i : A) : col (y i) ≠ c := fun he => hc (he ▸ inY i)
+    change n x c = n y c
+    simp [n, hx', hy']
 
 end ATG.Cancellation

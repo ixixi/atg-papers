@@ -11,75 +11,76 @@ namespace ATG.Cancellation
 
 open scoped TensorProduct
 
+variable {𝕜 : Type} [Field 𝕜]
 variable {I V A B C : Type}
-  [AddCommGroup V] [Module ℂ V] [AddCommGroup A] [Module ℂ A]
-  [AddCommGroup B] [Module ℂ B] [AddCommGroup C] [Module ℂ C]
+  [AddCommGroup V] [Module 𝕜 V] [AddCommGroup A] [Module 𝕜 A]
+  [AddCommGroup B] [Module 𝕜 B] [AddCommGroup C] [Module 𝕜 C]
 
 theorem column_injective {x : V} (hx : x ≠ 0) :
-    Function.Injective (TensorProduct.mk ℂ V C x) := by
-  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one ℂ hx
+    Function.Injective (TensorProduct.mk 𝕜 V C x) := by
+  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one 𝕜 hx
   intro a b hab
-  simpa [hf] using congrArg (fun z => TensorProduct.lid ℂ C
-    (TensorProduct.map f (LinearMap.id : C →ₗ[ℂ] C) z)) hab
+  simpa [hf] using congrArg (fun z => TensorProduct.lid 𝕜 C
+    (TensorProduct.map f (LinearMap.id : C →ₗ[𝕜] C) z)) hab
 
-theorem column_disjoint {X : I → V} (hX : Simple X) {i j : I} (hij : i ≠ j)
-    {a b : C} (h : X i ⊗ₜ[ℂ] a = X j ⊗ₜ[ℂ] b) : a = 0 := by
+theorem column_disjoint {X : I → V} (hX : SimpleOver 𝕜 X) {i j : I} (hij : i ≠ j)
+    {a b : C} (h : X i ⊗ₜ[𝕜] a = X j ⊗ₜ[𝕜] b) : a = 0 := by
   by_contra ha
-  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one ℂ ha
+  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one 𝕜 ha
   apply hX.2 i j hij (f b)
-  simpa [hf] using congrArg (fun z => TensorProduct.rid ℂ V
-    (TensorProduct.map (LinearMap.id : V →ₗ[ℂ] V) f z)) h
+  simpa [hf] using congrArg (fun z => TensorProduct.rid 𝕜 V
+    (TensorProduct.map (LinearMap.id : V →ₗ[𝕜] V) f z)) h
 
 variable [DecidableEq I]
 
-def diagAt (i : I) (P : Module.End ℂ (I → A)) : Module.End ℂ A :=
-  (LinearMap.proj i).comp (P.comp (LinearMap.single ℂ (fun _ : I => A) i))
+def diagAt (i : I) (P : Module.End 𝕜 (I → A)) : Module.End 𝕜 A :=
+  (LinearMap.proj i).comp (P.comp (LinearMap.single 𝕜 (fun _ : I => A) i))
 
-def placeAt (i : I) (p : Module.End ℂ A) : Module.End ℂ (I → A) :=
-  (LinearMap.single ℂ (fun _ : I => A) i).comp (p.comp (LinearMap.proj i))
+def placeAt (i : I) (p : Module.End 𝕜 A) : Module.End 𝕜 (I → A) :=
+  (LinearMap.single 𝕜 (fun _ : I => A) i).comp (p.comp (LinearMap.proj i))
 
-@[simp] theorem diagAt_apply (i : I) (P : Module.End ℂ (I → A)) (a : A) :
+@[simp] theorem diagAt_apply (i : I) (P : Module.End 𝕜 (I → A)) (a : A) :
     diagAt i P a = P (Pi.single i a) i := rfl
 
-@[simp] theorem placeAt_apply (i : I) (p : Module.End ℂ A) (a : I → A) :
+@[simp] theorem placeAt_apply (i : I) (p : Module.End 𝕜 A) (a : I → A) :
     placeAt i p a = Pi.single i (p (a i)) := rfl
 
 variable [Fintype I]
-  {X : I → V} {R : A →ₗ[ℂ] B →ₗ[ℂ] C}
-  {P : Module.End ℂ (I → A)} {Q : Module.End ℂ (I → B)}
+  {X : I → V} {R : A →ₗ[𝕜] B →ₗ[𝕜] C}
+  {P : Module.End 𝕜 (I → A)} {Q : Module.End 𝕜 (I → B)}
 
-theorem mixed_single_left (X : I → V) (R : A →ₗ[ℂ] B →ₗ[ℂ] C)
+theorem mixed_single_left (X : I → V) (R : A →ₗ[𝕜] B →ₗ[𝕜] C)
     (i : I) (a : A) (b : I → B) :
-    mixed X R (Pi.single i a) b = X i ⊗ₜ[ℂ] R a (b i) := by
+    mixed X R (Pi.single i a) b = X i ⊗ₜ[𝕜] R a (b i) := by
   rw [mixed_apply, Finset.sum_eq_single i]
   · simp
   · intro j _ hji
     simp [Pi.single_eq_of_ne hji]
   · simp
 
-theorem mixed_single_right (X : I → V) (R : A →ₗ[ℂ] B →ₗ[ℂ] C)
+theorem mixed_single_right (X : I → V) (R : A →ₗ[𝕜] B →ₗ[𝕜] C)
     (i : I) (a : I → A) (b : B) :
-    mixed X R a (Pi.single i b) = X i ⊗ₜ[ℂ] R (a i) b := by
+    mixed X R a (Pi.single i b) = X i ⊗ₜ[𝕜] R (a i) b := by
   rw [mixed_apply, Finset.sum_eq_single i]
   · simp
   · intro j _ hji
     simp [Pi.single_eq_of_ne hji]
   · simp
 
-theorem adjoint_place {p : Module.End ℂ A} {q : Module.End ℂ B}
+theorem adjoint_place {p : Module.End 𝕜 A} {q : Module.End 𝕜 B}
     (h : AdjointPair R p q) (X : I → V) (i : I) :
     AdjointPair (mixed X R) (placeAt i p) (placeAt i q) := by
   intro a b
   rw [placeAt_apply, placeAt_apply, mixed_single_left, mixed_single_right, h]
 
-theorem adjoint_diag (hX : Simple X) (h : AdjointPair (mixed X R) P Q) (i : I) :
+theorem adjoint_diag (hX : SimpleOver 𝕜 X) (h : AdjointPair (mixed X R) P Q) (i : I) :
     AdjointPair R (diagAt i P) (diagAt i Q) := by
   intro a b
   have h' := h (Pi.single i a) (Pi.single i b)
   rw [mixed_single_right, mixed_single_left] at h'
   exact column_injective (hX.1 i) h'
 
-theorem adjoint_block_left (hX : Simple X) (h : AdjointPair (mixed X R) P Q)
+theorem adjoint_block_left (hX : SimpleOver 𝕜 X) (h : AdjointPair (mixed X R) P Q)
     (i : I) (a : I → A) (b : B) :
     R (P a i) b = R (diagAt i P (a i)) b := by
   calc
@@ -93,7 +94,7 @@ theorem adjoint_block_left (hX : Simple X) (h : AdjointPair (mixed X R) P Q)
         exact column_disjoint hX hji.symm h'
       · simp
 
-theorem adjoint_block_right (hX : Simple X) (h : AdjointPair (mixed X R) P Q)
+theorem adjoint_block_right (hX : SimpleOver 𝕜 X) (h : AdjointPair (mixed X R) P Q)
     (i : I) (a : A) (b : I → B) :
     R a (Q b i) = R a (diagAt i Q (b i)) := by
   calc

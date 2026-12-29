@@ -483,13 +483,23 @@ Lᵢ and Rⱼ denote word labels. Observer maps are π_L, π_R or πᵢ. Observe
 
 [ATG/E/Multiplicity.lean](ATG/E/Multiplicity.lean) — `ATG.Projective.shared_iff`.
 
-## Graphs. Equality and near-completeness for bipartite graph tensor prices
+## Graphs. Equality and sharp information bounds for bipartite graph tensor prices
 
 The [paper](papers/Graphs/graph-prices.pdf) uses one fixed planar system on a unit equilateral triangle. The input `ATG.Graphs.System` consists of `ATG.A.Planar` and the two ordered local evaluations in `ATG.Graphs.Both` after moving the edge factor to the middle. Existence of such a system is external. The planar comparison enters through the Walsh bound of paper A. The optimizer uses `ATG.B.optimizer_weights` and `ATG.B.max_score_iff`. There is no additional filtering hypothesis.
 
 * `ATG.Graphs.graph_classification` quantifies over simple graphs with a nonempty edge set. It gives equality precisely for complete bipartite components after isolated vertices are discarded. The positive gap for every other fixed graph is uniform over the systems.
 * `ATG.Graphs.type_match_right` concerns a nonempty finite family of left observations sharing one right observation. `ATG.Graphs.universal_coefficient` combines the balanced limit with the least upper bound over all finite joint laws of positive mutual information and a common positive lower bound.
 * `ATG.Graphs.first_order` takes arbitrary sequences of finite vertex and edge sets with positive missing fractions. The converse in `ATG.Graphs.first_order_iff` also assumes that these fractions tend to zero and the loss coefficient is positive. The latter condition remains open in general.
+
+* `ATG.Graphs.individual_equality` is stated on a finite sample with positive mass on every outcome. Take the set of positive cells as the sample to treat any law, including boundary points of the simplex. `ATG.Graphs.residual_bound` removes the entropy of the support component from the information bound and `ATG.Graphs.residual_sharp` proves optimality even for binary alphabets. The finite auxiliary is represented by a mixture in `ATG.Graphs.auxiliary_bound`.
+* `ATG.Graphs.cycle_limit` and `ATG.Graphs.binary_limit` compare the limit with every two-row list of positive value. The comparison uses coprime moduli and the cyclic order of a reflected binary code supplies the estimate on the path. The quantities in `ATG.Graphs.cycle_number` and `ATG.Graphs.path_number` use natural logarithms. `ATG.Graphs.alpha_number` and `ATG.Graphs.graph_number` give the explicit uniform lower bounds.
+* `ATG.Graphs.loss_spread` retains the density in the denominator of the variance term. `ATG.Graphs.sample_refined` distinguishes three types of pairs of positions. The earlier weaker finite inequalities still suffice for the limiting argument in `ATG.Graphs.first_order`.
+
+### Exact statements and intermediate estimates
+
+On arbitrary finite laws, `ATG.Graphs.support_equality`, `ATG.Graphs.support_decomposition` and `ATG.Graphs.support_separation` give the criterion, the sum over components and a uniform gap when conditional independence fails. `ATG.Graphs.common_factor` proves the universal property of the common part. `ATG.Graphs.auxiliary_variable` gives both inequalities for an arbitrary finite auxiliary restricted to its positive values. `ATG.Graphs.tuple_disclosure` and `ATG.Graphs.tuple_disclosure_right` allow different observation alphabets and channels. `ATG.Graphs.gain_power_eq` covers every finite set of independent copies.
+
+`ATG.Graphs.specified_circulant` retains the choice of radix and the numerical inequality in natural units. `ATG.Graphs.optimal_law` gives the sum over components and the maximizing probabilities. `ATG.Graphs.binary_nonzero` requires only a nonzero two-row matrix. `ATG.Graphs.many_cycles` covers arbitrary coprime families. `ATG.Graphs.aggregate_bijective` and `ATG.Graphs.aggregate_phase` distinguish the maps used for steps and frequencies. `ATG.Graphs.loss_ratio_sixth` and `ATG.Graphs.sample_comparison` give the intermediate constants in the finite estimates.
 
 ### Shared proofs used in Graphs
 
@@ -582,10 +592,10 @@ The table uses the labels of the [TeX source](papers/Graphs/graph-prices.tex). T
 | [Rows](ATG/Graphs/Rows.lean)<br>`Graphs/lem:forbidden` | A lower bound in terms of forbidden column sets for a fixed finite law.<br>`ATG.Graphs.bool_joint`, `ATG.Graphs.dilute_corner`, `ATG.Graphs.missingMass`, `ATG.Graphs.row_pair`, `ATG.Graphs.forbidden_row`, `ATG.Graphs.forbidden_sum`, `ATG.Graphs.forbidden_bound` |
 | [Regular](ATG/Graphs/Regular.lean)<br>`Graphs/thm:sharp` | Uniform masses on a homogeneous graph and the exact missing fraction of a type class.<br>`ATG.Graphs.Homogeneous.both`, `ATG.Graphs.Homogeneous.tally_eq`, `ATG.Graphs.regular_mass`, `ATG.Graphs.regular_entropy`, `ATG.Graphs.absent`, `ATG.Graphs.regular_absent`, `ATG.Graphs.regular_bound`, `ATG.Graphs.regular_transitive`, `ATG.Graphs.word_transitive`, `ATG.Graphs.class_bound` |
 | [Sharp](ATG/Graphs/Sharp.lean)<br>`Graphs/thm:sharp`, `Graphs/sec:sharp` | A least upper bound over all finite alphabets, with a lower bound uniform over planar systems.<br>`ATG.Graphs.empirical_sharp`, `ATG.Graphs.information_bound`, `ATG.Graphs.gain_bound`, `ATG.Graphs.informationRatios`, `ATG.Graphs.sharp_constant`, `ATG.Graphs.universal_coefficient` |
-| [Relative](ATG/Graphs/Relative.lean)<br>`Graphs/eq:test`, `Graphs/prop:uniformloss` | A quadratic test for relative entropy and a chi-squared upper bound.<br>`ATG.Graphs.relative`, `ATG.Graphs.relative_sum`, `ATG.Graphs.flat_pos`, `ATG.Graphs.tangent_test`, `ATG.Graphs.relative_test`, `ATG.Graphs.relative_nonneg`, `ATG.Graphs.chi_term`, `ATG.Graphs.relative_chi` |
+| [Relative](ATG/Graphs/Relative.lean)<br>`Graphs/eq:test`, `Graphs/prop:uniformloss` | A chi-squared upper bound and an alternative quadratic test for the weaker variance estimate.<br>`ATG.Graphs.relative`, `ATG.Graphs.relative_sum`, `ATG.Graphs.flat_pos`, `ATG.Graphs.tangent_test`, `ATG.Graphs.relative_test`, `ATG.Graphs.relative_nonneg`, `ATG.Graphs.chi_term`, `ATG.Graphs.relative_chi` |
 | [Holes](ATG/Graphs/Holes.lean)<br>`Graphs/sec:loss` | Missing fractions, mean squares, concentration and the uniform edge marginals.<br>`ATG.Graphs.holes`, `ATG.Graphs.rowMiss`, `ATG.Graphs.meanSquare`, `ATG.Graphs.scatter`, `ATG.Graphs.holes_comm`, `ATG.Graphs.holes_nonneg`, `ATG.Graphs.holes_lt`, `ATG.Graphs.rowMiss_nonneg`, `ATG.Graphs.rowMiss_le`, `ATG.Graphs.row_flat`, `ATG.Graphs.row_average`, `ATG.Graphs.variance_formula`, `ATG.Graphs.variance_nonneg`, `ATG.Graphs.scatter_identity`, `ATG.Graphs.scatter_lower` |
-| [Variance](ATG/Graphs/Variance.lean)<br>`Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | Cancellation of opposite tests for the edge law and a marginal.<br>`ATG.Graphs.opposite_tests`, `ATG.Graphs.swapped_simple`, `ATG.Graphs.variance_cost`, `ATG.Graphs.row_chi` |
-| [Loss](ATG/Graphs/Loss.lean)<br>`Graphs/thm:loss`, `Graphs/eq:lossmin`, `Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | The variational loss bound, the variance correction and the uniform edge estimate.<br>`ATG.Graphs.loss`, `ATG.Graphs.penalty`, `ATG.Graphs.relative_continuous`, `ATG.Graphs.penalty_continuous`, `ATG.Graphs.log_density`, `ATG.Graphs.loss_at_max`, `ATG.Graphs.loss_minimum`, `ATG.Graphs.penalty_variance`, `ATG.Graphs.loss_variance`, `ATG.Graphs.loss_uniform` |
+| [Variance](ATG/Graphs/Variance.lean)<br>`Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | Cancellation of opposite tests for the earlier weaker variance estimate used in the limit proof.<br>`ATG.Graphs.opposite_tests`, `ATG.Graphs.swapped_simple`, `ATG.Graphs.variance_cost`, `ATG.Graphs.row_chi` |
+| [Loss](ATG/Graphs/Loss.lean)<br>`Graphs/thm:loss`, `Graphs/eq:lossmin`, `Graphs/eq:lossvar`, `Graphs/prop:uniformloss` | The variational loss bound, a weaker variance correction sufficient for the limit, and the uniform edge estimate.<br>`ATG.Graphs.loss`, `ATG.Graphs.penalty`, `ATG.Graphs.relative_continuous`, `ATG.Graphs.penalty_continuous`, `ATG.Graphs.log_density`, `ATG.Graphs.loss_at_max`, `ATG.Graphs.loss_minimum`, `ATG.Graphs.penalty_variance`, `ATG.Graphs.loss_variance`, `ATG.Graphs.loss_uniform` |
 | [Necessary](ATG/Graphs/Necessary.lean)<br>`Graphs/thm:loss`, `Graphs/prop:uniformloss` | Bounds for the loss ratio and necessity when the loss coefficient is positive.<br>`ATG.Graphs.loss_ratio_lower`, `ATG.Graphs.loss_ratio_basic`, `ATG.Graphs.loss_ratio_upper`, `ATG.Graphs.holes_tendsto`, `ATG.Graphs.scatter_necessary` |
 | [Weighted](ATG/Graphs/Weighted.lean)<br>`Graphs/eq:weighted` | One-sided concavity on finite measures, including zero-weight branches.<br>`ATG.Graphs.total`, `ATG.Graphs.normalized`, `ATG.Graphs.weightedGain`, `ATG.Graphs.total_nonneg`, `ATG.Graphs.total_zero`, `ATG.Graphs.normalized_law`, `ATG.Graphs.weighted_nonneg`, `ATG.Graphs.weighted_reverse`, `ATG.Graphs.marginal_factor`, `ATG.Graphs.marginal_normalized`, `ATG.Graphs.weighted_channel`, `ATG.Graphs.weighted_disclose` |
 | [Draw](ATG/Graphs/Draw.lean)<br>`Graphs/prop:sample` | Sampling with replacement, retaining multiplicities and conditioning on each side.<br>`ATG.Graphs.independent_two`, `ATG.Graphs.tally_indicator`, `ATG.Graphs.draw_tally`, `ATG.Graphs.drawWeight`, `ATG.Graphs.counting_gain`, `ATG.Graphs.draw_bound` |
@@ -597,46 +607,176 @@ The table uses the labels of the [TeX source](papers/Graphs/graph-prices.tex). T
 | [Near](ATG/Graphs/Near.lean)<br>`Graphs/thm:near`, `Graphs/sec:sampling` | First-order asymptotics along arbitrary sequences and the conditional converse.<br>`ATG.Graphs.sample_upper`, `ATG.Graphs.first_order`, `ATG.Graphs.first_order_iff` |
 | [Diagonal](ATG/Graphs/Diagonal.lean)<br>`Graphs/cor:diagonal`, `Graphs/sec:examples` | Deleting a perfect matching, with q indexed by k + 2.<br>`ATG.Graphs.Side`, `ATG.Graphs.OffDiag`, `ATG.Graphs.diagLeft`, `ATG.Graphs.diagRight`, `ATG.Graphs.orderSize`, `ATG.Graphs.order_gt`, `ATG.Graphs.order_card`, `ATG.Graphs.order_grows`, `ATG.Graphs.diag_nonempty`, `ATG.Graphs.diag_simple`, `ATG.Graphs.diag_miss`, `ATG.Graphs.diag_rows`, `ATG.Graphs.diag_cols`, `ATG.Graphs.diag_holes`, `ATG.Graphs.diag_scatter`, `ATG.Graphs.diag_loss`, `ATG.Graphs.log_loss_ratio`, `ATG.Graphs.inverse_order`, `ATG.Graphs.inverse_order_pos`, `ATG.Graphs.inverse_order_lt`, `ATG.Graphs.diag_identity`, `ATG.Graphs.diagonal_limit` |
 | [RowExample](ATG/Graphs/RowExample.lean)<br>`Graphs/prop:row` | One edge in an exceptional row, with a complete rectangle on all remaining rows.<br>`ATG.Graphs.rectangle_lower`, `ATG.Graphs.Ordinary`, `ATG.Graphs.RowEdges`, `ATG.Graphs.rowLeft`, `ATG.Graphs.rowRight`, `ATG.Graphs.exceptional`, `ATG.Graphs.largeSize`, `ATG.Graphs.large_pos`, `ATG.Graphs.normal_card`, `ATG.Graphs.row_holes`, `ATG.Graphs.row_simple`, `ATG.Graphs.row_lower`, `ATG.Graphs.row_cost`, `ATG.Graphs.row_gain`, `ATG.Graphs.row_error`, `ATG.Graphs.row_gain_zero`, `ATG.Graphs.row_loss_identity`, `ATG.Graphs.row_loss_limit`, `ATG.Graphs.row_holes_limit` |
+| [Residual](ATG/Graphs/Residual.lean)<br>`Graphs/prop:auxiliary` | A reverse restriction on each concatenation proves concavity of three halves of joint entropy minus the type price.<br>`ATG.Graphs.room`, `ATG.Graphs.room_concat`, `ATG.Graphs.slack`, `ATG.Graphs.room_limit`, `ATG.Graphs.slack_concave` |
+| [Mixture](ATG/Graphs/Mixture.lean)<br>`Graphs/prop:auxiliary` | Two-sided bounds on the change in excess under a finite mixture, with an upper bound for each finite auxiliary.<br>`ATG.Graphs.disclosureInfo`, `ATG.Graphs.mixture_lower`, `ATG.Graphs.mixture_upper`, `ATG.Graphs.auxiliary_bound`, `ATG.Graphs.common_mixture` |
+| [Common](ATG/Graphs/Common.lean)<br>`Graphs/thm:individual`, `Graphs/sec:individual` | Conditioning on a support component, discarding null sample points. The average of the conditional excesses equals the original excess.<br>`ATG.Graphs.branch`, `ATG.Graphs.branch_law`, `ATG.Graphs.branch_sum`, `ATG.Graphs.branch_disclosure`, `ATG.Graphs.componentFinite`, `ATG.Graphs.component_mass`, `ATG.Graphs.residual_bound` |
+| [Filters](ATG/Graphs/Filters.lean)<br>`Graphs/eq:minor`, `Graphs/cor:effective` | Separate acceptance tests, restriction to a submatrix and renormalization, with zero branches allowed.<br>`ATG.Graphs.accept_left`, `ATG.Graphs.filtered_gain`, `ATG.Graphs.restrict_gain` |
+| [Powers](ATG/Graphs/Powers.lean)<br>`Graphs/sec:joint`, `Graphs/thm:alpha`, `Graphs/thm:individual` | Product restriction and a positive lower bound uniform over systems at the specified uniform path law.<br>`ATG.Graphs.price_list`, `ATG.Graphs.gain_power`, `ATG.Graphs.uniform_path_gap` |
+| [Minor](ATG/Graphs/Minor.lean)<br>`Graphs/eq:minor`, `Graphs/thm:individual` | Quantitative two-sided filtering on powers, including a missing fourth corner.<br>`ATG.Graphs.tilted`, `ATG.Graphs.tilted_law`, `ATG.Graphs.tilted_zero`, `ATG.Graphs.tilt_cost`, `ATG.Graphs.commonWeight`, `ATG.Graphs.weight_pos`, `ATG.Graphs.keep`, `ATG.Graphs.keep_le`, `ATG.Graphs.minor_power` |
+| [Obstruction](ATG/Graphs/Obstruction.lean)<br>`Graphs/thm:individual`, `Graphs/eq:edit` | The edit bound is independent of the system. A minor gives a single length that works for all systems.<br>`ATG.Graphs.tilted_limit`, `ATG.Graphs.tilted_positive`, `ATG.Graphs.Obstruction`, `ATG.Graphs.law_separation` |
+| [RankOne](ATG/Graphs/RankOne.lean)<br>`Graphs/thm:individual`, `Graphs/sec:individual` | Rows sharing a positive column have the same conditional law in the absence of an obstructing minor.<br>`ATG.Graphs.shared_column`, `ATG.Graphs.rowLaw`, `ATG.Graphs.common_row`, `ATG.Graphs.ComponentProduct`, `ATG.Graphs.rank_one` |
+| [Individual](ATG/Graphs/Individual.lean)<br>`Graphs/thm:individual`, `Graphs/sec:individual`, `Graphs/sec:setup` | Equivalence for each system on the positive support, a common positive bound when independence fails and sharpness for binary laws.<br>`ATG.Graphs.law_strict`, `ATG.Graphs.individual_equality`, `ATG.Graphs.path_common`, `ATG.Graphs.residual_sharp` |
+| [SliceEdges](ATG/Graphs/SliceEdges.lean)<br>`Graphs/thm:cycles` | Edge-transitive restriction with cost measured by the retained fraction of edges.<br>`ATG.Graphs.movement`, `ATG.Graphs.extent_simple`, `ATG.Graphs.extent_onto`, `ATG.Graphs.slice_edges` |
+| [Even](ATG/Graphs/Even.lean)<br>`Graphs/sec:cycles`, `Graphs/thm:cycles`, `Graphs/thm:join` | The excess and information on the uniform incidence law of a cycle, in natural units, and sharpness of the joining constant on a fair diagonal bit.<br>`ATG.Graphs.stepEnd`, `ATG.Graphs.stepFee`, `ATG.Graphs.bitStep`, `ATG.Graphs.cycleFee`, `ATG.Graphs.cycleGain`, `ATG.Graphs.cycleFee_eq`, `ATG.Graphs.cycle_simple`, `ATG.Graphs.cycle_moves`, `ATG.Graphs.cycle_flat`, `ATG.Graphs.diagonal_fee`, `ATG.Graphs.join_saturated` |
+| [Arc](ATG/Graphs/Arc.lean)<br>`Graphs/thm:cycles` | Opening an arc and packing vertex-disjoint copies of the resulting path.<br>`ATG.Graphs.Arc`, `ATG.Graphs.arcL`, `ATG.Graphs.arcR`, `ATG.Graphs.arcBit`, `ATG.Graphs.arcMap`, `ATG.Graphs.arc_left`, `ATG.Graphs.arc_right`, `ATG.Graphs.arc_step`, `ATG.Graphs.cast_under`, `ATG.Graphs.arc_simple`, `ATG.Graphs.arc_slice`, `ATG.Graphs.block_decode`, `ATG.Graphs.arc_pack` |
+| [CycleLimit](ATG/Graphs/CycleLimit.lean)<br>`Graphs/thm:cycles` | Uniform cycle comparisons, retaining the finite packing error.<br>`ATG.Graphs.opening`, `ATG.Graphs.opening_bound`, `ATG.Graphs.opening_limit`, `ATG.Graphs.cycle_upper`, `ATG.Graphs.cycle_lower` |
+| [Limit](ATG/Graphs/Limit.lean)<br>`Graphs/thm:cycles` | The cycle limit and a rate independent of the chosen system.<br>`ATG.Graphs.packing_limit`, `ATG.Graphs.cycle_cauchy`, `ATG.Graphs.cycle_limit` |
+| [Coprime](ATG/Graphs/Coprime.lean)<br>`Graphs/thm:cycles` | Chinese remainder coordinates, including the units needed to recover the shifts.<br>`ATG.Graphs.combineMod`, `ATG.Graphs.crt_combine`, `ATG.Graphs.combine_add`, `ATG.Graphs.combine_injective`, `ATG.Graphs.combine_bijective`, `ATG.Graphs.phase_combine` |
+| [Parity](ATG/Graphs/Parity.lean)<br>`Graphs/thm:cycles` | The doubled graph pays at most one extra binary diagonal price.<br>`ATG.Graphs.parityVertex`, `ATG.Graphs.parity_bijective`, `ATG.Graphs.parity_add`, `ATG.Graphs.parity_fee`, `ATG.Graphs.discrepancy`, `ATG.Graphs.discrepancy_le` |
+| [ProductCycle](ATG/Graphs/ProductCycle.lean)<br>`Graphs/thm:cycles` | Coprime products add character prices. For arbitrarily large moduli the discrepancy is arbitrarily small from above.<br>`ATG.Graphs.combined`, `ATG.Graphs.combined_fee`, `ATG.Graphs.combined_list`, `ATG.Graphs.combined_discrepancy`, `ATG.Graphs.discrepancy_small` |
+| [Slope](ATG/Graphs/Slope.lean)<br>`Graphs/eq:binary`, `Graphs/thm:cycles` | A common chart for a finite list, with zero columns allowed, and interpolation through degree one less than the modulus.<br>`ATG.Graphs.slope`, `ATG.Graphs.chart`, `ATG.Graphs.interpolate_slope`, `ATG.Graphs.slope_bound` |
+| [BinaryLimit](ATG/Graphs/BinaryLimit.lean)<br>`Graphs/eq:binary`, `Graphs/thm:cycles` | Every two-row list of positive value gives a lower bound on the cycle limit.<br>`ATG.Graphs.binary_cost`, `ATG.Graphs.binary_limit` |
+| [CycleNumber](ATG/Graphs/CycleNumber.lean)<br>`Graphs/cor:cycle`, `Graphs/thm:cycles`, `Graphs/sec:numbers`, `Graphs/sec:setup` | Numerical estimates at 4096 vertices per side and the lower bound on the optimal information coefficient.<br>`ATG.Graphs.harmonic_limit`, `ATG.Graphs.cycle_number`, `ATG.Graphs.cycle_alpha`, `ATG.Graphs.alpha_number` |
+| [OneBit](ATG/Graphs/OneBit.lean)<br>`Graphs/prop:cyclepath`, `Graphs/eq:realmatch` | The matching estimate with exactly one random bit on each fibre.<br>`ATG.Graphs.posterior`, `ATG.Graphs.symbol`, `ATG.Graphs.bit_channel`, `ATG.Graphs.bit_posterior`, `ATG.Graphs.one_match` |
+| [Erase](ATG/Graphs/Erase.lean)<br>`Graphs/prop:cyclepath` | Matching on the indicators for the two revealed values and one-sided mixing on the path.<br>`ATG.Graphs.erased`, `ATG.Graphs.halfLaw`, `ATG.Graphs.flash`, `ATG.Graphs.path_mixture`, `ATG.Graphs.half_gain` |
+| [BitMix](ATG/Graphs/BitMix.lean)<br>`Graphs/prop:cyclepath` | Replacing a conditioning variable by the known bit or an erasure, and averaging with a simultaneous flip.<br>`ATG.Graphs.bitJoint`, `ATG.Graphs.symJoint`, `ATG.Graphs.maskJoint`, `ATG.Graphs.mask_erased`, `ATG.Graphs.mask_half`, `ATG.Graphs.sym_channel`, `ATG.Graphs.sym_gain`, `ATG.Graphs.sym_value` |
+| [ErasureMatch](ATG/Graphs/ErasureMatch.lean)<br>`Graphs/prop:cyclepath` | The erasure weights sum to one, so the aggregate comparison uses a single half-erasure law.<br>`ATG.Graphs.mask_sum`, `ATG.Graphs.erase_match` |
+| [Gray](ATG/Graphs/Gray.lean)<br>`Graphs/prop:cyclepath` | An injective cyclic binary labelling from reflected words in every positive dimension.<br>`ATG.Graphs.mirror`, `ATG.Graphs.reflectBits`, `ATG.Graphs.oneChange`, `ATG.Graphs.reflect_injective`, `ATG.Graphs.reflect_joint`, `ATG.Graphs.reflect_next`, `ATG.Graphs.reflected_code`, `ATG.Graphs.cyclic_code` |
+| [Mass](ATG/Graphs/Mass.lean)<br>`Graphs/cor:effective` | Cubic bounds from a heaviest edge in each row and an edge of maximum mass overall.<br>`ATG.Graphs.row_cube`, `ATG.Graphs.largest_mass`, `ATG.Graphs.pathDegree`, `ATG.Graphs.pathMass`, `ATG.Graphs.path_degree`, `ATG.Graphs.path_cube` |
+| [Effective](ATG/Graphs/Effective.lean)<br>`Graphs/cor:effective`, `Graphs/thm:classification` | Degree-sensitive stability and a bound using only the number of edges.<br>`ATG.Graphs.scaled_path`, `ATG.Graphs.degree_cube`, `ATG.Graphs.effective_gain`, `ATG.Graphs.polynomial_gap` |
+| [PathNumber](ATG/Graphs/PathNumber.lean)<br>`Graphs/prop:cyclepath`, `Graphs/eq:minor`, `Graphs/cor:effective`, `Graphs/thm:classification`, `Graphs/sec:setup` | From the fixed cycle to the uniform path and the explicit polynomial gap for every non-extremal graph.<br>`ATG.Graphs.cycle_to_path`, `ATG.Graphs.path_number`, `ATG.Graphs.graph_number`, `ATG.Graphs.corner_number` |
+| [Dual](ATG/Graphs/Dual.lean)<br>`Graphs/eq:test`, `Graphs/thm:loss` | Exponential tests and a quadratic remainder that preserves the retained density.<br>`ATG.Graphs.exponential_test`, `ATG.Graphs.exponential_remainder`, `ATG.Graphs.dual_pair` |
+| [Spread](ATG/Graphs/Spread.lean)<br>`Graphs/eq:lossvar`, `Graphs/thm:loss` | The strengthened variance correction with a factor inversely proportional to the retained density.<br>`ATG.Graphs.density_cost`, `ATG.Graphs.spreadCost`, `ATG.Graphs.spread_row`, `ATG.Graphs.loss_spread`, `ATG.Graphs.spread_le` |
+| [PairCount](ATG/Graphs/PairCount.lean)<br>`Graphs/prop:sample`, `Graphs/sec:sampling` | Counting shared rows, shared columns and disjoint positions separately in the square sample.<br>`ATG.Graphs.pair_cols`, `ATG.Graphs.credit_exact`, `ATG.Graphs.sample_refined` |
+| [ExactCounts](ATG/Graphs/ExactCounts.lean)<br>`Graphs/lem:lists`, `Graphs/lem:orbit`, `Graphs/lem:reverse` | A strict collision bound for an attained label, and exact cardinalities for the two translation arguments.<br>`ATG.Graphs.strict_collision`, `ATG.Graphs.fibre_size`, `ATG.Graphs.fraction_exact`, `ATG.Graphs.translates_exact`, `ATG.Graphs.width_exact` |
+| [ListInputs](ATG/Graphs/ListInputs.lean)<br>`Graphs/lem:cover`, `Graphs/prop:transfer`, `Graphs/thm:cycles`, `Graphs/eq:binary` | Passing from nonzero lists and bounds on occurrences to the translated column and two-row inequalities.<br>`ATG.Graphs.nonzero_list`, `ATG.Graphs.multiplicity_cover`, `ATG.Graphs.nonzero_transfer`, `ATG.Graphs.binary_orbit`, `ATG.Graphs.binary_nonzero` |
+| [GraphWitness](ATG/Graphs/GraphWitness.lean)<br>`Graphs/lem:harmonic`, `Graphs/thm:gap`, `Graphs/fig:route`, `Graphs/eq:rotate`, `Graphs/eq:binary` | The Walsh normalization, the exact number of column occurrences and the prescribed radix witness in natural units.<br>`ATG.Graphs.harmonic_usage`, `ATG.Graphs.harmonic_normalization`, `ATG.Graphs.translate_count`, `ATG.Graphs.two_frequencies_collide`, `ATG.Graphs.specified_circulant` |
+| [LocalBounds](ATG/Graphs/LocalBounds.lean)<br>`Graphs/lem:lists`, `Graphs/prop:extract`, `Graphs/eq:test` | The copy cost in natural units, the length of the two-test word and the scalar exponential inequality.<br>`ATG.Graphs.log_copy`, `ATG.Graphs.positions_card`, `ATG.Graphs.exponential_point` |
+| [OptimalLaw](ATG/Graphs/OptimalLaw.lean)<br>`Graphs/thm:classification`, `Graphs/lem:optimizer` | The optimizing law as an explicit function of the component sizes.<br>`ATG.Graphs.componentTotal`, `ATG.Graphs.component_sum`, `ATG.Graphs.optimal_law` |
+| [PowerEquality](ATG/Graphs/PowerEquality.lean)<br>`Graphs/thm:join`, `Graphs/sec:joint`, `Graphs/eq:minor` | Additivity of type prices and gains on powers indexed by any finite set.<br>`ATG.Graphs.equiv_law`, `ATG.Graphs.word_price`, `ATG.Graphs.gain_power_eq` |
+| [SupportLaw](ATG/Graphs/SupportLaw.lean)<br>`Graphs/thm:individual`, `Graphs/sec:setup`, `Graphs/thm:refine` | The free support condition, removal of null outcomes, factorization of common functions and the equality criterion on arbitrary laws.<br>`ATG.Graphs.edge_labels_distinct`, `ATG.Graphs.common_factor`, `ATG.Graphs.positiveLaw`, `ATG.Graphs.positive_push`, `ATG.Graphs.positive_law`, `ATG.Graphs.support_equality`, `ATG.Graphs.deficit_refine_right`, `ATG.Graphs.support_decomposition`, `ATG.Graphs.support_separation` |
+| [TupleChannel](ATG/Graphs/TupleChannel.lean)<br>`Graphs/thm:match`, `Graphs/prop:cyclepath`, `Graphs/lem:or` | Matching for conditionally independent observations with different alphabets and channels, in both orientations.<br>`ATG.Graphs.coordinate_expectation`, `ATG.Graphs.product_entropy`, `ATG.Graphs.tuple_disclosure`, `ATG.Graphs.tuple_disclosure_right` |
+| [Endpoints](ATG/Graphs/Endpoints.lean)<br>`Graphs/thm:alpha`, `Graphs/prop:auxiliary`, `Graphs/cor:cycle` | The uniform bit law, both ends of the auxiliary estimate and the explicit ratio on the cycle.<br>`ATG.Graphs.alpha_path`, `ATG.Graphs.uniform_from_path`, `ATG.Graphs.coefficient_strict`, `ATG.Graphs.cycle_ratio`, `ATG.Graphs.auxiliary_interval`, `ATG.Graphs.auxiliary_variable` |
+| [ManyCycles](ATG/Graphs/ManyCycles.lean)<br>`Graphs/thm:cycles`, `Graphs/prop:cyclepath` | Exact price identities for parity and products, a sum over an arbitrary coprime family, and the bijective Gray order.<br>`ATG.Graphs.parity_exact`, `ATG.Graphs.combined_exact`, `ATG.Graphs.discrepancy_sum`, `ATG.Graphs.listDifference`, `ATG.Graphs.bit_discrepancy`, `ATG.Graphs.many_cycles`, `ATG.Graphs.gray_bijection` |
+| [FiniteLoss](ATG/Graphs/FiniteLoss.lean)<br>`Graphs/thm:loss`, `Graphs/eq:lossmin`, `Graphs/eq:lossvar`, `Graphs/prop:sample` | The variance correction at every trial law, its one-sixth consequence and the comparison of sampling bounds.<br>`ATG.Graphs.penalty_spread`, `ATG.Graphs.sixth_factor`, `ATG.Graphs.loss_ratio_sixth`, `ATG.Graphs.sample_comparison` |
+| [TrialCounts](ATG/Graphs/TrialCounts.lean)<br>`Graphs/lem:lists`, `Graphs/lem:reverse` | Exact pairwise collision and missed-translate counts, with the two union bounds.<br>`ATG.Graphs.pair_collision`, `ATG.Graphs.missed_rounds`, `ATG.Graphs.missed_translates`, `ATG.Graphs.missed_cover` |
+| [FiniteSteps](ATG/Graphs/FiniteSteps.lean)<br>`Graphs/cor:cycle`, `Graphs/prop:uniformloss`, `Graphs/fig:square`, `Graphs/prop:sample`, `Graphs/prop:row` | The intermediate numerical comparisons, the exact chi-square formula, all four cell counts in the figure, the total sampling credit and the logarithmic cost of an exceptional row.<br>`ATG.Graphs.cycle_chain`, `ATG.Graphs.cycle_information`, `ATG.Graphs.row_log_gain`, `ATG.Graphs.uniform_chi_identity`, `ATG.Graphs.puncture_counts`, `ATG.Graphs.credit_total`, `ATG.Graphs.credit_cases` |
+| [ResidueFamily](ATG/Graphs/ResidueFamily.lean)<br>`Graphs/thm:cycles` | The complementary-factor map, its bijectivity, distinct binary shifts and the character identity for an arbitrary finite family.<br>`ATG.Graphs.otherFactors`, `ATG.Graphs.times_other`, `ATG.Graphs.aggregate`, `ATG.Graphs.aggregate_coordinate`, `ATG.Graphs.aggregate_bijective`, `ATG.Graphs.family_shifts`, `ATG.Graphs.aggregate_phase` |
 
-## Cancellation. Catalyst cancellation for projective configurations
+## Cancellation. Catalyst cancellation and GHZ divisibility for projective configurations
 
 [Preprint](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex) · [Lean sources](ATG/Cancellation/)
 
-The theorem concerns local changes on each grouped leg over the complex numbers. The one-term limit uses ordinary complex convergence. The catalyst is fixed throughout. The proof uses neither a nonsingular slice nor a decomposition theorem. The abstract and introduction summarize the two implications below. The final paragraph restricts the scope to single local images.
+The grouped tensor is a bilinear map on the dual input legs. All changes may mix the coordinates within each leg. Invertible cancellation is over any field, including repeated nonzero points. Degeneration means that one sequence of single local images converges in complex coordinates. The signed rank difference uses the differential of the action at the identity. No algebraic orbit dimension theorem is needed.
+
+The [earlier guide](https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/FORMALIZATION.md) concerned simple complex lists. This revision includes the incidence argument over arbitrary fields, the dimension formulas, the matched splits for diagonal catalysts and the central projection criterion. The explicit divisibility pair is chosen once for all positive diagonal sizes. The statements do not address the minimum size of an unrestricted catalyst, exact return along the approximating sequence or sums of local images.
+
+### Main results
+
+| Statement | Manuscript | Lean declaration |
+|---|---|---|
+| Regrouping and evaluation | `Cancellation/eq:mixed` | [`ATG.Cancellation.tensorEval_grouped`](ATG/Cancellation/MultiGrouped.lean) |
+| Reversible maps on the grouped tensor | `Cancellation/thm:main` | [`ATG.Cancellation.grouped_iff_projective`](ATG/Cancellation/MultiCoordinates.lean) |
+| Limits of full tensor actions | `Cancellation/sec:question` | [`ATG.Cancellation.grouped_degenerates_iff`](ATG/Cancellation/MultiCoordinates.lean) |
+| Invertible cancellation with repetitions | `Cancellation/thm:main` | [`ATG.Cancellation.mixed_iff_projective_over`](ATG/Cancellation/Isomorphism.lean) |
+| Bare records over any field | `Cancellation/thm:main` | [`ATG.Cancellation.labelled_iff_projective`](ATG/Cancellation/Bare.lean) |
+| Equal column rank with simple target | `Cancellation/thm:main` | [`ATG.Cancellation.Multi.strict_simple_target`](ATG/Cancellation/MultiCancel.lean) |
+| Fixed lists for all diagonal sizes and widths | `Cancellation/thm:divisor` | [`ATG.Cancellation.GHZ.standard_divisor`](ATG/Cancellation/GhzDivisor.lean) |
+| Recovering the points without a grouping | `Cancellation/thm:rec` | [`ATG.Cancellation.recover`](ATG/Cancellation/Recovery.lean) |
+| Differential kernel with repetitions | `Cancellation/prop:dimensions` | [`ATG.Cancellation.Multi.tangent_dimension`](ATG/Cancellation/MultiStrata.lean) |
+| Loss of differential rank at equal column rank | `Cancellation/cor:strata` | [`ATG.Cancellation.Multi.drop`](ATG/Cancellation/MultiStrata.lean) |
+| Recovery of the digits in a product | `Cancellation/cor:prod` | [`ATG.Cancellation.product_degeneration_iff`](ATG/Cancellation/ProductDegeneration.lean) |
+| Single matching for a limit of columns | `Cancellation/lem:determinant` | [`ATG.Cancellation.labelled_degenerates_iff`](ATG/Cancellation/GhzDet.lean) |
+| Integral matching of circuit lengths | `Cancellation/prop:split` | [`ATG.Cancellation.GHZ.ghz_split_iff`](ATG/Cancellation/GhzDivisor.lean) |
+| Thirty labels in dimension 24 | `Cancellation/ex:thirty` | [`ATG.Cancellation.GHZ.thirty`](ATG/Cancellation/GhzThirty.lean) |
+| Concise catalysts with only trivial central projections | `Cancellation/thm:central` | [`ATG.Cancellation.mixed_iff_labelled_of_central`](ATG/Cancellation/GhzBoundary.lean) |
+
+### Proofs in manuscript order
+
+Each row lists the relevant module names. The sections below give their full declaration names. The [audit file](checks/Verify.lean) imports each defining module with proof bodies and requests the type, body and transitive axioms of every listed declaration. The project build and this audit use the same library version. Bibliographic comparisons describe cited results and do not supply assumptions in the proofs.
+
+| Passage | Conditions and conclusion | Modules |
+|---|---|---|
+| Abstract and opening question<br>`Cancellation/thm:main`, `Cancellation/thm:divisor`, `Cancellation/ex:thirty`, `Cancellation/thm:central` | For nonzero columns and a nonzero catalyst, invertible cancellation is field independent. The complex case separates proper limits, the full diagonal divisibility test and the central projection test. | [Endpoints](ATG/Cancellation/Endpoints.lean), [MultiCancel](ATG/Cancellation/MultiCancel.lean), [GhzDivisor](ATG/Cancellation/GhzDivisor.lean), [GhzThirty](ATG/Cancellation/GhzThirty.lean), [GhzBoundary](ATG/Cancellation/GhzBoundary.lean) |
+| Labelled and grouped tensors<br>`Cancellation/sec:question`, `Cancellation/eq:mixed` | Over a field, grouping the three pairs of legs of a labelled tensor and an arbitrary finite-dimensional tensor yields the displayed bilinear map. The scalar auxiliary tensor identifies bare records. Swapping equal factors mixes label and auxiliary coordinates. | [Basic](ATG/Cancellation/Basic.lean), [Mixed](ATG/Cancellation/Mixed.lean), [MultiTensor](ATG/Cancellation/MultiTensor.lean), [MultiGrouped](ATG/Cancellation/MultiGrouped.lean), [MultiCoordinates](ATG/Cancellation/MultiCoordinates.lean), [Bare](ATG/Cancellation/Bare.lean), [Endpoints](ATG/Cancellation/Endpoints.lean) |
+| Actions and complex topology<br>`Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main` | All three leg maps act on the full legs. The inverse input maps and unchanged output map give a constant sequence. In a finite complex coordinate model convergence on all scalar tests along one sequence gives ordinary convergence. | [MultiCoordinates](ATG/Cancellation/MultiCoordinates.lean), [MultiTensor](ATG/Cancellation/MultiTensor.lean), [DegLimit](ATG/Cancellation/DegLimit.lean), [Mixed](ATG/Cancellation/Mixed.lean), [GhzLiftDetails](ATG/Cancellation/GhzLiftDetails.lean) |
+| Cancellation and converse<br>`Cancellation/thm:main` | Both reversible equivalences hold for lists with repetitions, without spanning. Column rank cannot increase in a limit. At equal rank a simple target forces simplicity of the source and either projective equivalence or strictly more components. | [Isomorphism](ATG/Cancellation/Isomorphism.lean), [Bare](ATG/Cancellation/Bare.lean), [Endpoints](ATG/Cancellation/Endpoints.lean), [DegSupport](ATG/Cancellation/DegSupport.lean), [MultiStrata](ATG/Cancellation/MultiStrata.lean), [MultiCancel](ATG/Cancellation/MultiCancel.lean) |
+| Diagonal sizes and widths<br>`Cancellation/thm:divisor`, `Cancellation/ex:thirty` | One pair chosen before all sizes works at m and 2m but fails at m+1 and without a catalyst. Every matching uses the central unequal split exactly q/m times. Every positive dot-product width gives the same answer. | [GhzDivisor](ATG/Cancellation/GhzDivisor.lean), [GhzDot](ATG/Cancellation/GhzDot.lean), [GhzThirty](ATG/Cancellation/GhzThirty.lean), [GhzPacking](ATG/Cancellation/GhzPacking.lean), [GhzDetails](ATG/Cancellation/GhzDetails.lean), [GhzRepeat](ATG/Cancellation/GhzRepeat.lean), [GhzNecessity](ATG/Cancellation/GhzNecessity.lean), [Endpoints](ATG/Cancellation/Endpoints.lean) |
+| Cancellation diagram<br>`Cancellation/fig:route` | Equal differential ranks give local equivalence over the complex numbers. Over any field weighted supports and incidence counts recover projective equivalence. | [DegAction](ATG/Cancellation/DegAction.lean), [MultiBridge](ATG/Cancellation/MultiBridge.lean), [Recovery](ATG/Cancellation/Recovery.lean), [ProductDegeneration](ATG/Cancellation/ProductDegeneration.lean), [Endpoints](ATG/Cancellation/Endpoints.lean), [GhzBoundary](ATG/Cancellation/GhzBoundary.lean) |
+| Comparison with previous work<br>`Cancellation/sec:question` | The citations describe earlier results only. Scalar catalysts allow arbitrary positive output dimensions. Exact cancellation gives bare local equivalence. The directed diagonal test uses limits of single images. | [Basic](ATG/Cancellation/Basic.lean), [DegLimit](ATG/Cancellation/DegLimit.lean), [Endpoints](ATG/Cancellation/Endpoints.lean), [GhzDivisor](ATG/Cancellation/GhzDivisor.lean) |
+| Probe and support list<br>`Cancellation/sec:rec`, `Cancellation/eq:blocks`, `Cancellation/thm:rec`, `Cancellation/eq:probe` | A common output map permutes all pairs of indices. A nonzero point identifies the subspace incidence with a tensor expression. The auxiliary subspaces can have different dimensions. | [Probe](ATG/Cancellation/Probe.lean), [MultiSupplement](ATG/Cancellation/MultiSupplement.lean), [Recovery](ATG/Cancellation/Recovery.lean) |
+| Position tests and transport<br>`Cancellation/lem:probe`, `Cancellation/fig:probe` | Choose a separate test map at each prescribed position. Contraction and postcomposition give equivalence with positive weight and with profile domination, over finite fields as well. | [Probe](ATG/Cancellation/Probe.lean), [Profiles](ATG/Cancellation/Profiles.lean) |
+| A single automorphism<br>`Cancellation/lem:profile` | Mutual reachability forces the same independent sublists and the same coordinate zeros. Choose a common multiplier at each distinct support of local scalars and extend the isomorphism of spans to the ambient space. | [MultiBasis](ATG/Cancellation/MultiBasis.lean), [MultiSupplement](ATG/Cancellation/MultiSupplement.lean), [Profiles](ATG/Cancellation/Profiles.lean) |
+| Profile counts and permutations<br>`Cancellation/thm:rec`, `Cancellation/eq:totals` | Matching block lists give the same totals for each test. Maximal discrepancies in profile counts vanish. Removing collisions retains the count of permutations, including for the empty list. | [Triangular](ATG/Cancellation/Triangular.lean), [InjectiveProfiles](ATG/Cancellation/InjectiveProfiles.lean), [Recovery](ATG/Cancellation/Recovery.lean) |
+| Central support transport<br>`Cancellation/sec:iso`, `Cancellation/eq:central`, `Cancellation/lem:central` | Use the evaluated idempotence and commutation identities, also for degenerate inputs. Distinct least positive supports have strictly smaller intersection. Their representatives multiply to zero after evaluation, giving linear independence and finiteness. Local maps transport these supports in both directions. | [Central](ATG/Cancellation/Central.lean), [MinSupport](ATG/Cancellation/MinSupport.lean), [SupportTransport](ATG/Cancellation/SupportTransport.lean), [MultiSupplement](ATG/Cancellation/MultiSupplement.lean) |
+| Minimum support extraction<br>`Cancellation/lem:extract`, `Cancellation/eq:off`, `Cancellation/eq:supportsum` | Off the diagonal, use independence or the scaled adjoint equation. Commutation with coordinate projections gives the support sum. Placing one projection at all equal directions realizes each least support. Directions and auxiliary subspaces classify coincidences. | [BlockAdjoints](ATG/Cancellation/BlockAdjoints.lean), [MultiBlock](ATG/Cancellation/MultiBlock.lean), [BlockSupports](ATG/Cancellation/BlockSupports.lean), [MultiSupplement](ATG/Cancellation/MultiSupplement.lean), [MultiMultiplicity](ATG/Cancellation/MultiMultiplicity.lean) |
+| Multiplicities and the reversible conclusion<br>`Cancellation/lem:mult`, `Cancellation/thm:main` | The input weight is positive for every nonzero support. Subtracting the radical dimension weights a point by its multiplicity. Permuting repeated supports gives the hypotheses of subspace cancellation. The scalar unit gives the bare conclusion. | [MultiWeight](ATG/Cancellation/MultiWeight.lean), [MultiSupplement](ATG/Cancellation/MultiSupplement.lean), [MultiTuple](ATG/Cancellation/MultiTuple.lean), [MultiMultiplicity](ATG/Cancellation/MultiMultiplicity.lean), [MultiBridge](ATG/Cancellation/MultiBridge.lean), [Isomorphism](ATG/Cancellation/Isomorphism.lean), [Bare](ATG/Cancellation/Bare.lean) |
+| Column components<br>`Cancellation/sec:deg`, `Cancellation/lem:components` | No disjoint-span cut separates two labels precisely when all eigenvalue lists agree there. Indicators realize all functions on components. | [DegComponents](ATG/Cancellation/DegComponents.lean), [DegIdentities](ATG/Cancellation/DegIdentities.lean) |
+| Output rank<br>`Cancellation/sec:dimensions`, `Cancellation/lem:outputrank` | The output span is the image of the product of the two spans. Its dimension is the product of their dimensions, so a nonzero catalyst bounds column rank under degeneration. | [DegSupport](ATG/Cancellation/DegSupport.lean) |
+| Input blocks and common effects<br>`Cancellation/sec:dimensions`, `Cancellation/eq:off`, `Cancellation/prop:dimensions` | An adjoint pair is a kernel vector. Opposite blocks are independent choices. Parallel ordered pairs contribute the intersection of the input ranges in addition to radical terms. | [MultiMaps](ATG/Cancellation/MultiMaps.lean), [MultiPairs](ATG/Cancellation/MultiPairs.lean), [MultiBlocks](ATG/Cancellation/MultiBlocks.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean) |
+| Triple system and differential<br>`Cancellation/eq:tangent`, `Cancellation/eq:diag`, `Cancellation/prop:dimensions` | For a triple the cross-block evaluations vanish separately. Its diagonal effect belongs to the threefold intersection. The differential instead records an input sum. Componentwise realization and separate kernels account for unused outputs in both formulas. | [MultiStrata](ATG/Cancellation/MultiStrata.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean), [DegAction](ATG/Cancellation/DegAction.lean), [DegStabilizer](ATG/Cancellation/DegStabilizer.lean) |
+| Simple and concise specializations<br>`Cancellation/prop:rank`, `Cancellation/cor:concise` | Simplicity and spanning make the residual dimension independent of the list. With both radicals zero and full output span, the input effect identifies the image of the third projection and diagonal blocks describe its kernel. | [DegStabilizer](ATG/Cancellation/DegStabilizer.lean), [DegIdentities](ATG/Cancellation/DegIdentities.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean), [DegConcise](ATG/Cancellation/DegConcise.lean) |
+| Finite slice and unit orbit<br>`Cancellation/lem:orbit` | Restrict to a complement of the differential kernel and use the exponential to extend coordinate relations. One product polynomial gives a finite fiber at a dense set of values. A compact family of units moves nearby points into that fiber. | [DegFiber](ATG/Cancellation/DegFiber.lean), [DegOrbit](ATG/Cancellation/DegOrbit.lean), [DegAction](ATG/Cancellation/DegAction.lean) |
+| Polynomial actions<br>`Cancellation/rem:action` | The unit-orbit proof accepts continuous linear actions of the indicated algebra with polynomial parameters and the stated strict derivative. For the three tensor legs these requirements are proved. | [DegOrbit](ATG/Cancellation/DegOrbit.lean), [DegAction](ATG/Cancellation/DegAction.lean) |
+| Conjugacy and semicontinuity<br>`Cancellation/lem:three`, `Cancellation/cor:strata` | Approximation by units and continuity of the three systems give nondecreasing kernel dimensions. The pair count cannot decrease, even at unequal column ranks. | [DegRank](ATG/Cancellation/DegRank.lean), [MultiStrata](ATG/Cancellation/MultiStrata.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean) |
+| Differential rank loss<br>`Cancellation/cor:strata`, `Cancellation/thm:main` | At equal column rank the component count cannot decrease. The weighted increases sum to the differential rank loss. Equal counts force projective equivalence. A simple target of at most one component suffices, including the empty list. | [MultiStrata](ATG/Cancellation/MultiStrata.lean), [MultiCancel](ATG/Cancellation/MultiCancel.lean), [DegStrict](ATG/Cancellation/DegStrict.lean), [Degeneration](ATG/Cancellation/Degeneration.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean) |
+| Products and fibers<br>`Cancellation/sec:prod`, `Cancellation/cor:prod` | Each digit is simple with at least three letters. Pure words span, are simple and have one component. The insertion map is injective. The maximal collinear sets of at least three words are exactly the fibers. | [Digits](ATG/Cancellation/Digits.lean), [VectorTest](ATG/Cancellation/VectorTest.lean), [WordConnected](ATG/Cancellation/WordConnected.lean), [Fibers](ATG/Cancellation/Fibers.lean), [ProductLines](ATG/Cancellation/ProductLines.lean) |
+| Permutation of digits<br>`Cancellation/cor:prod` | Use any bijection of the two word sets. The axes through one base word match by a permutation of digits. Their induced maps on letters are isomorphisms. Tensoring letter isomorphisms gives the converse, including bare equivalence. | [AxisTransport](ATG/Cancellation/AxisTransport.lean), [Product](ATG/Cancellation/Product.lean), [ProductDegeneration](ATG/Cancellation/ProductDegeneration.lean), [ProductLines](ATG/Cancellation/ProductLines.lean) |
+| Counting line types<br>`Cancellation/rem:multiplicity` | A prescribed projective type on a maximal line is equivalent to that type on its free digit. Counting pairs of a digit and a base word gives the multiplicity after division by the positive number of words. | [ProductLines](ATG/Cancellation/ProductLines.lean), [LineCounts](ATG/Cancellation/LineCounts.lean) |
+| Determinant and common permutation<br>`Cancellation/sec:det`, `Cancellation/lem:determinant`, `Cancellation/eq:scaled`, `Cancellation/eq:detlimit` | The determinant identity, one convergent subsequence and a separating functional give root matching with multiplicity. The same permutation gives all subset rank bounds. Rescaling one label leg proves sufficiency. Only the target columns must be nonzero. | [GhzSlice](ATG/Cancellation/GhzSlice.lean), [GhzFactors](ATG/Cancellation/GhzFactors.lean), [GhzDet](ATG/Cancellation/GhzDet.lean), [GhzRank](ATG/Cancellation/GhzRank.lean), [GhzScaled](ATG/Cancellation/GhzScaled.lean), [Endpoints](ATG/Cancellation/Endpoints.lean), [GhzLiftDetails](ATG/Cancellation/GhzLiftDetails.lean) |
+| Diagonal copies and repetitions<br>`Cancellation/lem:copies`, `Cancellation/cor:dot` | The diagonal map is a coordinate record. A fixed permutation of the inputs and output isomorphism give separate copies. Repetitions in one space instead multiply root multiplicities. Size one gives the bare limit. | [GhzCopies](ATG/Cancellation/GhzCopies.lean), [GhzDot](ATG/Cancellation/GhzDot.lean), [Endpoints](ATG/Cancellation/Endpoints.lean) |
+| Presenting the pair<br>`Cancellation/sec:divisor`, `Cancellation/lem:present` | Nonempty parts and circuits, the two size lower bounds and twice as many circuits as blocks give simple spanning lists of the stated common dimension. The target circuits are the minimal dependent sets. The two tests on a block determine its constant multiplier. The multiplier spaces give both component counts. | [GhzPresentation](ATG/Cancellation/GhzPresentation.lean), [GhzRelations](ATG/Cancellation/GhzRelations.lean), [GhzComponents](ATG/Cancellation/GhzComponents.lean), [GhzDetails](ATG/Cancellation/GhzDetails.lean) |
+| Splits are necessary<br>`Cancellation/prop:split`, `Cancellation/fig:split` | Within each block all three complements contain a circuit. No circuit is shared by all three complements. Exhaustion of the total number forces two entire circuits and an integral assignment of the three parts. | [GhzRepeat](ATG/Cancellation/GhzRepeat.lean), [GhzNecessity](ATG/Cancellation/GhzNecessity.lean), [GhzDetails](ATG/Cancellation/GhzDetails.lean), [GhzRoute](ATG/Cancellation/GhzRoute.lean), [GhzDivisor](ATG/Cancellation/GhzDivisor.lean) |
+| Splits are sufficient<br>`Cancellation/prop:split`, `Cancellation/eq:scaled` | Bijections on all matched lengths give one permutation. Both coefficient maps descend. The adjustment at the representative is the displayed sum and disappears after division. One parameter works for all blocks. | [GhzSufficiency](ATG/Cancellation/GhzSufficiency.lean), [GhzDetails](ATG/Cancellation/GhzDetails.lean), [GhzDivisor](ATG/Cancellation/GhzDivisor.lean), [GhzPresentation](ATG/Cancellation/GhzPresentation.lean), [GhzScaled](ATG/Cancellation/GhzScaled.lean) |
+| Integer sizes and example<br>`Cancellation/sec:divisor`, `Cancellation/ex:thirty` | The paper numbers the rows from one. Check part sums, ranks and allowed splits. At thirty labels the fours come in pairs, and the two-copy schedule realizes the target multiset. | [GhzSizes](ATG/Cancellation/GhzSizes.lean), [GhzPacking](ATG/Cancellation/GhzPacking.lean), [GhzCounting](ATG/Cancellation/GhzCounting.lean), [GhzThirty](ATG/Cancellation/GhzThirty.lean) |
+| Tent weights and counts<br>`Cancellation/lem:weight`, `Cancellation/lem:counting` | Only the central unequal split changes the weight. The weighted second differences telescope, including both endpoints. The schedule has the right total on every integer test function, giving an actual bijection. | [GhzTypes](ATG/Cancellation/GhzTypes.lean), [GhzPackUtil](ATG/Cancellation/GhzPackUtil.lean), [GhzPacking](ATG/Cancellation/GhzPacking.lean), [GhzCounting](ATG/Cancellation/GhzCounting.lean) |
+| The divisibility pair<br>`Cancellation/thm:divisor` | For each prescribed divisor at least two, choose both lists with the asserted numbers of labels, dimensions and components before quantifying over the diagonal size and width. | [GhzDivisor](ATG/Cancellation/GhzDivisor.lean), [GhzThirty](ATG/Cancellation/GhzThirty.lean), [GhzCounting](ATG/Cancellation/GhzCounting.lean), [GhzSizes](ATG/Cancellation/GhzSizes.lean), [GhzPacking](ATG/Cancellation/GhzPacking.lean), [GhzDot](ATG/Cancellation/GhzDot.lean) |
+| Central criterion and converse<br>`Cancellation/sec:central`, `Cancellation/thm:central` | For a concise catalyst the evaluated condition is the usual condition on central idempotents. With simple lists and spanning target, the absence of nontrivial ones gives the forward implication. The converse transports the column limit. | [GhzBoundary](ATG/Cancellation/GhzBoundary.lean), [GhzCenter](ATG/Cancellation/GhzCenter.lean), [GhzConjugate](ATG/Cancellation/GhzConjugate.lean), [GhzLabel](ATG/Cancellation/GhzLabel.lean) |
+| Moving projections<br>`Cancellation/lem:lift` | Adjoint spaces and their centers have constant dimension along the equivalent approximants. Lift through nearby subspaces, correct inside a compact set and obtain eventually nonzero pairwise orthogonal idempotents. | [GhzMoving](ATG/Cancellation/GhzMoving.lean), [GhzCorrect](ATG/Cancellation/GhzCorrect.lean), [GhzLift](ATG/Cancellation/GhzLift.lean), [GhzLiftDetails](ATG/Cancellation/GhzLiftDetails.lean), [GhzCenter](ATG/Cancellation/GhzCenter.lean), [GhzLabel](ATG/Cancellation/GhzLabel.lean), [GhzConjugate](ATG/Cancellation/GhzConjugate.lean), [MultiEquations](ATG/Cancellation/MultiEquations.lean) |
+| Frames on the auxiliary leg<br>`Cancellation/lem:frames`, `Cancellation/eq:frames` | Conjugate back and count disjoint nonempty label sets. Pass to a common subsequence with fixed permutation. Evaluate the indicated blocks on a basis of output values. | [GhzSequence](ATG/Cancellation/GhzSequence.lean), [GhzMarkImage](ATG/Cancellation/GhzMarkImage.lean), [GhzLiftFrames](ATG/Cancellation/GhzLiftFrames.lean), [GhzLiftDetails](ATG/Cancellation/GhzLiftDetails.lean), [GhzLabel](ATG/Cancellation/GhzLabel.lean) |
+| Removing frame maps<br>`Cancellation/thm:central`, `Cancellation/eq:frames` | A target basis gives eventual invertibility of the total maps and the chosen blocks. The corrected transition identities and one functional on a common subsequence supply the scalars for the bare limit. | [GhzWeak](ATG/Cancellation/GhzWeak.lean), [GhzFrames](ATG/Cancellation/GhzFrames.lean), [GhzFrameBasis](ATG/Cancellation/GhzFrameBasis.lean), [GhzRecover](ATG/Cancellation/GhzRecover.lean), [GhzBoundary](ATG/Cancellation/GhzBoundary.lean) |
 
 ### Recovering points from subspaces
 
 **[Basic](ATG/Cancellation/Basic.lean)** · `Cancellation/sec:question`, `Cancellation/thm:main`
 
-The common index set fixes the number of points. A permutation, one linear automorphism and a nonzero scale per label witness projective equivalence.
+One automorphism, a permutation and a nonzero scalar at each label realize unordered projective equivalence. The complex abbreviations specialize the arbitrary-field definitions.
 
-`ATG.Cancellation.Simple`, `ATG.Cancellation.ProjectiveEquiv`
+`ATG.Cancellation.SimpleOver`, `ATG.Cancellation.ProjectiveEquivOver`, `ATG.Cancellation.Simple`, `ATG.Cancellation.ProjectiveEquiv`
 
 **[Probe](ATG/Cancellation/Probe.lean)** · `Cancellation/sec:rec`, `Cancellation/eq:blocks`, `Cancellation/eq:probe`, `Cancellation/lem:probe`, `Cancellation/fig:probe`, `Cancellation/eq:totals`
 
-Each successful assignment of subspace indices is counted once. A single linear witness is used at every position. A functional avoiding finitely many hyperplanes gives a common map to the second list. Postcomposition preserves the subspace indices in the figure. Arbitrary block permutations preserve the totals.
+For each prescribed position the map must work at every index but need be nonzero only at that position. We count each successful index tuple once. The same assignment works after postcomposition. An arbitrary block permutation preserves the totals.
 
-`ATG.Cancellation.Reaches`, `ATG.Cancellation.Probe`, `ATG.Cancellation.contractRight`, `ATG.Cancellation.contractRight_tmul`, `ATG.Cancellation.pure_ne_zero`, `ATG.Cancellation.probe_reaches`, `ATG.Cancellation.probe_post`, `ATG.Cancellation.probe_transfer`, `ATG.Cancellation.weight`, `ATG.Cancellation.weight_self`, `ATG.Cancellation.weight_reaches`, `ATG.Cancellation.weight_mono`, `ATG.Cancellation.invariant_totals`
+`ATG.Cancellation.Reaches`, `ATG.Cancellation.Probe`, `ATG.Cancellation.contractRight`, `ATG.Cancellation.contractRight_tmul`, `ATG.Cancellation.pure_ne_zero`, `ATG.Cancellation.probe_reaches`, `ATG.Cancellation.probe_post`, `ATG.Cancellation.probe_map`, `ATG.Cancellation.probe_transfer`, `ATG.Cancellation.weight`, `ATG.Cancellation.weight_self`, `ATG.Cancellation.weight_reaches`, `ATG.Cancellation.weight_mono`, `ATG.Cancellation.invariant_totals`
 
 **[Triangular](ATG/Cancellation/Triangular.lean)** · `Cancellation/eq:totals`, `Cancellation/thm:rec`
 
-The maximal discrepancy argument in the proof of recover_columns compares counts at each distinct column. Its output finds a list on the source side that reaches the selected target.
+A maximal discrepancy and evaluation at its own list give equality of the full counts of each profile.
 
-`ATG.Cancellation.recover_columns`
+`ATG.Cancellation.profile_counts`
 
 **[Recovery](ATG/Cancellation/Recovery.lean)** · `Cancellation/thm:rec`, `Cancellation/eq:blocks`, `Cancellation/fig:route`
 
-Only the target must be simple and span. The auxiliary family is finite, nonempty and consists of nonzero subspaces. Its ambient space can have arbitrary dimension.
+The lists have no zero entries. No spanning or simplicity is required. The auxiliary list is finite and nonempty with nonzero entries of arbitrary dimensions.
 
-`ATG.Cancellation.reaches_full`, `ATG.Cancellation.recover`
+`ATG.Cancellation.recover`
 
-### Cancelling an auxiliary tensor
+**[MultiBasis](ATG/Cancellation/MultiBasis.lean)** · `Cancellation/lem:profile`
+
+Mutual reachability gives the same independent sets. In a common column basis, choosing one representative per support of the local scales yields a single isomorphism on the two spans, which extends to the ambient space.
+
+`ATG.Cancellation.common_scalars`, `ATG.Cancellation.Reaches.independent`, `ATG.Cancellation.Reaches.coordinates`, `ATG.Cancellation.Reaches.extend`
+
+**[Profiles](ATG/Cancellation/Profiles.lean)** · `Cancellation/lem:probe`, `Cancellation/lem:profile`, `Cancellation/thm:rec`
+
+Positive weight is equivalent to reachability and to profile domination. Equal profiles characterize ordered projective equivalence, including repeated columns, and remain equal under precomposition.
+
+`ATG.Cancellation.Reaches.precomp`, `ATG.Cancellation.Reaches.of_equiv`, `ATG.Cancellation.weight_pos_iff`, `ATG.Cancellation.profile_le_iff`, `ATG.Cancellation.profile_eq_iff`
+
+**[InjectiveProfiles](ATG/Cancellation/InjectiveProfiles.lean)** · `Cancellation/thm:rec`
+
+Collapsing a pair contributes one factor of the size of the index set. Induction on forbidden pairs reduces arbitrary self-maps to permutations while allowing repeated points.
+
+`ATG.Cancellation.sum_collapse`, `ATG.Cancellation.respectsPairs`, `ATG.Cancellation.sum_avoiding`, `ATG.Cancellation.permutation_profile`
+
+### Cancelling a fixed tensor over any field
 
 **[Mixed](ATG/Cancellation/Mixed.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main`, `Cancellation/cor:prod`
 
 Tensor notation here denotes bilinear maps on the dual input legs. The two inputs are lists of vectors and the single output lies in the grouped tensor product. Local equivalence uses two input isomorphisms and one output isomorphism. The labelled map is the bilinear form of the bare record. The two reverse constructions work with arbitrary catalyst and without a catalyst.
 
-`ATG.Cancellation.LocalEquiv`, `ATG.Cancellation.mixed`, `ATG.Cancellation.mixed_apply`, `ATG.Cancellation.labelled`, `ATG.Cancellation.rescaleLabels`, `ATG.Cancellation.rescaleLabels_apply`, `ATG.Cancellation.labelled_of_projective`, `ATG.Cancellation.mixed_of_projective`
+`ATG.Cancellation.LocalEquiv`, `ATG.Cancellation.mixed`, `ATG.Cancellation.mixed_apply`, `ATG.Cancellation.labelledOver`, `ATG.Cancellation.labelled`, `ATG.Cancellation.rescaleLabels`, `ATG.Cancellation.rescaleLabels_apply`, `ATG.Cancellation.labelled_of_projective`, `ATG.Cancellation.mixed_of_projective`
 
 **[Central](ATG/Cancellation/Central.lean)** · `Cancellation/sec:iso`, `Cancellation/eq:central`, `Cancellation/lem:central`
 
@@ -650,31 +790,97 @@ The minimum is taken only over nonzero supports of central projections. Distinct
 
 `ATG.Cancellation.MinSupport`, `ATG.Cancellation.exists_minSupport`, `ATG.Cancellation.minSupport_orthogonal`, `ATG.Cancellation.minSupport_finite`
 
-**[BlockAdjoints](ATG/Cancellation/BlockAdjoints.lean)** · `Cancellation/eq:off`, `Cancellation/lem:extract`
+**[BlockAdjoints](ATG/Cancellation/BlockAdjoints.lean)** · `Cancellation/eq:off`, `Cancellation/lem:extract`, `Cancellation/lem:lift`
 
-Different column directions separate the evaluated blocks. Diagonal insertion and extraction give adjoint pairs in both directions.
+Single-label inputs give the block equations. For simple columns the off-diagonal blocks vanish after evaluation, also when the catalyst has radicals.
 
 `ATG.Cancellation.column_injective`, `ATG.Cancellation.column_disjoint`, `ATG.Cancellation.diagAt`, `ATG.Cancellation.placeAt`, `ATG.Cancellation.diagAt_apply`, `ATG.Cancellation.placeAt_apply`, `ATG.Cancellation.mixed_single_left`, `ATG.Cancellation.mixed_single_right`, `ATG.Cancellation.adjoint_place`, `ATG.Cancellation.adjoint_diag`, `ATG.Cancellation.adjoint_block_left`, `ATG.Cancellation.adjoint_block_right`
 
-**[BlockSupports](ATG/Cancellation/BlockSupports.lean)** · `Cancellation/eq:central`, `Cancellation/lem:extract`
+**[BlockSupports](ATG/Cancellation/BlockSupports.lean)** · `Cancellation/eq:central`, `Cancellation/lem:extract`, `Cancellation/eq:supportsum`
 
-Central projections can be placed at one label. Their supports then tensor with that label. Every central projection of nonzero support contributes through a nonzero diagonal support. The evaluated block identity is applied to the first image to check the square.
+Commutation with coordinate projections suffices for diagonal action after evaluation. Minimum support extraction uses the sum of the diagonal supports, without independence of that sum.
 
-`ATG.Cancellation.central_place`, `ATG.Cancellation.central_diag`, `ATG.Cancellation.third_place`, `ATG.Cancellation.third_diag_le`, `ATG.Cancellation.third_diag_nonzero`
+`ATG.Cancellation.central_block`, `ATG.Cancellation.central_diag_nonzero`, `ATG.Cancellation.central_diag`, `ATG.Cancellation.third_diag_le`, `ATG.Cancellation.third_iSup`, `ATG.Cancellation.third_diag_nonzero`, `ATG.Cancellation.third_linePlace`
 
 **[SupportTransport](ATG/Cancellation/SupportTransport.lean)** · `Cancellation/lem:central`, `Cancellation/lem:extract`, `Cancellation/eq:blocks`, `Cancellation/thm:main`, `Cancellation/fig:route`
 
-Minimum supports in the mixed map are precisely the indicated tensor products. Distinct pairs give distinct subspaces. Transport under local equivalence yields one block permutation.
+The lowest positive support dimension is achieved exactly by one column direction tensored with a minimum support. Invertible changes carry this family in both directions.
 
-`ATG.Cancellation.column_finrank`, `ATG.Cancellation.block_unique`, `ATG.Cancellation.minSupport_map`, `ATG.Cancellation.minSupport_map_iff`, `ATG.Cancellation.minSupport_mixed`, `ATG.Cancellation.minimum_transport`, `ATG.Cancellation.block_permutation`
+`ATG.Cancellation.column_finrank`, `ATG.Cancellation.minSupport_map`, `ATG.Cancellation.minSupport_map_iff`, `ATG.Cancellation.minSupport_mixed`, `ATG.Cancellation.minimum_transport`
 
 **[Isomorphism](ATG/Cancellation/Isomorphism.lean)** · `Cancellation/thm:main`
 
-Cancellation uses simplicity of both configurations and spanning of the target only. The second input may be infinite dimensional in the bilinear formulation.
+The main equivalence assumes only nonzero columns and a nonzero catalyst. The bilinear version even permits an arbitrary second input space. The simple spanning-target wrappers remain available.
 
-`ATG.Cancellation.cancel_local`, `ATG.Cancellation.mixed_iff_projective`
+`ATG.Cancellation.mixed_iff_projective_over`, `ATG.Cancellation.cancel_local`, `ATG.Cancellation.mixed_iff_projective`
 
-### One-term degenerations
+**[MultiBlock](ATG/Cancellation/MultiBlock.lean)** · `Cancellation/eq:off`, `Cancellation/lem:extract`
+
+A whole direction receives the same projection. At parallel labels a scale converts the two blocks to an adjoint pair.
+
+`ATG.Cancellation.onLine`, `ATG.Cancellation.onLine_scale`, `ATG.Cancellation.onLine_of_tmul`, `ATG.Cancellation.lineGate`, `ATG.Cancellation.central_gate`, `ATG.Cancellation.linePlace`, `ATG.Cancellation.linePlace_apply`, `ATG.Cancellation.linePlace_single`, `ATG.Cancellation.central_linePlace`
+
+**[MultiWeight](ATG/Cancellation/MultiWeight.lean)** · `Cancellation/lem:mult`, `Cancellation/thm:main`
+
+The supported left input loses its radical in the count. Dimensions add over labels on taking preimages of output subspaces under the column embeddings.
+
+`ATG.Cancellation.leftOn`, `ATG.Cancellation.supportCount`, `ATG.Cancellation.leftOn_transport`, `ATG.Cancellation.supportCount_transport`, `ATG.Cancellation.supportCount_add`, `ATG.Cancellation.supportCount_pos`, `ATG.Cancellation.leftOn_mixed`, `ATG.Cancellation.leftOn_finrank`, `ATG.Cancellation.supportCount_mixed`
+
+**[MultiTuple](ATG/Cancellation/MultiTuple.lean)** · `Cancellation/lem:extract`, `Cancellation/lem:mult`, `Cancellation/thm:main`
+
+The number of weighted pairs mapping to a given support equals its own weight for the mixed map, and is zero for other subspaces.
+
+`ATG.Cancellation.column_map_le`, `ATG.Cancellation.slice_column`, `ATG.Cancellation.supportCount_label`, `ATG.Cancellation.supportCount_fiber`
+
+**[MultiMultiplicity](ATG/Cancellation/MultiMultiplicity.lean)** · `Cancellation/lem:extract`, `Cancellation/lem:mult`
+
+A nonzero minimum block determines its direction and subspace. The multiplicity of that direction multiplies the auxiliary weight.
+
+`ATG.Cancellation.column_eq_iff`, `ATG.Cancellation.supportCount_column`
+
+**[MultiBridge](ATG/Cancellation/MultiBridge.lean)** · `Cancellation/lem:mult`, `Cancellation/thm:main`, `Cancellation/fig:route`, `Cancellation/eq:blocks`
+
+Match the fibers of the weighted lists to obtain a permutation of all block indices.
+
+`ATG.Cancellation.block_permutation`
+
+**[Bare](ATG/Cancellation/Bare.lean)** · `Cancellation/thm:main`, `Cancellation/sec:question`, `Cancellation/eq:mixed`
+
+The right unit isomorphism identifies the scalar catalyst with the bare record, giving an equivalence over any field. For a record grouped with itself, transposing both label arrays and swapping the output factors preserves the tensor.
+
+`ATG.Cancellation.scalar_ne_zero`, `ATG.Cancellation.mixed_scalar`, `ATG.Cancellation.scalar_of_labelled`, `ATG.Cancellation.swapLabels`, `ATG.Cancellation.mixed_self_flip`, `ATG.Cancellation.labelled_iff_projective`
+
+**[Endpoints](ATG/Cancellation/Endpoints.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main`, `Cancellation/thm:divisor`, `Cancellation/lem:determinant`, `Cancellation/eq:scaled`, `Cancellation/lem:copies`
+
+The two reversible equivalences hold together. The diagonal map is the record of the coordinate vectors. A single functional separates distinct vectors on the union of two finite lists. One and the same permutation works for column convergence and every subset rank bound.
+
+`ATG.Cancellation.reversible_chain`, `ATG.Cancellation.reversible_preserves_bare`, `ATG.Cancellation.arbitrary_output`, `ATG.Cancellation.ghz_eq_labelled`, `ATG.Cancellation.separate_finite_lists`, `ATG.Cancellation.labelled_scaled_rank_iff`
+
+**[MultiTensor](ATG/Cancellation/MultiTensor.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main`
+
+The evaluation map from a three-leg tensor to a bilinear map is a linear isomorphism in finite dimensions. Label tensors give coordinate records. On either input, every linear map of the dual acts by precomposition. This identifies the full local equivalences.
+
+`ATG.Cancellation.ThreeTensor`, `ATG.Cancellation.tensorEval`, `ATG.Cancellation.tensorEval_pure`, `ATG.Cancellation.labelTensor`, `ATG.Cancellation.tensorEval_label`, `ATG.Cancellation.tensorImage`, `ATG.Cancellation.tensorEval_image`, `ATG.Cancellation.exists_transpose`, `ATG.Cancellation.exists_transpose_equiv`, `ATG.Cancellation.tensorEval_surjective`, `ATG.Cancellation.tensorEval_bijective`, `ATG.Cancellation.tensorBilinear`, `ATG.Cancellation.tensorEval_ne_zero`, `ATG.Cancellation.TensorLocalEquiv`, `ATG.Cancellation.tensorLocalEquiv_iff`
+
+**[MultiGrouped](ATG/Cancellation/MultiGrouped.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`
+
+Use associativity and symmetry to regroup three pairs of legs. Identify each paired input dual with the dual of a list. Evaluation of the grouped product of a label tensor with an arbitrary auxiliary tensor is the displayed mixed map.
+
+`ATG.Cancellation.pairLegs`, `ATG.Cancellation.pairLegs_pure`, `ATG.Cancellation.dualLabel`, `ATG.Cancellation.dualLabel_pure`, `ATG.Cancellation.dualLabel_surjective`, `ATG.Cancellation.dualLabelEquiv`, `ATG.Cancellation.groupedTensor`, `ATG.Cancellation.groupedTensor_pure`, `ATG.Cancellation.tensorEval_diagonal`, `ATG.Cancellation.tensorEval_grouped`
+
+**[MultiCoordinates](ATG/Cancellation/MultiCoordinates.lean)** · `Cancellation/sec:question`, `Cancellation/eq:mixed`, `Cancellation/thm:main`
+
+Projective equivalence characterizes reversible equivalence of the literal grouped tensors over any field. For complex tensors a single sequence of local images, including singular maps, gives the same degenerations in the tensor and bilinear descriptions.
+
+`ATG.Cancellation.grouped_iff_projective`, `ATG.Cancellation.labelTensor_iff_projective`, `ATG.Cancellation.TensorDegenerates`, `ATG.Cancellation.tensorDegenerates_iff`, `ATG.Cancellation.grouped_degenerates_iff`, `ATG.Cancellation.labelTensor_degenerates_iff`
+
+**[MultiSupplement](ATG/Cancellation/MultiSupplement.lean)** · `Cancellation/eq:probe`, `Cancellation/lem:probe`, `Cancellation/lem:profile`, `Cancellation/lem:central`, `Cancellation/lem:extract`, `Cancellation/eq:off`, `Cancellation/lem:mult`, `Cancellation/thm:main`
+
+A nonzero image test is equivalent to the tensor incidence test. Compare coordinate zeros and opposite label blocks, including the scaled adjoint and disjoint directions. Distinct least supports have smaller intersection, evaluated orthogonality and independent representatives. Any nonzero diagonal summand of a minimum support fills it. Every nonzero support has positive weight. The empty list uses the identity.
+
+`ATG.Cancellation.probe_iff_mem`, `ATG.Cancellation.coordinate_zeros`, `ATG.Cancellation.supportCount_pos_of_ne_bot`, `ATG.Cancellation.scaled_adjoint`, `ATG.Cancellation.disjoint_directions`, `ATG.Cancellation.minSupport_inf_lt`, `ATG.Cancellation.third_comp_minSupport_eq_bot`, `ATG.Cancellation.independent_representatives`, `ATG.Cancellation.minSupport_rank_mixed`, `ATG.Cancellation.minimum_summand`, `ATG.Cancellation.off_diagonal_equation`, `ATG.Cancellation.projective_empty`
+
+### One-term degenerations over the complex numbers
 
 **[DegComponents](ATG/Cancellation/DegComponents.lean)** · `Cancellation/sec:deg`, `Cancellation/lem:components`, `Cancellation/thm:main`
 
@@ -730,6 +936,60 @@ Both configurations are simple and spanning and all spaces are finite dimensiona
 
 `ATG.Cancellation.degeneration_iff_projective`
 
+**[DegSupport](ATG/Cancellation/DegSupport.lean)** · `Cancellation/thm:main`, `Cancellation/lem:outputrank`, `Cancellation/sec:dimensions`
+
+The output span is a tensor product. Its dimension cannot increase in a limit of local images, so nonzero catalysts preserve the upper bound on column rank.
+
+`ATG.Cancellation.thirdSupport_eq`, `ATG.Cancellation.Degenerates.output_rank_le`, `ATG.Cancellation.tensor_subtype_injective`, `ATG.Cancellation.mixed_tmul_mem`, `ATG.Cancellation.mixed_support_eq`, `ATG.Cancellation.mixed_output_rank`, `ATG.Cancellation.Degenerates.column_rank_le`, `ATG.Cancellation.Degenerates.source_spans`
+
+**[DegRank](ATG/Cancellation/DegRank.lean)** · `Cancellation/thm:main`, `Cancellation/lem:three`, `Cancellation/lem:orbit`
+
+Invertible local approximants suffice and differential rank cannot increase in a limit.
+
+`ATG.Cancellation.LocalAction.sequence_normed`, `ATG.Cancellation.Degenerates.equiv_sequence`, `ATG.Cancellation.LocalEquiv.tangent_rank_le`, `ATG.Cancellation.LocalEquiv.tangent_rank_eq`, `ATG.Cancellation.Degenerates.tangent_rank_le`
+
+**[DegStrict](ATG/Cancellation/DegStrict.lean)** · `Cancellation/thm:main`, `Cancellation/prop:rank`, `Cancellation/cor:strata`
+
+For simple lists with spanning target the rank loss equals the increase of the component count times the dimension of the effect space. A nonincreasing count or a connected target forces projective equivalence.
+
+`ATG.Cancellation.effects_pos`, `ATG.Cancellation.tangent_rank_balance`, `ATG.Cancellation.Degenerates.component_le`, `ATG.Cancellation.Degenerates.rank_drop`, `ATG.Cancellation.Degenerates.strict_components`, `ATG.Cancellation.degeneration_iff_of_component_le`, `ATG.Cancellation.degeneration_iff_of_connected`
+
+**[MultiMaps](ATG/Cancellation/MultiMaps.lean)** · `Cancellation/sec:dimensions`, `Cancellation/prop:dimensions`
+
+The dimensions count input directions lost to the radicals and the common ranges of the three maps.
+
+`ATG.Cancellation.Multi.L`, `ATG.Cancellation.Multi.M`, `ATG.Cancellation.Multi.N`, `ATG.Cancellation.Multi.delta`, `ATG.Cancellation.Multi.h`, `ATG.Cancellation.Multi.common`, `ATG.Cancellation.Multi.z`, `ATG.Cancellation.Multi.effects_eq`, `ATG.Cancellation.Multi.left_ker_iff`, `ATG.Cancellation.Multi.right_ker_iff`, `ATG.Cancellation.Multi.output_ker_iff`, `ATG.Cancellation.Multi.input_dimension`, `ATG.Cancellation.Multi.input_freedom`, `ATG.Cancellation.Multi.output_freedom`
+
+**[MultiPairs](ATG/Cancellation/MultiPairs.lean)** · `Cancellation/sec:dimensions`, `Cancellation/prop:dimensions`
+
+Different directions require both evaluations to vanish. Parallel directions contribute one copy of the intersection of the two input ranges.
+
+`ATG.Cancellation.Multi.block`, `ATG.Cancellation.Multi.value`, `ATG.Cancellation.Multi.value_null`, `ATG.Cancellation.Multi.valueKerEquiv`, `ATG.Cancellation.Multi.value_range`, `ATG.Cancellation.Multi.value_zero`, `ATG.Cancellation.Multi.block_dimension`
+
+**[MultiBlocks](ATG/Cancellation/MultiBlocks.lean)** · `Cancellation/sec:dimensions`, `Cancellation/prop:dimensions`
+
+The two input endomorphisms are determined by the independently chosen pairs of opposite blocks.
+
+`ATG.Cancellation.Multi.diff`, `ATG.Cancellation.Multi.diff_apply`, `ATG.Cancellation.Multi.diff_ker`, `ATG.Cancellation.Multi.count`, `ATG.Cancellation.Multi.entry`, `ATG.Cancellation.Multi.assemble`, `ATG.Cancellation.Multi.entry_assemble`, `ATG.Cancellation.Multi.assemble_entry`, `ATG.Cancellation.Multi.blocks`, `ATG.Cancellation.Multi.blockEquiv`, `ATG.Cancellation.Multi.diff_block`, `ATG.Cancellation.Multi.diff_dimension`
+
+**[MultiStrata](ATG/Cancellation/MultiStrata.lean)** · `Cancellation/thm:main`, `Cancellation/sec:dimensions`, `Cancellation/prop:dimensions`, `Cancellation/eq:diag`, `Cancellation/eq:tangent`, `Cancellation/lem:three`, `Cancellation/cor:strata`
+
+A common value in all three ranges can be chosen on each component for the triple equation. For the differential use the sum of the input ranges intersected with the output range. In both cases there are free parameters on the unused output. Conjugation preserves the dimensions and limits cannot decrease them. The parallel pair count cannot decrease. At equal column rank the same holds for the component count. The two weighted increases add to the rank loss. If both counts agree we get local equivalence.
+
+`ATG.Cancellation.Multi.diagonal_mem`, `ATG.Cancellation.Multi.record`, `ATG.Cancellation.Multi.record_surjective`, `ATG.Cancellation.Multi.record_zero_iff`, `ATG.Cancellation.Multi.tangent_eq`, `ATG.Cancellation.Multi.tangent_parts`, `ATG.Cancellation.Multi.recordEquiv`, `ATG.Cancellation.Multi.outputCount`, `ATG.Cancellation.Multi.product_dimension`, `ATG.Cancellation.Multi.tangent_dimension`, `ATG.Cancellation.Multi.triple`, `ATG.Cancellation.Multi.triple_ker`, `ATG.Cancellation.Multi.triple_apply`, `ATG.Cancellation.Multi.radical_power`, `ATG.Cancellation.Multi.left_radical`, `ATG.Cancellation.Multi.right_radical`, `ATG.Cancellation.Multi.delta_mixed`, `ATG.Cancellation.Multi.project`, `ATG.Cancellation.Multi.projected_input`, `ATG.Cancellation.Multi.projected_common`, `ATG.Cancellation.Multi.tripleRecord`, `ATG.Cancellation.Multi.triple_zero_iff`, `ATG.Cancellation.Multi.triple_surjective`, `ATG.Cancellation.Multi.tripleEquiv`, `ATG.Cancellation.Multi.triple_dimension`, `ATG.Cancellation.Multi.transport`, `ATG.Cancellation.Multi.diff_rank`, `ATG.Cancellation.Multi.triple_rank`, `ATG.Cancellation.Multi.diff_le`, `ATG.Cancellation.Multi.triple_le`, `ATG.Cancellation.Multi.three_le`, `ATG.Cancellation.Multi.three_eq`, `ATG.Cancellation.Multi.pairs`, `ATG.Cancellation.Multi.diag_subset`, `ATG.Cancellation.Multi.count_ge`, `ATG.Cancellation.Multi.simple_iff`, `ATG.Cancellation.Multi.pair_iff`, `ATG.Cancellation.Multi.direction_count`, `ATG.Cancellation.Multi.count_eq_sum`, `ATG.Cancellation.Multi.coeff_pos`, `ATG.Cancellation.Multi.count_le`, `ATG.Cancellation.Multi.source_simple`, `ATG.Cancellation.Multi.components_le`, `ATG.Cancellation.Multi.balance`, `ATG.Cancellation.Multi.drop`, `ATG.Cancellation.Multi.local_of_counts`, `ATG.Cancellation.Multi.proper`, `ATG.Cancellation.Multi.target_simple_local`, `ATG.Cancellation.Multi.simple_spanning`
+
+**[MultiCancel](ATG/Cancellation/MultiCancel.lean)** · `Cancellation/thm:main`, `Cancellation/cor:strata`
+
+At equal column rank, a degeneration between inequivalent projective lists strictly increases at least one count. For a simple target the source becomes simple and only the component count enters the rank drop.
+
+`ATG.Cancellation.Multi.projective_iff_of_counts`, `ATG.Cancellation.Multi.strict_of_not_projective`, `ATG.Cancellation.Multi.strict_simple_target`, `ATG.Cancellation.Multi.projective_iff_of_simple_target`
+
+**[MultiEquations](ATG/Cancellation/MultiEquations.lean)** · `Cancellation/sec:dimensions`, `Cancellation/eq:tangent`, `Cancellation/eq:diag`, `Cancellation/prop:dimensions`, `Cancellation/prop:rank`, `Cancellation/lem:three`, `Cancellation/lem:lift`, `Cancellation/cor:strata`
+
+The difference kernel equals the adjoint space. Both cross-block evaluations vanish in a triple. Diagonal placement realizes adjoint pairs independently and the dimension formula specializes to the simple spanning case. At equal column rank, subtracting kernel dimensions gives the loss of differential rank.
+
+`ATG.Cancellation.Multi.adjoint_iff`, `ATG.Cancellation.Multi.triple_iff`, `ATG.Cancellation.Multi.triple_cross`, `ATG.Cancellation.Multi.simple_formula`, `ATG.Cancellation.Multi.rank_difference`, `ATG.Cancellation.Multi.simple_difference`, `ATG.Cancellation.Multi.diagonal_adjoint`, `ATG.Cancellation.Multi.adjointEquiv`
+
 ### Products of configurations on lines
 
 **[Digits](ATG/Cancellation/Digits.lean)** · `Cancellation/sec:prod`, `Cancellation/cor:prod`
@@ -779,3 +1039,233 @@ Both products use one finite position set D. The bijection τ of word sets is fi
 For nonzero finite-dimensional catalysts, the one-term degeneration criterion is exactly the existence of a matching of projective digit types.
 
 `ATG.Cancellation.product_degeneration_iff`
+
+**[ProductLines](ATG/Cancellation/ProductLines.lean)** · `Cancellation/sec:prod`, `Cancellation/cor:prod`, `Cancellation/rem:multiplicity`
+
+A word line is maximal among collinear sets of words and contains three distinct words. Such sets are exactly the fibers. An injective linear realization of a given type on a fiber is equivalent to projective matching of its letters. Counting these sets gives the digit multiplicity and bare equivalence is exactly digit matching.
+
+`ATG.Cancellation.CollinearWords`, `ATG.Cancellation.MaximalWordLine`, `ATG.Cancellation.WordLineType`, `ATG.Cancellation.axisEquiv`, `ATG.Cancellation.axis_collinear`, `ATG.Cancellation.maximal_word_line_iff`, `ATG.Cancellation.axis_type_iff`, `ATG.Cancellation.typed_lines`, `ATG.Cancellation.product_bare_iff`
+
+### Diagonal catalysts and the role of central projections
+
+**[GhzScaled](ATG/Cancellation/GhzScaled.lean)** · `Cancellation/sec:det`, `Cancellation/lem:determinant`, `Cancellation/eq:scaled`
+
+Rescale one input, permute both inputs and use the common output map. The scales may vanish at intermediate stages.
+
+`ATG.Cancellation.columnMap`, `ATG.Cancellation.columnMap_sum`, `ATG.Cancellation.degenerates_of_scaled`
+
+**[GhzSlice](ATG/Cancellation/GhzSlice.lean)** · `Cancellation/sec:det`, `Cancellation/lem:determinant`, `Cancellation/eq:detlimit`
+
+Contraction gives a diagonal matrix between unrestricted input matrices. Its determinant separates the input factor and all column evaluations.
+
+`ATG.Cancellation.Slices.inputMatrix`, `ATG.Cancellation.Slices.contract`, `ATG.Cancellation.Slices.contract_labelled`, `ATG.Cancellation.Slices.contract_image`, `ATG.Cancellation.Slices.det_image`, `ATG.Cancellation.Slices.det_limit`
+
+**[GhzFactors](ATG/Cancellation/GhzFactors.lean)** · `Cancellation/lem:determinant`, `Cancellation/eq:detlimit`
+
+Normalize by a common functional and separate the distinct points by one second functional. Root multiplicities give a permutation even with repeated points and uniform powers.
+
+`ATG.Cancellation.Slices.product_roots`, `ATG.Cancellation.Slices.perm_of_products`, `ATG.Cancellation.Slices.perm_of_normalized`, `ATG.Cancellation.Slices.perm_of_cross`
+
+**[GhzRank](ATG/Cancellation/GhzRank.lean)** · `Cancellation/lem:determinant`
+
+Independence survives near an independent limit. This bounds the rank of every sublist.
+
+`ATG.Cancellation.finrank_span_limit_le`, `ATG.Cancellation.finrank_range_limit_le`, `ATG.Cancellation.rank_le_of_scaled`
+
+**[GhzDet](ATG/Cancellation/GhzDet.lean)** · `Cancellation/sec:det`, `Cancellation/lem:determinant`, `Cancellation/eq:scaled`, `Cancellation/eq:detlimit`, `Cancellation/cor:dot`
+
+A single subsequence of normalized columns and cross multiplication remove the determinant factor. Only target columns need be nonzero. The rank bounds use one permutation for all subsets.
+
+`ATG.Cancellation.Slices.cross_limit`, `ATG.Cancellation.Slices.normalized_subseq`, `ATG.Cancellation.Slices.scaled_of_products`, `ATG.Cancellation.labelled_degenerates_iff`, `ATG.Cancellation.rank_of_degenerates`, `ATG.Cancellation.dependent_of_degenerates`
+
+**[GhzCopies](ATG/Cancellation/GhzCopies.lean)** · `Cancellation/sec:question`, `Cancellation/lem:copies`, `Cancellation/thm:divisor`
+
+A fixed change of coordinates identifies a diagonal catalyst with copies in separate output summands and transports degenerations both ways.
+
+`ATG.Cancellation.Degenerates.transport`, `ATG.Cancellation.ghz`, `ATG.Cancellation.copies`, `ATG.Cancellation.Simple.copies`, `ATG.Cancellation.reorder`, `ATG.Cancellation.mixed_ghz`, `ATG.Cancellation.mixed_ghz_iff`
+
+**[GhzDot](ATG/Cancellation/GhzDot.lean)** · `Cancellation/lem:copies`, `Cancellation/cor:dot`, `Cancellation/thm:divisor`
+
+One diagonal copy gives the bare criterion. A positive uniform repetition in the same output cancels by root multiplicities. Each dot product is complex bilinear.
+
+`ATG.Cancellation.ghz_ne_zero`, `ATG.Cancellation.mixed_ghz_one_iff`, `ATG.Cancellation.repeated`, `ATG.Cancellation.repeated_iff`, `ATG.Cancellation.ghzDot`, `ATG.Cancellation.ghzDot_ne_zero`, `ATG.Cancellation.reorderDot`, `ATG.Cancellation.mixed_ghzDot`, `ATG.Cancellation.mixed_ghzDot_iff`
+
+**[GhzTypes](ATG/Cancellation/GhzTypes.lean)** · `Cancellation/sec:divisor`, `Cancellation/prop:split`
+
+A split chooses one part in each block. A bijection matches its length and the complementary length to target circuits.
+
+`ATG.Cancellation.GHZ.Packing`
+
+**[GhzPresentation](ATG/Cancellation/GhzPresentation.lean)** · `Cancellation/sec:divisor`, `Cancellation/lem:present`, `Cancellation/prop:split`
+
+Realize full column lists by a quotient with the specified kernel. Maps preserving the relations descend, and prescribed fiber sizes are realized by a partition.
+
+`ATG.Cancellation.GHZ.count`, `ATG.Cancellation.GHZ.count_surj`, `ATG.Cancellation.GHZ.partition_exists`, `ATG.Cancellation.GHZ.pull`, `ATG.Cancellation.GHZ.pull_injective`, `ATG.Cancellation.GHZ.blockMap`, `ATG.Cancellation.GHZ.blockMap_apply`, `ATG.Cancellation.GHZ.blockMap_injective`, `ATG.Cancellation.GHZ.blockMap_range`, `ATG.Cancellation.GHZ.combine`, `ATG.Cancellation.GHZ.combine_single`, `ATG.Cancellation.GHZ.combine_span`, `ATG.Cancellation.GHZ.realize`, `ATG.Cancellation.GHZ.descend`
+
+**[GhzRelations](ATG/Cancellation/GhzRelations.lean)** · `Cancellation/lem:present`, `Cancellation/prop:split`
+
+Block coefficients are constant on three parts and sum to zero there. Circuit coefficients are constant per circuit. Small supports give simplicity, and dependent target sets contain entire circuits.
+
+`ATG.Cancellation.GHZ.Blocks`, `ATG.Cancellation.GHZ.Circuits`, `ATG.Cancellation.GHZ.count_le`, `ATG.Cancellation.GHZ.count_two`, `ATG.Cancellation.GHZ.simple_of_small`, `ATG.Cancellation.GHZ.Circuits.simple`, `ATG.Cancellation.GHZ.Blocks.simple`, `ATG.Cancellation.GHZ.dependent_iff`, `ATG.Cancellation.GHZ.Blocks.dependent`, `ATG.Cancellation.GHZ.Circuits.contains`
+
+**[GhzComponents](ATG/Cancellation/GhzComponents.lean)** · `Cancellation/lem:present`, `Cancellation/lem:components`
+
+A multiplier descends exactly when it preserves the relations. The dimensions of these lists are the block and circuit counts.
+
+`ATG.Cancellation.GHZ.multiplier_iff`, `ATG.Cancellation.GHZ.Circuits.components`, `ATG.Cancellation.GHZ.triple_constant`, `ATG.Cancellation.GHZ.Blocks.components`
+
+**[GhzRepeat](ATG/Cancellation/GhzRepeat.lean)** · `Cancellation/lem:copies`, `Cancellation/prop:split`
+
+In separate summands the relations and fiber lengths are exactly those of repeated blocks and circuits.
+
+`ATG.Cancellation.GHZ.repeatBlock`, `ATG.Cancellation.GHZ.repeatCircuit`, `ATG.Cancellation.GHZ.count_repeatBlock`, `ATG.Cancellation.GHZ.count_repeatCircuit`, `ATG.Cancellation.GHZ.combine_copies`, `ATG.Cancellation.GHZ.span_copies`, `ATG.Cancellation.GHZ.Blocks.repeat`, `ATG.Cancellation.GHZ.Circuits.repeat`
+
+**[GhzRoute](ATG/Cancellation/GhzRoute.lean)** · `Cancellation/prop:split`
+
+Pairing parts by cardinalities gives a label permutation and conversely.
+
+`ATG.Cancellation.GHZ.route`, `ATG.Cancellation.GHZ.count_block`, `ATG.Cancellation.GHZ.count_route`, `ATG.Cancellation.GHZ.route_iff`
+
+**[GhzNecessity](ATG/Cancellation/GhzNecessity.lean)** · `Cancellation/prop:split`, `Cancellation/fig:split`
+
+Each part complement contains a target circuit. Empty common intersection forces two distinct circuits. Exhausting the total count forbids crossing between blocks.
+
+`ATG.Cancellation.GHZ.two_fibers`, `ATG.Cancellation.GHZ.assign_fibers`, `ATG.Cancellation.GHZ.part_assignment`, `ATG.Cancellation.GHZ.three_to_two`, `ATG.Cancellation.GHZ.three_split`, `ATG.Cancellation.GHZ.packing_of_deg`
+
+**[GhzSufficiency](ATG/Cancellation/GhzSufficiency.lean)** · `Cancellation/prop:split`, `Cancellation/eq:scaled`
+
+The two displayed coefficient maps preserve the required relations. One common parameter and scales on three parts give all target columns at once.
+
+`ATG.Cancellation.GHZ.project`, `ATG.Cancellation.GHZ.adjust`, `ATG.Cancellation.GHZ.adjust_eq`, `ATG.Cancellation.GHZ.project_single`, `ATG.Cancellation.GHZ.adjust_single`, `ATG.Cancellation.GHZ.Circuits.reindex`, `ATG.Cancellation.GHZ.split_maps`, `ATG.Cancellation.GHZ.deg_of_packing`
+
+**[GhzSizes](ATG/Cancellation/GhzSizes.lean)** · `Cancellation/sec:divisor`, `Cancellation/thm:divisor`, `Cancellation/lem:present`
+
+The paper index is one plus the finite index. The part sizes, circuit lengths, total label count, ambient dimension and numbers of components hold for every prescribed divisor at least two.
+
+`ATG.Cancellation.GHZ.BlockIdx`, `ATG.Cancellation.GHZ.CircuitIdx`, `ATG.Cancellation.GHZ.parts`, `ATG.Cancellation.GHZ.lengths`, `ATG.Cancellation.GHZ.card_blocks`, `ATG.Cancellation.GHZ.card_circuits`, `ATG.Cancellation.GHZ.parts_pos`, `ATG.Cancellation.GHZ.parts_pair`, `ATG.Cancellation.GHZ.lengths_bound`, `ATG.Cancellation.GHZ.lengths_min`, `ATG.Cancellation.GHZ.parts_sum`, `ATG.Cancellation.GHZ.lengths_sum`, `ATG.Cancellation.GHZ.double_sum`, `ATG.Cancellation.GHZ.parts_total`, `ATG.Cancellation.GHZ.lengths_total`, `ATG.Cancellation.GHZ.parts_rank_total`, `ATG.Cancellation.GHZ.lengths_rank_total`
+
+**[GhzPackUtil](ATG/Cancellation/GhzPackUtil.lean)** · `Cancellation/lem:counting`, `Cancellation/lem:weight`
+
+Summation by parts gives the weighted second difference identity for arbitrary integer tests. Indicators yield a bijection at every length.
+
+`ATG.Cancellation.GHZ.tent`, `ATG.Cancellation.GHZ.tent_le`, `ATG.Cancellation.GHZ.secondDiff`, `ATG.Cancellation.GHZ.endpointDiff`, `ATG.Cancellation.GHZ.tent_second`, `ATG.Cancellation.GHZ.tent_endpoint`, `ATG.Cancellation.GHZ.boundary`, `ATG.Cancellation.GHZ.weighted_step`, `ATG.Cancellation.GHZ.sum_middle`, `ATG.Cancellation.GHZ.weighted_second`, `ATG.Cancellation.GHZ.sum_threshold`, `ATG.Cancellation.GHZ.match_by_sums`
+
+**[GhzPacking](ATG/Cancellation/GhzPacking.lean)** · `Cancellation/lem:counting`, `Cancellation/lem:weight`, `Cancellation/thm:divisor`
+
+The tent weights force exactly q/m unequal splits at the central row whenever q copies match. The explicit schedule for a multiple of the divisor satisfies the entire target multiset.
+
+`ATG.Cancellation.GHZ.splitLengths`, `ATG.Cancellation.GHZ.discrepancy`, `ATG.Cancellation.GHZ.shifted`, `ATG.Cancellation.GHZ.equal_split`, `ATG.Cancellation.GHZ.ordinary_split`, `ATG.Cancellation.GHZ.central_split`, `ATG.Cancellation.GHZ.allowed_split`, `ATG.Cancellation.GHZ.discrepancy_one`, `ATG.Cancellation.GHZ.discrepancy_zero`, `ATG.Cancellation.GHZ.discrepancy_sum`, `ATG.Cancellation.GHZ.weightTest`, `ATG.Cancellation.GHZ.weight_discrepancy`, `ATG.Cancellation.GHZ.central_count`, `ATG.Cancellation.GHZ.switches`, `ATG.Cancellation.GHZ.switches_le`, `ATG.Cancellation.GHZ.schedule`, `ATG.Cancellation.GHZ.schedule_count`, `ATG.Cancellation.GHZ.schedule_discrepancy`, `ATG.Cancellation.GHZ.schedule_exact`, `ATG.Cancellation.GHZ.packing_iff`
+
+**[GhzDivisor](ATG/Cancellation/GhzDivisor.lean)** · `Cancellation/prop:split`, `Cancellation/thm:divisor`, `Cancellation/sec:divisor`
+
+Choose the same simple spanning pair before quantifying over every diagonal size and every positive dot-product width. The conclusion gives the numerical format, component counts, bare obstruction and success, failure and success at the three specified sizes.
+
+`ATG.Cancellation.GHZ.split_iff`, `ATG.Cancellation.GHZ.ghz_split_iff`, `ATG.Cancellation.GHZ.divisor`, `ATG.Cancellation.GHZ.standard_divisor`, `ATG.Cancellation.GHZ.nonmonotone`
+
+**[GhzThirty](ATG/Cancellation/GhzThirty.lean)** · `Cancellation/ex:thirty`, `Cancellation/thm:divisor`, `Cancellation/sec:question`
+
+The three rows give parts, equal and unequal splits, and the target pair. A fixed pair of thirty-column configurations in dimension twenty-four has the full parity criterion.
+
+`ATG.Cancellation.GHZ.tableRow`, `ATG.Cancellation.GHZ.table_thirty`, `ATG.Cancellation.GHZ.thirty`
+
+**[GhzMoving](ATG/Cancellation/GhzMoving.lean)** · `Cancellation/sec:central`, `Cancellation/lem:lift`
+
+When every convergent subsequence from moving subspaces has limit in a fixed subspace of the same dimension, any vector of that subspace can be approximated.
+
+`ATG.Cancellation.Moving.Upper`, `ATG.Cancellation.Moving.Upper.estimate`, `ATG.Cancellation.Moving.Upper.lift`
+
+**[GhzCorrect](ATG/Cancellation/GhzCorrect.lean)** · `Cancellation/lem:lift`
+
+Minimizing the idempotence defect on a compact invariant set gives true idempotents converging to a prescribed projection.
+
+`ATG.Cancellation.Moving.err`, `ATG.Cancellation.Moving.step`, `ATG.Cancellation.Moving.err_step`, `ATG.Cancellation.Moving.correct`, `ATG.Cancellation.Moving.Upper.idempotent`
+
+**[GhzCenter](ATG/Cancellation/GhzCenter.lean)** · `Cancellation/sec:central`, `Cancellation/lem:lift`
+
+The commuting adjoint pairs form a unital algebra. After passing to the limit in the adjoint equations, lift test pairs to pass to the central equations.
+
+`ATG.Cancellation.Moving.Pair`, `ATG.Cancellation.Moving.adj`, `ATG.Cancellation.Moving.center`, `ATG.Cancellation.Moving.one_mem`, `ATG.Cancellation.Moving.center_mul`, `ATG.Cancellation.Moving.center_step`, `ATG.Cancellation.Moving.central_left`, `ATG.Cancellation.Moving.Converges`, `ATG.Cancellation.Moving.Converges.adj_upper`, `ATG.Cancellation.Moving.Converges.center_upper`
+
+**[GhzConjugate](ATG/Cancellation/GhzConjugate.lean)** · `Cancellation/lem:lift`
+
+Local equivalence transports adjoints and their center by conjugation. Both subspaces agree at the two simple endpoints.
+
+`ATG.Cancellation.Moving.conjugate`, `ATG.Cancellation.Moving.conjugate_mul`, `ATG.Cancellation.Moving.conjugate_adj`, `ATG.Cancellation.Moving.conjugate_center`, `ATG.Cancellation.Moving.dim_conjugate`, `ATG.Cancellation.Moving.adj_mixed_le`, `ATG.Cancellation.Moving.endpoints`
+
+**[GhzLabel](ATG/Cancellation/GhzLabel.lean)** · `Cancellation/lem:lift`, `Cancellation/lem:frames`
+
+For a concise catalyst the input blocks really are diagonal. Orthogonal idempotents with nonzero first components then select a permutation of the labels under the central projection hypothesis.
+
+`ATG.Cancellation.Moving.mark`, `ATG.Cancellation.Moving.mark_squared`, `ATG.Cancellation.Moving.mark_orthogonal`, `ATG.Cancellation.Moving.mark_ne_zero`, `ATG.Cancellation.Moving.block_left`, `ATG.Cancellation.Moving.block_right`, `ATG.Cancellation.Moving.mark_mem`, `ATG.Cancellation.Moving.matching`
+
+**[GhzLift](ATG/Cancellation/GhzLift.lean)** · `Cancellation/lem:lift`
+
+The approximating projections have nonzero first components eventually. Products at distinct labels vanish because small idempotents are zero.
+
+`ATG.Cancellation.Moving.fix_pair`, `ATG.Cancellation.Moving.small_idempotent`, `ATG.Cancellation.Moving.lift_marks`
+
+**[GhzSequence](ATG/Cancellation/GhzSequence.lean)** · `Cancellation/lem:frames`
+
+Invertible approximants converge on inputs which themselves converge, including inputs acted on by the lifted projections.
+
+`ATG.Cancellation.Moving.sequence`, `ATG.Cancellation.Moving.weak_sequence`
+
+**[GhzMarkImage](ATG/Cancellation/GhzMarkImage.lean)** · `Cancellation/lem:frames`, `Cancellation/eq:frames`
+
+After a permutation, applying the projection to the first input gives an output in the common image of the corresponding source column tensored with the full auxiliary space.
+
+`ATG.Cancellation.Moving.marked_image`
+
+**[GhzLiftFrames](ATG/Cancellation/GhzLiftFrames.lean)** · `Cancellation/lem:frames`, `Cancellation/eq:frames`
+
+Pass to one subsequence fixing the permutation. Conciseness gives spanning values for constructing the endomorphisms on the auxiliary space.
+
+`ATG.Cancellation.Moving.extend_values`, `ATG.Cancellation.Moving.frames`
+
+**[GhzWeak](ATG/Cancellation/GhzWeak.lean)** · `Cancellation/eq:frames`, `Cancellation/thm:central`
+
+Finite-dimensional scalar tests imply convergence in a coordinate model. Inversion near the identity preserves convergence.
+
+`ATG.Cancellation.FrameLimit`, `ATG.Cancellation.FrameLimit.map`, `ATG.Cancellation.FrameLimit.tendsto`, `ATG.Cancellation.FrameLimit.pointwise`, `ATG.Cancellation.FrameLimit.eval`, `ATG.Cancellation.FrameLimit.comp`, `ATG.Cancellation.FrameLimit.correction`
+
+**[GhzFrames](ATG/Cancellation/GhzFrames.lean)** · `Cancellation/eq:frames`, `Cancellation/thm:central`
+
+A basis of target columns supplies a moving frame. Its eventual invertibility gives a corresponding source basis and exact transition equations.
+
+`ATG.Cancellation.frameCoord`, `ATG.Cancellation.frameCoord_tmul`, `ATG.Cancellation.frameMap`, `ATG.Cancellation.frameMap_apply`, `ATG.Cancellation.frameMap_id`, `ATG.Cancellation.frameMap_limit`, `ATG.Cancellation.frameMap_dual`, `ATG.Cancellation.frameMap_coord`, `ATG.Cancellation.frameMap_nonzero`, `ATG.Cancellation.frame_transitions`
+
+**[GhzRecover](ATG/Cancellation/GhzRecover.lean)** · `Cancellation/eq:frames`, `Cancellation/thm:central`
+
+Normalize at the basis labels, choose one functional and take limits of coordinate ratios. Only the target needs to span.
+
+`ATG.Cancellation.frame_ratios`, `ATG.Cancellation.frame_rescaled`, `ATG.Cancellation.labelled_of_frames`
+
+**[GhzBoundary](ATG/Cancellation/GhzBoundary.lean)** · `Cancellation/sec:central`, `Cancellation/thm:central`
+
+For concise nonzero catalysts the projection condition concerns central idempotents of the left adjoint algebra. Both endpoints are simple and only the target needs to span. Conversely every bare degeneration to nonzero columns lifts by the scaled-column criterion.
+
+`ATG.Cancellation.centralProj_iff_commute`, `ATG.Cancellation.mixedColumn`, `ATG.Cancellation.mixedColumn_sum`, `ATG.Cancellation.mixed_degenerates_of_labelled`, `ATG.Cancellation.mixed_iff_labelled_of_central`
+
+**[GhzDetails](ATG/Cancellation/GhzDetails.lean)** · `Cancellation/sec:divisor`, `Cancellation/lem:present`, `Cancellation/prop:split`, `Cancellation/fig:split`
+
+Realize both lists at the same dimension for any admissible sizes. The target circuits are exactly the minimal dependent sets. Two test relations detect the constant multipliers of a source block. For the three complements, the circuit in the box is the entire chosen part or the union of the other parts. Among the columns of the chosen part the adjustment adds a sum only at its representative.
+
+`ATG.Cancellation.GHZ.present_lists`, `ATG.Cancellation.GHZ.Circuits.dependent_iff_contains`, `ATG.Cancellation.GHZ.Circuits.minimal_iff`, `ATG.Cancellation.GHZ.Blocks.test_multiplier`, `ATG.Cancellation.GHZ.Blocks.eq_by_tests`, `ATG.Cancellation.GHZ.contained_circuit`, `ATG.Cancellation.GHZ.adjust_chosen`, `ATG.Cancellation.GHZ.representative_offset`, `ATG.Cancellation.GHZ.other_chosen_offset`
+
+**[GhzFrameBasis](ATG/Cancellation/GhzFrameBasis.lean)** · `Cancellation/thm:central`, `Cancellation/eq:frames`
+
+The source columns at the basis indices form a basis. The total maps and all basis blocks are eventually invertible. The correction gives both inverse identities, and the final scaling map has the prescribed basis values with eventually nonzero denominators.
+
+`ATG.Cancellation.frameMap_basis`, `ATG.Cancellation.frameMap_bijective_blocks`, `ATG.Cancellation.frameMap_eventually`, `ATG.Cancellation.frame_scale_basis`, `ATG.Cancellation.frame_denominator`
+
+**[GhzCounting](ATG/Cancellation/GhzCounting.lean)** · `Cancellation/sec:divisor`, `Cancellation/lem:weight`, `Cancellation/lem:counting`, `Cancellation/ex:thirty`
+
+The tent has unit boundary coefficients. Compute the weight lost relative to equal splits and the full identity for a prescribed schedule. In the example, fours occur in pairs on the source and once per target copy. The two-copy schedule uses both entries in every row and gives the stated multiset twice.
+
+`ATG.Cancellation.GHZ.part_short`, `ATG.Cancellation.GHZ.dimension_arithmetic`, `ATG.Cancellation.GHZ.tent_edges`, `ATG.Cancellation.GHZ.unequal_change`, `ATG.Cancellation.GHZ.target_change`, `ATG.Cancellation.GHZ.prescribed_count`, `ATG.Cancellation.GHZ.four_pairs`, `ATG.Cancellation.GHZ.thirty_lengths`, `ATG.Cancellation.GHZ.four_count`, `ATG.Cancellation.GHZ.thirty_schedule`, `ATG.Cancellation.GHZ.thirty_supplied`
+
+**[GhzLiftDetails](ATG/Cancellation/GhzLiftDetails.lean)** · `Cancellation/sec:central`, `Cancellation/lem:lift`, `Cancellation/lem:frames`, `Cancellation/eq:frames`, `Cancellation/sec:question`, `Cancellation/lem:determinant`, `Cancellation/eq:scaled`
+
+Ordinary convergence is equivalent to convergence on all coordinate tests for the same sequence. Use an inverse bound on the subspace projections and the invariant compact set for correction. With the fixed matching, the block formula on chosen inputs and a basis of output values give the frame limit.
+
+`ATG.Cancellation.FrameLimit.iff_tendsto`, `ATG.Cancellation.degenerates_iff_tendsto`, `ATG.Cancellation.labelled_scaled_tendsto_iff`, `ATG.Cancellation.Moving.Upper.projection_norm`, `ATG.Cancellation.Moving.Upper.projection_inverse`, `ATG.Cancellation.Moving.stable_correction`, `ATG.Cancellation.Moving.basis_from_values`, `ATG.Cancellation.Moving.upper_of_limit`, `ATG.Cancellation.Moving.lift_of_limit`, `ATG.Cancellation.Moving.marked_formula`, `ATG.Cancellation.Moving.block_limits`, `ATG.Cancellation.Moving.block_frames`

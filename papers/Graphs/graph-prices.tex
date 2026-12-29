@@ -22,9 +22,9 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\newcommand{\PaperTitle}{Equality and near-completeness for bipartite graph tensor prices}
+\newcommand{\PaperTitle}{Equality and sharp information bounds for bipartite graph tensor prices}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
-\title{\bfseries\fontsize{16}{20}\selectfont Equality and near-completeness for\\bipartite graph tensor prices}
+\title{\bfseries\fontsize{16}{20}\selectfont Equality and sharp information bounds for\\bipartite graph tensor prices}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 29 December 2026}
 \newcommand{\Z}{\mathbb Z}
@@ -36,20 +36,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a finite simple bipartite graph with at least one edge, place
-the endpoints and the edge label at the vertices of a unit equilateral
-triangle. Maximize half the sum of the three entropies over laws on the
-edges. For any planar spectral system this maximum equals the price
-precisely when every component containing an edge is complete bipartite.
-For each other graph the gap has a positive lower bound independent
-of the system. We transfer a gap from a
-circulant graph to an induced three-edge path. A limit on this path
-gives the best coefficient $\alpha_H$ bounding the excess of type
-price over the entropy score by a multiple of mutual information
-for all finite joint laws. For a fixed system, $0<\alpha_H\le1/2$.
-Whether the upper bound is strict remains open. For dispersed missing
-pairs of density $\rho$, sampling with replacement gives a price loss
-of $(1/2-\alpha_H)\rho+o(\rho)$ at every aspect ratio.
+For a finite joint law, place the endpoints of each positive cell
+and its label at the vertices of a unit equilateral triangle.
+We study the asymptotic price of the corresponding type classes
+under a fixed planar spectral system over the complex numbers.
+The excess over half the sum of the three entropies vanishes
+exactly when the endpoints are independent given their common part.
+The best upper bound by a multiple of the remaining mutual information
+has coefficient $\alpha_H$ determined by a limit on three edges.
+The same coefficient gives the price loss
+$(1/2-\alpha_H)\rho+o(\rho)$ for dispersed missing pairs of density
+$\rho$ at every aspect ratio. We prove $1/4300<\alpha_H\le1/2$ by
+comparing even cycles with two-row lists of vectors.
+For a simple bipartite graph with $M>0$ edges, equality after maximizing the entropy
+score holds exactly for unions of complete bipartite components and
+isolated vertices. Otherwise the gap exceeds $1/(12500M^{7/3})$.
 \end{abstract}
 
 \section{When does entropy determine the price?}\label{sec:setup}
@@ -68,20 +69,14 @@ natural logarithms, set
 \]
 How much of the price of $\T_G$ can these three entropies detect?
 
-We use one spectral system on the whole plane, with the hypotheses
-of \cite[Section~1.3]{A}. Write $f$ for its value on complex tensors
-at the ordered triangle, $H=\tfrac32\ln f$ on nonzero tensors and
-$h=H/\ln 2$ in bits. We use the local rules of \cite[Section~1]{A}
-in this order and in both orders with the edge site listed in the
-middle. The value $f$ is monotone under independent linear maps,
-multiplicative on tensor products and additive on direct sums, with
-$f(0)=0$. Sharing an index of size $r$ between two sites costs
-$\ln r$, and sharing it among all three costs $\tfrac32\ln r$.
-We always list the sites in the order of the tensor factors, keeping
-the same physical placement. No symmetry under exchanging sites is
-assumed. The only use of other placements is the Walsh bound of
-\cite[Theorem~9.4]{A}. Our results assume the planar
-system, including the Gaussian and compatibility assumptions there.
+A planar system means a compatible choice of spectral points on
+all finite configurations in the plane over $\C$, with the Gaussian
+normalization and compatibility hypotheses of \cite[Section~1.3]{A}.
+We assume such a system throughout. Write $f$ for its value on
+tensors at the ordered triangle. We use $H=\tfrac32\ln f$ on
+nonzero tensors and $h=H/\ln 2$ in bits.
+Only the Walsh estimate in Lemma~\ref{lem:harmonic} uses sites
+outside this triangle, through \cite[Theorem~9.4]{A}.
 
 \begin{theorem}\label{thm:classification}
 Every such price satisfies $H(\T_G)\ge D_G$. Equality holds if and
@@ -92,8 +87,8 @@ $s=\sum_C |C|^{2/3}$. Then
  H(\T_G)=D_G=\tfrac32\ln s,\qquad
  P_*(e)=|C|^{-1/3}/s\quad(e\in C)
 \]
-gives the maximizing law. In every other case there exists
-$\eps_G>0$ such that $H(\T_G)> D_G+\eps_G$ for every system.
+gives the maximizing law. In every other case,
+$H(\T_G)-D_G>1/(12500\,|E|^{7/3})$.
 \end{theorem}
 
 For the quantum functional with equal singleton weights,
@@ -103,30 +98,44 @@ differ in their edge label and in at least one endpoint. Our question
 concerns all prices with the stated planar extension. The source
 of strictness will be a comparison across configurations of points.
 
-The obstruction to equality is local. Three edges in a rectangle
-with the fourth missing suffice. Sections~\ref{sec:four}
-to~\ref{sec:extract} construct a graph with a large gap, then find
-its uniform law inside a power of the obstruction.
-Sections~\ref{sec:common} to~\ref{sec:classification} show why the
-two local tests preserve enough of the gap to prove strictness.
-A key estimate controls the price of matching several observations
-of the same variable.
+An incomplete component contains three edges of a rectangle with
+the fourth missing. This observation reduces the strict inequality
+to finding one graph with a gap and encoding its edges in a power of
+the path. Sections~\ref{sec:circulant}--\ref{sec:classification}
+give this argument with an unspecified positive bound for each
+graph. Section~\ref{sec:numbers} gives the stated bound by a
+second construction that needs only a cycle.
 
-The same path answers a quantitative question. For a fixed price
-let $F(P)$ be the asymptotic price per letter of a joint type class
-and write $\Delta(P)=F(P)-D(P)$. What is the smallest $\alpha_H$
-such that $\Delta(P)\le\alpha_H I(X;Z)$ for all finite joint laws,
-where $I$ is mutual information? Sections~\ref{sec:continuous}
-and~\ref{sec:joint} extend the type estimates to real laws.
-In Sections~\ref{sec:alpha} and~\ref{sec:sharp} we show that
-$\alpha_H$ equals the limiting ratio on the path with successive
-masses $u,1-2u,u$ as $u$ decreases to zero.
+\paragraph{Before maximizing.}
+For a rational joint law $P$, take all pairs of words of length $N$
+with joint frequencies $P$, using multiples of a common denominator.
+Regard them as edges between the two marginal type classes.
+Their graph price per letter tends to $F(P)$, the type price.
+This function extends continuously to all finite laws
+(Theorem~\ref{thm:continuous}). Put $\Delta(P)=F(P)-D(P)$.
+Let $C$ index the connected components of the bipartite support
+of $P$, after deleting null letters. Both endpoints determine $C$.
+In Sections~\ref{sec:alpha}--\ref{sec:individual} we prove
+\[
+ \Delta(P)=0\ \Longleftrightarrow\ X\perp Z\mid C,\qquad
+ 0\le\Delta(P)\le\alpha_H\big(I(X;Z)-S(C)\big).
+\]
+Here $I$ is mutual information. The coefficient is optimal for each
+fixed price even on two binary alphabets. It is the limit of
+$\Delta/I$ on a three-edge path with successive masses $u,1-2u,u$
+as $u$ decreases to zero. We obtain $1/4300<\alpha_H\le 1/2$.
+Whether the upper bound is strict remains open.
 
-Suppose a fraction $\rho>0$ of the pairs is missing. Compute the mean
-square of the missing fractions over rows and again over columns.
-Let $\sigma$ be the sum of these two means divided by $\rho$.
-Theorem~\ref{thm:near} shows that
-$\sigma\to0$ implies $\ln(|I||J|)-H(\T_G)=(1/2-\alpha_H)\rho+o(\rho)$.
+\paragraph{Missing pairs.}
+The same coefficient determines the first-order loss in a nearly
+complete graph. Suppose a fraction $\rho>0$ of the pairs is missing.
+Compute the mean square of the missing fractions over rows and
+again over columns. Let $\sigma$ be the sum of these two means
+divided by $\rho$. At every aspect ratio, Theorem~\ref{thm:near} gives
+\[
+ \sigma\to0\quad\Longrightarrow\quad
+ \ln(|I||J|)-H(\T_G)=(1/2-\alpha_H)\rho+o(\rho).
+\]
 If $\alpha_H<1/2$ and $\rho\to0$, the converse holds as well.
 
 \subsection{A graph chosen before the price}\label{sec:circulant}
@@ -150,7 +159,7 @@ as above satisfies
 The uniform edge law attains the maximum.
 \end{theorem}
 
-We work in bits through Section~\ref{sec:interpolate} to recover a
+We use bits through Section~\ref{sec:interpolate} to recover a
 high-price list from $\T_s$.
 For a matrix $X$ with columns $X_i$, set
 $\LL(X)=\sum_i e_i\otimes e_i\otimes X_i$ and write $h(X)$ for
@@ -167,19 +176,28 @@ construction is to make the choice of graph uniform over prices.
 \node[box] (a) at (10.4,0) {$\LL(Z_a)$ for each $a$};
 \node[box] (x) at (10.4,-1.7) {$\LL(X)^{\otimes n}$};
 \draw[->] (g) -- node[above]{Fourier maps} node[below]{minimum slice} (d);
-\draw[->] (d) -- node[above]{translate selections} node[below]{price comparison} (a);
+\draw[->,dashed] (d) -- node[above]{translate selections} node[below]{price comparison} (a);
 \draw[->] (a) -- node[right,align=left]{sum weighted\\$n$th powers} (x);
 \node[align=left,anchor=west] at (-.6,-1.6)
   {$E_m$ shares $m$ labels between the two ends.\\
    $Z_a$ selects columns with repetitions.};
 \end{tikzpicture}
-\caption{The first arrow uses a minimum weight slice. The middle
+\caption{The first arrow uses a minimum weight slice. The dashed
 arrow compares prices using all translates $a+b$ of the selected column
 indices, each undone by row scalings. The downward arrow combines
 the $n$th tensor powers linearly over all selections $a$.}\label{fig:route}
 \end{figure}
 
 \section{The four input directions}\label{sec:four}
+In the order $(X,Z,\text{edge})$ and in both
+orders with the edge site listed in the middle, we use the local
+rules of \cite[Section~1]{A}. The value $f$ is monotone under
+independent linear maps, multiplicative on tensor products and
+additive on direct sums, with $f(0)=0$. Sharing an index of size $r$
+between two sites costs $\ln r$, and sharing it among all three costs
+$\tfrac32\ln r$. When reordering tensor factors we keep the sites
+fixed. No symmetry under exchanging sites is assumed.
+
 We use two consequences of the local rules. An ordinary sum of $r$
 tensors has price at most the largest summand price plus
 $\tfrac32\lb r$, by folding the three factors of a direct sum. A label
@@ -418,7 +436,7 @@ finite set $E$, write
  T(\ell,r)=\sum_{e\in E}e_{\ell(e)}\otimes e_e\otimes e_{r(e)},\qquad
  H(\ell,r)=\tfrac32\ln f(T(\ell,r)).
 \]
-We need the local rules of Section~\ref{sec:setup} in this order,
+We need the local rules of Section~\ref{sec:four} in this order,
 including the wire law for the first and middle sites. Multiple edge labels for the
 same pair have no effect. More generally, given a map $p:D\to E$, if
 $\ell p$ determines $a:D\to A$ and $rp$ determines $b:D\to B$, then
@@ -458,18 +476,16 @@ to the product of two type classes.
 Let $R$ be a positive integer. On the support of a nonzero tensor
 $X$ with indices $(i,e,j)$ suppose $i$ and $e$ separately determine
 a label $w$, and $e$ also determines $j$. For each $j$ let $C_j$
-contain all possible $w$ there, with $|C_j|\le R$.
+be the set of possible $w$ there, with $|C_j|\le R$.
 Appending $w$ to $j$ increases $H$ by
 at most $\tfrac12\ln R$.
 \end{lemma}
 \begin{proof}
 Colour all labels independently and uniformly with $2R$ colours.
-For each used middle index $e$ fix its pair $(j,w)$. A colouring fails there if some
-$v\ne w$ in $C_j$ has the same colour. At most half the colourings
-fail. Indeed from a failing colouring and one arbitrary colour,
-record a colliding $v$ and overwrite the colour of $w$ with the
-arbitrary one. The original colour can be read at $v$, so the map is
-injective. The number of possible $v$ is at most $R$.
+Fix a used middle index $e$ with pair $(j,w)$. At most $R-1$
+other labels in $C_j$ compete with $w$. Each has probability
+$1/(2R)$ of sharing its colour. By the union bound the probability
+of failure at $e$ is at most $(R-1)/(2R)<1/2$.
 
 In $s$ independent rounds the probability of missing some used
 $e$ is at most $|E|2^{-s}$. Here $E$ denotes the middle index set.
@@ -506,18 +522,14 @@ $V(a)=\ln|\operatorname{im}a|$. Then
 Each $g\in G$ permutes the attained labels by $\ell(a)\mapsto\ell(ga)$,
 with inverse induced by $g^{-1}$, and likewise for $r$.
 In table $g$ take row $d\in D$ from source edge $gp(d)$.
-For a first-site label $i$ the possible tables are
-$U_i=\{g:\ell(gp(d))=i\text{ for some }d\}$. Their maximum number
-$L$ satisfies
+For an attained first-site label $i$ the possible tables are
 \[
- L|\operatorname{im}\ell|\le |G|\,|\operatorname{im}(\ell p)|.
+ U_i=\{g:g^{-1}i\in\operatorname{im}(\ell p)\}.
 \]
-To count, for $g\in U_i$ choose a witness $d_g$. For each
-$a\in\operatorname{im}\ell$ choose $b_a$ translating the fibre $i$
-onto the fibre $a$ when $U_i$ is nonempty. Send $(g,a)$ to
-$(b_ag,\ell(p(d_g)))$. The pair recovers $a$ by acting with the
-first entry on the second. It then recovers $g$. The same argument
-gives $R|\operatorname{im}r|\le |G|\,|\operatorname{im}(rp)|$
+For uniform $g$ the label $g^{-1}i$ is uniform on
+$\operatorname{im}\ell$ by transitivity. Thus their maximum
+number $L$ satisfies $L|\operatorname{im}\ell|=|G|\,|\operatorname{im}(\ell p)|$.
+Likewise $R|\operatorname{im}r|=|G|\,|\operatorname{im}(rp)|$
 for the maximum candidate count at the last site.
 
 Adjoin $L$ labels shared by the first and middle sites. For each $i$
@@ -784,7 +796,7 @@ cross-entropy inequalities to any other law $R\ne Q$ gives
 $2D(R)<-\sum_e R(e)\ln W_Q(e)=2D(Q)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+\begin{proof}[Equality in Theorem~\ref{thm:classification}]
 The lower bound is Proposition~\ref{prop:rectangle}. A component
 is described by chains of edges sharing successive endpoints.
 In the absence of an induced three-edge path, any three corners
@@ -796,7 +808,8 @@ this conclusion directly. Induction along a chain now makes each
 component complete bipartite. Conversely any induced path of this
 form witnesses an incomplete component. When one exists, apply
 Lemma~\ref{lem:path} to the positive maximizer of Lemma~\ref{lem:optimizer}.
-The resulting gap works for all prices.
+The resulting gap works for all prices. We prove the numerical
+bound in Corollary~\ref{cor:effective}.
 
 Finally let each component be complete bipartite and give all edges
 in $C$ the unnormalized mass $|C|^{-1/3}$. At each edge the two
@@ -877,7 +890,7 @@ diagonal. Along every sequence of empirical laws converging to a
 fixed law, \eqref{eq:edit} in both directions therefore gives a
 Cauchy sequence of prices. Empirical approximations exist by the
 rounding in Proposition~\ref{prop:rectangle}. Interlacing gives
-independence of the approximation, and passing to limits preserves
+the same limit for every approximation. Passing to limits preserves
 \eqref{eq:edit}, hence gives continuity. Taking observations before
 or after this extension gives the same answer because taking a
 marginal is linear and continuous. This also permits unused letters.
@@ -940,7 +953,7 @@ laws of $Z$ given $X$ agree on shared rows, then
 \[
  \Delta(P)\ge\sum_w t_w\Delta(P_w).
 \]
-The same conclusions hold after exchanging the roles of the sites.
+The same conclusions hold with the roles of the sites exchanged.
 \end{proposition}
 \begin{proof}
 For two empirical laws, initially mix in the proportions of the two
@@ -1029,16 +1042,9 @@ In the setting of Lemma~\ref{lem:orbit},
 \begin{proof}
 Let $z=(\ell,r)$, $M=|G|$ and
 $S=\{g:z(g)\in\operatorname{im}(zp)\}$, with $L=|S|>0$.
-We first compare the fraction of elements and the fraction of
-distinct pairs, obtaining
-\[
- \frac ML\le\frac{|\operatorname{im}z|}{|\operatorname{im}(zp)|}.
-\]
-For a direct count, choose a representative $a_i$ for each $z$-value.
-Map $(i,g)\in\operatorname{im}(zp)\times G$ to
-$(z(g),a_i a_{z(g)}^{-1}g)$. The second coordinate belongs to $S$
-and has $z$-value $i$, so the map into
-$\operatorname{im}z\times S$ is injective.
+All nonempty fibres of $z$ have equal size, since translation
+between representatives bijects the fibres. Hence
+$M/L=|\operatorname{im}z|/|\operatorname{im}(zp)|$.
 
 We use the covering argument of \cite[Lemma~3.1]{Vrana}.
 Let $k=\lfloor (M/L)\ln M\rfloor+1$.
@@ -1082,8 +1088,28 @@ laws, taking separate observations gives the product of the two
 observed laws by summing in each variable. The conditional law of
 $V$ is constant on the occupied rows of $U$, so the entropy identity
 of Proposition~\ref{prop:channel} gives $I(U;V)=0$.
+The factor $3/2$ is attained when $X=Y=X'=Y'$ is a fair bit.
+Each of the three type prices then equals the diagonal price
+$\tfrac32\ln 2$ by Proposition~\ref{prop:transitive}, while
+$I(U;V)=\ln 2$.
 \end{proof}
-\clearpage
+
+\paragraph{A uniform three-edge law.}
+Write $U_3$ for the uniform law on $00,10,01$. Its excess is bounded
+below by a positive constant independent of the system. Indeed use
+the construction in Lemma~\ref{lem:path} with $P=U_3$. Apply
+Proposition~\ref{prop:channel} first to the left test, then to the
+right test on the successful branch. A test that depends on one
+endpoint preserves the conditional law of the other given that
+endpoint. Discard the other branches by nonnegativity. Additivity
+on independent products and Proposition~\ref{prop:transitive} give
+\[
+ N\Delta(U_3)\ge |E'|3^{-N}\Delta(U_{E'})
+    > |E'|3^{-N}(\ln 2)/2 .
+\]
+This controls the specified law, whereas comparing maxima alone
+would only give a witness law that might depend on the price.
+
 \section{A coefficient from three edges}\label{sec:alpha}
 Fix the price. Write $P_{xy}$ for the law with masses $1-x-y,x,y$
 on $00,10,01$, respectively. For $s,t\ge0$ set $w=1+s+t$ and
@@ -1140,16 +1166,9 @@ on $I$ suffices. Taking $x=y=u$ gives the first limit. The bounds
 on $I$ squeeze $(1-2u)I(P_{uu})/u^2$ between $1-2u$ and one,
 giving the last limit.
 
-For positivity take the three-edge path itself, and denote its
-maximizing entropy law by $P_*$. By Theorem~\ref{thm:classification}
-there is an $\eps>0$ with $H(\T_G)>D_G+\eps$ for every system.
-Choose a law $Q$ maximizing $F$, and put $P=(P_*+Q)/2$.
-Concavity gives $F(P)\ge(F(P_*)+F(Q))/2>D_G+\eps/2$, so that
-$\Delta(P)>\eps/2$. By Lemma~\ref{lem:optimizer} all three
-masses are positive. In particular $z\ge P_*(00)/2$. Since
-$xy\le1$, \eqref{eq:three} gives
-$\alpha_H>P_*(00)\eps/4$. This lower bound is independent of $Q$
-and of the price.
+For positivity take $x=y=1/3$ in \eqref{eq:three}. Then
+$\alpha_H\ge 3\Delta(U_3)$, with a common positive lower bound by
+the preceding construction.
 \end{proof}
 
 \subsection{Splitting a rare event}\label{sec:rare}
@@ -1283,6 +1302,351 @@ inequality for the supremum.
 
 
 
+\section{Equality for individual laws}\label{sec:individual}
+The maximum over edge laws can hide the difference between two
+laws with the same support. For instance, in a single complete
+rectangle the criterion below tests whether the two endpoints are
+independent. We first separate the information shared by the endpoints
+from the information left inside a component.
+
+\begin{proposition}\label{prop:auxiliary}
+Let $W$ be any finite random variable jointly distributed with $X,Z$.
+Write $P_w$ for the law of $(X,Z)$ conditional on $W=w$, using
+only positive weights $t_w=\Pr(W=w)$. Put
+$A=I(W;Z\mid X)$ and $B=I(W;X\mid Z)$. Then
+\[
+ -\tfrac12\min(A,B)\le \Delta(P)-\sum_w t_w\Delta(P_w)
+      \le\tfrac12(A+B).
+\]
+In particular,
+\[
+ \Delta(P)\le\alpha_H I(X;Z\mid W)+\tfrac12(A+B).
+\]
+\end{proposition}
+
+\begin{proof}
+For a functional $L$ write $[L]=L(P)-\sum_w t_w L(P_w)$.
+The difference for an entropy is mutual information with $W$.
+By Proposition~\ref{prop:channel},
+$[F]\ge [S(X)]+[S(Z)]/2$. Subtract $[D]$ to obtain
+$[\Delta]\ge-A/2$, and use the opposite orientation for $-B/2$.
+
+For the other direction, $\tfrac32 S(X,Z)-F$ is concave.
+Indeed, in the concatenation argument of
+Proposition~\ref{prop:channel}, restrict the permutation group of
+the pooled sample to permutations within its two blocks.
+Lemma~\ref{lem:reverse} bounds the difference of the two prices
+by $3/2$ times the difference of the logarithmic joint class sizes.
+The restricted price is the sum of the block prices and the restricted
+joint class size is the product of the block sizes. Repeat the blocks
+and divide by the total length to obtain the concavity inequality at
+the empirical proportions. Repetition and approximation give all
+mixtures as before. Thus $[F]\le\tfrac32[S(X,Z)]$. Subtracting
+$[D]$ gives $(A+B)/2$ as the upper bound. Apply
+Theorem~\ref{thm:sharp} to each $P_w$ for the last assertion.
+\end{proof}
+
+The three quantities $A,B,I(X;Z\mid W)$ are the coordinates of
+tension in \cite[Definitions~2.1--2.2]{PP}. When $W$ is a common
+function of the two endpoints, the first two coordinates vanish.
+The component index $C$ is the common part in the sense of
+G\'acs and K\"orner. Every common function is constant along
+chains of incident positive cells, hence factors through $C$.
+Conditional independence given $C$ is the condition of perfect
+resolvability in \cite{PP}.
+
+\begin{theorem}\label{thm:individual}
+Let $P$ be any finite joint law and $C$ its support component index.
+For every system as in Theorem~\ref{thm:classification},
+\[
+ \Delta(P)=\sum_c \Pr(C=c)\Delta(P_c)
+      \le \alpha_H\big(I(X;Z)-S(C)\big),
+\]
+and $\alpha_H$ is optimal even for laws on two bits. Moreover
+\[
+ \Delta(P)=0\quad\Longleftrightarrow\quad
+ X\perp Z\mid C\quad\Longleftrightarrow\quad I(X;Z)=S(C).
+\]
+If conditional independence fails there is an $\eps_P>0$ such
+that $\Delta(P)>\eps_P$ for every such system.
+\end{theorem}
+
+\begin{proof}
+Take $W=C$ in Proposition~\ref{prop:auxiliary}. Since $C$ is
+determined by each endpoint, $I(X;Z\mid C)=I(X;Z)-S(C)$.
+This gives the bound and the sum formula. It also gives equality
+of $I(X;Z)$ and $S(C)$ under conditional independence, and this
+equality forces $\Delta(P)=0$. The path laws $P_{uu}$ with
+$0<u<1/2$ have constant $C$, so Theorem~\ref{thm:sharp} gives
+optimality.
+
+Suppose conditional independence fails. Then there are two rows
+and two columns whose original masses have the form
+\[
+ \begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ a,b,c>0,\qquad 0\le\theta=\frac{ad}{bc}<1 .
+\]
+Indeed, in the absence of such a minor, any two rows sharing
+a positive column have coincident supports, since a missing fourth
+corner would give $d=0$. Their entries are proportional, since any
+unequal cross products could be ordered as above. Along a chain
+all normalized rows therefore agree, giving a product law in each
+component.
+
+Set $w=abc/(\max(a,b)\max(a,c))$ and let $Q_t$ have entries
+$(1,1,1,t)/(3+t)$ in row order. For every positive integer $n$,
+\begin{equation}\label{eq:minor}
+ n\Delta(P)\ge (3+\theta^n) w^n\Delta(Q_{\theta^n}).
+\end{equation}
+To see this, take $n$ independent copies. Retain only the two
+constant words on each side. Accept them on the row side with
+probabilities $(c/\max(a,c))^n,(a/\max(a,c))^n$, respectively.
+On the column side use $(b/\max(a,b))^n,(a/\max(a,b))^n$.
+Use independent random choices for the two tests.
+The surviving masses are $w^n(1,1,1,\theta^n)$.
+Apply Proposition~\ref{prop:channel} successively, retaining the
+successful branches, and use Theorem~\ref{thm:join} on the input.
+
+Now $Q_{\theta^n}\to U_3$. The edit bound \eqref{eq:edit} for $F$
+is independent of the system, and $D$ is continuous. The uniform
+positive bound on $\Delta(U_3)$ from Section~\ref{sec:joint} thus
+gives, for a single sufficiently large $n$, a common positive lower
+bound on $\Delta(Q_{\theta^n})$. Equation~\eqref{eq:minor} finishes
+the proof.
+\end{proof}
+
+\section{A limit on even cycles}\label{sec:cycles}
+We now replace the large circulant in the positivity argument by
+an explicit graph. For $m\ge2$ let $B_m$ have edges $(x,x)$ and
+$(x,x+1)$ for $x\in C_m$. It is a cycle on $2m$ vertices.
+Translations and $(x,y)\mapsto(-x,1-y)$ act transitively on the
+edges. The uniform law $U_{B_m}$ has uniform marginals, so by
+Proposition~\ref{prop:transitive}, in natural units,
+\[
+ g_m:=\Delta(U_{B_m})=H(\T_{B_m})-\tfrac32\ln m-\tfrac12\ln 2,
+ \qquad I(U_{B_m})=\ln m-\ln 2.
+\]
+
+\begin{theorem}\label{thm:cycles}
+For each fixed system the sequence $g_m$ has a limit $\gamma_H$ and
+\[
+ |g_m-\gamma_H|\le e_m:=\tfrac32\ln\frac{2m}{2m-1}.
+\]
+For every nonzero $X\in\C^{2\times d}$,
+\[
+ \gamma_H\ge(\ln 2)\big(h(X)-\lb d-\tfrac12\big).
+\]
+In particular $\gamma_H>0.00282625\ln2$.
+\end{theorem}
+The error estimate is uniform in the system. We first prove
+convergence by opening a cycle at one edge.
+To compare with a list, we apply the Fourier construction to many
+cycles together, paying for the doubling of the modulus only once.
+
+\begin{proof}[The limit]
+For an edge-transitive graph $G$ with $M$ edges and any nonempty
+subset $S$ of edges,
+\[
+ H(\T_G)\le H(\T_{G|S})+\tfrac32\ln(M/|S|).
+\]
+Indeed use the group of edge permutations preserving the two
+endpoint partitions. Observe the endpoints of the image of a
+fixed edge. Select one group element for each edge in $S$ and apply
+Lemma~\ref{lem:reverse}. Repeated edge labels in the original group
+description can be merged or reproduced at the edge site.
+
+For $N\ge m$, any $2m-1$ consecutive edges of $B_N$ form the path
+$L_m$ obtained by opening one edge of $B_m$. Restricting $B_N$
+to this path and using $H(\T_{L_m})\le H(\T_{B_m})$ gives
+$g_N\le g_m+e_m$. Conversely, split the vertices of $B_N$ in cyclic
+order into $q=\lfloor N/m\rfloor$ full blocks of $2m$ vertices and
+a remainder. Keep only the path in each full block. This direct sum
+gives
+\[
+ H(\T_{B_N})\ge H(\T_{L_m})+\tfrac32\ln q
+ \ge H(\T_{B_m})-e_m+\tfrac32\ln q.
+\]
+Thus $g_N\ge g_m-e_m-\tfrac32\ln(N/(mq))\ge g_m-e_m-3/(2q)$.
+As $e_m\to0$, these inequalities give the Cauchy criterion.
+Letting $N\to\infty$ at fixed $m$ gives the stated error.
+\end{proof}
+
+\begin{proof}[Comparison with lists]
+Write $Z_m$ for the list with columns $(1,\chi_m(v))^\top$,
+$v\in C_m$. For $n=m-1$ we first prove
+\begin{equation}\label{eq:binary}
+ h(Z_m)-\lb m\ge h(X)-\lb d-\frac{3d\lb m}{2(m-1)} .
+\end{equation}
+Choose $t\in\C$ so that $w_i=X_{1i}+tX_{2i}$ is nonzero for
+every nonzero column. There are only finitely many forbidden values.
+Put $\xi_i=X_{2i}/w_i$ there, and $\xi_i=0$ on zero columns.
+From $(1,\xi_i)^\top$ we recover $X_i$ by subtracting $t$ times
+the second row from the first and scaling column $i$ by $w_i$.
+This is a local operation on the list tensor.
+
+Only the number of occurrences of the second row in each column
+now matters. For $0\le c\le m-1$ the frequencies $c\bmod m$ are
+distinct, so
+\[
+ \xi_i^c=\sum_{v\in C_m}w'_i(v)\chi_m(vc),\qquad
+ w'_i(v)=\frac1m\sum_{j=0}^{m-1}\xi_i^j\chi_m(-vj),
+\]
+with $\xi_i^0=1$. Multiply these expansions over the columns in
+each label word. The argument of Proposition~\ref{prop:transfer}
+bounds the price of the $n$th power by $\tfrac32d\lb m$ plus $n$
+times the largest price of a selection from $Z_m$. Now
+\eqref{eq:rotate} gives \eqref{eq:binary}. Using both row counts
+without normalization would fail the injectivity hypothesis for
+the shifts $0,1$.
+
+Choose pairwise coprime integers $m_1,\ldots,m_r\ge2$ and put
+$M=\prod_i m_i$. For $b\in\{0,1\}^r$ use the shifts
+$s_b=\sum_i b_i M/m_i\bmod M$. The map
+\[
+ (x_i)_i\longmapsto \sum_i x_i M/m_i\bmod M
+\]
+is a bijection from $\prod_i C_{m_i}$ to $C_M$, since reduction
+modulo $m_i$ multiplies the $i$th coordinate by a unit.
+It sends coordinate steps $b$ to distinct shifts $s_b$.
+In the doubled graph $G_s$ modulo $2M$ the parity is preserved.
+Writing each vertex as $2x+\eps$ and using the bijection on $x$
+identifies its tensor with two disjoint copies of
+$\bigotimes_i\T_{B_{m_i}}$. On the character side the columns are
+indexed by the unscaled residues of $v$, since
+\[
+ \chi_M(vs_b)=\prod_i\chi_{m_i}\big((v\bmod m_i)b_i\big).
+\]
+The list tensor is therefore the product of the list tensors of
+the $Z_{m_i}$. One application of Lemma~\ref{lem:fourier} gives
+\[
+ \sum_i\left(h(Z_{m_i})-\lb m_i-\tfrac12-g_{m_i}/\ln2\right)
+ \le\tfrac32 .
+\]
+If $\gamma_H$ were smaller than the claimed bound,
+\eqref{eq:binary} and convergence would bound every summand below
+by a fixed positive number for all sufficiently large moduli.
+One can take arbitrarily many such pairwise coprime moduli,
+each new one a large multiple of the preceding product plus one.
+This is a contradiction. Finally use $X=Q$ and
+Lemma~\ref{lem:harmonic}.
+\end{proof}
+
+\section{Effective bounds from one cycle}\label{sec:numbers}
+The cycle with $4096$ vertices per side gives a numerical bound on
+the coefficient. Encoding its vertices by twelve bits will then
+give a lower bound at the uniform law $U_3$ itself.
+
+\begin{corollary}\label{cor:cycle}
+Every system in Theorem~\ref{thm:classification} satisfies
+\[
+ g_{4096}>0.00256\ln 2>0.00176,\qquad
+ \alpha_H\ge\frac{g_{4096}}{11\ln2}>\frac1{4300}.
+\]
+\end{corollary}
+\begin{proof}
+Use $e_{4096}\le3/(2\cdot8191)$ and $\ln2>0.69$ in
+Theorem~\ref{thm:cycles}. Now use $I(U_{B_{4096}})=11\ln 2$
+in Theorem~\ref{thm:sharp}.
+\end{proof}
+
+\begin{proposition}\label{prop:cyclepath}
+For every integer $k\ge2$,
+\[
+ g_{2^k}\le 6(k-1)\Delta(U_3).
+\]
+In particular $\Delta(U_3)>1/37500$.
+\end{proposition}
+\begin{proof}
+For a nonempty tuple $V=(V_i)$ of conditionally independent observations
+given $Y$, matching gives
+\[
+ \Delta(Y:V)\le\sum_i\Delta(Y:V_i).
+\]
+Indeed use \eqref{eq:realmatch} with the common site on the left,
+write $K=I/2-\Delta$ and cancel the entropy terms using
+$S(V\mid Y)=\sum_i S(V_i\mid Y)$. This also works with the common
+site on the right. We keep the physical roles of the sites fixed
+throughout the following two applications.
+
+Let $R$ be a fair bit, and let $T$ reveal $R$ with probability
+$1/2$, giving an erasure symbol otherwise. First we show
+$\Delta(T:R)\le3\Delta(U_3)$. Encode $T$ by the indicators of
+revealing zero and revealing one. Given $R$ one indicator is zero
+and the other is a fair bit, so matching with the common right
+site applies. Each indicator paired with $R$ gives, after relabelling,
+the law $P_{1/4,1/2}$ of Section~\ref{sec:alpha}. Now
+\[
+ U_3=\tfrac23 P_{1/4,1/2}+\tfrac13 P_{1/2,0}.
+\]
+These two laws share the channel from right to left.
+Proposition~\ref{prop:channel} and nonnegativity give the claim.
+
+Label the $2^k$ right vertices of $B_{2^k}$ by all binary words
+of length $k$ in cyclic Gray order. To construct the order start
+with $0,1$, prepend zero to a copy of the current list and one
+to a reversed copy, and concatenate. Within either copy consecutive
+words differ in one place, and both joins change only the new bit.
+For a uniform edge, write $Y$ for the left vertex and $V$ for the
+word at the right vertex. Given $Y$, exactly one bit is fair and all
+others are fixed. Apply matching with the common left site.
+
+For each $i$ the conditional law of $V_i$ given $Y$ is determined by
+a symbol $T_i$ that records the known value or an erasure when
+the bit is fair. By Theorem~\ref{thm:refine},
+$\Delta(Y:V_i)=\Delta(T_i:V_i)$. Average the latter law with the
+one obtained by flipping the bit and each known symbol together.
+The channel from the symbol to the bit is unchanged. Thus the
+new excess is at least the old one by Proposition~\ref{prop:channel}.
+The symmetrized law is a mixture of the fair bit fully revealed and
+the fair bit always erased, with erasure weight
+$\Pr(T_i\text{ is an erasure})$.
+
+These weights sum to one. Add the $k$ symmetrized laws and $k-2$
+copies of the always erased law, giving each of the $2(k-1)$ terms
+equal weight. The mixture is the law of $(T,R)$ with the same
+channel from left to right. Another application of
+Proposition~\ref{prop:channel} gives
+\[
+ g_{2^k}\le\sum_i\Delta(Y:V_i)\le 2(k-1)\Delta(T:R).
+\]
+Combine the two estimates and use $k=12$ in
+Corollary~\ref{cor:cycle}.
+\end{proof}
+
+For any law with $d=0$ in \eqref{eq:minor}, taking $n=1$ now
+gives $\Delta(P)>w/12500$. At the maximizing law we can evaluate
+the cost of the two tests from the endpoint degrees.
+
+\begin{corollary}\label{cor:effective}
+Let $G$ contain an induced three-edge path, and let $d_L,d_R$
+be the maximum degrees in $G$ of the two path vertices on the
+left and on the right, respectively. Then
+\[
+ H(\T_G)-D_G>\frac1{12500\,|E|(d_Ld_R)^{2/3}}
+             \ge\frac1{12500\,|E|^{7/3}}.
+\]
+\end{corollary}
+\begin{proof}
+Write $p_i,q_j$ for the marginal masses at the maximizing law $P_*$
+of Lemma~\ref{lem:optimizer}. Put $\lambda=\exp(-2D_G)$, so each
+edge has mass $\lambda/(p_i q_j)$. Let $R,S$ be the largest
+marginal masses on the two path vertices on each side.
+On these rows and columns accept independently with probabilities
+$p_i/R$ and $q_j/S$, rejecting all other vertices. Each surviving
+cell has mass $\lambda/(RS)$. As in \eqref{eq:minor}, this gives
+\[
+ H(\T_G)-D_G\ge\Delta(P_*)\ge
+  \frac{3\lambda}{RS}\Delta(U_3)>\frac{\lambda}{12500RS}.
+\]
+An edge of largest mass has mass at least $1/|E|$, and each
+incident marginal is at least this large. Thus
+$\lambda\ge |E|^{-3}$. In a row of degree $d>0$ some edge has
+mass at least $p_i/d$. Its column mass is at least that edge mass,
+so $\lambda\ge p_i^3/d^2$. Likewise $q_j^3\le d^2\lambda$ in a
+column of degree $d$. Hence $RS\le(d_Ld_R)^{2/3}\lambda^{2/3}$,
+which proves the bound and completes Theorem~\ref{thm:classification}.
+\end{proof}
+
 \section{The cost of missing pairs}\label{sec:loss}
 Write $m,n$ for the sizes of the two vertex sets, including isolated
 vertices. Let $\rho=1-|E|/(mn)$ be the fraction of missing pairs and
@@ -1305,7 +1669,7 @@ For each fixed price, put $c=1/2-\alpha_H$. Then
  \mathcal L(G)
  &\ge -c\ln(1-\rho)+\min_{P\text{ on }E}
   \big\{(1-c)\big(\mathcal R(P_X)+\mathcal R(P_Z)\big)+c\mathcal R(P)\big\}\label{eq:lossmin}\\
- &\ge -c\ln(1-\rho)+\frac c{16}\big(\rho\sigma-2\rho^2\big).
+ &\ge -c\ln(1-\rho)+\frac{c(1-c)}{2(2-c)(1-\rho)}\big(\rho\sigma-2\rho^2\big).
    \label{eq:lossvar}
 \end{align}
 In particular, if $c>0$, then along any sequence with $\rho\to0$
@@ -1320,40 +1684,42 @@ determined by its endpoints, $S(X,Z)=S(P)$. Substitution gives
 \eqref{eq:lossmin}, with the minimum attained by compactness
 and continuity.
 
-To bound the minimum, we use the following test for any real
-function $w\le1/4$ on $A$.
+For the minimum we use an exponential test. For any real
+function $t$ on $A$,
 \begin{equation}\label{eq:test}
- \mathcal R(p)\ge\sum_i p_iw_i-\sum_i U_A(i)(w_i+w_i^2).
+ \mathcal R(p)\ge\sum_i p_it_i-\sum_i U_A(i)(e^{t_i}-1).
 \end{equation}
-Indeed, for $a\ge0$, $b>0$, $t\le1/4$, set $z=1-t/2$.
-The tangent inequality $-a\ln a\le b/z^2-a-a\ln(b/z^2)$
-and $2\ln z\le-t$ give
-\[
- a(\ln a-\ln b)\ge a(1+t)-b/z^2
- \ge a(1+t)-b(1+t+t^2).
-\]
-The last step uses
-$z^2(1+t+t^2)-1=t^2(1-3t+t^2)/4\ge0$.
-Sum with $a=p_i$, $b=U_A(i)$ and $t=w_i$, taking the zero term
-by continuity. In particular $\mathcal R(p)\ge0$ by setting $w=0$.
+Indeed, $a\ln(a/b)\ge a(1+t)-be^t$ for $a\ge0,b>0$ by the tangent
+inequality at $be^t$, with zero terms taken by continuity. Sum
+with $a=p_i,b=U_A(i)$. At $t=0$ this also gives nonnegativity.
 
-Put $u_i=1/m$ and $v_i=(U_E)_X(i)$, so that
-$v_i(1-\rho)=u_i(1-r_i)$. Set $t_i=(r_i-\rho)/4$.
-Use \eqref{eq:test} with $-t_i$ for $P_X$ and $t_i$ on every
-edge of row $i$ for $P$. The terms involving $P$ cancel, leaving
+We need the remainder bound
 \[
- \mathcal R(P_X)+\mathcal R(P)\ge
- \sum_i\big((u_i-v_i)t_i-(u_i+v_i)t_i^2\big)
- \ge\frac{M_X-\rho^2}{8}.
+ s(e^t-1-t)\le t^2/2\qquad(0\le s\le1,\ s\le1-t).
 \]
-In fact, after subtracting $u_i(r_i-\rho)^2/8$ from the
-summand and multiplying by $1-\rho$, the remainder is
-$u_i(r_i-\rho)^2(r_i+3\rho)/16\ge0$.
-Use the same bound on columns. Add the two bounds with weight $c/2$
-each. Since $1-c\ge c/2$, this proves \eqref{eq:lossvar}.
-Finally $-\ln(1-\rho)\ge\rho$ gives
+The derivative of the difference at $u$ is $s(e^u-1)-u$.
+It is nonnegative for $u\le0$ by $e^u\ge1+u$. For $0\le u\le t$
+it is nonpositive by $s\le1-u$ and $(1-u)e^u\le1$.
+
+Put $u_i=1/m$, $v_i=(U_E)_X(i)$, $z_i=r_i-\rho$ and
+$\beta=c/(2-c)$. Then $v_i(1-\rho)=u_i(1-r_i)$.
+Apply \eqref{eq:test} to $P_X$ with $t_i=-\beta z_i$ and to $P$
+with $t=(1-\beta)z_i$ on each edge of row $i$. Combine with
+weights $1-\beta,\beta$. The terms involving $P$ cancel.
+Multiply by $1-\rho$ and apply the remainder bound with $s=1-\rho$
+and $s=1-r_i$, respectively. The conditions on $s$ follow from
+$0\le\beta\le1$ and $0\le r_i,\rho\le1$. This gives
+\begin{align*}
+ &(1-\rho)\big((1-\beta)\mathcal R(P_X)+\beta\mathcal R(P)\big)\\
+ &\quad\ge \sum_i u_i\left(\beta(1-\beta) z_i^2
+ -\tfrac12\big((1-\beta)\beta^2+\beta(1-\beta)^2\big)z_i^2\right)
+ =\tfrac12\beta(1-\beta)(M_X-\rho^2).
+\end{align*}
+Use the same argument for columns. Multiply the sum of the two
+estimates by $(2-c)/(2(1-\rho))$ to obtain \eqref{eq:lossvar}.
+Since $(1-c)/(2(2-c)(1-\rho))\ge1/6$ and $-\ln(1-\rho)\ge\rho$,
 \[
- c+\frac c{16}(\sigma-2\rho)\le\frac{\mathcal L(G)}{\rho}.
+ c+\frac c6(\sigma-2\rho)\le\frac{\mathcal L(G)}{\rho}.
 \]
 When $c>0$ this implies the stated necessity.
 \end{proof}
@@ -1408,7 +1774,9 @@ gives $A_\ell\to\alpha_H$.
 \begin{proposition}\label{prop:sample}
 For every such graph and integer $\ell\ge2$,
 \[
- \frac{\Delta(U_E)}{\rho}\ge A_\ell(1-\ell^2\sigma).
+ \frac{\Delta(U_E)}{\rho}\ge
+ \frac{A_\ell}{1-\rho}\max\{0,1-(\ell-1)\sigma-(\ell-1)^2\rho\}
+ \ge A_\ell(1-\ell^2\sigma).
 \]
 \end{proposition}
 
@@ -1444,11 +1812,11 @@ occur just once, since a duplicate would give another missing pair
 in column $b$. The same holds for the column label at $b$. The
 conditional column position is uniform off $b$ in row $a$ and
 uniform on all columns otherwise. The analogous statement holds
-for row positions. Hence either position can be replaced by its
-label or by the indicator of its special index without changing
-$\Delta$, by Theorem~\ref{thm:refine}. After replacing one
-position, the opposite conditional law is just pushed forward by
-this replacement, so the second step remains valid.
+for row positions.
+\par
+By Theorem~\ref{thm:refine}, we can replace either position by its
+label or the indicator of its special index without changing $\Delta$.
+The replacement pushes forward the opposite conditional law, so we can repeat the step.
 Thus the sampled labels and the two indicators in Figure~\ref{fig:square}
 give the same $\Delta$. As $|W|=\ell^2-1$, we obtain
 $\mathcal B(W)=(\ell^2-1)\Delta(P_{u_\ell,u_\ell})=A_\ell$.
@@ -1481,24 +1849,23 @@ Divide the counts by $\ell^2-1$ to obtain $P_{u_\ell,u_\ell}$.}
 \label{fig:square}
 \end{figure}
 
-To count these samples write $Y_z$ for the indicator that position
-$z$ is missing. Then $\mathbb E Y_z=\rho$. For distinct positions
-$z,w$, we have $\mathbb E Y_zY_w\le\rho\sigma$. In the same
-row, the two column draws are independent given the sampled row,
-giving $M_X$. In the same column the result is $M_Z$. In different
-rows and columns all four draws are independent, giving
-$\rho^2\le M_X$. These calculations concern positions, so repeated
-labels need no exception.
-
-The sum $\sum_z(Y_z-\sum_{w\ne z}Y_zY_w)$ equals one for a
-unique missing position and is nonpositive otherwise. As $A_\ell$
-and $\mathcal B(W)$ are nonnegative, taking expectations gives
+Write $Y_z$ for the indicator that position $z$ is missing.
+For each $z$ there are $\ell-1$ other positions in its row,
+$\ell-1$ in its column and $(\ell-1)^2$ in neither. In the first
+case the two column draws are independent given the sampled row,
+giving $\mathbb E Y_zY_w=M_X$. In the second case this expectation
+is $M_Z$, and in the last case it is $\rho^2$ by independence of
+all four draws. Repeated labels need no exception.
+Consequently
 \[
- \ell^2\rho A_\ell (1-\ell^2\sigma)
- \le\mathbb E \mathcal B(W)\le\ell^2(1-\rho)\Delta(U_E)
- \le\ell^2\Delta(U_E).
+ \mathbb E\sum_z\Big(Y_z-\sum_{w\ne z}Y_zY_w\Big)
+  =\ell^2\rho\big(1-(\ell-1)\sigma-(\ell-1)^2\rho\big).
 \]
-This proves the estimate.
+The sum equals one when exactly one position is missing and is nonpositive
+otherwise. Multiply the positive part of its expectation by
+$A_\ell$ to get a lower bound on $\mathbb E\mathcal B(W)$.
+Dividing by $\ell^2\rho(1-\rho)$ gives the first bound. The second
+follows from $\rho\le\sigma/2$ and nonnegativity.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:near}]
@@ -1561,19 +1928,38 @@ at most $3(q/2)^{-1/3}$. Now
 \[
  \frac{\mathcal L(G_q)}{\rho}=
  \frac{-q\ln(1-1/q)-q(H(\T_{G_q})-\ln M)}{1-1/q}
- \longrightarrow 1.
+ \longrightarrow 1.\qedhere
 \]
 \end{proof}
 
-\paragraph{Formal proofs.}
-The accompanying Lean 4 library uses the namespace
-\texttt{ATG.Graphs}. The main declarations are
-\texttt{graph\_classification}, \texttt{universal\_coefficient},
-\texttt{first\_order} and \texttt{first\_order\_iff}.
-The section on graph prices in \texttt{FORMALIZATION.md} relates
-the remaining results to their proofs. The planar system is an
-input to the formalization. Its existence is outside our scope.
+\paragraph{What remains open.}
+The coefficient controlling the loss of a dispersed missing pair is
+fixed by a three-edge limit. Our lower bound on $\alpha_H$ uses
+one cycle and need not be optimal. It remains open whether every
+system satisfies $\alpha_H<1/2$, or whether different systems give
+different values of $\alpha_H$.
 
+\paragraph{Formal proofs and scope.}
+The \href{https://github.com/ixixi/atg-papers}{Lean 4 repository}
+pairs the TeX source with a proof index in \texttt{FORMALIZATION.md}.
+Use the index and the directory \texttt{ATG/Graphs} at the same
+revision as this paper. In the namespace \texttt{ATG.Graphs},
+the earlier proofs of
+\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Classification.lean\#L51}{\texttt{graph\_classification}},
+\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Sharp.lean\#L58}{\texttt{universal\_coefficient}},
+\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Near.lean\#L37}{\texttt{first\_order}}
+and
+\href{https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/ATG/Graphs/Near.lean\#L51}{\texttt{first\_order\_iff}}
+are linked at revision \texttt{fe6d751}. The code also
+includes \texttt{support\_equality}, \texttt{residual\_sharp},
+\texttt{cycle\_limit}, \texttt{binary\_nonzero}, \texttt{alpha\_number},
+\texttt{graph\_number}, \texttt{loss\_spread} and
+\texttt{sample\_refined}. The planar system is an input to the
+formalization. We do not prove its existence.
+
+\paragraph{AI assistance.}
+AI systems contributed mathematical arguments, drafting, Lean
+formalization and checks, including feedback on earlier versions.
 
 \small
 \begin{thebibliography}{9}
@@ -1599,6 +1985,9 @@ Manuscript dated 9 December 2026.
 \bibitem{Euclid} OpenAI (with community contributions).
 \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}.
 Manuscript dated 10 December 2026.
+\bibitem{PP} V.~M.~Prabhakaran and M.~M.~Prabhakaran.
+\href{https://arxiv.org/abs/1206.1282v3}{Assisted common information with an application to secure two-party sampling}.
+arXiv:1206.1282v3.
 \bibitem{Vrana} P.~Vrana.
 \href{https://arxiv.org/abs/1903.01857v1}{Probabilistic refinement of the asymptotic spectrum of graphs}.
 arXiv:1903.01857v1.

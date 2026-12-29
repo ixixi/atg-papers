@@ -1,14 +1,25 @@
 # ATG papers
 
-Three [preprints](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their mathematical statements, assumptions and scope to the corresponding definitions and proofs. Use tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) for the three preprints, their Lean proofs and the finite certificates. AI systems contributed candidate arguments, drafting, Lean formalization and checks.
+The [manuscripts](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
+
+## Three preprints at v1.0.1
+
+Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the following three preprints, their Lean proofs and finite certificates.
 
 - [Tensor minima, sharp recovery of principal blocks and planar price gaps](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
 - [Dense induced paths in the Boolean lattice, the second term for clique covers and optimal cycle filtering](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
 - [A four-digit threshold for two-term transformations and exact scheduling on projective lines](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
 
+## Additional preprints
+
+These two papers and their proofs are included on this branch after v1.0.1.
+
+- [Graph prices](papers/README.md#graph-prices)
+- [Projective configurations](papers/README.md#projective-configurations)
+
 ## Checking the Lean project
 
-The [toolchain](lean-toolchain) selects Lean 4.37.1. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies. From the repository root at tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1), with Lean and Lake available, run
+The [toolchain](lean-toolchain) selects Lean 4.37.1. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies. From the repository root of the revision you wish to check, with Lean and Lake available, run
 
 ~~~sh
 lake exe cache get ATG.lean
