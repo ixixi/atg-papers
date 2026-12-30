@@ -27,7 +27,7 @@ The lower bound applies to every evaluation in the class. Using the spectral res
 Any $2k$ distinct exact samples in $(0,1)$ determine up to $k$ positive blocks. Fewer fixed rational positions always admit collisions when the list size is unrestricted. At a single reduced rational position $s=h/q$, the smallest size bound admitting a collision is exactly
 
 $$
-\min\left\lbrace 2^q,\,3^h\left\lceil\frac{3^{q-h}}{2^h}\right\rceil\right\rbrace.
+\min\left\lbrace 2^q, 3^h\left\lceil\frac{3^{q-h}}{2^h}\right\rceil\right\rbrace.
 $$
 
 The paper also constructs **one explicit irrational position** that works for all finite lists. These recovery statements use the numerical formula alone. They concern exact values and recover the pairs $(m_h,r_h)$, leaving label names and the number of zero columns undetermined.
