@@ -1,21 +1,36 @@
 # ATG papers
 
-The [manuscripts](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
+How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
 
 ## Three preprints at v1.0.1
 
 Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the following three preprints, their Lean proofs and finite certificates.
 
-- [Tensor minima, sharp recovery of principal blocks and planar price gaps](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
-- [Dense induced paths in the Boolean lattice, the second term for clique covers and optimal cycle filtering](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
-- [A four-digit threshold for two-term transformations and exact scheduling on projective lines](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
+**[A · Recovering principal blocks from tensor minima](papers/A/README.md)** · [PDF](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
+
+At weight $2/3$, one minimum distinguishes all positive principal block data up to seven columns. Why is eight the first collision, and which single sample works for lists of every size?
+
+**[B · Induced paths, clique covers and cycle filtering](papers/B/README.md)** · [PDF](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
+
+Nine independent samples from a three-edge path suffice to select a uniform cycle of 128 edges. A construction on adjacent levels of the Boolean lattice also gives the second term in the clique cover number of a path complement.
+
+**[D and E · Two-term transformations and exact scheduling](papers/DE/README.md)** · [PDF](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
+
+For two inequivalent four-point configurations on a projective line, two images suffice at four digits with any shared label dimension at least two. At five digits even a returned catalyst cannot prevent a loss under the stated separation of maps.
 
 ## Additional preprints
 
 These two papers and their proofs are included on this branch after v1.0.1.
 
-- [Graph prices](papers/README.md#graph-prices)
-- [Projective configurations](papers/README.md#projective-configurations)
+**[Graph prices · When is the entropy bound exact?](papers/Graphs/README.md)** · [PDF](papers/Graphs/graph-prices.pdf) · [TeX](papers/Graphs/graph-prices.tex)
+
+For a fixed planar spectral system, one missing corner of a rectangle forces a positive gap. A limit on three edges determines the sharp information bound for every finite joint law.
+
+**[Projective configurations · When does a catalyst cancel?](papers/Cancellation/README.md)** · [PDF](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex)
+
+For every $m\ge 2$ there is a fixed pair of complex configurations for which degeneration with a GHZ catalyst of dimension $q$ is possible exactly when $m$ divides $q$.
+
+The [manuscripts](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
 
 ## Checking the Lean project
 
@@ -57,4 +72,4 @@ Yuri Odagiri directed the research and maintains the project. AI systems generat
 
 ## Licenses
 
-The code is available under the [Apache License 2.0](LICENSE). The three preprints and their TeX sources are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The code is available under the [Apache License 2.0](LICENSE). All five preprints and their TeX sources are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
