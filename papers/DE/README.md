@@ -6,7 +6,7 @@ How many digits of one four-point configuration can two linear images transform 
 
 ## D · Where two images cease to suffice
 
-Take two projectively inequivalent four-point configurations on a line over any field. Each length-$n$ word gives a tensor product of $n$ directions. Record the word on two label legs, with a distinct label for each copy. Start with $q$ copies of each source word and ask for $p$ of each target word as a sum of two images. Each image can mix whole words and copies within either label leg, while acting separately on the digits.
+Take two projectively inequivalent four-point configurations on a line over any field. Each word of length $n$ gives a tensor product of $n$ directions. Record the word on two label legs, with a distinct label for each copy. Start with $q$ copies of each source word and ask for $p$ of each target word as a sum of two images. Each image can mix whole words and copies within either label leg, while acting separately on the digits.
 
 - At lengths one through three, one copy suffices.
 - At four digits, $p=q=d$ works for **every** $d\ge2$. Equivalently, one copy suffices with a borrowed and returned shared index of dimension $d$ on the label legs. The case of one copy without a catalyst remains open.
