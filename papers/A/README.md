@@ -4,6 +4,8 @@
 
 Four independent columns and eight parallel nonzero columns both give the tensor minimum $4$ at label weight $2/3$. Is there a smaller collision? **With at most seven columns, this one number determines every positive principal block size and rank increment.**
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in version 1.1.1 of this paper has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks for Paper A](../../checks/A/README.md) in Lean 4.35.0 cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## What the minimum measures
 
 For a complex matrix $Z$ with columns $z_j$, form the tensor
@@ -40,10 +42,8 @@ A local Walsh transformation and two long intersecting segments give the price o
 
 ## Lean 4 proofs
 
-The proofs of the main results in v1.1.1 assume no unproved external theorem. The [full check for Paper A](../../checks/A/README.md) uses Lean 4.35.0 and reports axiom dependencies confined to `propext`, `Classical.choice` and `Quot.sound`.
-
 For recovery, start with the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean), [first collisions](../../ATG/A/SizeCollision.lean) and [universal sample](../../ATG/A/UniversalProbe.lean). For price gaps, see the [uniform comparison](../../checks/A/ATG/A/Planar/Uniform.lean) and [independent systems](../../checks/A/ATG/A/Planar/Individual.lean).
 
 ## Version
 
-Paper A v1.1.1 uses the [quantum functional](../../ATG/A/CVZ/Existence.lean) constructed from finite arrays. It includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.
+In v1.1.1 the Lean proofs construct the [singleton quantum functional](../../ATG/A/CVZ/Existence.lean) from finite arrays and show that it satisfies the hypotheses of the minimum theorem. This version includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.

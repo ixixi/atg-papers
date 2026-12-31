@@ -4,6 +4,8 @@
 
 How many digits of one four-point configuration can two linear images transform into another? The answer changes at four digits. The construction there poses a second question. If the total supply of each word covers the total demand, can the moves be executed in some order?
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](../../README.md#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## D · Where two images cease to suffice
 
 Take two projectively inequivalent four-point configurations on a line over any field. Each word of length $n$ gives a tensor product of $n$ directions. Record the word on two label legs, with a distinct label for each copy. Start with $q$ copies of each source word and ask for $p$ of each target word as a sum of two images. Each image can mix whole words and copies within either label leg, while acting separately on the digits.
@@ -34,4 +36,4 @@ Three stages first allow equal positive multiplicities. Five attain the best lin
 
 ## Lean 4 proofs
 
-The proofs of the transformation threshold, [scheduling criterion](../../ATG/E/Scheduling.lean) and [depth bounds](../../ATG/E/Depth.lean) assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The [finite certificates](../../checks/DE/certificates.json) also have an independent [Python checker](../../checks/DE/verify.py).
+Lean verifies that [simultaneous line moves](../../ATG/E/LineFamily.lean) satisfy the parallel rules used in the [scheduling proof](../../ATG/E/Scheduling.lean). The [application to lines](../../ATG/E/Stationary.lean) gives the sufficiency direction of the [balance criterion](../../ATG/E/StaticBalance.lean). For the [depth bounds](../../ATG/E/Depth.lean), the proof of the [sharp rates](../../ATG/E/LineRates.lean) combines explicit schedules with matching upper bounds. The [Python checker](../../checks/DE/verify.py) independently verifies the [finite certificates](../../checks/DE/certificates.json).

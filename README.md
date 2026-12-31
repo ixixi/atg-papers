@@ -2,7 +2,9 @@
 
 How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
 
-The [Lean 4 proofs](FORMALIZATION.md) establish the five papers’ main results without taking any external theorem as an unproved assumption beyond the stated hypotheses. The [graph proofs](checks/Graphs/README.md) obtain a spectral system on the plane and apply the estimates to every compatible system and every ordered unit equilateral triangle. The [checks](#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in these five papers has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+The [formalization guide](FORMALIZATION.md) links the statements and their hypotheses to the proofs. The [graph proofs](checks/Graphs/README.md) establish the existence of a spectral system on the plane and apply the estimates to every compatible system and ordered unit equilateral triangle.
 
 ## Paper A v1.1.1 and the first three preprints
 
@@ -32,7 +34,7 @@ One missing corner of a rectangle forces a positive gap for every compatible sys
 
 For every $m\ge 2$ there is a fixed pair of complex configurations for which degeneration with a GHZ catalyst of dimension $q$ is possible exactly when $m$ divides $q$.
 
-The [manuscripts](papers/README.md) share one Lean library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
+The [manuscripts](papers/README.md) share one Lean library. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
 
 ## Checking the Lean project
 

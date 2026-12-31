@@ -6,6 +6,8 @@ Take a bipartite graph and label each edge by its own basis vector. Place the tw
 
 **One missing corner of a rectangle forces a strict gap** for every compatible complex spectral system on the plane and every ordered unit equilateral triangle. Such systems exist. Choose the system and triangle once, before choosing any graph or law. For this price the same three-edge pattern determines the sharp coefficient in an information bound for all finite joint laws.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](../../README.md#checking-the-lean-project), including the [full graph check](../../checks/Graphs/README.md) in Lean 4.35.0, cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## The graph test
 
 For a nonempty finite simple bipartite graph $G$ and an edge law $P$ with endpoints $X,Z$, write
@@ -42,8 +44,8 @@ with no restriction on the aspect ratio. Conversely, if $\rho$ tends to zero and
 
 ## Lean 4 proofs
 
-The [full check](../../checks/Graphs/README.md) proves the existence of a planar system and the graph results in Lean 4.35.0. The [placement proof](../../checks/Graphs/ATG/Graphs/Plane/Existence.lean) applies the [spectral plane theorem used in paper A](../../checks/A/ATG/A/Planar/Existence.lean). It identifies the original price at any ordered unit equilateral triangle with the evaluation used in the graph arguments. The [simultaneous theorem](../../checks/Graphs/ATG/Graphs/Realized/Results.lean) supplies one system and triangle for the graph classification, individual laws, numerical bounds and asymptotics together.
+The [placement proof](../../checks/Graphs/ATG/Graphs/Plane/Existence.lean) applies the [spectral plane theorem used in paper A](../../checks/A/ATG/A/Planar/Existence.lean). It identifies the original price at any ordered unit equilateral triangle with the evaluation used in the graph arguments. The [simultaneous theorem](../../checks/Graphs/ATG/Graphs/Realized/Results.lean) supplies one system and triangle for the graph classification, individual laws, numerical bounds and asymptotics together.
 
 The [abstract proof](../../ATG/Graphs/Rules.lean) needs the local rules in three orders and one estimate on the standard and Walsh bases at dimension $2^{64}$. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) proves that estimate by a rectangle calculation. The [change of order](../../ATG/Graphs/Plane/Rules.lean) uses the two relevant wire lengths. It requires no symmetry of the price and no general Gaussian cut formula. The earlier hypotheses still imply these rules.
 
-The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. See the proofs of the [equality cases](../../ATG/Graphs/Classification.lean), [three-edge limit](../../ATG/Graphs/Alpha.lean), [sharp bound](../../ATG/Graphs/Sharp.lean) and [first-order asymptotics](../../ATG/Graphs/Near.lean).
+See the proofs of the [equality cases](../../ATG/Graphs/Classification.lean), [three-edge limit](../../ATG/Graphs/Alpha.lean), [sharp bound](../../ATG/Graphs/Sharp.lean) and [first-order asymptotics](../../ATG/Graphs/Near.lean).

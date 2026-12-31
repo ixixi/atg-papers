@@ -6,6 +6,8 @@ Two observers sample a pair of bits supported on $10,00,01$ with positive probab
 
 **Nine samples are necessary and sufficient.** A deterministic choice of words succeeds with probability $128x^4y^4z$. If $x=y\ge z$, even an unlimited sample budget cannot improve that probability.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](../../README.md#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Where the Boolean lattice enters
 
 Write $S$ for the positions of the ones on the left and $T$ for the positions of the zeroes on the right. The pair is possible exactly when $S\subseteq T$. Thus a single unintended containment gives an extra edge that spoils the cycle.
@@ -36,6 +38,6 @@ The bounded factor still carries information. For three equiprobable edges the u
 
 ## Lean 4 proofs
 
-The proofs of the main results assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+The proofs use Mathlib for Sperner’s theorem, Stirling’s bounds and the M. Riesz extension theorem. The library’s separate [comparisons over primes](../../ATG/B/PrimeSelection.lean) have additional hypotheses that the paper does not use.
 
 Start with the [nine-sample example](../../ATG/B/Nine.lean), or follow the [dense construction](../../ATG/B/Dense.lean) to the [clique cover bound](../../ATG/B/SecondTerm.lean), [filtering problem](../../ATG/B/Filters.lean) and [oscillations](../../ATG/B/Oscillation.lean).

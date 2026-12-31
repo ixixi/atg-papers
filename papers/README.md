@@ -1,6 +1,8 @@
 # Manuscripts
 
-The five preprints share a [Lean 4 library](../ATG.lean). The [formalization guide](../FORMALIZATION.md) lists the main results and their hypotheses, including the [construction of a planar system for graph prices](../checks/Graphs/README.md). The proofs assume no additional unproved external theorem. The [checks](../README.md#checking-the-lean-project) show that the proofs depend on at most three axioms, `propext`, `Classical.choice` and `Quot.sound`.
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in the five preprints (A, B, DE, Graphs and Cancellation) has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](../README.md#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+The preprints share a [Lean 4 library](../ATG.lean). The [formalization guide](../FORMALIZATION.md) links the statements and their hypotheses to the proofs, including the [construction of a planar system for graph prices](../checks/Graphs/README.md).
 
 [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and has [additional checks](../checks/A/README.md). Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) preserves the earlier sources.
 

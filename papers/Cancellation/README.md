@@ -4,6 +4,8 @@
 
 A two-dimensional GHZ catalyst enables a degeneration of one configuration of 30 points into another. A three-dimensional one fails. A four-dimensional one succeeds again. **The same pair works in every even dimension and fails in every odd dimension.**
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](../../README.md#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Why parity enters
 
 Record a list $X$ of nonzero vectors by $L_X=\sum_i e_i\otimes e_i\otimes x_i$, and let $G_q=\sum_{j=1}^q e_j\otimes e_j\otimes e_j$. In a degeneration we take a limit of single local images. Within each of the three grouped legs the maps may mix the record and catalyst coordinates arbitrarily. The limit must return the catalyst.
@@ -25,4 +27,4 @@ For invertible local maps the cancellation law is unconditional. Over any field,
 
 ## Lean 4 proofs
 
-The proofs of [divisibility](../../ATG/Cancellation/GhzDivisor.lean), [component growth](../../ATG/Cancellation/DegStrict.lean) and [cancellation for isomorphisms](../../ATG/Cancellation/Isomorphism.lean) assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The [30-point example](../../ATG/Cancellation/GhzThirty.lean) is also formalized.
+For the orbit argument, Lean [constructs the action and computes its derivative](../../ATG/Cancellation/DegAction.lean). See the proofs of [component growth](../../ATG/Cancellation/DegStrict.lean), [cancellation for isomorphisms](../../ATG/Cancellation/Isomorphism.lean) and [divisibility](../../ATG/Cancellation/GhzDivisor.lean). The [30-point example](../../ATG/Cancellation/GhzThirty.lean) specializes divisibility to parity and checks the displayed block sizes.
