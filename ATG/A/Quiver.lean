@@ -94,7 +94,8 @@ theorem columnSpace_dim (Z : Matrix K E ℂ) (S : Finset E) :
       Set.range (Z.submatrix id (Subtype.val : S → E)).col := by
     ext y
     exact ⟨fun ⟨j,hj,h⟩ => ⟨⟨j,hj⟩,h⟩,fun ⟨j,h⟩ => ⟨j,j.property,h⟩⟩
-  rw [columnSpace,he, Matrix.finrank_span_range_col,colRank]
+  rw [columnSpace, he, colRank]
+  exact Matrix.cRank_toNat_eq_rank _
 
 def imageRank (Z : Matrix K E ℂ) (P : Finset E) (U : Submodule ℂ (E → ℂ)) : ℕ :=
   finrank ℂ ((arrowSpan Z U).map (columnSpace Z P).mkQ)

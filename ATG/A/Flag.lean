@@ -35,6 +35,7 @@ theorem coeff_recovery (hb : ColumnBasis Z B) (h : Reads Z B L)
   rw [sum_comm]
   simp only [← mul_sum, recover_columns hb h]
 
+omit [Fintype E] in
 theorem rank_lower (S : Finset E) (h : Reads Z B L) : (B ∩ S).card ≤ colRank Z S := by
   let D := B ∩ S
   let X := Z.submatrix id (Subtype.val : S → E)

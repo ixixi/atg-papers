@@ -2,8 +2,9 @@ module
 
 public import ATG.A.Benchmark
 
-/-! The two extremal cases of the external quantum entropy formula needed here
-are the dimension ceiling and equality on a tensor with scalar marginal matrices. -/
+/-! The two extremal cases of the quantum entropy formula needed here
+are the dimension ceiling and equality on a tensor with scalar marginal matrices.
+Both follow from ATG.A.CVZ.equal_weight_data. -/
 
 @[expose] public section
 noncomputable section

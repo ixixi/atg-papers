@@ -1,6 +1,7 @@
 module
 
 public import ATG.A.Density
+public import ATG.A.CVZ.Existence
 
 /-! Extremal forms of the minimum theorem for arbitrary complex lists. -/
 
@@ -34,13 +35,24 @@ theorem column_minimum
   · rintro _ ⟨u,hu,rfl⟩
     exact (hp.2 hu).trans (he p hp).ge
 
-theorem minimum_attained (hq : SingletonExistence)
+/-- The same functional works for every input matrix at a fixed split. -/
+theorem tensor_minimum
+    (hb : 0 < b) (hb' : b < 1) (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x+y = 1-b)
+    (Z : Matrix K E ℂ) :
+    IsLeast (weightedRange b Z) (CVZ.quantum x y b (listTensor Z)) ∧
+    IsGreatest (objective b '' basePolytope Z) (CVZ.quantum x y b (listTensor Z)) ∧
+    ∀ p, OptimalMix Z b p →
+      CVZ.quantum x y b (listTensor Z) = ∑ t ∈ univ.image (loadAt p),
+        ((levelSet p t).card : ℝ) ^ (1-b) * (levelRank Z p t : ℝ) ^ b :=
+  column_minimum hb hb' hxy (CVZ.singleton_data hx hy hb hb' hxy) Z
+
+theorem minimum_attained
     (hb : 0 < b) (hb' : b < 1) (hx : 0 ≤ x) (hy : 0 ≤ y) (hxy : x+y = 1-b)
     (Z : Matrix K E ℂ) :
     ∃ Q : Evaluation, SingletonData x y b Q ∧
       IsLeast (weightedRange b Z) (Q (listTensor Z)) ∧
       IsGreatest (objective b '' basePolytope Z) (Q (listTensor Z)) := by
-  obtain ⟨Q,hQ⟩ := hq x y b hx hy hb hb' hxy
+  obtain ⟨Q,hQ⟩ := CVZ.singleton_existence x y b hx hy hb hb' hxy
   have hh := column_minimum hb hb' hxy hQ Z
   exact ⟨Q,hQ,hh.1,hh.2.1⟩
 
@@ -69,6 +81,13 @@ theorem minimum_bits
   rintro _ ⟨f,hf,hf',rfl⟩
   have he : Q (listTensor Z) ≤ f (listTensor Z) := hm.2 ⟨f,original_weight.mpr ⟨hf,hf'⟩,rfl⟩
   exact mul_le_mul_of_nonneg_left (Real.logb_le_logb_of_le (by norm_num) hp he) (by norm_num)
+
+theorem tensor_minimum_bits (hz : listTensor Z ≠ 0) :
+    0 < CVZ.quantum (1/3) (1/3) (1/3) (listTensor Z) ∧
+    IsLeast {r | ∃ f : Evaluation, LocalRules f ∧ Multiplicative f ∧
+      bits (f (listTensor Z)) = r} (bits (CVZ.quantum (1/3) (1/3) (1/3) (listTensor Z))) :=
+  minimum_bits (CVZ.singleton_data (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)) hz
 
 def parallelExample : Matrix (Unit ⊕ Unit) (Fin 3 ⊕ Unit) ℂ :=
   Matrix.of fun i j => match i,j with

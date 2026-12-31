@@ -26,7 +26,7 @@
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{16}{20}\selectfont Tensor minima, sharp recovery of principal blocks\\and planar price gaps}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
-\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+\date{Preprint \enspace$\cdot$\enspace 31 December 2026}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -48,9 +48,10 @@ $\max_{u\in B(\mathcal M)}\sum_j u_j^{1-\alpha}$ on the column matroid base poly
 For nonempty lists without zero columns, work of Alman, Li and
 Pratt and of Sakabe, Do\u{g}an and Walter gives the quantum value
 when one label weight vanishes. Our lower bound holds for every
-local evaluation in the class. Using results of Christandl, Vrana and
-Zuiddam, we show that singleton quantum functionals attain it
-for every split of the label weight.
+local evaluation in the class. The singleton quantum functionals
+of Christandl, Vrana and Zuiddam attain the minimum for every split
+of the label weight. We give a finite-dimensional proof of the
+properties of these functionals that yield attainment.
 
 Sample this minimum at $\alpha=1-s$. For lists with at most $k$
 positive principal blocks, exact values at any $2k$ distinct positions
@@ -62,12 +63,18 @@ value suffices for lists of up to seven columns. The first collision
 occurs at eight. One explicit irrational position suffices for all
 finite lists.
 
-Using the existence theorem and Gaussian cut formula of
-\emph{Arithmetic tensor geometry} as external inputs, we construct
+On the spectral plane of \emph{Arithmetic tensor geometry}, a local
+Walsh transformation and a pair of intersecting lines give the
+price of a character table. We use this to construct
 arbitrarily close rational realizations of the same uniform oriented
 matroid. At $2^{64a}$ rows and $2^{65a}$ columns, $a\ge39$ integral,
 the infimum planar price after perturbation exceeds the supremum
 local price before it by more than $0.15a-5.8$ and at most $a/2$ bits.
+For each $a$, one rational pencil $A+\lambda V$ works at every
+nonzero complex parameter for every nonempty family of spectral
+systems paired with ordered unit equilateral triangles.
+The same bounds hold for two planar prices with independent
+choices of system and triangle before and after perturbation.
 \end{abstract}
 
 \section{What the matroid determines}\label{sec:setup}
@@ -133,9 +140,9 @@ bound every $f\in\mathcal L_\alpha^\times$ from below and obtain
 equality for every split of the label weight.
 A single triangular support from a random basis serves both
 the lower bound by copying and the upper bound by entropy.
-The proof uses the spectral results of \cite{CVZ}. The recovery
-argument below uses the numerical formula and is independent of
-the planar results.
+Appendix~\ref{sec:cvz-proof} proves the properties of the singleton
+functional used here. The recovery argument uses the numerical
+formula and is independent of the planar results.
 
 A sample at position $0<s<1$ is the exact value $G_Z(s)=F_Z(1-s)$.
 We also allow $s=0,1$ by continuous extension
@@ -178,15 +185,15 @@ of columns. The proof in Section~\ref{sec:recovery} uses integrality
 of both parameters of a block to control coincidences between curves.
 No stability under errors in the samples is asserted.
 
-\newpage
 \subsection{Prices on the plane}\label{sec:planar}
 Fix a unit equilateral triangle in the Euclidean plane, with the
 column at one vertex and its two labels at the others. Let $\mathcal H$
 be the family of compatible ordinary complex spectral systems on the
 \emph{whole plane}, normalized to give each binary wire its length.
-Here and in the separation theorem we take the spectral laws,
-existence and normalization of \cite[Theorem~1.1]{ATG} and the
-Gaussian cut formula of \cite[Theorem~A.1]{ATG} as external results.
+We recall the general normalization and existence result of
+\cite[Theorem~1.1]{ATG}. Appendix~\ref{sec:sites} describes the
+placement laws and derives the cases needed here, namely triangles
+and one rectangle.
 For a finite nonempty set $S$ of points write $w(S)$ for the
 semiperimeter of its convex hull, using the length for a segment
 and zero for a point.
@@ -199,7 +206,9 @@ on direct sums with separate blocks at every point, and monotone
 under independent linear maps. The price is unchanged by trivial legs.
 An index of size $q\ge1$ shared at the points of $\varnothing\ne I\subseteq S$
 has price $w(I)\log_2 q$. For $\colt(Z)\ne0$ let $h_H(Z)$ be its
-price in system $H$ on the fixed triangle.
+price in system $H$ on the fixed triangle. Write $h_{H,\tau}(Z)$
+to specify an ordered unit equilateral triangle $\tau=(x,y,z)$,
+with the labels at $x,y$ and the column at $z$.
 
 Put $c=3/2$, the semiperimeter of the triangle. For $f\in\mathcal L$ write
 \begin{equation}\label{eq:bits}
@@ -237,16 +246,24 @@ $\mathcal P\subseteq\mathcal H$,
   \inf_{H\in\mathcal P} h_H(A+\lambda V) -
   \sup_{f\in\mathcal L} h_f(A)\le a/2 .
 \end{equation}
+The same bounds hold when the infimum is taken over any nonempty
+family of pairs $(H,\tau)$, using $h_{H,\tau}$ for each pair.
+Moreover, for any two such pairs $(H,\tau)$ and $(G,\sigma)$,
+\begin{equation}\label{eq:individual}
+  0.15a-5.8<h_{H,\tau}(A+\lambda V)-h_{G,\sigma}(A)\le a/2 .
+\end{equation}
 Thus the gap exceeds any prescribed $K>0$ for all sufficiently
 large $a$. For $a=64$, the sharper lower bound $J(g_{64})$ in
 Section~\ref{sec:amplify} gives a gap of more than five bits.
-For any norm $N$ and $\varepsilon>0$ there exists $\delta>0$ such that
+For any seminorm $N$ and $\varepsilon>0$ there exists $\delta>0$ such that
 for every real $0\le u<\delta$, the matrix $A+uV$ has the same strict
 signs as $A$ and $N(uV)<\varepsilon$. Thus each rational $0<\lambda<\delta$ gives a rational
 uniform realization $B=A+\lambda V$ with the entire segment inside this
 neighborhood.
 \end{theorem}
 
+The extension to variable triangles follows by pulling each system
+back to the fixed triangle, as in Appendix~\ref{sec:sites}.
 The lower bound holds in particular for the price increase in
 any single planar system. We may take $\mathcal P=\mathcal H$ or
 let $\mathcal P$ depend on $\lambda$. The supremum includes the equal-weight
@@ -273,7 +290,9 @@ realizations, so Theorem~\ref{thm:minimum} gives identical
 local minimum curves.
 
 \paragraph{How the gap arises.}
-The Walsh comparison of Section~\ref{sec:walsh} gives a gain of more
+In Section~\ref{sec:walsh} we compute a rectangle price by moving
+indices along two intersecting lines and interchanging the endpoints
+with local Walsh maps. The resulting comparison gives a gain of more
 than $0.18088$ bits over the benchmark for a list of two bases. This
 one-copy estimate falls short of the threshold in
 Theorem~\ref{thm:transfer}. We therefore take tensor powers only
@@ -656,8 +675,8 @@ $f(\colt(W_t))\ge m_t t^\beta$. Combining
 
 \subsection{A matching entropy bound}\label{sec:entropy}
 Use the singleton weights $\theta=(x,y,\beta)$ of
-Theorem~\ref{thm:minimum}. The spectral theorem
-of Christandl, Vrana and Zuiddam
+Theorem~\ref{thm:minimum}. The spectral theorem of
+Christandl, Vrana and Zuiddam
 \cite[Definitions~3.15--3.16, Theorems~3.19 and~3.30, Corollary~3.31]{CVZ}
 applies to all singleton distributions, including zero label weights.
 On nonzero arrays $Q_\theta$ is two to the supremum of the weighted
@@ -675,8 +694,9 @@ If $\colt(W)=0$ the upper bound follows at once. Otherwise use
 complex tensor and singleton weights, the logarithm of the quantum
 functional is at most the minimum, over choices of bases, of the
 maximum weighted marginal entropy of a probability distribution
-on the resulting support. We need only the upper bound in the
-displayed coordinates of $W$. The support consists of $(j,j,i)$
+on the resulting support. We use only the bound in the displayed
+coordinates of the square matrix $W$. Appendix~\ref{sec:cvz-proof}
+proves this case together with all the preceding spectral properties. The support consists of $(j,j,i)$
 with $W_{ij}\ne0$, so the two label marginals coincide. With natural logarithms there
 is a probability matrix $P$ supported on the nonzero entries of
 $W$, with column sums $v$ and row sums $w$, such that
@@ -1220,7 +1240,7 @@ None of the choices of the support or its entries used $f$.
 Take $A$ from Theorem~\ref{thm:low} and put $J(g)=c\log_2(2^{g/c}-1)$
 for $g>0$.
 \begin{theorem}[Transfer from a direction]\label{thm:transfer}
-For each rational $V$ of the same size, each norm $N$ and each
+For each rational $V$ of the same size, each seminorm $N$ and each
 $\varepsilon>0$, there is a $\delta\in(0,\varepsilon]$ such that
 $[0,\delta)$ gives sign and displacement control as in
 Theorem~\ref{thm:main}. For any $f\in\mathcal L$, $g>0$ and
@@ -1449,7 +1469,7 @@ for its normalized value. Put $\Phi(0)=0$.
 \draw[thick] (Ba)--(Bb) (Bc)--(Bd) (Ba)--(Bd) (Bb)--(Bc);
 \draw[thin,densely dashed] (Ba)--(Bc) (Bb)--(Bd);
 \foreach \z in {A,B}{
-  \foreach \pt/\pos/\lab in {a/left/x,b/left/x',c/right/y,d/right/y'}{
+  \foreach \pt/\pos/\lab in {a/left/x',b/left/x,c/right/y',d/right/y}{
     \fill (\z\pt) circle(1.7pt) node[\pos] {$\lab$};
   }
 }
@@ -1467,14 +1487,11 @@ These four solid segments each have weight $k/2$ in
 Figure~\ref{fig:plane} shows the pairing. Take complex matrices $M,N$
 with the same row and column index sets and with $v_f(M),v_g(N)>0$.
 
-Adjoin trivial legs to place both lists on the same five points.
-Each price in bits stays fixed. The normalizing semiperimeter changes
-from $c$ to $\Delta$, so their product has value
-$2^{h_f(M)/\Delta}2^{h_g(N)/\Delta}$ by \cite[Theorem~1.1]{ATG}.
-At $O$, contract the
-two column indices by the linear map $e_i\otimes e_j\mapsto
-\mathbf 1_{i=j}$. Deleting the trivial central leg and using
-\eqref{eq:contraction} gives
+Group the two column legs at $O$. The product of the two lists
+has bit price $h_f(M)+h_g(N)$. At $O$ contract the column indices
+by the linear map $e_i\otimes e_j\mapsto\mathbf 1_{i=j}$.
+Deleting the trivial central leg and using \eqref{eq:contraction}
+gives
 \begin{equation}\label{eq:pairing-bound}
   \Phi(C_{M^{\top}N})\le 2^{(h_f(M)+h_g(N))/\Delta}.
 \end{equation}
@@ -1486,14 +1503,157 @@ For every $H\in\mathcal H$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-The rectangle value also appears in \cite[Theorem~2.2]{FFT}.
-To cover every ordinary system here, we use the Gaussian cut formula
-of \cite[Theorem~A.1]{ATG}. By Proposition~\ref{prop:cuts}, applying
-invertible Walsh maps and rescaling by $1/n$ gives the indicator $X$
-of an additive subgroup of $G^4$. This preserves $\Phi$ and meets
-the finite abelian code hypothesis of that formula.
+The rectangle value appears in \cite[Theorem~2.2]{FFT}.
+We use the weighted swap of \cite[Section~2.3]{FFT}. Two long diameters let us work directly with the price at each
+placement. Write $w(A,B,C)$ for half the sum of the three distances,
+$AB$ for the distance from $A$ to $B$, and $V(X)=2^{H(X)}$ for the
+unnormalized value of a nonzero tensor. Set $V(0)=0$.
 
-We apply the formula to $X$, so we compute the cut ranks in
+First, suppose that the coordinates at $A,B$ separately determine
+a common label with $n$ possibilities on the support of $X$. Adjoining
+a copy at $C$ costs at most a factor
+\begin{equation}\label{eq:placed-copy}
+  n^{w(A,B,C)-AB}
+\end{equation}
+in $V$, with all other legs left in place. To see this, apply the
+interpolation in Lemma~\ref{lem:slices} at the three indicated sites.
+A sum of $M$ products of local maps there can be implemented by a
+shared $M$-label on $A,B,C$. Each map uses the label to select its
+matrix, then the label is summed out. The resulting factor in $V$ is
+$M^{w(A,B,C)}$. The power argument for a minimal slice therefore
+still applies, since $(mR+1)^{w(A,B,C)/m}$ tends to one. The two slices
+in Lemma~\ref{lem:copy} now give the copied tensor together with
+a free $n$-wire on $A,B$, at cost $(4n)^{w(A,B,C)}$. Using a single
+$n^m$-label for $m$ copies removes the factor $4^{w(A,B,C)}$
+after taking $m$th roots. Dividing by the wire value proves
+\eqref{eq:placed-copy}.
+
+Write $F(A,B;C,D)$ for $V(C_W)$ with the first repeated index at
+$A,B$ and the second at $C,D$. Copying the first index to $P$ and
+contracting its old copy at $A$ gives
+\[
+ F(P,B;C,D)\le F(A,B;C,D)n^{w(A,B,P)-AB}.
+\]
+We may move the other index in the same way. Starting from two
+independent wires, copy both indices to $Z$ and contract against $W$.
+This gives
+\[
+ F(A,B;C,D)\le n^{w(A,B,Z)+w(C,D,Z)}.
+\]
+If $Z$ lies on both segments, the copies are free. Starting instead
+from $C_W$ and contracting the copies against the entrywise reciprocals
+of $W$ recovers the independent wires. Hence in this case
+$F(A,B;C,D)=n^{AB+CD}$. For our rectangle, copying to the center
+immediately gives the upper bound $n^3$.
+
+For the reverse inequality we use the local restriction
+\begin{equation}\label{eq:swap}
+ F(P,V;R,U)\le F(P,A;R,B)F(A,U;B,V).
+\end{equation}
+In the site lists $V$ denotes a point. The input phases have
+coefficients $W_{ij}$ and $W_{\ell m}$ on their repeated indices.
+At $A,B$ pair the two incoming legs against $W$. Apply the Walsh
+matrix at the remaining four sites $P,R,U,V$, with respective output
+labels $x,y,u,v$. Including one scalar factor, the result is
+\[
+ n^{-3}\!\sum_{i,j,\ell,m}
+ W_{xi}W_{yj}W_{i\ell}W_{jm}W_{u\ell}W_{vm}W_{ij}W_{\ell m}
+ =\mathbf 1_{x=v}\mathbf 1_{y=u}W_{xy}.
+\]
+Indeed the $m$-sum forces $\ell=j+v$ and supplies a factor $n$.
+The remaining character in $i,j$ is
+$W_{x+v,i}W_{y+u,j}W_{uv}$, proving \eqref{eq:swap} by orthogonality.
+
+Translate the coordinate system so that $O=(0,1)$. Let $s=\sqrt3$.
+Write $r_\pm(t)=(\pm st/2,t/2)$, $A=r_-(1)$, $B=r_+(1)$, and
+$A' = (-s/2,3/2)$, $B'=(s/2,3/2)$. For $T\ge2$ choose
+\[
+ P=r_-(T),\quad R=r_+(T),\quad U=r_+(-T),\quad V=r_-(-T).
+\]
+Figure~\ref{fig:rays} shows both factors and the effect of the swap.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.85cm,font=\small,>=Stealth]
+\foreach \n in {0,1,2}{
+  \begin{scope}[shift={(6.65*\n,0)}]
+    \coordinate (P\n) at (-2.598,1.5);
+    \coordinate (R\n) at (2.598,1.5);
+    \coordinate (A\n) at (-.866,.5);
+    \coordinate (B\n) at (.866,.5);
+    \coordinate (U\n) at (-2.598,-1.5);
+    \coordinate (V\n) at (2.598,-1.5);
+    \coordinate (Z\n) at (0,0);
+  \end{scope}
+}
+\coordinate (S) at (-.866,1.5);
+\coordinate (T) at (.866,1.5);
+\draw[thin,dashed] (A0)--(S) (B0)--(T);
+\draw[->,thin] (S)--(P0);
+\draw[->,thin] (T)--(R0);
+\draw[thick] (P0)--(A0) (R0)--(B0);
+\draw[thick] (A1)--(U1) (B1)--(V1);
+\draw[densely dashed] (A1)--(Z1)--(B1) (U1)--(Z1)--(V1);
+\draw[thick] (P2)--(V2) (R2)--(U2);
+\foreach \n in {0,2}{
+ \fill (P\n) circle (1.6pt) node[above] {$P$};
+ \fill (R\n) circle (1.6pt) node[above] {$R$};}
+\foreach \n in {1,2}{
+ \fill (U\n) circle (1.6pt) node[below] {$U$};
+ \fill (V\n) circle (1.6pt) node[below] {$V$};
+ \fill (Z\n) circle(1.6pt) node[below=3pt] {$Z$};}
+\foreach \n in {0,1}{
+ \fill (A\n) circle (1.6pt);
+ \fill (B\n) circle (1.6pt);}
+\node[below] at (A0) {$A$};
+\node[below] at (B0) {$B$};
+\node[above] at (A1) {$A$};
+\node[above] at (B1) {$B$};
+\draw[fill=white] (S) circle (1.8pt) node[above] {$A'$};
+\draw[fill=white] (T) circle (1.8pt) node[above] {$B'$};
+\node at (0,-2.5) {$F(P,A;R,B)$};
+\node at (6.65,-2.5) {$F(A,U;B,V)$};
+\node at (13.3,-2.5) {$F(P,V;R,U)$};
+\node at (3.32,0) {$\times$};
+\node at (9.97,0) {$\ge$};
+\end{tikzpicture}
+\caption{The two inputs and the output of the swap for $T=3$,
+with $Z=(0,0)$. Solid segments join the two copies of each label.
+On the left the arrows move the upper rectangle endpoints outward.
+In the middle the dashed segments indicate copying both labels to
+$Z$. On the right both segments contain $Z$, so the phase costs
+exactly the sum of their lengths times $\log_2 n$ in bits.}
+\label{fig:rays}
+\end{figure}
+
+The two segments on the left of \eqref{eq:swap} meet at $(0,0)$,
+so the left side is $n^{4T}$. Put
+\[
+ d_T=\sqrt{(T-3/2)^2+3/4},\qquad e_T=\sqrt{(T-1/2)^2+3/4}.
+\]
+Moving $A',B'$ to $P,R$ costs at most $n^{d_T+T-2}$, since
+$A'P=B'R=d_T$ and $AP=BR=T-1$. Copying to $(0,0)$ bounds the
+second factor in \eqref{eq:swap} by $n^{e_T+T+1}$ since
+$AU=BV=e_T$. We obtain
+\[
+ n^{4T}\le F(A',A;B',B)n^{d_T+e_T+2T-1}.
+\]
+Given $\varepsilon>0$, take $T=2+1/\varepsilon$.
+For $t\ge T-2$, squaring gives $\sqrt{t^2+3/4}\le t+\varepsilon/2$,
+so $d_T+e_T\le 2T-2+\varepsilon$. Thus
+$F(A',A;B',B)\ge n^{3-\varepsilon}$ for every $\varepsilon>0$.
+Taking the limit and raising the resulting value $n^3$ to the power
+$1/\Delta$ proves the formula.
+\end{proof}
+
+\paragraph{The cut formula for this code.}
+The Gaussian formula of \cite[Theorem~A.1]{ATG} computes prices
+of abelian codes from half-space cuts. For the code here we can now
+deduce its calibrated form directly. Proposition~\ref{prop:cuts}
+transforms $C_W$ by invertible local maps and a nonzero rescaling
+to an indicator $X$ of an additive subgroup of $G^4$.
+Both tensors have the same price.
+
+We first compute the cut ranks of $X$ in
 these transformed coordinates. Its
 entries at $(a,b,c',d')$ are $\mathbf 1_{a=b}\mathbf 1_{a+c'=d'}$.
 Every singleton flattening contains an identity matrix of order $n$.
@@ -1505,17 +1665,20 @@ columns $(0,u)$ give the identity. Separating the lower from the
 upper endpoints gives rank $n^2$, since row $(s,u)$ has its unique
 one in column $(s,s+u)$, with distinct columns for distinct rows.
 
-For a standard planar Gaussian $G_0$ and corner positions $p_i$,
-let $I_z=\{i:G_0\cdot p_i>z\}$ and let $r_X(I_z)$ be the rank across
-this cut, one for trivial cuts. The external formula is
-\[
-  H(X)=\frac{\sqrt{2\pi}}{2}\,\mathbb E\int_{\R}\log_2 r_X(I_z)\,dz.
-\]
-Only thresholds between the extreme projections matter. On this interval the integral
-followed by normalized expectation is linear on functions of the
-four indicators of membership in $I_z$. For a wire its crossing indicator integrates
-to the wire length under this normalization
-\cite[Theorem~A.1 and the two-point case following it]{ATG}.
+A line gives four bits, one for each corner in the open half-plane
+above a projection threshold. Let $M$ be any linear functional
+on functions of these bits that depends only on realizable patterns
+and takes the four wire crossing indicators $12,34,14,23$ to their
+lengths $1,1,2,2$. The Gaussian integral in
+\cite[Theorem~A.1 and the two-point case following it]{ATG}
+is one motivation for these conditions. A finite choice gives
+weight $(\sqrt3-1)/2$ to each singleton, $2-\sqrt3$ to
+$\{1,3\}$ and one to $\{1,2\}$, with zero weight elsewhere.
+These six patterns all occur. Indeed, the projections at the
+corners may be any $x,y,z,w$ with $x+w=y+z$ up to a common shift.
+Take the projection vector $((z-x)/\sqrt3,x-y)$ in the centered
+coordinates. Its four projections are the prescribed numbers
+minus $(x+w)/2$, so shifting the threshold gives the same bits.
 
 Let $\chi_{ij}$ be one when corners $i,j$ lie on different sides
 of the threshold and zero otherwise. On every such cut the log rank is
@@ -1529,9 +1692,10 @@ cuts all four. A cut separating the two diagonals cannot arise,
 since both opposite pairs have the same projection sum. If one
 pair lay strictly above the threshold and the other at or below it,
 these sums would be strictly ordered.
-The trivial cuts give zero. Integrating \eqref{eq:cut-cost} gives
-$k(1+1+2+2)/2=3k$, as required.
-\end{proof}
+The trivial cuts give zero. Applying $M$ to \eqref{eq:cut-cost}
+gives $k(1+1+2+2)/2=3k$. This equals $H(X)$ by
+Lemma~\ref{lem:cut-price}, proving the calibrated cut formula for
+every code in this sequence with a common choice of $M$.
 
 \begin{theorem}[Two-basis excess]\label{thm:rectangle}
 Let $k\ge1$ and $H\in\mathcal H$. Write $f$ for the normalized
@@ -1689,6 +1853,11 @@ Consequently
  \le h_H(B)-h_H(A)\le L/2=a/2
 \]
 by \eqref{eq:variation}. Only $A$ needs to be uniform.
+Pulling each system back to the fixed triangle proves the family
+version. For \eqref{eq:individual}, take the singleton $(H,\tau)$
+after perturbation. Before perturbation, $h_{G,\sigma}(A)$ is
+at most the local supremum, which gives the lower bound. For the
+upper bound apply \eqref{eq:variation} to the two induced evaluations.
 \end{proof}
 
 \paragraph{Conclusion.}
@@ -1697,33 +1866,412 @@ of the positive principal blocks. One well-chosen real sample suffices. For unre
 and at most $k$ positive blocks, the optimal number of fixed
 rational sample positions is $2k$.
 For the two rational realizations $A,B$ in Theorem~\ref{thm:main},
-the equal-weight quantum prices agree, yet
-$h_H(B)-h_H(A)>0.15a-5.8$ bits for every $H\in\mathcal H$.
+the equal-weight quantum prices agree. By \eqref{eq:individual},
+every planar price of $B$ exceeds every planar price of $A$ by
+more than $0.15a-5.8$ bits on ordered unit equilateral triangles.
+The two systems and triangles can be chosen independently.
 Thus the three local rules and multiplicativity alone cannot force
 this increase.
 
 \paragraph{Formalization and verification.}
-The Lean proofs derive the local lower bound, including copying,
-directly from the evaluation rules. For attainment they use the
-cited quantum spectral properties, scalar-marginal values and
-support bound as inputs. The recovery proofs for the numerical
-curve include the construction of rational lists, the trace
-argument and the norm bound. For planar separation they assume the
-spectral laws and the calibrated Gaussian cut formula and work with
-any nonempty family satisfying them. Lean does not prove the cited
-existence theorems.
+The Lean proofs construct the singleton quantum functional from
+finite arrays and derive the spectral and entropy estimates in
+Appendix~\ref{sec:cvz-proof}. They include the rational lists and
+the trace and norm arguments in the recovery results.
+For separation, the proofs derive the comparison from the
+placement laws for each system, including the independent choices
+in \eqref{eq:individual}. The rectangle argument needs no Gaussian
+formula. To show that the full family is nonempty, the Lean proof
+applies the existence theorem of \cite{ATG,OAILean} over $\C$.
 
-The project is at \url{https://github.com/ixixi/atg-papers}.
-The version identifier for the accompanying Lean sources is the
-tag \texttt{v1.0.1}. Use \texttt{FORMALIZATION.md} at that tag
-to match paper labels to declarations
-and external inputs. From its root run \texttt{lake build ATG},
-then \texttt{lake env lean checks/Verify.lean} for the types,
+The source of this version (A, v1.1) is in
+\url{https://github.com/ixixi/atg-papers}.
+The index \texttt{FORMALIZATION.md} matches paper labels to
+declarations. The verification instructions in \texttt{checks/A}
+give the pinned dependencies and the commands to inspect the types,
 proof terms and axiom dependencies.
 
 \paragraph{AI assistance.}
 AI systems proposed candidate results and contributed to drafting,
 formalization and checks of the mathematics and exposition.
+
+\appendix
+\section{The singleton quantum functional}\label{sec:cvz-proof}
+
+We give a finite-dimensional proof of the properties of the singleton
+quantum functional used in Section~\ref{sec:entropy}. For the original
+formulation and spectral properties see
+\cite[Definitions~3.15--3.16, Theorems~3.19 and~3.30,
+Corollary~3.31]{CVZ}. We also prove the support estimate needed for
+labelled lists, a case of \cite[Theorem~3.34]{CVZ}. The key step is to
+find local unitary coordinates and three probability vectors that give
+a sharp upper bound on every local image. This step is related to the
+support formula of \cite[Theorem~I.1]{SDW}.
+
+Fix nonnegative weights $\theta=(x,y,\beta)$ summing to one. Use
+natural logarithms, $H(p)=-\sum_i p_i\ln p_i$ with zero terms
+omitted, and write
+\[
+ S_\theta(p,q,r)=xH(p)+yH(q)+\beta H(r).
+\]
+The first marginal of an array $T$ has entries
+$\sum_{j,k}T_{ijk}\overline{T_{i'jk}}$. The other marginals are
+defined cyclically. Each has trace $\|T\|^2=\sum_{i,j,k}|T_{ijk}|^2$.
+An isometry on one factor preserves the other two marginals, so local
+unitaries can diagonalize all three at once.
+
+Call $T$ a state with probabilities $p,q,r$ if it has norm one and
+its marginals are diagonal with these entries. Let $Q(X)$ be the
+supremum of zero and all $\exp S_\theta(p,q,r)$ for states obtained
+from $X$ by three linear maps to arbitrary finite-dimensional spaces.
+Then $Q(0)=0$ and $Q$ is monotone by composition. For $X\ne0$,
+write $F(X)$ for the same supremum with the maps required to be
+square and invertible. Normalizing and diagonalizing gives
+$0<F(X)\le Q(X)$. In particular $\ln F(X)$ is the supremum of the
+weighted entropies of the normalized marginal spectra over invertible
+local changes of coordinates. We will show $Q(X)=F(X)$.
+
+\paragraph{An upper bound on every image.}
+Suppose probability vectors $p,q,r$ satisfy, whenever $X_{ijk}\ne0$,
+\begin{equation}\label{eq:cvz-cost}
+ p_iq_jr_k>0,\qquad
+ -x\ln p_i-y\ln q_j-\beta\ln r_k\le L.
+\end{equation}
+We claim $Q(X)\le \exp L$. In particular uniform probabilities give
+the finite upper bound $d_1^x d_2^y d_3^\beta$ for a nonzero array
+of dimensions $d_1,d_2,d_3$. Equality holds if all three marginals
+are positive multiples of the identity, by normalizing $X$.
+
+Take a state $T=(A\otimes B\otimes C)X$. If $A$ has column set $I$
+and row set $D$, embed its range space in $\C^{I\sqcup D}$ by the
+$D$ coordinates. Append zero columns indexed by $D$ and extend $p$
+by zeros there. Order the columns by decreasing extended probability
+$\tilde p$, breaking ties arbitrarily. Apply Gram--Schmidt in this
+order, filling the positions of dependent columns with an orthonormal
+basis of the orthogonal complement of the column span. Writing the
+embedded output in this basis gives an isometry $U$ with
+\[
+ (UA)_{\ell i}\ne0 \quad\Longrightarrow\quad \tilde p_\ell\ge p_i .
+\]
+Do the same for $B,C$, obtaining $V,W$. A nonzero entry of
+$Z=(U\otimes V\otimes W)T$ has a nonzero summand from the support of
+$X$. Thus \eqref{eq:cvz-cost} holds for $Z$ with the extended
+probabilities.
+
+If the first marginal of $T$ has diagonal $s$, that of $Z$ has
+diagonal $s'_\ell=\sum_i|U_{\ell i}|^2s_i$. The squared moduli have
+column sums one and row sums at most one. Concavity of $-t\ln t$
+with the missing weight placed at zero gives $H(s')\ge H(s)$.
+The two other diagonals obey the same inequality. Now average
+\eqref{eq:cvz-cost} for $Z$ against $|Z_{\ell mn}|^2$. Its three
+marginals as a probability law are the three diagonals just computed.
+Gibbs' inequality $H(s')\le-\sum_{s'_\ell>0}s'_\ell\ln\tilde p_\ell$
+and its two counterparts bound the score of $T$ by $L$, as claimed.
+
+\paragraph{A minimum with prescribed exponents.}
+Fix $X\ne0$ and positive real numbers $a,b,c$. Put
+$D_a(p)=\operatorname{diag}(p_i^{a/2})$. Minimize $\|Y\|^2$ subject to
+\begin{equation}\label{eq:cvz-min}
+ Z=(U\otimes V\otimes W)X
+   =(D_a(p)\otimes D_b(q)\otimes D_c(r))Y ,
+\end{equation}
+where $U,V,W$ are unitary and $p,q,r$ are nonnegative vectors,
+each of sum at most one. Uniform probabilities give a feasible
+point. The constraints are closed and each bounded sublevel is
+compact. Write $d>0$ for the minimum and put $T=Y/\sqrt d$ at a
+minimizer. We show that $T$ is a state with probabilities $p,q,r$.
+
+Set $B=(D_a(p)\otimes 1\otimes 1)T$ and suppress the other two factors
+in maps acting only on the first. If $SB=D_a(s)R$ with $S$ unitary,
+$s\ge0$ and $\sum_j s_j\le1$, then $\|R\|^2\ge1$. Indeed, replacing
+$U,p,Y$ by $SU,s,\sqrt d\,R$ in \eqref{eq:cvz-min} gives another
+feasible point. Write the first marginal of $B$ as
+$E\operatorname{diag}(m)E^*$ with $E$ unitary. For the first
+marginal diagonal $t$ of $T$ we have
+\[
+ w_{ij}=|E_{ij}|^2,\qquad
+ \sum_j w_{ij}m_j=p_i^a t_i,\qquad \sum_i t_i=1.
+\]
+Set $s_j=m_j^{1/(a+1)}$. For $p_i>0$, weighted arithmetic--geometric
+mean gives
+\[
+ (a+1)s_j\le m_j/p_i^a+a p_i ,
+\]
+with equality exactly when $m_j=p_i^{a+1}$. Average in $j$ to get
+\begin{equation}\label{eq:cvz-row}
+ (a+1)\sum_jw_{ij}s_j\le t_i+a p_i .
+\end{equation}
+For $p_i=0$ the left side vanishes, since $w_{ij}>0$ then forces
+$m_j=0$. Summing in $i$ gives $\sum_j s_j\le1$ by double
+stochasticity. Factor $E^*B=D_a(s)R$ by dividing the nonzero
+slices and keeping the zero slices zero. Their squared norms in $R$
+are $s_j$, so $1\le\|R\|^2=\sum_j s_j\le1$.
+
+Consequently every row in \eqref{eq:cvz-row} is an equality. For
+$p_i=0$ this gives $t_i=0$. For $p_i>0$ it gives $m_j=p_i^{a+1}$
+whenever $E_{ij}\ne0$, hence $t_i=p_i$. In particular
+$E\operatorname{diag}(m)=\operatorname{diag}(p_i^{a+1})E$.
+The first marginal of $B$ is diagonal. Undoing the scaling on the
+positive coordinates shows that the first marginal of $T$ is
+$\operatorname{diag}(p)$, since every remaining slice of $T$ is
+zero. Cyclically the other two marginals have the required form.
+In particular all three vectors sum to one. Replacing each zero
+diagonal scaling by one leaves \eqref{eq:cvz-min} unchanged. We can
+therefore obtain $T$ from $X$ by invertible local maps.
+
+\paragraph{A sharp bound in a single choice of bases.}
+The law $\mu_{ijk}=|T_{ijk}|^2$ has marginals $p,q,r$. On its
+support, $|Z_{ijk}|^2=d\,p_i^a q_j^b r_k^c\mu_{ijk}$. Applying
+Gibbs' inequality to $\mu$ and $|Z_{ijk}|^2/\|X\|^2$ gives
+\[
+ \ln d-aH(p)-bH(q)-cH(r)
+ =\sum_{\mu_{ijk}>0}\mu_{ijk}\ln\frac{|Z_{ijk}|^2}{\mu_{ijk}}
+ \le\ln\|X\|^2 .
+\]
+For each integer $n\ge0$ take $(a,b,c)=n\theta+(1,1,1)$.
+These exponents stay positive even at a zero weight. Using
+$\exp S_\theta(p,q,r)\le F(X)$ and $H(p)\le\ln d_1$, and likewise
+for $q,r$, gives $d\le M F(X)^n$ with $M=\|X\|^2d_1d_2d_3$.
+Thus for every entry
+\[
+ |Z_{ijk}|^2\le M\min\{1,F(X)p_i^xq_j^yr_k^\beta\}^{\,n},
+\]
+where a power with zero exponent is one. Here the bound by $M$
+itself follows from unitarity.
+
+For each $n$ these inequalities define a nonempty closed set of
+unitaries and probability vectors in a fixed compact space. The sets
+are nested, so one choice works for all $n$. On the support of the
+resulting $Z$ we must have $F(X)p_i^xq_j^yr_k^\beta\ge1$.
+At a factor of weight zero we may now take uniform probabilities.
+This proves \eqref{eq:cvz-cost} for $Z$ with $L=\ln F(X)$. Hence
+$Q(X)=Q(Z)\le F(X)$, giving the desired equality. In particular
+$Q$ is the singleton quantum functional $Q_\theta$.
+
+\paragraph{Sums and products.}
+For two nonzero inputs take the preceding bases separately. Product
+probabilities add the bounds in \eqref{eq:cvz-cost} on a tensor
+product. For a direct sum with respective values $A,B>0$, assign
+the two blocks masses $A/(A+B)$ and $B/(A+B)$ in each probability
+vector. The new bound is $\ln(A+B)$ on both blocks because the weights
+sum to one. This proves the upper inequalities for products and sums.
+
+Conversely the product of two attainable states has product
+probabilities, so its score is the sum of the scores. For states
+with scores $\ln u,\ln v$ take their direct sum scaled on the two
+blocks by $\sqrt{u/(u+v)}$ and $\sqrt{v/(u+v)}$. This is attainable
+by block diagonal maps. With $\lambda=u/(u+v)$ its score is
+\[
+ \lambda\ln u+(1-\lambda)\ln v+H(\lambda,1-\lambda)=\ln(u+v).
+\]
+Taking suprema proves the reverse inequalities. Products with zero
+vanish and a zero summand can be inserted or removed by local maps.
+
+\paragraph{The support estimate for lists.}
+Assume $\alpha=x+y>0$ and $\beta>0$. For the square coordinate matrix $W$ of Section~\ref{sec:entropy}
+with $\colt(W)\ne0$, choose a
+probability matrix $P$ on the nonzero entries of $W$ maximizing
+$L=\alpha H(v)+\beta H(w)$, where $v,w$ are its column and row sums.
+A maximizer exists by compactness and continuity. Fix any allowed
+entry $(i,j)$ and vary $P$ toward the point mass there, with mixing
+parameter $t\ge0$. For any real $M$ let $c_M(u)=-\ln u$ for $u>0$
+and $c_M(0)=M$. At coordinates initially zero replace $-u\ln u$ by
+$(M-1)u$, which is a lower bound for all sufficiently small $u\ge0$.
+The modified objective agrees at $t=0$ and has nonpositive right
+derivative there. For the column entropy its derivative is
+$\sum_\ell(c_M(v_\ell)-1)(\mathbf1_{\ell=j}-v_\ell)
+=c_M(v_j)-H(v)$. The row entropy gives the analogous expression, so
+\[
+ \alpha c_M(v_j)+\beta c_M(w_i)\le L .
+\]
+Since $M$ is arbitrary and both weights are positive, $v_j,w_i>0$.
+Thus \eqref{eq:cvz-cost} holds on every $(j,j,i)$ in the support of
+$\colt(W)$ with probabilities $v,v,w$. This gives \eqref{eq:support}.
+
+\section{The normalization at the sites used here}\label{sec:sites}
+
+We describe the passage from an ordinary spectral system to the
+prices used in Section~\ref{sec:rectangle}. For a tensor $X$ with
+a finite list of legs $I$, let $H(X;p)$ denote its bit price when
+leg $i$ is placed at $p_i$. Coincident legs are grouped at each
+site. We write $\delta(S)$ for the price of the common binary
+index on a finite set $S$.
+
+\paragraph{Compatibility.}
+The only initial conditions are the binary wire law and ordinary
+spectrality with compatibility. More explicitly, at each finite
+set $S$ of at least two distinct sites, take a positive scale $c_S$
+and a normalized spectral point $\varphi_S$. For every placement
+$p:I\to S$ and nonzero $X$, require
+\[
+ H(X;p)=c_S\log_2\varphi_S(X_p),
+\]
+where $X_p$ groups the legs in each fiber and inserts a trivial
+leg at any unused point of $S$. This must hold in every containing
+set. The binary wire price is its Euclidean length. We adopt the
+formal convention of setting the log price at zero to zero in this
+description. Its multiplicative value is always zero.
+The common binary index gives $c_S=\delta(S)$.
+
+These conditions already give the transport and diameter bounds
+used in the placement results of \cite{OAILean}. Group both
+placements into a common finite set containing at least two points.
+A leg of dimension $d_i$ can be relocated from $p_i$ to $q_i$ by
+contraction with a $d_i$-wire. Summing the costs and reversing the
+relocations gives
+\[
+ |H(X;p)-H(X;q)|\le\sum_i d(p_i,q_i)\log_2 d_i .
+\]
+Projection of the common binary index onto any pair yields a
+wire, so $\delta(S)\ge\operatorname{diam} S$. A nonzero tensor
+concentrated at one point has price zero. Conversely, the
+placement laws give the displayed compatibility by grouping into
+the distinct sites and using their normalized spectral point.
+
+In particular, one can multiply the values $V$ at two unequal sets
+of sites by first adding missing sites with trivial legs. To apply
+a product of local maps, collect all indices at each point into a
+single coordinate there. Each matrix entry can then depend on the
+whole input and output coordinate at that point. A product of
+several factors at one point is still just one matrix entry.
+This explains why the contractions and local changes used in the
+proof work also when auxiliary points coincide.
+
+\paragraph{A triangle.}
+The general normalization is known from \cite[Theorem~1.1]{ATG}.
+Here are details for the few shapes needed in the proof. We use
+the results on placements in \cite{OAILean} that prices are jointly
+convex, nonincreasing under degeneration, and that the diagonal
+price is monotone under inclusion, submodular on intersecting sets,
+and at most the semiperimeter on three points. We also use the label
+copying bound there, with exponent $\delta(\{i,j,k\})-d(i,j)$ for
+copying a bit from $i,j$ to $k$. This form applies before identifying
+the diagonal price.
+
+Let $C(x,y,z)$ denote the price of the three-site excitation
+$e_{100}+e_{010}+e_{001}$, writing $e_{abc}=e_a\otimes e_b\otimes e_c$.
+Contracting the middle leg against $e_0^*$ gives a wire up to
+relabelling. The excitation is a degeneration of a shared bit by
+taking the constant term of
+$t^{-1}((e_0+t e_1)^{\otimes3}-e_0^{\otimes3})$. Thus
+\[
+ d(x,z)\le C(x,y,z)\le\delta(\{x,y,z\})\le w(\{x,y,z\}).
+\]
+In particular translation does not change $C$, by convexity along
+every line of translations and boundedness above there.
+
+We specialize the construction in Liu
+\cite[proof of Lemma~3.1, equation~(4)]{Liu} to two triangles.
+We keep only three excitation sites in the output. Our four-site
+inequality is
+\begin{equation}\label{eq:uncross}
+ C(x,j,k)+d(i,j)\le C(x,i,j)+C(i,j,k).
+\end{equation}
+Take the product of the two excitations on the right. At $x,k$
+scale $e_1$ by $t\ne0$. At $i,j$ use the following columns in the
+order $00,01,10,11$, taking the first bit from the first excitation.
+\[
+\begin{array}{c|cccc}
+ i & e_0 & t^{-1}e_1 & t^{-1}e_1 & 0\\
+ j & e_{01} & t^{-1}e_{00} & t e_{11}-t^{-1}e_{00} & e_{10}
+\end{array}
+\]
+On expanding the nine terms, the negative powers cancel. Write
+the output indices as $(a,b,(c,v),d)$ at $(x,i,j,k)$. In the
+constant term $b=v$ and the tensor on $(a,c,d)$ in each block $b$
+is $e_{100}+e_{010}+(2b-1)e_{001}$. Copy $b$ to $k$ and correct
+the sign there when $b=0$ and $d=1$. This yields the excitation on
+$x,j,k$ times a bit at $i,j,k$. Subtracting the cost of copying
+from the value of this bit proves \eqref{eq:uncross}.
+
+Following Liu's use of translated rectangles, we form a strip of
+parallelograms, keeping only the left endpoint and the latest pair
+of vertices. Put $h=C(x,y,z)$, $l=w(\{x,y,z\})$, $v=z-x$, $u_n=x+nv$ and
+$w_n=y+nv$. Figure~\ref{fig:strip} shows the step from $n$ to $n+1$.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\coordinate (x) at (0,0);
+\coordinate (y) at (.8,1.65);
+\coordinate (z) at (2.4,0);
+\coordinate (u) at (7.2,0);
+\coordinate (w) at (8,1.65);
+\coordinate (v) at (9.6,0);
+\coordinate (s) at (10.4,1.65);
+\draw[thin] (x)--(y)--(w)--(s)--(v)--(x) (y)--(z);
+\draw[thin,densely dotted] (z)--(3.2,1.65)--(4.8,0)--(5.6,1.65)--(u);
+\draw[thick] (u)--(w)--(v);
+\draw[thick,dashed] (x)--(w);
+\draw[thick] (x)--(s);
+\draw[->] (7.2,-.65)--(9.6,-.65) node[midway,below] {$z-x$};
+\node[left] at (x) {$x$};
+\node[above] at (y) {$y$};
+\node[below] at (z) {$z$};
+\node[below] at (u) {$u_n$};
+\node[above] at (w) {$w_n$};
+\node[below] at (v) {$u_{n+1}$};
+\node[above] at (s) {$w_{n+1}$};
+\foreach \q in {x,y,z,u,w,v,s}{\fill (\q) circle (1.7pt);}
+\end{tikzpicture}
+\caption{One step along the strip. Start with the triangle
+$x,u_n,w_n$. Across the edges $u_nw_n$ and $w_nu_{n+1}$,
+apply \eqref{eq:uncross} first with the translated copy of $x,y,z$
+and then with the other half of the parallelogram. The new triangle
+is $x,u_{n+1},w_{n+1}$. The arrow is the translation vector.}
+\label{fig:strip}
+\end{figure}
+
+Apply \eqref{eq:uncross} twice, to the quadruples
+$(x,u_n,w_n,u_{n+1})$ and $(x,w_n,u_{n+1},w_{n+1})$.
+The two small triangles cost $h$ and at most $l$, respectively.
+Thus $C(x,u_n,w_n)$ increases by at most
+$h+l-d(x,y)-d(y,z)$ per step. The bounds at the endpoints give
+\[
+ n d(z,x)-d(x,y)\le C(x,u_n,w_n)
+ \le d(x,y)+n\bigl(h+l-d(x,y)-d(y,z)\bigr).
+\]
+This forces $h\ge l$, proving equality throughout the two upper
+bounds for $C$. In particular a three-site diagonal costs $l$.
+
+\paragraph{The rectangle.}
+Name the upper left, lower left, upper right and lower right corners
+$A,B,C,D$ in that order. Suppress braces in $\delta$ and $w$.
+Submodularity gives
+\[
+ \delta(ABCD)\le w(ABD)+w(ACD)-d(A,D)=1+\sqrt3 .
+\]
+For the reverse inequality take a point $E$ on the vertical axis
+above the center. By inclusion and submodularity,
+\[
+ w(BDE)\le\delta(ABCDE)
+ \le\delta(ABCD)+w(ACE)-d(A,C).
+\]
+In the coordinates with center $(0,1)$, take $E=(0,T)$ with
+$T=2+1/\varepsilon$. Then $d(B,E)=d(D,E)\ge T-1/2$ and
+$d(A,E)=d(C,E)=d_T\le T-3/2+\varepsilon/2$ by the estimate in
+Lemma~\ref{lem:cut-price}. This gives the matching lower bound as
+$\varepsilon\downarrow0$. Adjoining the center $O$ does not
+change the price. Indeed $\delta(ADO)=d(A,D)=\delta(AD)$, so
+submodularity for $ABCD$ and $ADO$ gives the upper bound and
+inclusion gives the lower bound.
+
+\paragraph{Changing the triangle.}
+The fixed coordinates of Section~\ref{sec:rectangle} impose no
+restriction on the orientation of a system. In the coordinates
+with center $(0,1)$, send a point $(s,t)$ to
+\[
+ z+\left(-\frac{s}{\sqrt3}+t-1\right)(x-z)
+  +\left(-\frac{s}{\sqrt3}-t+1\right)(y-z),
+\]
+where $x,y,z$ are any ordered unit equilateral triangle. The vectors
+$x-z,y-z$ have length one and inner product $1/2$. Expanding the
+squared distance shows that this map is an isometry sending the
+two left corners and the center to $x,y,z$, respectively.
+Pulling a system back by the map gives another compatible
+system. Thus a nonempty family of pairs of systems and triangles
+has the same set of prices on each input as a nonempty family
+of systems on the fixed triangle. This argument does not assume
+that the pullback preserves the original system.
 
 \begin{thebibliography}{10}
 \raggedright
@@ -1764,6 +2312,14 @@ arXiv:2612.02236v1 (2026).
 OpenAI.
 \href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
 Manuscript dated 9 December 2026.
+\bibitem{Liu}
+Y.~Liu.
+\href{https://hexagonmath.org/pdf/2611.00994v2}{Sharp exponential circuit lower bounds for the noncommutative permanent and determinant}.
+Hexagon 2611.00994v2 (26 November 2026).
+\bibitem{OAILean}
+OpenAI.
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/379.md}{\emph{Euclidean tensor geometry and its applications to complexity and combinatorics}}.
+Lean sources, \href{https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/LinearAlgebra/SpectralBooks}{revision 0364b3e0}.
 \bibitem{Euclid}
 OpenAI (with community contributions).
 \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.

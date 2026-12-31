@@ -73,11 +73,12 @@ theorem complex_transfer {A V : Matrix (Fin r) (Fin m) ℂ} {f : Evaluation}
 def prices (P : Evaluation → Prop) (Z : Matrix (Fin r) (Fin m) ℂ) : Set ℝ :=
   {x | ∃ f : Evaluation, P f ∧ x = bits (f (columns Z))}
 
-theorem separate_prices {A V : Matrix (Fin r) (Fin m) ℚ} {g : ℝ} (hg : 0 < g)
+theorem separate_prices_of_direction (Q : Evaluation → Prop)
+    {A V : Matrix (Fin r) (Fin m) ℚ} {g : ℝ} (hg : 0 < g)
     (hA : ∀ f : Evaluation, LocalRules f → 0 < value f A ∧ bits (value f A) ≤ ceiling r m)
-    (hV : ∀ f : Evaluation, Planar f → 0 < value f V ∧ ceiling r m + g ≤ bits (value f V))
+    (hV : ∀ f : Evaluation, Q f → 0 < value f V ∧ ceiling r m + g ≤ bits (value f V))
     {t : ℂ} (ht : t ≠ 0) (P : Evaluation → Prop) (hne : ∃ f : Evaluation, P f)
-    (hP : ∀ f : Evaluation, P f → Planar f) :
+    (hP : ∀ f : Evaluation, P f → Q f) (hQ : ∀ f : Evaluation, Q f → LocalRules f) :
     (∀ f : Evaluation, P f → 0 < f (columns (extend ℂ A + t • extend ℂ V))) ∧
     jump g ≤ sInf (prices P (extend ℂ A + t • extend ℂ V)) -
       sSup (prices LocalRules (extend ℂ A)) := by
@@ -85,12 +86,12 @@ theorem separate_prices {A V : Matrix (Fin r) (Fin m) ℚ} {g : ℝ} (hg : 0 < g
   have aux (f : Evaluation) (hf : P f) :
       0 < f (columns (extend ℂ A + t • extend ℂ V)) ∧
       ceiling r m + jump g ≤ bits (f (columns (extend ℂ A + t • extend ℂ V))) := by
-    have h := hP f hf
-    obtain ⟨ha, hl⟩ := hA f h.1
-    obtain ⟨hv, hu⟩ := hV f h
-    exact complex_transfer h.1.1 h.1.2.1 hg ha hv hl hu ht
+    have h := hQ f (hP f hf)
+    obtain ⟨ha, hl⟩ := hA f h
+    obtain ⟨hv, hu⟩ := hV f (hP f hf)
+    exact complex_transfer h.1 h.2.1 hg ha hv hl hu ht
   have hlo : sSup (prices LocalRules (extend ℂ A)) ≤ ceiling r m := by
-    refine csSup_le ⟨_, f₀, (hP f₀ hf₀).1, rfl⟩ ?_
+    refine csSup_le ⟨_, f₀, hQ f₀ (hP f₀ hf₀), rfl⟩ ?_
     rintro _ ⟨f, hf, rfl⟩
     exact (hA f hf).2
   have hhi : ceiling r m + jump g ≤ sInf (prices P (extend ℂ A + t • extend ℂ V)) := by
@@ -98,6 +99,16 @@ theorem separate_prices {A V : Matrix (Fin r) (Fin m) ℚ} {g : ℝ} (hg : 0 < g
     rintro _ ⟨f, hf, rfl⟩
     exact (aux f hf).2
   exact ⟨fun f hf => (aux f hf).1, by linarith⟩
+
+theorem separate_prices {A V : Matrix (Fin r) (Fin m) ℚ} {g : ℝ} (hg : 0 < g)
+    (hA : ∀ f : Evaluation, LocalRules f → 0 < value f A ∧ bits (value f A) ≤ ceiling r m)
+    (hV : ∀ f : Evaluation, Planar f → 0 < value f V ∧ ceiling r m + g ≤ bits (value f V))
+    {t : ℂ} (ht : t ≠ 0) (P : Evaluation → Prop) (hne : ∃ f : Evaluation, P f)
+    (hP : ∀ f : Evaluation, P f → Planar f) :
+    (∀ f : Evaluation, P f → 0 < f (columns (extend ℂ A + t • extend ℂ V))) ∧
+    jump g ≤ sInf (prices P (extend ℂ A + t • extend ℂ V)) -
+      sSup (prices LocalRules (extend ℂ A)) :=
+  separate_prices_of_direction Planar hg hA hV ht P hne hP (fun _ h => h.1)
 
 /-- Geometry on a real interval. The matrix remains rational at rational
 parameters, and the analytic comparison works on the punctured complex line. -/

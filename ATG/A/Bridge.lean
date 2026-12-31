@@ -58,15 +58,15 @@ theorem universal_bounds {r m : ℕ}
 
 /-- Positive values at arbitrary B for a nonempty planar family suffice.
 Uniformity is used only for A. A single witness bounds both extrema. -/
-theorem extremal_comparison {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
+theorem extremal_local_comparison {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
     {A B : Matrix (Fin r) (Fin m) ℂ} (ha : Uniform A)
     (P : Evaluation → Prop) {f : Evaluation} (hf : P f)
-    (hP : ∀ f : Evaluation, P f → Planar f)
+    (hP : ∀ f : Evaluation, P f → LocalRules f ∧ Multiplicative f)
     (hb : 0 < f (columns B)) :
     sInf (prices P B) - sSup (prices LocalRules A) ≤ bits (f (columns B)) - bits (f (columns A)) ∧
     bits (f (columns B)) - bits (f (columns A)) ≤ Real.logb 2 ((m:ℝ) / r) / 2 := by
   have h := hP f hf
-  have h₁ := (uniform_benchmark hr hrm h.1 h.2.1 (copying_input h.1 h.2.1) ha).1
+  have h₁ := (uniform_benchmark hr hrm h.1 h.2 (copying_input h.1 h.2) ha).1
   have hx : columns A ≠ 0 := by
     intro he
     rw [he, zero_price h.1.1 h.1.2.2] at h₁
@@ -91,7 +91,16 @@ theorem extremal_comparison {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
       (Real.logb_nonneg (by norm_num) (one_le_price hg'.1 hg'.2.2 hy))
   have hB : sInf (prices P B) ≤ bits (f (columns B)) := csInf_le hl ⟨f, hf, rfl⟩
   have hA : bits (f (columns A)) ≤ sSup (prices LocalRules A) := le_csSup hu ⟨f, h.1, rfl⟩
-  exact ⟨sub_le_sub hB hA, one_sided_variation hr hrm h.1 h.2.1 h.1 ha hb⟩
+  exact ⟨sub_le_sub hB hA, one_sided_variation hr hrm h.1 h.2 h.1 ha hb⟩
+
+theorem extremal_comparison {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
+    {A B : Matrix (Fin r) (Fin m) ℂ} (ha : Uniform A)
+    (P : Evaluation → Prop) {f : Evaluation} (hf : P f)
+    (hP : ∀ f : Evaluation, P f → Planar f)
+    (hb : 0 < f (columns B)) :
+    sInf (prices P B) - sSup (prices LocalRules A) ≤ bits (f (columns B)) - bits (f (columns A)) ∧
+    bits (f (columns B)) - bits (f (columns A)) ≤ Real.logb 2 ((m:ℝ) / r) / 2 :=
+  extremal_local_comparison hr hrm ha P hf (fun u h => ⟨(hP u h).1, (hP u h).2.1⟩) hb
 
 theorem log_aspect (k a : ℕ) :
     Real.logb 2 ((((2 : ℕ) ^ ((k+1)*a) : ℕ) : ℝ) / (((2 : ℕ) ^ (k*a) : ℕ) : ℝ)) = a := by

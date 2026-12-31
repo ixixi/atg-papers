@@ -40,10 +40,10 @@ theorem probe_continuous (p : Finset E → ℝ) : Continuous (probe p) := by
   · exact Real.continuous_const_rpow (by positivity)
   exact continuous_const
 
-theorem probe_value (hs : SingletonExistence) (hp : OptimalMix Z b p)
+theorem probe_value (hp : OptimalMix Z b p)
     (hb : 0 < b) (hb' : b < 1) (hc : 0 < c) (hc' : c < 1) :
     probe p c = valueCurve Z (1-c) := by
-  rw [curve_load hs hp hb hb' hc hc',level_expansion hp hc (Subset.refl _)]
+  rw [curve_load hp hb hb' hc hc',level_expansion hp hc (Subset.refl _)]
   exact probe_sum c (Subset.refl _) (fun _ h => (mem_filter.mp h).2)
 
 theorem probe_zero (hp : OptimalMix Z b p) (hb : 0 < b) (hb' : b < 1) :

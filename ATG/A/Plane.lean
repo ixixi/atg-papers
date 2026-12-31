@@ -4,8 +4,8 @@ public import ATG.A.Local
 public import ATG.A.Code
 public import ATG.A.Four
 
-/-! External data from the ordinary planar system, restricted to the configurations
-used here. Neither the pairing inequality nor a Walsh value is a field of the data. -/
+/-! The conditional comparison using the general Gaussian formula.
+The proof from placement laws in Planar/Paired does not need this formula. -/
 
 @[expose] public section
 noncomputable section

@@ -92,9 +92,23 @@ theorem hall_of_avoid {ω : Draws m R d} (hr : r ≤ R)
 
 theorem choose_estimate {i n : ℕ} (h : i ≤ n) :
     (n.choose i : ℝ) ≤ (Real.exp 1 / i * n) ^ i := by
-  refine le_trans ?_ (Real.sum_choose_le_exp_pow h)
-  exact single_le_sum (f := fun j => (n.choose j : ℝ)) (fun _ _ => by positivity)
-    (mem_range.mpr (by omega))
+  obtain rfl | hi := i.eq_zero_or_pos
+  · simp
+  have hn : (0:ℝ) < n := by exact_mod_cast hi.trans_le h
+  have h₁ : (i / (n:ℝ)) ^ i * n.choose i ≤ (i / (n:ℝ) + 1)^n := by
+    rw [add_pow]
+    simpa using single_le_sum
+      (f := fun j => (i / (n:ℝ)) ^ j * 1 ^ (n-j) * n.choose j)
+      (fun _ _ => by positivity) (mem_range.mpr (Nat.lt_succ_of_le h))
+  have h₂ : (i / (n:ℝ) + 1)^n ≤ Real.exp 1 ^ i := by
+    apply le_trans (pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp _) _)
+    rw [← Real.log_le_log_iff (by positivity) (by positivity),Real.log_pow,Real.log_pow,
+      Real.log_exp, Real.log_exp]
+    exact le_of_eq (by field_simp)
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < (i / (n:ℝ)) ^ i)
+  rw [← mul_pow]
+  convert h₁.trans h₂ using 2
+  field_simp
 
 theorem one_size_bound {p : ℕ} (hi : 0 < i) (him : i ≤ m)
     (hiR : 8 * i ≤ R) (hm : 16 * m ≤ R * 8 ^ p) :

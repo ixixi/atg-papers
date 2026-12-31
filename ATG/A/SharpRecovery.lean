@@ -6,7 +6,7 @@ public import ATG.A.Threshold
 
 /-! Sharp uniform statements. The real-valued probes refer to the
 continuous extension, and on the open interval agree with the tensor
-minimum under SingletonExistence. -/
+minimum attained by the singleton quantum functional. -/
 
 @[expose] public section
 noncomputable section
@@ -94,7 +94,7 @@ theorem single_position {s : ℝ} (hs : separatesProfiles s) :
   intro E K E' K' _ _ _ _ _ _ Z Y b c p q hp hb hb' hq hc hc' _ _ he
   exact universal_recovery hs hp hb hb' hq hc hc' (he s (mem_singleton_self _))
 
-theorem exact_tensor_samples (hs : SingletonExistence)
+theorem exact_tensor_samples
     {P : ℕ → ℕ → Prop} {B : Finset ℝ} (hB : ∀ s ∈ B, s ∈ Set.Ioo (0:ℝ) 1)
     (h : Identifies B P)
     {E K E' K' : Type} [Fintype E] [DecidableEq E] [Fintype K]
@@ -109,10 +109,10 @@ theorem exact_tensor_samples (hs : SingletonExistence)
   · intro he
     apply h hp hb hb' hq hc hc' h₁ h₂
     intro s hx
-    rw [probe_value hs hp hb hb' (hB _ hx).1 (hB _ hx).2,
-      probe_value hs hq hc hc' (hB _ hx).1 (hB _ hx).2,he _ hx]
+    rw [probe_value hp hb hb' (hB _ hx).1 (hB _ hx).2,
+      probe_value hq hc hc' (hB _ hx).1 (hB _ hx).2,he _ hx]
   intro hh s hx
-  exact (full_curve hs hp hb hb' hq hc hc').mpr hh _ (sub_pos.mpr (hB _ hx).2)
+  exact (full_curve hp hb hb' hq hc hc').mpr hh _ (sub_pos.mpr (hB _ hx).2)
     (sub_lt_self _ (hB _ hx).1)
 
 theorem uniform_bases {r m : ℕ} {Z : Matrix (Fin r) (Fin m) ℂ}
@@ -129,9 +129,9 @@ theorem uniform_bases {r m : ℕ} {Z : Matrix (Fin r) (Fin m) ℂ}
   exact fun h => ⟨read_uniform hz B h,fun D L hl => (hu D L hl).trans_eq h.symm⟩
 
 theorem uniform_curves {r m : ℕ} {Z Y : Matrix (Fin r) (Fin m) ℂ}
-    (hs : SingletonExistence) (hz : Uniform Z) (hy : Uniform Y) (hm : r ≤ m)
+    (hz : Uniform Z) (hy : Uniform Y) (hm : r ≤ m)
     {s : ℝ} (h : 0 < s) (h' : s < 1) : valueCurve Z (1-s) = valueCurve Y (1-s) := by
-  obtain ⟨Q,hQ⟩ := hs (1-s) 0 s (sub_nonneg.mpr h'.le) le_rfl h h' (add_zero _)
+  obtain ⟨Q,hQ⟩ := CVZ.singleton_existence (1-s) 0 s (sub_nonneg.mpr h'.le) le_rfl h h' (add_zero _)
   rw [valueCurve,valueCurve,sub_sub_cancel,(column_minimum h h' (add_zero _) hQ Z).1.csInf_eq,
     (column_minimum h h' (add_zero _) hQ Y).1.csInf_eq]
   exact same_bases h h' (add_zero _) hQ

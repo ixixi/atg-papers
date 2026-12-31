@@ -86,7 +86,9 @@ theorem no_small_group {h q M : ℕ} (hq : h < q) (hcop : h.Coprime q)
       rcases (S.min'_le s hs).eq_or_lt with h|h
       · exact Or.inr h.symm
       have hh := small_ratio (Nat.zero_lt_of_lt hq) hcop h₁ (hd s hs) (hd u hu) h (hr s hs u hu)
-      exact Or.inl ((div_left_inj₀ (hd u hu).1.ne').mp (hh.trans hx.symm))
+      apply Or.inl
+      have hu' := congrArg (· * u) (hh.trans hx.symm)
+      simpa only [div_mul_cancel₀ _ (hd u hu).1.ne'] using hu'
     rintro (rfl|rfl)
     · exact ht
     exact hu

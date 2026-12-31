@@ -27,6 +27,18 @@ import all ATG.A.Weighted
 import all ATG.A.Slices
 import all ATG.A.Copying
 import all ATG.A.Bridge
+import all ATG.A.Planar.Network
+import all ATG.A.Planar.Coordinates
+import all ATG.A.Planar.Slicing
+import all ATG.A.Planar.Copy
+import all ATG.A.Planar.Phase
+import all ATG.A.Planar.Swap
+import all ATG.A.Planar.Rays
+import all ATG.A.Planar.Triangle
+import all ATG.A.Planar.Rectangle
+import all ATG.A.Planar.Calibrated
+import all ATG.A.Planar.Paired
+import all ATG.A.Planar.Band
 import all ATG.A.ColumnBasis
 import all ATG.A.Principal
 import all ATG.A.Flag
@@ -35,6 +47,28 @@ import all ATG.A.Cover
 import all ATG.A.Lower
 import all ATG.A.Entropy
 import all ATG.A.Density
+import all ATG.A.CVZ.Probability
+import all ATG.A.CVZ.States
+import all ATG.A.CVZ.Samples
+import all ATG.A.CVZ.Triangular
+import all ATG.A.CVZ.Diagonals
+import all ATG.A.CVZ.Support
+import all ATG.A.CVZ.Bounds
+import all ATG.A.CVZ.Balance
+import all ATG.A.CVZ.Rotation
+import all ATG.A.CVZ.Jacobi
+import all ATG.A.CVZ.Compact
+import all ATG.A.CVZ.Axis
+import all ATG.A.CVZ.Optimal
+import all ATG.A.CVZ.Energy
+import all ATG.A.CVZ.Orbit
+import all ATG.A.CVZ.Powers
+import all ATG.A.CVZ.Duality
+import all ATG.A.CVZ.Identification
+import all ATG.A.CVZ.Spectral
+import all ATG.A.CVZ.Variation
+import all ATG.A.CVZ.ListEntropy
+import all ATG.A.CVZ.Existence
 import all ATG.A.Minimum
 import all ATG.A.Recovery
 import all ATG.A.Quiver
@@ -1427,6 +1461,494 @@ import all ATG.Cancellation.WordConnected
 #print ATG.A.universal_bounds
 #print axioms ATG.A.universal_bounds
 
+#check ATG.A.separate_prices_of_direction
+#print ATG.A.separate_prices_of_direction
+#print axioms ATG.A.separate_prices_of_direction
+
+#check ATG.A.extremal_local_comparison
+#print ATG.A.extremal_local_comparison
+#print axioms ATG.A.extremal_local_comparison
+
+#check ATG.A.Network.Point
+#print ATG.A.Network.Point
+#print axioms ATG.A.Network.Point
+
+#check ATG.A.Network.length
+#print ATG.A.Network.length
+#print axioms ATG.A.Network.length
+
+#check ATG.A.Network.semi
+#print ATG.A.Network.semi
+#print axioms ATG.A.Network.semi
+
+#check ATG.A.Network.Shape
+#print ATG.A.Network.Shape
+#print axioms ATG.A.Network.Shape
+
+#check ATG.A.Network.Agree
+#print ATG.A.Network.Agree
+#print axioms ATG.A.Network.Agree
+
+#check ATG.A.Network.Reads
+#print ATG.A.Network.Reads
+#print axioms ATG.A.Network.Reads
+
+#check ATG.A.Network.Local
+#print ATG.A.Network.Local
+#print axioms ATG.A.Network.Local
+
+#check ATG.A.Network.pairArray
+#print ATG.A.Network.pairArray
+#print axioms ATG.A.Network.pairArray
+
+#check ATG.A.Network.powerArray
+#print ATG.A.Network.powerArray
+#print axioms ATG.A.Network.powerArray
+
+#check ATG.A.Network.wireArray
+#print ATG.A.Network.wireArray
+#print axioms ATG.A.Network.wireArray
+
+#check ATG.A.Network.diagArray
+#print ATG.A.Network.diagArray
+#print axioms ATG.A.Network.diagArray
+
+#check ATG.A.Network.NetworkValue
+#print ATG.A.Network.NetworkValue
+#print axioms ATG.A.Network.NetworkValue
+
+#check ATG.A.Network.Reads.fst
+#print ATG.A.Network.Reads.fst
+#print axioms ATG.A.Network.Reads.fst
+
+#check ATG.A.Network.Reads.snd
+#print ATG.A.Network.Reads.snd
+#print axioms ATG.A.Network.Reads.snd
+
+#check ATG.A.Network.Reads.fn
+#print ATG.A.Network.Reads.fn
+#print axioms ATG.A.Network.Reads.fn
+
+#check ATG.A.Network.Reads.on_leg
+#print ATG.A.Network.Reads.on_leg
+#print axioms ATG.A.Network.Reads.on_leg
+
+#check ATG.A.Network.Local.pre
+#print ATG.A.Network.Local.pre
+#print axioms ATG.A.Network.Local.pre
+
+#check ATG.A.Network.Local.prod
+#print ATG.A.Network.Local.prod
+#print axioms ATG.A.Network.Local.prod
+
+#check ATG.A.Network.local_delta
+#print ATG.A.Network.local_delta
+#print axioms ATG.A.Network.local_delta
+
+#check ATG.A.Network.NetworkValue.relabel
+#print ATG.A.Network.NetworkValue.relabel
+#print axioms ATG.A.Network.NetworkValue.relabel
+
+#check ATG.A.Network.NetworkValue.coherent
+#print ATG.A.Network.NetworkValue.coherent
+#print axioms ATG.A.Network.NetworkValue.coherent
+
+#check ATG.A.Network.Coordinates
+#print ATG.A.Network.Coordinates
+#print axioms ATG.A.Network.Coordinates
+
+#check ATG.A.Network.sumCode
+#print ATG.A.Network.sumCode
+#print axioms ATG.A.Network.sumCode
+
+#check ATG.A.Network.copyCode
+#print ATG.A.Network.copyCode
+#print axioms ATG.A.Network.copyCode
+
+#check ATG.A.Network.coordinates
+#print ATG.A.Network.coordinates
+#print axioms ATG.A.Network.coordinates
+
+#check ATG.A.Network.length_nonneg
+#print ATG.A.Network.length_nonneg
+#print axioms ATG.A.Network.length_nonneg
+
+#check ATG.A.Network.semi_nonneg
+#print ATG.A.Network.semi_nonneg
+#print axioms ATG.A.Network.semi_nonneg
+
+#check ATG.A.Network.remove_cost
+#print ATG.A.Network.remove_cost
+#print axioms ATG.A.Network.remove_cost
+
+#check ATG.A.Network.grade
+#print ATG.A.Network.grade
+#print axioms ATG.A.Network.grade
+
+#check ATG.A.Network.grade_bound
+#print ATG.A.Network.grade_bound
+#print axioms ATG.A.Network.grade_bound
+
+#check ATG.A.Network.Reads.sum_power
+#print ATG.A.Network.Reads.sum_power
+#print axioms ATG.A.Network.Reads.sum_power
+
+#check ATG.A.Network.minimal_grade
+#print ATG.A.Network.minimal_grade
+#print axioms ATG.A.Network.minimal_grade
+
+#check ATG.A.Network.tagged
+#print ATG.A.Network.tagged
+#print axioms ATG.A.Network.tagged
+
+#check ATG.A.Network.Stage
+#print ATG.A.Network.Stage
+#print axioms ATG.A.Network.Stage
+
+#check ATG.A.Network.stageArray
+#print ATG.A.Network.stageArray
+#print axioms ATG.A.Network.stageArray
+
+#check ATG.A.Network.stage_cost
+#print ATG.A.Network.stage_cost
+#print axioms ATG.A.Network.stage_cost
+
+#check ATG.A.Network.copy_once
+#print ATG.A.Network.copy_once
+#print axioms ATG.A.Network.copy_once
+
+#check ATG.A.Network.tagged_power
+#print ATG.A.Network.tagged_power
+#print axioms ATG.A.Network.tagged_power
+
+#check ATG.A.Network.copy
+#print ATG.A.Network.copy
+#print axioms ATG.A.Network.copy
+
+#check ATG.A.Network.copy_shift
+#print ATG.A.Network.copy_shift
+#print axioms ATG.A.Network.copy_shift
+
+#check ATG.A.Network.Quad
+#print ATG.A.Network.Quad
+#print axioms ATG.A.Network.Quad
+
+#check ATG.A.Network.corners
+#print ATG.A.Network.corners
+#print axioms ATG.A.Network.corners
+
+#check ATG.A.Network.phase
+#print ATG.A.Network.phase
+#print axioms ATG.A.Network.phase
+
+#check ATG.A.Network.charge
+#print ATG.A.Network.charge
+#print axioms ATG.A.Network.charge
+
+#check ATG.A.Network.charge_nonneg
+#print ATG.A.Network.charge_nonneg
+#print axioms ATG.A.Network.charge_nonneg
+
+#check ATG.A.Network.transpose
+#print ATG.A.Network.transpose
+#print axioms ATG.A.Network.transpose
+
+#check ATG.A.Network.shift_one
+#print ATG.A.Network.shift_one
+#print axioms ATG.A.Network.shift_one
+
+#check ATG.A.Network.shift_both
+#print ATG.A.Network.shift_both
+#print axioms ATG.A.Network.shift_both
+
+#check ATG.A.Network.reweight
+#print ATG.A.Network.reweight
+#print axioms ATG.A.Network.reweight
+
+#check ATG.A.Network.plain
+#print ATG.A.Network.plain
+#print axioms ATG.A.Network.plain
+
+#check ATG.A.Network.upper
+#print ATG.A.Network.upper
+#print axioms ATG.A.Network.upper
+
+#check ATG.A.Network.crossing
+#print ATG.A.Network.crossing
+#print axioms ATG.A.Network.crossing
+
+#check ATG.A.Network.unit_walsh
+#print ATG.A.Network.unit_walsh
+#print axioms ATG.A.Network.unit_walsh
+
+#check ATG.A.Network.contraction
+#print ATG.A.Network.contraction
+#print axioms ATG.A.Network.contraction
+
+#check ATG.A.Network.swapMap
+#print ATG.A.Network.swapMap
+#print axioms ATG.A.Network.swapMap
+
+#check ATG.A.Network.local_swap
+#print ATG.A.Network.local_swap
+#print axioms ATG.A.Network.local_swap
+
+#check ATG.A.Network.swapped
+#print ATG.A.Network.swapped
+#print axioms ATG.A.Network.swapped
+
+#check ATG.A.Network.swap_bound
+#print ATG.A.Network.swap_bound
+#print axioms ATG.A.Network.swap_bound
+
+#check ATG.A.Network.ray
+#print ATG.A.Network.ray
+#print axioms ATG.A.Network.ray
+
+#check ATG.A.Network.top
+#print ATG.A.Network.top
+#print axioms ATG.A.Network.top
+
+#check ATG.A.Network.origin
+#print ATG.A.Network.origin
+#print axioms ATG.A.Network.origin
+
+#check ATG.A.Network.center
+#print ATG.A.Network.center
+#print axioms ATG.A.Network.center
+
+#check ATG.A.Network.along
+#print ATG.A.Network.along
+#print axioms ATG.A.Network.along
+
+#check ATG.A.Network.radius
+#print ATG.A.Network.radius
+#print axioms ATG.A.Network.radius
+
+#check ATG.A.Network.diameter
+#print ATG.A.Network.diameter
+#print axioms ATG.A.Network.diameter
+
+#check ATG.A.Network.vertical
+#print ATG.A.Network.vertical
+#print axioms ATG.A.Network.vertical
+
+#check ATG.A.Network.unit_triangle
+#print ATG.A.Network.unit_triangle
+#print axioms ATG.A.Network.unit_triangle
+
+#check ATG.A.Network.moveRoot
+#print ATG.A.Network.moveRoot
+#print axioms ATG.A.Network.moveRoot
+
+#check ATG.A.Network.closeRoot
+#print ATG.A.Network.closeRoot
+#print axioms ATG.A.Network.closeRoot
+
+#check ATG.A.Network.move_cost
+#print ATG.A.Network.move_cost
+#print axioms ATG.A.Network.move_cost
+
+#check ATG.A.Network.close_cost
+#print ATG.A.Network.close_cost
+#print axioms ATG.A.Network.close_cost
+
+#check ATG.A.Network.root_error
+#print ATG.A.Network.root_error
+#print axioms ATG.A.Network.root_error
+
+#check ATG.A.Network.rectangleCharge
+#print ATG.A.Network.rectangleCharge
+#print axioms ATG.A.Network.rectangleCharge
+
+#check ATG.A.Network.sandwich
+#print ATG.A.Network.sandwich
+#print axioms ATG.A.Network.sandwich
+
+#check ATG.A.Network.rectangle_exact
+#print ATG.A.Network.rectangle_exact
+#print axioms ATG.A.Network.rectangle_exact
+
+#check ATG.A.Network.triShape
+#print ATG.A.Network.triShape
+#print axioms ATG.A.Network.triShape
+
+#check ATG.A.Network.unpack
+#print ATG.A.Network.unpack
+#print axioms ATG.A.Network.unpack
+
+#check ATG.A.Network.triangle
+#print ATG.A.Network.triangle
+#print axioms ATG.A.Network.triangle
+
+#check ATG.A.Network.local_triangle
+#print ATG.A.Network.local_triangle
+#print axioms ATG.A.Network.local_triangle
+
+#check ATG.A.Network.product_triangle
+#print ATG.A.Network.product_triangle
+#print axioms ATG.A.Network.product_triangle
+
+#check ATG.A.Network.wire_triangle
+#print ATG.A.Network.wire_triangle
+#print axioms ATG.A.Network.wire_triangle
+
+#check ATG.A.Network.triangle_rules
+#print ATG.A.Network.triangle_rules
+#print axioms ATG.A.Network.triangle_rules
+
+#check ATG.A.Network.unnormalize
+#print ATG.A.Network.unnormalize
+#print axioms ATG.A.Network.unnormalize
+
+#check ATG.A.Network.left
+#print ATG.A.Network.left
+#print axioms ATG.A.Network.left
+
+#check ATG.A.Network.right
+#print ATG.A.Network.right
+#print axioms ATG.A.Network.right
+
+#check ATG.A.Network.rectShape
+#print ATG.A.Network.rectShape
+#print axioms ATG.A.Network.rectShape
+
+#check ATG.A.Network.pack
+#print ATG.A.Network.pack
+#print axioms ATG.A.Network.pack
+
+#check ATG.A.Network.rect
+#print ATG.A.Network.rect
+#print axioms ATG.A.Network.rect
+
+#check ATG.A.Network.blocks
+#print ATG.A.Network.blocks
+#print axioms ATG.A.Network.blocks
+
+#check ATG.A.Network.Spectral
+#print ATG.A.Network.Spectral
+#print axioms ATG.A.Network.Spectral
+
+#check ATG.A.Network.rect_walsh
+#print ATG.A.Network.rect_walsh
+#print axioms ATG.A.Network.rect_walsh
+
+#check ATG.A.Network.rect_mono
+#print ATG.A.Network.rect_mono
+#print axioms ATG.A.Network.rect_mono
+
+#check ATG.A.Network.rect_relabel
+#print ATG.A.Network.rect_relabel
+#print axioms ATG.A.Network.rect_relabel
+
+#check ATG.A.Network.shared
+#print ATG.A.Network.shared
+#print axioms ATG.A.Network.shared
+
+#check ATG.A.Network.rect_one
+#print ATG.A.Network.rect_one
+#print axioms ATG.A.Network.rect_one
+
+#check ATG.A.Network.rect_shared
+#print ATG.A.Network.rect_shared
+#print axioms ATG.A.Network.rect_shared
+
+#check ATG.A.Network.rect_scale
+#print ATG.A.Network.rect_scale
+#print axioms ATG.A.Network.rect_scale
+
+#check ATG.A.Network.rect_rules
+#print ATG.A.Network.rect_rules
+#print axioms ATG.A.Network.rect_rules
+
+#check ATG.A.Network.mix
+#print ATG.A.Network.mix
+#print axioms ATG.A.Network.mix
+
+#check ATG.A.Network.mix_eval
+#print ATG.A.Network.mix_eval
+#print axioms ATG.A.Network.mix_eval
+
+#check ATG.A.Network.mix_inverse
+#print ATG.A.Network.mix_inverse
+#print axioms ATG.A.Network.mix_inverse
+
+#check ATG.A.Network.rect_basis
+#print ATG.A.Network.rect_basis
+#print axioms ATG.A.Network.rect_basis
+
+#check ATG.A.Network.rect_code
+#print ATG.A.Network.rect_code
+#print axioms ATG.A.Network.rect_code
+
+#check ATG.A.Network.calibrated_code
+#print ATG.A.Network.calibrated_code
+#print axioms ATG.A.Network.calibrated_code
+
+#check ATG.A.Network.calibration
+#print ATG.A.Network.calibration
+#print axioms ATG.A.Network.calibration
+
+#check ATG.A.Network.calibration_law
+#print ATG.A.Network.calibration_law
+#print axioms ATG.A.Network.calibration_law
+
+#check ATG.A.Network.calibrated_codes
+#print ATG.A.Network.calibrated_codes
+#print axioms ATG.A.Network.calibrated_codes
+
+#check ATG.A.Network.raw_pair
+#print ATG.A.Network.raw_pair
+#print axioms ATG.A.Network.raw_pair
+
+#check ATG.A.Network.paired
+#print ATG.A.Network.paired
+#print axioms ATG.A.Network.paired
+
+#check ATG.A.Network.ordinary_excess
+#print ATG.A.Network.ordinary_excess
+#print axioms ATG.A.Network.ordinary_excess
+
+#check ATG.A.Network.Ordinary
+#print ATG.A.Network.Ordinary
+#print axioms ATG.A.Network.Ordinary
+
+#check ATG.A.Network.ordinary_rules
+#print ATG.A.Network.ordinary_rules
+#print axioms ATG.A.Network.ordinary_rules
+
+#check ATG.A.Network.ordinary_excess_of
+#print ATG.A.Network.ordinary_excess_of
+#print axioms ATG.A.Network.ordinary_excess_of
+
+#check ATG.A.Network.ordinary_high_direction
+#print ATG.A.Network.ordinary_high_direction
+#print axioms ATG.A.Network.ordinary_high_direction
+
+#check ATG.A.Network.ordinary_band
+#print ATG.A.Network.ordinary_band
+#print axioms ATG.A.Network.ordinary_band
+
+#check ATG.A.Network.OrdinarySeparation
+#print ATG.A.Network.OrdinarySeparation
+#print axioms ATG.A.Network.OrdinarySeparation
+
+#check ATG.A.Network.ordinary_gap
+#print ATG.A.Network.ordinary_gap
+#print axioms ATG.A.Network.ordinary_gap
+
+#check ATG.A.Network.ordinary_unbounded
+#print ATG.A.Network.ordinary_unbounded
+#print axioms ATG.A.Network.ordinary_unbounded
+
+#check ATG.A.Network.ordinary_five_bits
+#print ATG.A.Network.ordinary_five_bits
+#print axioms ATG.A.Network.ordinary_five_bits
+
+#check ATG.A.Network.no_ordinary_extension
+#print ATG.A.Network.no_ordinary_extension
+#print axioms ATG.A.Network.no_ordinary_extension
+
 #check ATG.A.extremal_comparison
 #print ATG.A.extremal_comparison
 #print axioms ATG.A.extremal_comparison
@@ -1726,6 +2248,1038 @@ import all ATG.Cancellation.WordConnected
 #check ATG.A.column_minimum
 #print ATG.A.column_minimum
 #print axioms ATG.A.column_minimum
+
+#check ATG.A.CVZ.Prob
+#print ATG.A.CVZ.Prob
+#print axioms ATG.A.CVZ.Prob
+
+#check ATG.A.CVZ.Prob.nonempty
+#print ATG.A.CVZ.Prob.nonempty
+#print axioms ATG.A.CVZ.Prob.nonempty
+
+#check ATG.A.CVZ.Prob.one
+#print ATG.A.CVZ.Prob.one
+#print axioms ATG.A.CVZ.Prob.one
+
+#check ATG.A.CVZ.Prob.entropy_nonneg
+#print ATG.A.CVZ.Prob.entropy_nonneg
+#print axioms ATG.A.CVZ.Prob.entropy_nonneg
+
+#check ATG.A.CVZ.Prob.entropy_le
+#print ATG.A.CVZ.Prob.entropy_le
+#print axioms ATG.A.CVZ.Prob.entropy_le
+
+#check ATG.A.CVZ.independent
+#print ATG.A.CVZ.independent
+#print axioms ATG.A.CVZ.independent
+
+#check ATG.A.CVZ.Prob.independent
+#print ATG.A.CVZ.Prob.independent
+#print axioms ATG.A.CVZ.Prob.independent
+
+#check ATG.A.CVZ.log_term
+#print ATG.A.CVZ.log_term
+#print axioms ATG.A.CVZ.log_term
+
+#check ATG.A.CVZ.entropy_independent
+#print ATG.A.CVZ.entropy_independent
+#print axioms ATG.A.CVZ.entropy_independent
+
+#check ATG.A.CVZ.mixture
+#print ATG.A.CVZ.mixture
+#print axioms ATG.A.CVZ.mixture
+
+#check ATG.A.CVZ.Prob.mixture
+#print ATG.A.CVZ.Prob.mixture
+#print axioms ATG.A.CVZ.Prob.mixture
+
+#check ATG.A.CVZ.entropy_mixture
+#print ATG.A.CVZ.entropy_mixture
+#print axioms ATG.A.CVZ.entropy_mixture
+
+#check ATG.A.CVZ.entropy_uniform
+#print ATG.A.CVZ.entropy_uniform
+#print axioms ATG.A.CVZ.entropy_uniform
+
+#check ATG.A.CVZ.cycle
+#print ATG.A.CVZ.cycle
+#print axioms ATG.A.CVZ.cycle
+
+#check ATG.A.CVZ.rowGram
+#print ATG.A.CVZ.rowGram
+#print axioms ATG.A.CVZ.rowGram
+
+#check ATG.A.CVZ.Rows
+#print ATG.A.CVZ.Rows
+#print axioms ATG.A.CVZ.Rows
+
+#check ATG.A.CVZ.State
+#print ATG.A.CVZ.State
+#print axioms ATG.A.CVZ.State
+
+#check ATG.A.CVZ.State.cycle
+#print ATG.A.CVZ.State.cycle
+#print axioms ATG.A.CVZ.State.cycle
+
+#check ATG.A.CVZ.State.nonzero
+#print ATG.A.CVZ.State.nonzero
+#print axioms ATG.A.CVZ.State.nonzero
+
+#check ATG.A.CVZ.reach
+#print ATG.A.CVZ.reach
+#print axioms ATG.A.CVZ.reach
+
+#check ATG.A.CVZ.reach.refl
+#print ATG.A.CVZ.reach.refl
+#print axioms ATG.A.CVZ.reach.refl
+
+#check ATG.A.CVZ.compose_sum
+#print ATG.A.CVZ.compose_sum
+#print axioms ATG.A.CVZ.compose_sum
+
+#check ATG.A.CVZ.interchange
+#print ATG.A.CVZ.interchange
+#print axioms ATG.A.CVZ.interchange
+
+#check ATG.A.CVZ.local_comp
+#print ATG.A.CVZ.local_comp
+#print axioms ATG.A.CVZ.local_comp
+
+#check ATG.A.CVZ.reach.trans
+#print ATG.A.CVZ.reach.trans
+#print axioms ATG.A.CVZ.reach.trans
+
+#check ATG.A.CVZ.reach.scale
+#print ATG.A.CVZ.reach.scale
+#print axioms ATG.A.CVZ.reach.scale
+
+#check ATG.A.CVZ.sum_product
+#print ATG.A.CVZ.sum_product
+#print axioms ATG.A.CVZ.sum_product
+
+#check ATG.A.CVZ.contract_product
+#print ATG.A.CVZ.contract_product
+#print axioms ATG.A.CVZ.contract_product
+
+#check ATG.A.CVZ.reach.product
+#print ATG.A.CVZ.reach.product
+#print axioms ATG.A.CVZ.reach.product
+
+#check ATG.A.CVZ.rowGram_product
+#print ATG.A.CVZ.rowGram_product
+#print axioms ATG.A.CVZ.rowGram_product
+
+#check ATG.A.CVZ.Rows.product
+#print ATG.A.CVZ.Rows.product
+#print axioms ATG.A.CVZ.Rows.product
+
+#check ATG.A.CVZ.State.product
+#print ATG.A.CVZ.State.product
+#print axioms ATG.A.CVZ.State.product
+
+#check ATG.A.CVZ.blocks
+#print ATG.A.CVZ.blocks
+#print axioms ATG.A.CVZ.blocks
+
+#check ATG.A.CVZ.reach.direct
+#print ATG.A.CVZ.reach.direct
+#print axioms ATG.A.CVZ.reach.direct
+
+#check ATG.A.CVZ.blend
+#print ATG.A.CVZ.blend
+#print axioms ATG.A.CVZ.blend
+
+#check ATG.A.CVZ.cycle_blend
+#print ATG.A.CVZ.cycle_blend
+#print axioms ATG.A.CVZ.cycle_blend
+
+#check ATG.A.CVZ.rowGram_scale
+#print ATG.A.CVZ.rowGram_scale
+#print axioms ATG.A.CVZ.rowGram_scale
+
+#check ATG.A.CVZ.Rows.blend
+#print ATG.A.CVZ.Rows.blend
+#print axioms ATG.A.CVZ.Rows.blend
+
+#check ATG.A.CVZ.State.blend
+#print ATG.A.CVZ.State.blend
+#print axioms ATG.A.CVZ.State.blend
+
+#check ATG.A.CVZ.score
+#print ATG.A.CVZ.score
+#print axioms ATG.A.CVZ.score
+
+#check ATG.A.CVZ.samples
+#print ATG.A.CVZ.samples
+#print axioms ATG.A.CVZ.samples
+
+#check ATG.A.CVZ.quantum
+#print ATG.A.CVZ.quantum
+#print axioms ATG.A.CVZ.quantum
+
+#check ATG.A.CVZ.sample
+#print ATG.A.CVZ.sample
+#print axioms ATG.A.CVZ.sample
+
+#check ATG.A.CVZ.sample_zero
+#print ATG.A.CVZ.sample_zero
+#print axioms ATG.A.CVZ.sample_zero
+
+#check ATG.A.CVZ.sample_nonneg
+#print ATG.A.CVZ.sample_nonneg
+#print axioms ATG.A.CVZ.sample_nonneg
+
+#check ATG.A.CVZ.sample_le
+#print ATG.A.CVZ.sample_le
+#print axioms ATG.A.CVZ.sample_le
+
+#check ATG.A.CVZ.samples_zero
+#print ATG.A.CVZ.samples_zero
+#print axioms ATG.A.CVZ.samples_zero
+
+#check ATG.A.CVZ.quantum_zero
+#print ATG.A.CVZ.quantum_zero
+#print axioms ATG.A.CVZ.quantum_zero
+
+#check ATG.A.CVZ.sample_mul
+#print ATG.A.CVZ.sample_mul
+#print axioms ATG.A.CVZ.sample_mul
+
+#check ATG.A.CVZ.sample_inl
+#print ATG.A.CVZ.sample_inl
+#print axioms ATG.A.CVZ.sample_inl
+
+#check ATG.A.CVZ.sample_inr
+#print ATG.A.CVZ.sample_inr
+#print axioms ATG.A.CVZ.sample_inr
+
+#check ATG.A.CVZ.sample_add
+#print ATG.A.CVZ.sample_add
+#print axioms ATG.A.CVZ.sample_add
+
+#check ATG.A.CVZ.extend
+#print ATG.A.CVZ.extend
+#print axioms ATG.A.CVZ.extend
+
+#check ATG.A.CVZ.Prob.extend
+#print ATG.A.CVZ.Prob.extend
+#print axioms ATG.A.CVZ.Prob.extend
+
+#check ATG.A.CVZ.Isometric
+#print ATG.A.CVZ.Isometric
+#print axioms ATG.A.CVZ.Isometric
+
+#check ATG.A.CVZ.weights
+#print ATG.A.CVZ.weights
+#print axioms ATG.A.CVZ.weights
+
+#check ATG.A.CVZ.weights_nonneg
+#print ATG.A.CVZ.weights_nonneg
+#print axioms ATG.A.CVZ.weights_nonneg
+
+#check ATG.A.CVZ.weights_total
+#print ATG.A.CVZ.weights_total
+#print axioms ATG.A.CVZ.weights_total
+
+#check ATG.A.CVZ.frame
+#print ATG.A.CVZ.frame
+#print axioms ATG.A.CVZ.frame
+
+#check ATG.A.CVZ.frame_isometric
+#print ATG.A.CVZ.frame_isometric
+#print axioms ATG.A.CVZ.frame_isometric
+
+#check ATG.A.CVZ.frame_row
+#print ATG.A.CVZ.frame_row
+#print axioms ATG.A.CVZ.frame_row
+
+#check ATG.A.CVZ.compose
+#print ATG.A.CVZ.compose
+#print axioms ATG.A.CVZ.compose
+
+#check ATG.A.CVZ.weighted_qr
+#print ATG.A.CVZ.weighted_qr
+#print axioms ATG.A.CVZ.weighted_qr
+
+#check ATG.A.CVZ.push
+#print ATG.A.CVZ.push
+#print axioms ATG.A.CVZ.push
+
+#check ATG.A.CVZ.Prob.push
+#print ATG.A.CVZ.Prob.push
+#print axioms ATG.A.CVZ.Prob.push
+
+#check ATG.A.CVZ.push_entropy
+#print ATG.A.CVZ.push_entropy
+#print axioms ATG.A.CVZ.push_entropy
+
+#check ATG.A.CVZ.move
+#print ATG.A.CVZ.move
+#print axioms ATG.A.CVZ.move
+
+#check ATG.A.CVZ.diag
+#print ATG.A.CVZ.diag
+#print axioms ATG.A.CVZ.diag
+
+#check ATG.A.CVZ.diag_eq
+#print ATG.A.CVZ.diag_eq
+#print axioms ATG.A.CVZ.diag_eq
+
+#check ATG.A.CVZ.inner_move
+#print ATG.A.CVZ.inner_move
+#print axioms ATG.A.CVZ.inner_move
+
+#check ATG.A.CVZ.Rows.diag
+#print ATG.A.CVZ.Rows.diag
+#print axioms ATG.A.CVZ.Rows.diag
+
+#check ATG.A.CVZ.Isometric.dot
+#print ATG.A.CVZ.Isometric.dot
+#print axioms ATG.A.CVZ.Isometric.dot
+
+#check ATG.A.CVZ.preserve_second
+#print ATG.A.CVZ.preserve_second
+#print axioms ATG.A.CVZ.preserve_second
+
+#check ATG.A.CVZ.preserve_third
+#print ATG.A.CVZ.preserve_third
+#print axioms ATG.A.CVZ.preserve_third
+
+#check ATG.A.CVZ.local_cycle
+#print ATG.A.CVZ.local_cycle
+#print axioms ATG.A.CVZ.local_cycle
+
+#check ATG.A.CVZ.diag_local
+#print ATG.A.CVZ.diag_local
+#print axioms ATG.A.CVZ.diag_local
+
+#check ATG.A.CVZ.Cover
+#print ATG.A.CVZ.Cover
+#print axioms ATG.A.CVZ.Cover
+
+#check ATG.A.CVZ.Cover.rotate
+#print ATG.A.CVZ.Cover.rotate
+#print axioms ATG.A.CVZ.Cover.rotate
+
+#check ATG.A.CVZ.Cover.map
+#print ATG.A.CVZ.Cover.map
+#print axioms ATG.A.CVZ.Cover.map
+
+#check ATG.A.CVZ.Cover.gibbs
+#print ATG.A.CVZ.Cover.gibbs
+#print axioms ATG.A.CVZ.Cover.gibbs
+
+#check ATG.A.CVZ.Cover.score_le
+#print ATG.A.CVZ.Cover.score_le
+#print axioms ATG.A.CVZ.Cover.score_le
+
+#check ATG.A.CVZ.Cover.sample_le
+#print ATG.A.CVZ.Cover.sample_le
+#print axioms ATG.A.CVZ.Cover.sample_le
+
+#check ATG.A.CVZ.Cover.quantum_le
+#print ATG.A.CVZ.Cover.quantum_le
+#print axioms ATG.A.CVZ.Cover.quantum_le
+
+#check ATG.A.CVZ.uniform
+#print ATG.A.CVZ.uniform
+#print axioms ATG.A.CVZ.uniform
+
+#check ATG.A.CVZ.prob_uniform
+#print ATG.A.CVZ.prob_uniform
+#print axioms ATG.A.CVZ.prob_uniform
+
+#check ATG.A.CVZ.dimension_cover
+#print ATG.A.CVZ.dimension_cover
+#print axioms ATG.A.CVZ.dimension_cover
+
+#check ATG.A.CVZ.nonempty_of_ne
+#print ATG.A.CVZ.nonempty_of_ne
+#print axioms ATG.A.CVZ.nonempty_of_ne
+
+#check ATG.A.CVZ.samples_bdd
+#print ATG.A.CVZ.samples_bdd
+#print axioms ATG.A.CVZ.samples_bdd
+
+#check ATG.A.CVZ.quantum_lub
+#print ATG.A.CVZ.quantum_lub
+#print axioms ATG.A.CVZ.quantum_lub
+
+#check ATG.A.CVZ.quantum_nonneg
+#print ATG.A.CVZ.quantum_nonneg
+#print axioms ATG.A.CVZ.quantum_nonneg
+
+#check ATG.A.CVZ.quantum_mono
+#print ATG.A.CVZ.quantum_mono
+#print axioms ATG.A.CVZ.quantum_mono
+
+#check ATG.A.CVZ.quantum_monotone
+#print ATG.A.CVZ.quantum_monotone
+#print axioms ATG.A.CVZ.quantum_monotone
+
+#check ATG.A.CVZ.quantum_product_le
+#print ATG.A.CVZ.quantum_product_le
+#print axioms ATG.A.CVZ.quantum_product_le
+
+#check ATG.A.CVZ.quantum_sum_le
+#print ATG.A.CVZ.quantum_sum_le
+#print axioms ATG.A.CVZ.quantum_sum_le
+
+#check ATG.A.CVZ.quantum_dimension
+#print ATG.A.CVZ.quantum_dimension
+#print axioms ATG.A.CVZ.quantum_dimension
+
+#check ATG.A.CVZ.mass
+#print ATG.A.CVZ.mass
+#print axioms ATG.A.CVZ.mass
+
+#check ATG.A.CVZ.mass_cycle
+#print ATG.A.CVZ.mass_cycle
+#print axioms ATG.A.CVZ.mass_cycle
+
+#check ATG.A.CVZ.scalar_mass
+#print ATG.A.CVZ.scalar_mass
+#print axioms ATG.A.CVZ.scalar_mass
+
+#check ATG.A.CVZ.scalar_state
+#print ATG.A.CVZ.scalar_state
+#print axioms ATG.A.CVZ.scalar_state
+
+#check ATG.A.CVZ.quantum_mixed
+#print ATG.A.CVZ.quantum_mixed
+#print axioms ATG.A.CVZ.quantum_mixed
+
+#check ATG.A.CVZ.Subprob
+#print ATG.A.CVZ.Subprob
+#print axioms ATG.A.CVZ.Subprob
+
+#check ATG.A.CVZ.Prob.sub
+#print ATG.A.CVZ.Prob.sub
+#print axioms ATG.A.CVZ.Prob.sub
+
+#check ATG.A.CVZ.Subprob.one
+#print ATG.A.CVZ.Subprob.one
+#print axioms ATG.A.CVZ.Subprob.one
+
+#check ATG.A.CVZ.root
+#print ATG.A.CVZ.root
+#print axioms ATG.A.CVZ.root
+
+#check ATG.A.CVZ.root_nonneg
+#print ATG.A.CVZ.root_nonneg
+#print axioms ATG.A.CVZ.root_nonneg
+
+#check ATG.A.CVZ.root_pow
+#print ATG.A.CVZ.root_pow
+#print axioms ATG.A.CVZ.root_pow
+
+#check ATG.A.CVZ.root_pow'
+#print ATG.A.CVZ.root_pow'
+#print axioms ATG.A.CVZ.root_pow'
+
+#check ATG.A.CVZ.root_bound
+#print ATG.A.CVZ.root_bound
+#print axioms ATG.A.CVZ.root_bound
+
+#check ATG.A.CVZ.row_balance
+#print ATG.A.CVZ.row_balance
+#print axioms ATG.A.CVZ.row_balance
+
+#check ATG.A.CVZ.stretch
+#print ATG.A.CVZ.stretch
+#print axioms ATG.A.CVZ.stretch
+
+#check ATG.A.CVZ.move_comp
+#print ATG.A.CVZ.move_comp
+#print axioms ATG.A.CVZ.move_comp
+
+#check ATG.A.CVZ.move_identity
+#print ATG.A.CVZ.move_identity
+#print axioms ATG.A.CVZ.move_identity
+
+#check ATG.A.CVZ.diag_nonneg
+#print ATG.A.CVZ.diag_nonneg
+#print axioms ATG.A.CVZ.diag_nonneg
+
+#check ATG.A.CVZ.mass_nonneg
+#print ATG.A.CVZ.mass_nonneg
+#print axioms ATG.A.CVZ.mass_nonneg
+
+#check ATG.A.CVZ.normSq_le_diag
+#print ATG.A.CVZ.normSq_le_diag
+#print axioms ATG.A.CVZ.normSq_le_diag
+
+#check ATG.A.CVZ.normSq_le_mass
+#print ATG.A.CVZ.normSq_le_mass
+#print axioms ATG.A.CVZ.normSq_le_mass
+
+#check ATG.A.CVZ.row_vanish
+#print ATG.A.CVZ.row_vanish
+#print axioms ATG.A.CVZ.row_vanish
+
+#check ATG.A.CVZ.mass_pos
+#print ATG.A.CVZ.mass_pos
+#print axioms ATG.A.CVZ.mass_pos
+
+#check ATG.A.CVZ.rowGram_stretch
+#print ATG.A.CVZ.rowGram_stretch
+#print axioms ATG.A.CVZ.rowGram_stretch
+
+#check ATG.A.CVZ.diag_stretch
+#print ATG.A.CVZ.diag_stretch
+#print axioms ATG.A.CVZ.diag_stretch
+
+#check ATG.A.CVZ.unitary_columns
+#print ATG.A.CVZ.unitary_columns
+#print axioms ATG.A.CVZ.unitary_columns
+
+#check ATG.A.CVZ.unitary_rows
+#print ATG.A.CVZ.unitary_rows
+#print axioms ATG.A.CVZ.unitary_rows
+
+#check ATG.A.CVZ.unitary_weights
+#print ATG.A.CVZ.unitary_weights
+#print axioms ATG.A.CVZ.unitary_weights
+
+#check ATG.A.CVZ.move_mul
+#print ATG.A.CVZ.move_mul
+#print axioms ATG.A.CVZ.move_mul
+
+#check ATG.A.CVZ.move_one
+#print ATG.A.CVZ.move_one
+#print axioms ATG.A.CVZ.move_one
+
+#check ATG.A.CVZ.move_inv
+#print ATG.A.CVZ.move_inv
+#print axioms ATG.A.CVZ.move_inv
+
+#check ATG.A.CVZ.compact_rotations
+#print ATG.A.CVZ.compact_rotations
+#print axioms ATG.A.CVZ.compact_rotations
+
+#check ATG.A.CVZ.rotationCompact
+#print ATG.A.CVZ.rotationCompact
+#print axioms ATG.A.CVZ.rotationCompact
+
+#check ATG.A.CVZ.plane
+#print ATG.A.CVZ.plane
+#print axioms ATG.A.CVZ.plane
+
+#check ATG.A.CVZ.plane_dot
+#print ATG.A.CVZ.plane_dot
+#print axioms ATG.A.CVZ.plane_dot
+
+#check ATG.A.CVZ.plane_unitary
+#print ATG.A.CVZ.plane_unitary
+#print axioms ATG.A.CVZ.plane_unitary
+
+#check ATG.A.CVZ.plane_away
+#print ATG.A.CVZ.plane_away
+#print axioms ATG.A.CVZ.plane_away
+
+#check ATG.A.CVZ.plane_improve
+#print ATG.A.CVZ.plane_improve
+#print axioms ATG.A.CVZ.plane_improve
+
+#check ATG.A.CVZ.plane_exists
+#print ATG.A.CVZ.plane_exists
+#print axioms ATG.A.CVZ.plane_exists
+
+#check ATG.A.CVZ.move_mass
+#print ATG.A.CVZ.move_mass
+#print axioms ATG.A.CVZ.move_mass
+
+#check ATG.A.CVZ.concentration
+#print ATG.A.CVZ.concentration
+#print axioms ATG.A.CVZ.concentration
+
+#check ATG.A.CVZ.strict_concentration
+#print ATG.A.CVZ.strict_concentration
+#print axioms ATG.A.CVZ.strict_concentration
+
+#check ATG.A.CVZ.continuous_entry
+#print ATG.A.CVZ.continuous_entry
+#print axioms ATG.A.CVZ.continuous_entry
+
+#check ATG.A.CVZ.diagonalize
+#print ATG.A.CVZ.diagonalize
+#print axioms ATG.A.CVZ.diagonalize
+
+#check ATG.A.CVZ.Simplex
+#print ATG.A.CVZ.Simplex
+#print axioms ATG.A.CVZ.Simplex
+
+#check ATG.A.CVZ.compact_subprob
+#print ATG.A.CVZ.compact_subprob
+#print axioms ATG.A.CVZ.compact_subprob
+
+#check ATG.A.CVZ.simplexCompact
+#print ATG.A.CVZ.simplexCompact
+#print axioms ATG.A.CVZ.simplexCompact
+
+#check ATG.A.CVZ.continuous_mass
+#print ATG.A.CVZ.continuous_mass
+#print axioms ATG.A.CVZ.continuous_mass
+
+#check ATG.A.CVZ.compact_mass
+#print ATG.A.CVZ.compact_mass
+#print axioms ATG.A.CVZ.compact_mass
+
+#check ATG.A.CVZ.dilate
+#print ATG.A.CVZ.dilate
+#print axioms ATG.A.CVZ.dilate
+
+#check ATG.A.CVZ.Frame
+#print ATG.A.CVZ.Frame
+#print axioms ATG.A.CVZ.Frame
+
+#check ATG.A.CVZ.Parameters
+#print ATG.A.CVZ.Parameters
+#print axioms ATG.A.CVZ.Parameters
+
+#check ATG.A.CVZ.Matches
+#print ATG.A.CVZ.Matches
+#print axioms ATG.A.CVZ.Matches
+
+#check ATG.A.CVZ.closed_matches
+#print ATG.A.CVZ.closed_matches
+#print axioms ATG.A.CVZ.closed_matches
+
+#check ATG.A.CVZ.initial_match
+#print ATG.A.CVZ.initial_match
+#print axioms ATG.A.CVZ.initial_match
+
+#check ATG.A.CVZ.minimum_match
+#print ATG.A.CVZ.minimum_match
+#print axioms ATG.A.CVZ.minimum_match
+
+#check ATG.A.CVZ.factor_axis
+#print ATG.A.CVZ.factor_axis
+#print axioms ATG.A.CVZ.factor_axis
+
+#check ATG.A.CVZ.MinimalAxis
+#print ATG.A.CVZ.MinimalAxis
+#print axioms ATG.A.CVZ.MinimalAxis
+
+#check ATG.A.CVZ.spectral_row
+#print ATG.A.CVZ.spectral_row
+#print axioms ATG.A.CVZ.spectral_row
+
+#check ATG.A.CVZ.spectral_cross
+#print ATG.A.CVZ.spectral_cross
+#print axioms ATG.A.CVZ.spectral_cross
+
+#check ATG.A.CVZ.minimal_axis_state
+#print ATG.A.CVZ.minimal_axis_state
+#print axioms ATG.A.CVZ.minimal_axis_state
+
+#check ATG.A.CVZ.dilate_cycle
+#print ATG.A.CVZ.dilate_cycle
+#print axioms ATG.A.CVZ.dilate_cycle
+
+#check ATG.A.CVZ.dilate_scale
+#print ATG.A.CVZ.dilate_scale
+#print axioms ATG.A.CVZ.dilate_scale
+
+#check ATG.A.CVZ.mass_scale
+#print ATG.A.CVZ.mass_scale
+#print axioms ATG.A.CVZ.mass_scale
+
+#check ATG.A.CVZ.local_scale
+#print ATG.A.CVZ.local_scale
+#print axioms ATG.A.CVZ.local_scale
+
+#check ATG.A.CVZ.local_mul
+#print ATG.A.CVZ.local_mul
+#print axioms ATG.A.CVZ.local_mul
+
+#check ATG.A.CVZ.local_one
+#print ATG.A.CVZ.local_one
+#print axioms ATG.A.CVZ.local_one
+
+#check ATG.A.CVZ.unitary_inverse
+#print ATG.A.CVZ.unitary_inverse
+#print axioms ATG.A.CVZ.unitary_inverse
+
+#check ATG.A.CVZ.Optimal
+#print ATG.A.CVZ.Optimal
+#print axioms ATG.A.CVZ.Optimal
+
+#check ATG.A.CVZ.Optimal.rotate
+#print ATG.A.CVZ.Optimal.rotate
+#print axioms ATG.A.CVZ.Optimal.rotate
+
+#check ATG.A.CVZ.Optimal.normalize
+#print ATG.A.CVZ.Optimal.normalize
+#print axioms ATG.A.CVZ.Optimal.normalize
+
+#check ATG.A.CVZ.Optimal.axis
+#print ATG.A.CVZ.Optimal.axis
+#print axioms ATG.A.CVZ.Optimal.axis
+
+#check ATG.A.CVZ.Optimal.state
+#print ATG.A.CVZ.Optimal.state
+#print axioms ATG.A.CVZ.Optimal.state
+
+#check ATG.A.CVZ.exists_optimal
+#print ATG.A.CVZ.exists_optimal
+#print axioms ATG.A.CVZ.exists_optimal
+
+#check ATG.A.CVZ.Rows.diag_eq
+#print ATG.A.CVZ.Rows.diag_eq
+#print axioms ATG.A.CVZ.Rows.diag_eq
+
+#check ATG.A.CVZ.State.mass_eq
+#print ATG.A.CVZ.State.mass_eq
+#print axioms ATG.A.CVZ.State.mass_eq
+
+#check ATG.A.CVZ.State.support
+#print ATG.A.CVZ.State.support
+#print axioms ATG.A.CVZ.State.support
+
+#check ATG.A.CVZ.State.restore
+#print ATG.A.CVZ.State.restore
+#print axioms ATG.A.CVZ.State.restore
+
+#check ATG.A.CVZ.scaled_normSq
+#print ATG.A.CVZ.scaled_normSq
+#print axioms ATG.A.CVZ.scaled_normSq
+
+#check ATG.A.CVZ.local_mass
+#print ATG.A.CVZ.local_mass
+#print axioms ATG.A.CVZ.local_mass
+
+#check ATG.A.CVZ.entropy_mass
+#print ATG.A.CVZ.entropy_mass
+#print axioms ATG.A.CVZ.entropy_mass
+
+#check ATG.A.CVZ.Orbit
+#print ATG.A.CVZ.Orbit
+#print axioms ATG.A.CVZ.Orbit
+
+#check ATG.A.CVZ.Orbit.reach
+#print ATG.A.CVZ.Orbit.reach
+#print axioms ATG.A.CVZ.Orbit.reach
+
+#check ATG.A.CVZ.undo
+#print ATG.A.CVZ.undo
+#print axioms ATG.A.CVZ.undo
+
+#check ATG.A.CVZ.undo_unit
+#print ATG.A.CVZ.undo_unit
+#print axioms ATG.A.CVZ.undo_unit
+
+#check ATG.A.CVZ.State.orbit
+#print ATG.A.CVZ.State.orbit
+#print axioms ATG.A.CVZ.State.orbit
+
+#check ATG.A.CVZ.orbitSamples
+#print ATG.A.CVZ.orbitSamples
+#print axioms ATG.A.CVZ.orbitSamples
+
+#check ATG.A.CVZ.orbitValue
+#print ATG.A.CVZ.orbitValue
+#print axioms ATG.A.CVZ.orbitValue
+
+#check ATG.A.CVZ.orbit_subset
+#print ATG.A.CVZ.orbit_subset
+#print axioms ATG.A.CVZ.orbit_subset
+
+#check ATG.A.CVZ.orbit_le
+#print ATG.A.CVZ.orbit_le
+#print axioms ATG.A.CVZ.orbit_le
+
+#check ATG.A.CVZ.le_orbit
+#print ATG.A.CVZ.le_orbit
+#print axioms ATG.A.CVZ.le_orbit
+
+#check ATG.A.CVZ.orbit_pos
+#print ATG.A.CVZ.orbit_pos
+#print axioms ATG.A.CVZ.orbit_pos
+
+#check ATG.A.CVZ.compact_power
+#print ATG.A.CVZ.compact_power
+#print axioms ATG.A.CVZ.compact_power
+
+#check ATG.A.CVZ.formatFactor
+#print ATG.A.CVZ.formatFactor
+#print axioms ATG.A.CVZ.formatFactor
+
+#check ATG.A.CVZ.format_le
+#print ATG.A.CVZ.format_le
+#print axioms ATG.A.CVZ.format_le
+
+#check ATG.A.CVZ.score_scale
+#print ATG.A.CVZ.score_scale
+#print axioms ATG.A.CVZ.score_scale
+
+#check ATG.A.CVZ.tilt_bound
+#print ATG.A.CVZ.tilt_bound
+#print axioms ATG.A.CVZ.tilt_bound
+
+#check ATG.A.CVZ.power_witness
+#print ATG.A.CVZ.power_witness
+#print axioms ATG.A.CVZ.power_witness
+
+#check ATG.A.CVZ.Distribution
+#print ATG.A.CVZ.Distribution
+#print axioms ATG.A.CVZ.Distribution
+
+#check ATG.A.CVZ.distributionCompact
+#print ATG.A.CVZ.distributionCompact
+#print axioms ATG.A.CVZ.distributionCompact
+
+#check ATG.A.CVZ.active
+#print ATG.A.CVZ.active
+#print axioms ATG.A.CVZ.active
+
+#check ATG.A.CVZ.Prob.active
+#print ATG.A.CVZ.Prob.active
+#print axioms ATG.A.CVZ.Prob.active
+
+#check ATG.A.CVZ.active_eq
+#print ATG.A.CVZ.active_eq
+#print axioms ATG.A.CVZ.active_eq
+
+#check ATG.A.CVZ.active_positive
+#print ATG.A.CVZ.active_positive
+#print axioms ATG.A.CVZ.active_positive
+
+#check ATG.A.CVZ.quantum_pos
+#print ATG.A.CVZ.quantum_pos
+#print axioms ATG.A.CVZ.quantum_pos
+
+#check ATG.A.CVZ.Probe
+#print ATG.A.CVZ.Probe
+#print axioms ATG.A.CVZ.Probe
+
+#check ATG.A.CVZ.limiting_basis
+#print ATG.A.CVZ.limiting_basis
+#print axioms ATG.A.CVZ.limiting_basis
+
+#check ATG.A.CVZ.orbit_cover
+#print ATG.A.CVZ.orbit_cover
+#print axioms ATG.A.CVZ.orbit_cover
+
+#check ATG.A.CVZ.orbit_value_eq
+#print ATG.A.CVZ.orbit_value_eq
+#print axioms ATG.A.CVZ.orbit_value_eq
+
+#check ATG.A.CVZ.duality
+#print ATG.A.CVZ.duality
+#print axioms ATG.A.CVZ.duality
+
+#check ATG.A.CVZ.Marginal
+#print ATG.A.CVZ.Marginal
+#print axioms ATG.A.CVZ.Marginal
+
+#check ATG.A.CVZ.marginal_exists
+#print ATG.A.CVZ.marginal_exists
+#print axioms ATG.A.CVZ.marginal_exists
+
+#check ATG.A.CVZ.rowGram_local
+#print ATG.A.CVZ.rowGram_local
+#print axioms ATG.A.CVZ.rowGram_local
+
+#check ATG.A.CVZ.normalize_rows
+#print ATG.A.CVZ.normalize_rows
+#print axioms ATG.A.CVZ.normalize_rows
+
+#check ATG.A.CVZ.normalize_marginals
+#print ATG.A.CVZ.normalize_marginals
+#print axioms ATG.A.CVZ.normalize_marginals
+
+#check ATG.A.CVZ.unit_marginal
+#print ATG.A.CVZ.unit_marginal
+#print axioms ATG.A.CVZ.unit_marginal
+
+#check ATG.A.CVZ.orbitEntropies
+#print ATG.A.CVZ.orbitEntropies
+#print axioms ATG.A.CVZ.orbitEntropies
+
+#check ATG.A.CVZ.quantum_formula
+#print ATG.A.CVZ.quantum_formula
+#print axioms ATG.A.CVZ.quantum_formula
+
+#check ATG.A.CVZ.Cover.product
+#print ATG.A.CVZ.Cover.product
+#print axioms ATG.A.CVZ.Cover.product
+
+#check ATG.A.CVZ.Cover.direct
+#print ATG.A.CVZ.Cover.direct
+#print axioms ATG.A.CVZ.Cover.direct
+
+#check ATG.A.CVZ.quantum_multiplicative
+#print ATG.A.CVZ.quantum_multiplicative
+#print axioms ATG.A.CVZ.quantum_multiplicative
+
+#check ATG.A.CVZ.reach_zero_left
+#print ATG.A.CVZ.reach_zero_left
+#print axioms ATG.A.CVZ.reach_zero_left
+
+#check ATG.A.CVZ.reach_zero_right
+#print ATG.A.CVZ.reach_zero_right
+#print axioms ATG.A.CVZ.reach_zero_right
+
+#check ATG.A.CVZ.quantum_additive
+#print ATG.A.CVZ.quantum_additive
+#print axioms ATG.A.CVZ.quantum_additive
+
+#check ATG.A.CVZ.equal_weight_bound
+#print ATG.A.CVZ.equal_weight_bound
+#print axioms ATG.A.CVZ.equal_weight_bound
+
+#check ATG.A.CVZ.equal_weight_data
+#print ATG.A.CVZ.equal_weight_data
+#print axioms ATG.A.CVZ.equal_weight_data
+
+#check ATG.A.CVZ.cost
+#print ATG.A.CVZ.cost
+#print axioms ATG.A.CVZ.cost
+
+#check ATG.A.CVZ.segment
+#print ATG.A.CVZ.segment
+#print axioms ATG.A.CVZ.segment
+
+#check ATG.A.CVZ.minorant
+#print ATG.A.CVZ.minorant
+#print axioms ATG.A.CVZ.minorant
+
+#check ATG.A.CVZ.minorant_zero
+#print ATG.A.CVZ.minorant_zero
+#print axioms ATG.A.CVZ.minorant_zero
+
+#check ATG.A.CVZ.minorant_deriv
+#print ATG.A.CVZ.minorant_deriv
+#print axioms ATG.A.CVZ.minorant_deriv
+
+#check ATG.A.CVZ.minorant_le
+#print ATG.A.CVZ.minorant_le
+#print axioms ATG.A.CVZ.minorant_le
+
+#check ATG.A.CVZ.point
+#print ATG.A.CVZ.point
+#print axioms ATG.A.CVZ.point
+
+#check ATG.A.CVZ.towards
+#print ATG.A.CVZ.towards
+#print axioms ATG.A.CVZ.towards
+
+#check ATG.A.CVZ.test
+#print ATG.A.CVZ.test
+#print axioms ATG.A.CVZ.test
+
+#check ATG.A.CVZ.test_zero
+#print ATG.A.CVZ.test_zero
+#print axioms ATG.A.CVZ.test_zero
+
+#check ATG.A.CVZ.test_le
+#print ATG.A.CVZ.test_le
+#print axioms ATG.A.CVZ.test_le
+
+#check ATG.A.CVZ.test_deriv
+#print ATG.A.CVZ.test_deriv
+#print axioms ATG.A.CVZ.test_deriv
+
+#check ATG.A.CVZ.nonpos_right
+#print ATG.A.CVZ.nonpos_right
+#print axioms ATG.A.CVZ.nonpos_right
+
+#check ATG.A.CVZ.OnList
+#print ATG.A.CVZ.OnList
+#print axioms ATG.A.CVZ.OnList
+
+#check ATG.A.CVZ.OnList.rows
+#print ATG.A.CVZ.OnList.rows
+#print axioms ATG.A.CVZ.OnList.rows
+
+#check ATG.A.CVZ.OnList.cols
+#print ATG.A.CVZ.OnList.cols
+#print axioms ATG.A.CVZ.OnList.cols
+
+#check ATG.A.CVZ.OnList.one
+#print ATG.A.CVZ.OnList.one
+#print axioms ATG.A.CVZ.OnList.one
+
+#check ATG.A.CVZ.compact_onList
+#print ATG.A.CVZ.compact_onList
+#print axioms ATG.A.CVZ.compact_onList
+
+#check ATG.A.CVZ.atom_law
+#print ATG.A.CVZ.atom_law
+#print axioms ATG.A.CVZ.atom_law
+
+#check ATG.A.CVZ.transfer
+#print ATG.A.CVZ.transfer
+#print axioms ATG.A.CVZ.transfer
+
+#check ATG.A.CVZ.row_transfer
+#print ATG.A.CVZ.row_transfer
+#print axioms ATG.A.CVZ.row_transfer
+
+#check ATG.A.CVZ.col_transfer
+#print ATG.A.CVZ.col_transfer
+#print axioms ATG.A.CVZ.col_transfer
+
+#check ATG.A.CVZ.transfer_law
+#print ATG.A.CVZ.transfer_law
+#print axioms ATG.A.CVZ.transfer_law
+
+#check ATG.A.CVZ.listScore
+#print ATG.A.CVZ.listScore
+#print axioms ATG.A.CVZ.listScore
+
+#check ATG.A.CVZ.best_law
+#print ATG.A.CVZ.best_law
+#print axioms ATG.A.CVZ.best_law
+
+#check ATG.A.CVZ.support_variation
+#print ATG.A.CVZ.support_variation
+#print axioms ATG.A.CVZ.support_variation
+
+#check ATG.A.CVZ.cost_nonneg
+#print ATG.A.CVZ.cost_nonneg
+#print axioms ATG.A.CVZ.cost_nonneg
+
+#check ATG.A.CVZ.optimal_cover
+#print ATG.A.CVZ.optimal_cover
+#print axioms ATG.A.CVZ.optimal_cover
+
+#check ATG.A.CVZ.singleton_data
+#print ATG.A.CVZ.singleton_data
+#print axioms ATG.A.CVZ.singleton_data
+
+#check ATG.A.CVZ.singleton_existence
+#print ATG.A.CVZ.singleton_existence
+#print axioms ATG.A.CVZ.singleton_existence
+
+#check ATG.A.tensor_minimum
+#print ATG.A.tensor_minimum
+#print axioms ATG.A.tensor_minimum
+
+#check ATG.A.tensor_minimum_bits
+#print ATG.A.tensor_minimum_bits
+#print axioms ATG.A.tensor_minimum_bits
+
+#check ATG.A.singleton_obstruction
+#print ATG.A.singleton_obstruction
+#print axioms ATG.A.singleton_obstruction
+
+#check ATG.A.no_singleton_plane
+#print ATG.A.no_singleton_plane
+#print axioms ATG.A.no_singleton_plane
+
+#check ATG.A.quantum_not_ordinary
+#print ATG.A.quantum_not_ordinary
+#print axioms ATG.A.quantum_not_ordinary
+
+#check ATG.A.quantum_uniform
+#print ATG.A.quantum_uniform
+#print axioms ATG.A.quantum_uniform
+
+#check ATG.A.quantum_uniform_no_gap
+#print ATG.A.quantum_uniform_no_gap
+#print axioms ATG.A.quantum_uniform_no_gap
 
 #check ATG.A.minimum_attained
 #print ATG.A.minimum_attained

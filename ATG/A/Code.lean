@@ -3,7 +3,7 @@ module
 public import ATG.A.Cuts
 public import ATG.A.Comparison
 
-/-! The Gaussian formula is applied to the code itself. We recompute the relevant
+/-! The calibrated cut formula concerns the code itself. We compute the relevant
 cut ranks in these coordinates so no flattening invariance is needed. -/
 
 @[expose] public section

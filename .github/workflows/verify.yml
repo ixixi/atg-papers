@@ -50,7 +50,7 @@ jobs:
           for cmd in ("#check", "#print"):
               if re.findall("^" + cmd + r" (\S+)$", src, re.M) != expected:
                   raise SystemExit(f"Inconsistent {cmd} list")
-          reports = re.findall(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log, re.M)
+          reports = re.findall(r"^'(\S+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log, re.M)
           if sorted(name for name, _ in reports) != sorted(expected):
               raise SystemExit("Axiom reports do not match the requested declarations")
           for name, axioms in reports:

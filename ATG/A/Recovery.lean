@@ -1,7 +1,7 @@
 module
 
 public import ATG.A.Minimum
-public import ATG.A.Bridge
+public import ATG.A.Planar.Band
 
 /-! The principal loads do not depend on the wire exponent.
 Equally spaced interior samples identify the positive block data. -/
@@ -48,11 +48,11 @@ theorem optimal_load (hp : OptimalMix Z b p) (hb : 0 < b) (hb' : b < 1)
 
 def valueCurve (Z : Matrix K E ℂ) (a : ℝ) := sInf (weightedRange (1-a) Z)
 
-theorem curve_load (hq : SingletonExistence) (hp : OptimalMix Z b p)
+theorem curve_load (hp : OptimalMix Z b p)
     (hb : 0 < b) (hb' : b < 1) (hc : 0 < c) (hc' : c < 1) :
     valueCurve Z (1-c) = objective c (loadAt p) := by
   obtain ⟨s,hs⟩ := optimal_exists Z hc
-  obtain ⟨Q,_,hmin,hmax⟩ := minimum_attained hq hc hc' (sub_nonneg.mpr hc'.le)
+  obtain ⟨Q,_,hmin,hmax⟩ := minimum_attained hc hc' (sub_nonneg.mpr hc'.le)
     le_rfl (add_zero _) Z
   have hm : IsGreatest (objective c '' basePolytope Z) (objective c (loadAt s)) :=
     ⟨⟨_,⟨s,hs.1,rfl⟩,rfl⟩,by rintro _ ⟨_,h,rfl⟩; exact hs.2 h⟩
@@ -109,7 +109,7 @@ theorem moments_unique (S : Finset ℝ) {a : ℝ} (ha : 0 < a)
   simp only [v,u,hj,Pi.zero_apply] at he
   exact (mul_eq_zero.mp he).resolve_right (Real.rpow_pos_of_pos (hs _ ht) _).ne'
 
-theorem curve_recovery (hs : SingletonExistence)
+theorem curve_recovery
     (hp : OptimalMix Z b p) (hb : 0 < b) (hb' : b < 1)
     (hq : OptimalMix Y c q) (hc : 0 < c) (hc' : c < 1)
     {N : ℕ} (hN : (positiveLevels p ∪ positiveLevels q).card ≤ N)
@@ -129,7 +129,7 @@ theorem curve_recovery (hs : SingletonExistence)
       have h' := h i (hi.trans_le hN)
       have hi' := hx i (hi.trans_le hN)
       have hi'' : 0 < a*((i:ℝ)+1) := by positivity
-      rw [curve_load hs hp hb hb' hi'' hi',curve_load hs hq hc hc' hi'' hi',
+      rw [curve_load hp hb hb' hi'' hi',curve_load hq hc hc' hi'' hi',
         level_expansion hp hi'' (show positiveLevels p ⊆ S from subset_union_left),
         level_expansion hq hi'' (show positiveLevels q ⊆ S from subset_union_right)] at h'
       simp only [sub_mul,sum_sub_distrib,h',sub_self]
@@ -151,7 +151,7 @@ theorem curve_recovery (hs : SingletonExistence)
     exact_mod_cast hr
   · intro h i hi
     have hi' : 0 < a*((i:ℝ)+1) := by positivity
-    rw [curve_load hs hp hb hb' hi' (hx i hi),curve_load hs hq hc hc' hi' (hx i hi),
+    rw [curve_load hp hb hb' hi' (hx i hi),curve_load hq hc hc' hi' (hx i hi),
       level_expansion hp hi' (show positiveLevels p ⊆ S from subset_union_left),
       level_expansion hq hi' (show positiveLevels q ⊆ S from subset_union_right)]
     exact sum_congr rfl (fun t ht' => by rw [(h t (ht t ht')).1])
@@ -162,7 +162,7 @@ theorem sample_count {k : ℕ} (hp : (positiveLevels p).card ≤ k)
   have hh := card_union_le (positiveLevels p) (positiveLevels q)
   omega
 
-theorem full_curve (hs : SingletonExistence)
+theorem full_curve
     (hp : OptimalMix Z b p) (hb : 0 < b) (hb' : b < 1)
     (hq : OptimalMix Y c q) (hc : 0 < c) (hc' : c < 1) :
     (∀ a : ℝ, 0 < a → a < 1 → valueCurve Z a = valueCurve Y a) ↔
@@ -176,7 +176,7 @@ theorem full_curve (hs : SingletonExistence)
     have hd' : d * S.card < 1 := by
       unfold d
       exact (inv_mul_lt_one₀ (by positivity)).mpr (by linarith)
-    apply (curve_recovery hs hp hb hb' hq hc hc' (N := S.card) le_rfl hd hd').mp
+    apply (curve_recovery hp hb hb' hq hc hc' (N := S.card) le_rfl hd hd').mp
     intro i hi
     have hi' : (i:ℝ)+1 ≤ S.card := by exact_mod_cast hi
     exact h _ (sub_pos.mpr ((mul_le_mul_of_nonneg_left hi' hd.le).trans_lt hd'))
@@ -184,7 +184,7 @@ theorem full_curve (hs : SingletonExistence)
   intro h a ha ha'
   have hb₁ : 0 < 1-a := sub_pos.mpr ha'
   have hb₂ : 1-a < 1 := sub_lt_self _ ha
-  rw [← sub_sub_cancel (1:ℝ) a,curve_load hs hp hb hb' hb₁ hb₂,curve_load hs hq hc hc' hb₁ hb₂,
+  rw [← sub_sub_cancel (1:ℝ) a,curve_load hp hb hb' hb₁ hb₂,curve_load hq hc hc' hb₁ hb₂,
     level_expansion hp hb₁ (show positiveLevels p ⊆ S from subset_union_left),
     level_expansion hq hb₁ (show positiveLevels q ⊆ S from subset_union_right)]
   apply sum_congr rfl
@@ -193,10 +193,12 @@ theorem full_curve (hs : SingletonExistence)
     (fun h => (mem_filter.mp h).2) (fun h => (mem_filter.mp h).2)
   rw [(h t ht').1]
 
-theorem no_singleton_extension {x y : ℝ} {f : Evaluation}
-    (hf : SingletonData x y b f) (hs : x+y+b = 1) : ¬ Planar f := by
-  intro h
-  have hw : f (wire (Fin 2)) = (2:ℝ)^(2/3:ℝ) := by simpa using h.1.2.2 (Fin 2)
+theorem singleton_obstruction {x y : ℝ} {f : Evaluation}
+    (hf : SingletonData x y b f) (hs : x+y+b = 1)
+    (hl : LocalRules f)
+    (hg : 3 / 2 * ((64:ℕ):ℝ) + 1 + excess 64 ≤ bits (f (listTensor (twoBases ℂ 64)))) :
+    False := by
+  have hw : f (wire (Fin 2)) = (2:ℝ)^(2/3:ℝ) := by simpa using hl.2.2 (Fin 2)
   have hmix : f (wire (Fin 2)) = _ := hf.2.2.2.2.1 _ (mixed_wire (Fin 2))
   rw [hmix, Fintype.card_unit, Fintype.card_fin,
     Nat.cast_one, Nat.cast_ofNat, Real.one_rpow,mul_one,← Real.rpow_add (by norm_num)] at hw
@@ -222,9 +224,34 @@ theorem no_singleton_extension {x y : ℝ} {f : Evaluation}
     rw [show (1:ℝ) - 1/3 = ((2:ℕ):ℝ) * (1/3) by norm_num]
     exact mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow (by positivity) (by exact_mod_cast hr) (by norm_num)) (by positivity)
-  have hg := planar_excess h (k := 64) (by decide)
-  have hp := twoBases_positive h.1.1 h.1.2.2 64
+  have hp := twoBases_positive hl.1 hl.2.2 64
   have hv := two_bases_dimension 64 (hu 64) hp
   linarith [excess64_bound]
+
+theorem no_singleton_extension {x y : ℝ} {f : Evaluation}
+    (hf : SingletonData x y b f) (hs : x+y+b = 1) : ¬ Planar f :=
+  fun h => singleton_obstruction hf hs h.1 (planar_excess h (by decide))
+
+theorem no_singleton_plane {x y : ℝ} {f : Evaluation}
+    (hf : SingletonData x y b f) (hs : x+y+b = 1) : ¬ Network.Ordinary f :=
+  fun h => singleton_obstruction hf hs (Network.ordinary_rules h).1
+    (Network.ordinary_excess_of h (by decide))
+
+theorem quantum_not_ordinary {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hb : 0 < b) (hb' : b < 1) (hxy : x+y = 1-b) :
+    ¬ Network.Ordinary (CVZ.quantum x y b) :=
+  no_singleton_plane (CVZ.singleton_data hx hy hb hb' hxy) (by linarith)
+
+theorem quantum_uniform {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
+    {A : Matrix (Fin r) (Fin m) ℂ} (ha : Uniform A) :
+    bits (CVZ.quantum (1/3) (1/3) (1/3) (columns A)) = baseline r m :=
+  quantum_benchmark hr hrm CVZ.equal_weight_data
+    (copying_input (quantum_local CVZ.equal_weight_data) CVZ.equal_weight_data.2.2.1) ha
+
+theorem quantum_uniform_no_gap {r m : ℕ} (hr : 0 < r) (hrm : r ≤ m)
+    {A B : Matrix (Fin r) (Fin m) ℂ} (ha : Uniform A) (hb : Uniform B) :
+    bits (CVZ.quantum (1/3) (1/3) (1/3) (columns A)) =
+    bits (CVZ.quantum (1/3) (1/3) (1/3) (columns B)) :=
+  quantum_no_gap hr hrm CVZ.equal_weight_data ha hb
 
 end ATG.A

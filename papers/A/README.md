@@ -20,7 +20,7 @@ $$
 G_Z(s)=\sum_h m_h\left(\frac{r_h}{m_h}\right)^s.
 $$
 
-The lower bound applies to every evaluation in the class. Using the spectral results of Christandl, Vrana and Zuiddam, the paper shows that a singleton quantum functional attains the bound for every split of the label weight. For the opening pair the formula gives $4$ and $8(1/8)^{1/3}=4$.
+The lower bound applies to every evaluation in the class. The singleton quantum functional of Christandl, Vrana and Zuiddam attains the bound for every split of the label weight. Appendix A gives a finite-dimensional proof of the spectral and entropy properties used for attainment. For the opening pair the formula gives $4$ and $8(1/8)^{1/3}=4$.
 
 ## The arithmetic of a sample
 
@@ -34,6 +34,12 @@ The paper also constructs **one explicit irrational position** that works for al
 
 ## What can change under a perturbation?
 
-The final part constructs arbitrarily close rational matrices of size $2^{64a}\times 2^{65a}$ realizing the same uniform oriented matroid. For integers $a\ge39$, the infimum planar price after perturbation exceeds the supremum local price before it by more than $0.15a-5.8$ and at most $a/2$ bits. This comparison uses the existence theorem and Gaussian cut formula of *Arithmetic tensor geometry* as external inputs.
+The final part constructs arbitrarily close rational matrices of size $2^{64a}\times 2^{65a}$ realizing the same uniform oriented matroid. For integers $a\ge39$, the infimum planar price after perturbation exceeds the supremum local price before it by more than $0.15a-5.8$ and at most $a/2$ bits. For each $a$ choose the rational starting matrix $A$ and direction $V$ once. The bounds hold for $A+\lambda V$ at **every nonzero complex parameter** and for **every nonempty family of pairs** consisting of a compatible spectral system and an ordered unit equilateral triangle. The family may depend on the parameter. Even for two planar prices chosen independently, the same bounds hold for the price after perturbation minus the price before it. No rotation or reflection invariance of a system is assumed. For every seminorm and positive tolerance, all sufficiently small positive rational parameters give the same signs of maximal minors and the same equal-weight quantum price as at $A$. The supremum before perturbation uses all local evaluations, including those without a planar extension.
 
-The Lean proofs separate the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean) and [first collisions](../../ATG/A/SizeCollision.lean). See also the [universal sample](../../ATG/A/UniversalProbe.lean) and [planar comparison](../../ATG/A/PriceGap.lean).
+A local Walsh transformation and two long intersecting segments give the price on the rectangle independently of the Gaussian cut formula. The [proof of nonemptiness and separation](../../checks/A/ATG/A/Planar/Existence.lean) applies OpenAI’s spectral plane theorem over the complex numbers.
+
+The Lean proofs separate the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean) and [first collisions](../../ATG/A/SizeCollision.lean). See also the [universal sample](../../ATG/A/UniversalProbe.lean), the [uniform comparison](../../checks/A/ATG/A/Planar/Uniform.lean) and [independent systems](../../checks/A/ATG/A/Planar/Individual.lean). The [verification instructions](../../checks/A/README.md) explain the two toolchains and the scope of each audit.
+
+## Version
+
+Paper A v1.1 uses the [quantum functional](../../ATG/A/CVZ/Existence.lean) constructed from finite arrays. It includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.

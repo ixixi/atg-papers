@@ -2,8 +2,8 @@ module
 
 public import ATG.A.Lower
 
-/-! Singleton quantum weights (x,y,b). The external support upper bound
-is specialized to labelled lists. The cross-entropy argument is internal. -/
+/-! Singleton quantum weights (x,y,b). The support upper bound
+is specialized to labelled lists. ATG.A.CVZ.singleton_existence supplies these properties. -/
 
 @[expose] public section
 noncomputable section
