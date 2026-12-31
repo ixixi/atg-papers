@@ -42,4 +42,4 @@ The Lean proofs separate the [minimum](../../ATG/A/Minimum.lean), [sample count]
 
 ## Version
 
-Paper A v1.1 uses the [quantum functional](../../ATG/A/CVZ/Existence.lean) constructed from finite arrays. It includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.
+Paper A v1.1.1 uses the [quantum functional](../../ATG/A/CVZ/Existence.lean) constructed from finite arrays. It includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.

@@ -2,13 +2,13 @@
 
 How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
 
-## Paper A v1.1 and the first three preprints
+## Paper A v1.1.1 and the first three preprints
 
 Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. Paper A below revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
 
 **[A · Recovering principal blocks from tensor minima](papers/A/README.md)** · [PDF](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
 
-At weight $2/3$, one minimum distinguishes all positive principal block data up to seven columns. Why is eight the first collision, and which single sample works for lists of every size? Version 1.1 constructs the singleton quantum functional, proves the rectangle price by a weighted swap and separates planar prices. For each integer $a\ge39$, the same rational matrices $A,V$ work at every $A+\lambda V$ with $\lambda\ne0$ and for every nonempty family of spectral systems paired with ordered unit equilateral triangles. The comparison allows the system and triangle to change after perturbation.
+At weight $2/3$, one minimum distinguishes all positive principal block data up to seven columns. Why is eight the first collision, and which single sample works for lists of every size? Version 1.1.1 constructs the singleton quantum functional, proves the rectangle price by a weighted swap and separates planar prices. For each integer $a\ge39$, the same rational matrices $A,V$ work at every $A+\lambda V$ with $\lambda\ne0$ and for every nonempty family of spectral systems paired with ordered unit equilateral triangles. The comparison allows the system and triangle to change after perturbation.
 
 **[B · Induced paths, clique covers and cycle filtering](papers/B/README.md)** · [PDF](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
 
@@ -62,7 +62,7 @@ The comparison modules retain the selected statements from v1.0.1. Each row has 
 
 | Paper | Compared results | Files |
 | --- | --- | --- |
-| A | Tensor lower bound, attainment under the explicit quantum functional hypotheses, and sharp recovery of positive principal blocks. The comparison statement for attainment retains its original hypotheses. Paper A v1.1 proves those hypotheses in the main library. | [Challenge](ATGReview/A/Challenge.lean) · [Solution](ATGReview/A/Solution.lean) · [Configuration](ATGReview/A/comparator.json) · [Metadata](ATGReview/A/formalization.yaml) |
+| A | Tensor lower bound, attainment under the explicit quantum functional hypotheses, and sharp recovery of positive principal blocks. The comparison statement for attainment retains its original hypotheses. Paper A v1.1.1 proves those hypotheses in the main library. | [Challenge](ATGReview/A/Challenge.lean) · [Solution](ATGReview/A/Solution.lean) · [Configuration](ATGReview/A/comparator.json) · [Metadata](ATGReview/A/formalization.yaml) |
 | B | Dense induced paths and cycles, the shift in the disjointness graph and the second term in edge clique covers of path and cycle complements. The selection ends before the filtering results. | [Challenge](ATGReview/B/Challenge.lean) · [Solution](ATGReview/B/Solution.lean) · [Configuration](ATGReview/B/comparator.json) · [Metadata](ATGReview/B/formalization.yaml) |
 | DE | The four-digit construction, the shared-index equivalence and bounds on multiplicities with and without a returned catalyst. The four-digit case with one copy and no catalyst remains open. | [Challenge](ATGReview/DE/Challenge.lean) · [Solution](ATGReview/DE/Solution.lean) · [Configuration](ATGReview/DE/comparator.json) · [Metadata](ATGReview/DE/formalization.yaml) |
 

@@ -70,9 +70,9 @@ arbitrarily close rational realizations of the same uniform oriented
 matroid. At $2^{64a}$ rows and $2^{65a}$ columns, $a\ge39$ integral,
 the infimum planar price after perturbation exceeds the supremum
 local price before it by more than $0.15a-5.8$ and at most $a/2$ bits.
-For each $a$, one rational pencil $A+\lambda V$ works at every
-nonzero complex parameter for every nonempty family of spectral
-systems paired with ordered unit equilateral triangles.
+For each $a$, the same rational pencil $A+\lambda V$ satisfies these
+price bounds for every nonzero complex $\lambda$ and every nonempty
+family of spectral systems paired with ordered unit equilateral triangles.
 The same bounds hold for two planar prices with independent
 choices of system and triangle before and after perturbation.
 \end{abstract}
@@ -1616,17 +1616,18 @@ Figure~\ref{fig:rays} shows both factors and the effect of the swap.
 \node at (3.32,0) {$\times$};
 \node at (9.97,0) {$\ge$};
 \end{tikzpicture}
-\caption{The two inputs and the output of the swap for $T=3$,
-with $Z=(0,0)$. Solid segments join the two copies of each label.
-On the left the arrows move the upper rectangle endpoints outward.
-In the middle the dashed segments indicate copying both labels to
-$Z$. On the right both segments contain $Z$, so the phase costs
+\caption{The swap for $T=3$. The new diameters meet at $Z=(0,0)$,
+below the rectangle center $O=(0,1)$. Solid segments join copies
+of each label. The arrows on the left move the upper vertices outward.
+The dashed lines in the middle show both labels copied to $Z$.
+On the right both segments contain $Z$, so the phase costs
 exactly the sum of their lengths times $\log_2 n$ in bits.}
 \label{fig:rays}
 \end{figure}
 
-The two segments on the left of \eqref{eq:swap} meet at $(0,0)$,
-so the left side is $n^{4T}$. Put
+The output segments $PV$ and $RU$ in the right panel of
+Figure~\ref{fig:rays} meet at $Z$. Thus the left side of
+\eqref{eq:swap} is $n^{4T}$. Put
 \[
  d_T=\sqrt{(T-3/2)^2+3/4},\qquad e_T=\sqrt{(T-1/2)^2+3/4}.
 \]
@@ -1884,7 +1885,7 @@ in \eqref{eq:individual}. The rectangle argument needs no Gaussian
 formula. To show that the full family is nonempty, the Lean proof
 applies the existence theorem of \cite{ATG,OAILean} over $\C$.
 
-The source of this version (A, v1.1) is in
+The source of this version (A, v1.1.1) is in
 \url{https://github.com/ixixi/atg-papers}.
 The index \texttt{FORMALIZATION.md} matches paper labels to
 declarations. The verification instructions in \texttt{checks/A}
@@ -2039,9 +2040,9 @@ Thus for every entry
 where a power with zero exponent is one. Here the bound by $M$
 itself follows from unitarity.
 
-For each $n$ these inequalities define a nonempty closed set of
-unitaries and probability vectors in a fixed compact space. The sets
-are nested, so one choice works for all $n$. On the support of the
+As $n$ grows, the entrywise power bounds alone give nested
+nonempty closed sets in the compact space of unitaries and probability
+vectors. One choice works for all $n$. On the support of the
 resulting $Z$ we must have $F(X)p_i^xq_j^yr_k^\beta\ge1$.
 At a factor of weight zero we may now take uniform probabilities.
 This proves \eqref{eq:cvz-cost} for $Z$ with $L=\ln F(X)$. Hence

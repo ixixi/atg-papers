@@ -83,8 +83,8 @@ theorem levels_code_rank (k : ℕ) : (levels (codeArray k)).rank = (2 ^ k) ^ 2 :
 
 def sideOf (t x : ℝ) := decide (t < x)
 
-/-- The four projections of the vertices, in order lower left, upper left,
-lower right, upper right, have equal diagonal sums. -/
+/-- The four projections of the vertices, in order upper left, lower left,
+upper right, lower right, have equal diagonal sums. -/
 def linePattern (a b c d : Bool) : Prop :=
   ∃ x y z w t : ℝ, x + w = y + z ∧
     sideOf t x = a ∧ sideOf t y = b ∧ sideOf t z = c ∧ sideOf t w = d

@@ -1,4 +1,4 @@
-# Checking paper A, v1.1
+# Checking paper A, v1.1.1
 
 The proofs of the minimum, the recovery results and the Walsh calculation use the [common sources](../../ATG/A) of the ATG library. The verification here compiles those same files with Lean 4.35.0 and adds the [placement proofs](ATG/A/Planar) and the [three-site calculation](TrianglePrices). These modules use the spectral placement types and lemmas of OpenAI. The shared library and the checks for the other papers continue to use Lean 4.37.1.
 
