@@ -34,4 +34,8 @@ $$
 
 The bounded factor still carries information. For three equiprobable edges the upper limit of the normalized optimum is at least three times the positive lower limit.
 
-Start with the [nine-sample example](../../ATG/B/Nine.lean) in Lean, or follow the [dense construction](../../ATG/B/Dense.lean) to the [clique cover bound](../../ATG/B/SecondTerm.lean), [filtering problem](../../ATG/B/Filters.lean) and [oscillations](../../ATG/B/Oscillation.lean).
+## Lean 4 proofs
+
+The proofs of the main results assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+Start with the [nine-sample example](../../ATG/B/Nine.lean), or follow the [dense construction](../../ATG/B/Dense.lean) to the [clique cover bound](../../ATG/B/SecondTerm.lean), [filtering problem](../../ATG/B/Filters.lean) and [oscillations](../../ATG/B/Oscillation.lean).

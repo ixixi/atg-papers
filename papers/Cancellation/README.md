@@ -23,4 +23,6 @@ How far can a degeneration move the underlying columns? Over the complex numbers
 
 For invertible local maps the cancellation law is unconditional. Over any field, if the two records become isomorphic after tensoring with the same nonzero catalyst, they were already isomorphic. This includes repeated points and lists that do not span. Central projections and linear incidence tests recover the multiplicities.
 
-In Lean, see the [30-point example](../../ATG/Cancellation/GhzThirty.lean), [divisibility theorem](../../ATG/Cancellation/GhzDivisor.lean), [component growth](../../ATG/Cancellation/DegStrict.lean) and [cancellation for isomorphisms](../../ATG/Cancellation/Isomorphism.lean).
+## Lean 4 proofs
+
+The proofs of [divisibility](../../ATG/Cancellation/GhzDivisor.lean), [component growth](../../ATG/Cancellation/DegStrict.lean) and [cancellation for isomorphisms](../../ATG/Cancellation/Isomorphism.lean) assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The [30-point example](../../ATG/Cancellation/GhzThirty.lean) is also formalized.

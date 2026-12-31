@@ -32,4 +32,6 @@ On the four-digit grid of six directions used in the construction, the maximum o
 
 Three stages first allow equal positive multiplicities. Five attain the best line rate, for instance with $q=34320$ and $p=34608$. This also explains a limitation of the rank method. For the two chosen alignment maps, every common linear matrix test still passes after the one-copy target side is scaled by $721/715$.
 
-See the Lean proofs of [scheduling](../../ATG/E/Scheduling.lean) and [depth bounds](../../ATG/E/Depth.lean). The [finite certificates](../../checks/DE/certificates.json) also have an independent [Python checker](../../checks/DE/verify.py).
+## Lean 4 proofs
+
+The proofs of the transformation threshold, [scheduling criterion](../../ATG/E/Scheduling.lean) and [depth bounds](../../ATG/E/Depth.lean) assume no unproved external theorem. The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The [finite certificates](../../checks/DE/certificates.json) also have an independent [Python checker](../../checks/DE/verify.py).

@@ -40,4 +40,8 @@ $$
 
 with no restriction on the aspect ratio.
 
-The Lean files cover the [equality cases](../../ATG/Graphs/Classification.lean), the [three-edge limit](../../ATG/Graphs/Alpha.lean), the [sharp bound](../../ATG/Graphs/Sharp.lean) and [nearly complete graphs](../../ATG/Graphs/Near.lean).
+## Lean 4 proofs
+
+The theorems take a fixed [planar system](../../ATG/Graphs/TypeGap.lean) as input, including the [Gaussian cut formula](../../ATG/A/Plane.lean) and the [local laws in both orders](../../ATG/Graphs/Dominance.lean). Existence of such a system lies outside this paper’s formalization. Given these hypotheses, the proofs assume no further unproved external theorem.
+
+The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. See the proofs of the [equality cases](../../ATG/Graphs/Classification.lean), [three-edge limit](../../ATG/Graphs/Alpha.lean), [sharp bound](../../ATG/Graphs/Sharp.lean) and [first-order asymptotics](../../ATG/Graphs/Near.lean).

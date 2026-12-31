@@ -1,6 +1,8 @@
 # Manuscripts
 
-The preprints share a [Lean library](../ATG.lean). Paper A v1.1.1 revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and has [additional checks](../checks/A/README.md). Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) preserves the earlier sources. See the [formalization guide](../FORMALIZATION.md) for theorem statements, hypotheses and proof scope.
+The five preprints share a [Lean 4 library](../ATG.lean). The [formalization guide](../FORMALIZATION.md) lists the main results and their hypotheses, including the [planar system](../ATG/Graphs/TypeGap.lean) required for graph prices. The proofs assume no additional unproved external theorem. The [checks](../README.md#checking-the-lean-project) show that the proofs depend on at most three axioms, `propext`, `Classical.choice` and `Quot.sound`.
+
+Paper A v1.1.1 revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and has [additional checks](../checks/A/README.md). Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) preserves the earlier sources.
 
 | ID | Topic | Status |
 | --- | --- | --- |

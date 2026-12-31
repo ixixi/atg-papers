@@ -36,9 +36,13 @@ The paper also constructs **one explicit irrational position** that works for al
 
 The final part constructs arbitrarily close rational matrices of size $2^{64a}\times 2^{65a}$ realizing the same uniform oriented matroid. For integers $a\ge39$, the infimum planar price after perturbation exceeds the supremum local price before it by more than $0.15a-5.8$ and at most $a/2$ bits. For each $a$ choose the rational starting matrix $A$ and direction $V$ once. The bounds hold for $A+\lambda V$ at **every nonzero complex parameter** and for **every nonempty family of pairs** consisting of a compatible spectral system and an ordered unit equilateral triangle. The family may depend on the parameter. Even for two planar prices chosen independently, the same bounds hold for the price after perturbation minus the price before it. No rotation or reflection invariance of a system is assumed. For every seminorm and positive tolerance, all sufficiently small positive rational parameters give the same signs of maximal minors and the same equal-weight quantum price as at $A$. The supremum before perturbation uses all local evaluations, including those without a planar extension.
 
-A local Walsh transformation and two long intersecting segments give the price on the rectangle independently of the Gaussian cut formula. The [proof of nonemptiness and separation](../../checks/A/ATG/A/Planar/Existence.lean) applies OpenAI’s spectral plane theorem over the complex numbers.
+A local Walsh transformation and two long intersecting segments give the price on the rectangle independently of the Gaussian cut formula. The [proof of nonemptiness and separation](../../checks/A/ATG/A/Planar/Existence.lean) applies OpenAI’s [formalized spectral plane theorem](../../checks/A/Final.lean) over the complex numbers.
 
-The Lean proofs separate the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean) and [first collisions](../../ATG/A/SizeCollision.lean). See also the [universal sample](../../ATG/A/UniversalProbe.lean), the [uniform comparison](../../checks/A/ATG/A/Planar/Uniform.lean) and [independent systems](../../checks/A/ATG/A/Planar/Individual.lean). The [verification instructions](../../checks/A/README.md) explain the two toolchains and the scope of each audit.
+## Lean 4 proofs
+
+The proofs of the main results in v1.1.1 assume no unproved external theorem. The [full check for Paper A](../../checks/A/README.md) uses Lean 4.35.0 and reports axiom dependencies confined to `propext`, `Classical.choice` and `Quot.sound`.
+
+For recovery, start with the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean), [first collisions](../../ATG/A/SizeCollision.lean) and [universal sample](../../ATG/A/UniversalProbe.lean). For price gaps, see the [uniform comparison](../../checks/A/ATG/A/Planar/Uniform.lean) and [independent systems](../../checks/A/ATG/A/Planar/Individual.lean).
 
 ## Version
 

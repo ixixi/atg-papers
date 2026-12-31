@@ -2,6 +2,8 @@
 
 How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
 
+The [Lean 4 proofs](FORMALIZATION.md) establish the five papers’ main results without taking any external theorem as an unproved assumption beyond the stated hypotheses. For [graph prices](papers/Graphs/README.md), those hypotheses include a planar system satisfying the Gaussian cut formula. The [checks](#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Paper A v1.1.1 and the first three preprints
 
 Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. Paper A below revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
@@ -30,7 +32,7 @@ For a fixed planar spectral system, one missing corner of a rectangle forces a p
 
 For every $m\ge 2$ there is a fixed pair of complex configurations for which degeneration with a GHZ catalyst of dimension $q$ is possible exactly when $m$ divides $q$.
 
-The [manuscripts](papers/README.md) share one Lean 4 library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
+The [manuscripts](papers/README.md) share one Lean library. The [formalization guide](FORMALIZATION.md) links their statements and assumptions to the definitions and proofs. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
 
 ## Checking the Lean project
 
@@ -66,7 +68,7 @@ The comparison modules retain the selected statements from v1.0.1. Each row has 
 | B | Dense induced paths and cycles, the shift in the disjointness graph and the second term in edge clique covers of path and cycle complements. The selection ends before the filtering results. | [Challenge](ATGReview/B/Challenge.lean) · [Solution](ATGReview/B/Solution.lean) · [Configuration](ATGReview/B/comparator.json) · [Metadata](ATGReview/B/formalization.yaml) |
 | DE | The four-digit construction, the shared-index equivalence and bounds on multiplicities with and without a returned catalyst. The four-digit case with one copy and no catalyst remains open. | [Challenge](ATGReview/DE/Challenge.lean) · [Solution](ATGReview/DE/Solution.lean) · [Configuration](ATGReview/DE/comparator.json) · [Metadata](ATGReview/DE/formalization.yaml) |
 
-Each Challenge imports only Mathlib and states the selected theorems with deliberate proof placeholders. Each Solution imports the underlying proofs independently and supplies the proofs of those statements. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The default `ATG` target and its audit import neither comparison module.
+Each Challenge imports only Mathlib and states the selected theorems with deliberate proof placeholders. Each Solution imports the underlying proofs independently and supplies the proofs of those statements under the same axiom restrictions. The default `ATG` target and its audit import neither comparison module.
 
 On a revision containing these files, run `lake build ATGReview` to compile all three pairs. The [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical preflight separately for each pair at the selected commit. Editorial review and registration are separate steps.
 
