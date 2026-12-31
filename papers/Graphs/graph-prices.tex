@@ -197,8 +197,10 @@ construction is to make the choice of graph uniform over prices.
 \end{tikzpicture}
 \caption{The first arrow uses a minimum weight slice. The dashed
 arrow compares prices using all translates $a+b$ of the selected column
-indices, each undone by row scalings. The downward arrow combines
-the $n$th tensor powers linearly over all selections $a$.}\label{fig:route}
+indices, each undone by row scalings. Under the injectivity condition
+of Proposition~\ref{prop:transfer}, the downward arrow expresses
+$\LL(X)^{\otimes n}$ as a linear combination of the powers
+$\LL(Z_a)^{\otimes n}$ over all selections $a$.}\label{fig:route}
 \end{figure}
 
 \section{The four input directions}\label{sec:four}
@@ -1264,19 +1266,19 @@ mutual information we will change the graph on which we use it.
 
 \begin{lemma}\label{lem:forbidden}
 Let $p,q$ be the marginal laws of $X,Z$. For each $i$ choose a set
-$V_i$ of columns absent from row $i$ on the sample space, and put
-$v_i=q(V_i)<1$. Then
+$V_i$ of columns with $v_i=q(V_i)<1$ such that every sample point
+$a$ with $X(a)=i$ satisfies $Z(a)\notin V_i$. Then
 \[
  K(X:Z)\ge c\sum_i p_i\ln\frac1{1-v_i}.
 \]
 \end{lemma}
 \begin{proof}
-With independent probability $u\in(0,1)$ keep $X$, and otherwise
-replace it by a new symbol. Denote the result by $A$. Since the
-$Z$ marginal in the two branches is the same,
-Proposition~\ref{prop:channel} makes $K$ convex along this segment.
-A constant left observation gives $I=K=0$, so
-$K(A:Z)\le uK(X:Z)$.
+Let $A$ equal $X$ with probability $u\in(0,1)$ and a new symbol
+otherwise, with the choice independent of $(X,Z)$. Both branches
+have the same $Z$-marginal. By Proposition~\ref{prop:channel},
+$F(A:Z)-S(A)-S(Z)/2=S(Z)/2-K(A:Z)$ is concave along the segment
+joining their laws, so $K$ is convex there. A constant left observation
+gives $I=K=0$, so $K(A:Z)\le uK(X:Z)$.
 
 The indicators $A_i=\mathbf 1_{\{A=i\}}$ for the original
 letters jointly determine $A$, with all zeros for the new symbol.
