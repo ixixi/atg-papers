@@ -41,7 +41,7 @@ theorem or_exponential (hf : Both f) (hx : 0 < x) (hx' : x < 1)
   have hb' : b < 1 := sub_lt_self _ (exp_pos _)
   have he : 1-b = exp (-(a/(n:ℝ))) := by unfold b; ring
   have hv : exp (-a) = (1-b)^n := by
-    rw [he,← exp_natCast_mul,mul_neg,mul_div_cancel₀ _ hn'.ne']
+    rw [he,← exp_nsmul,nsmul_eq_mul,mul_neg,mul_div_cancel₀ _ hn'.ne']
   have hu : b ≤ a/n := by unfold b; linarith only [add_one_le_exp (-(a/(n:ℝ)))]
   have hα := (alpha_bounds hf).1
   rw [hv]

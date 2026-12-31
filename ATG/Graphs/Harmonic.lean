@@ -123,11 +123,10 @@ theorem harmonic_pairing (hf : LocalRules f) (hp : Multiplicative f) (n : ℕ) :
   rw [logb_pow] at ht
   linarith
 
-theorem harmonic_gap (hf : Planar f) :
+theorem harmonic_gap (hf : WalshRules f) :
     0.00282625 < bits (f (listTensor harmonic)) - 5/2 := by
   have h := harmonic_pairing hf.1 hf.2.1 64
-  have g := planar_excess hf (show 0 < 64 by norm_num)
-  norm_num only [Nat.cast_ofNat] at h g
-  linarith [excess64_bound]
+  norm_num only [Nat.cast_ofNat] at h
+  linarith [hf.2.2, excess64_bound]
 
 end ATG.Graphs

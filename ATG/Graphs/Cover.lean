@@ -25,7 +25,7 @@ theorem few_misses {M L k : ℕ} (hl : 0 < L) (hm : L ≤ M)
   have h : (M:ℝ) * (((M-L:ℕ):ℝ) / M)^k < 1 := by
     apply lt_of_le_of_lt (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (by positivity) hi k) hM.le)
-    rw [← exp_natCast_mul,← exp_log hM,← exp_add,exp_log hM,exp_lt_one_iff]
+    rw [← exp_nsmul,nsmul_eq_mul,← exp_log hM,← exp_add,exp_log hM,exp_lt_one_iff]
     rw [← mul_div_assoc,mul_neg,neg_div,← sub_eq_add_neg,sub_neg]
     exact (lt_div_iff₀ hM).mpr (by linarith)
   rw [div_pow,← mul_div_assoc,div_lt_iff₀ (by positivity),one_mul] at h

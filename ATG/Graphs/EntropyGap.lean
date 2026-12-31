@@ -78,7 +78,7 @@ theorem fixed_entropy_gap (k : ℕ) (hk : 1000 ≤ k) :
       Function.Injective (fun e => (e.1, endpoint s e)) ∧
       (∀ e e', MapsEdge Prod.fst (endpoint s) e e') ∧
       IsMaxOn (score Prod.fst (endpoint s)) (laws _) (flat _) ∧
-      ∀ f : Evaluation, Planar f → ∀ p ∈ laws (ZMod (2*m) × Word k),
+      ∀ f : Evaluation, WalshRules f → ∀ p ∈ laws (ZMod (2*m) × Word k),
         score Prod.fst (endpoint s) p + log 2 / 2 < charge f (circulant s) := by
   obtain ⟨m',l,h₀,r,hn,hm,hi,hp⟩ := fixed_circulant_gap k hk
   let s := shifts l (2*m'+1) r

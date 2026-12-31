@@ -1,7 +1,7 @@
 module
 
 public import ATG.A.Copying
-public import ATG.A.Plane
+public import ATG.Graphs.Rules
 
 /-! Simultaneous selection of a family of labelled column lists.
 The copying step precedes the separate linear maps on their last factors. -/

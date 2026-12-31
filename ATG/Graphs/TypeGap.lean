@@ -16,11 +16,6 @@ open scoped Classical
 
 variable {E I J : Type} [Fintype E] [Fintype I] [Fintype J]
 
-def middle (f : Evaluation) : Evaluation :=
-  fun {_ _ _} [_] [_] [_] T => f (fun i j e => T i e j)
-
-def System (f : Evaluation) : Prop := Planar f ∧ Both (middle f)
-
 omit [Fintype I] in
 theorem empirical_marginal (x : E → I) : empirical x = marginal x (flat E) := by
   funext i

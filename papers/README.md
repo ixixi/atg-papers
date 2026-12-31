@@ -1,8 +1,8 @@
 # Manuscripts
 
-The five preprints share a [Lean 4 library](../ATG.lean). The [formalization guide](../FORMALIZATION.md) lists the main results and their hypotheses, including the [planar system](../ATG/Graphs/TypeGap.lean) required for graph prices. The proofs assume no additional unproved external theorem. The [checks](../README.md#checking-the-lean-project) show that the proofs depend on at most three axioms, `propext`, `Classical.choice` and `Quot.sound`.
+The five preprints share a [Lean 4 library](../ATG.lean). The [formalization guide](../FORMALIZATION.md) lists the main results and their hypotheses, including the [construction of a planar system for graph prices](../checks/Graphs/README.md). The proofs assume no additional unproved external theorem. The [checks](../README.md#checking-the-lean-project) show that the proofs depend on at most three axioms, `propext`, `Classical.choice` and `Quot.sound`.
 
-Paper A v1.1.1 revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and has [additional checks](../checks/A/README.md). Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) preserves the earlier sources.
+[Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and has [additional checks](../checks/A/README.md). Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) preserves the earlier sources.
 
 | ID | Topic | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ pdflatex -no-shell-escape -halt-on-error -file-line-error ./*.tex
 
 [Equality and sharp information bounds for bipartite graph tensor prices](Graphs/graph-prices.pdf) · [Overview](Graphs/README.md) · [TeX](Graphs/graph-prices.tex) · [Lean guide](../FORMALIZATION.md#graphs-equality-and-sharp-information-bounds-for-bipartite-graph-tensor-prices)
 
-For a fixed planar spectral system the excess of the type price over the entropy score vanishes exactly when the endpoints are conditionally independent given their support component. Its optimal bound by a multiple of the remaining mutual information has coefficient 1/4300 < α ≤ 1/2. A limit on a three-edge path determines α. An even cycle gives the explicit lower bound. For a graph with M > 0 edges the entropy maximum is exact precisely for complete bipartite components and isolated vertices. Otherwise the gap exceeds 1/(12500 M^(7/3)). For dispersed missing pairs, the first-order loss per unit missing density is 1/2 − α at every aspect ratio. The converse assumes α < 1/2 and vanishing missing density.
+The results hold for every compatible spectral system and ordered unit equilateral triangle. One such pair works for all graphs and laws. For a fixed pair the excess of the type price over the entropy score vanishes exactly when the endpoints are conditionally independent given their support component. Its optimal bound by a multiple of the remaining mutual information has coefficient 1/4300 < α ≤ 1/2. A limit on a three-edge path determines α. An even cycle gives the explicit lower bound. For a graph with M > 0 edges the entropy maximum is exact precisely for complete bipartite components and isolated vertices. Otherwise the gap exceeds 1/(12500 M^(7/3)). For dispersed missing pairs, the first-order loss per unit missing density is 1/2 − α at every aspect ratio. The converse assumes α < 1/2 and vanishing missing density.
 
 ## Projective configurations
 

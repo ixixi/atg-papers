@@ -1,6 +1,7 @@
 module
 
 public import ATG.Graphs.EmpiricalMatching
+public import ATG.Graphs.Rules
 
 /-! The two orientations of the copying argument always refer to one
 fixed price on the original tensor. -/
@@ -11,13 +12,6 @@ namespace ATG.Graphs
 
 open ATG.A Finset Real
 open scoped Classical
-
-def reverseSites (f : Evaluation) : Evaluation :=
-  fun {_ _ _} [_] [_] [_] T => f (fun i j k => T k j i)
-
-def Both (f : Evaluation) : Prop :=
-  (LocalRules f ∧ Multiplicative f) ∧
-  LocalRules (reverseSites f) ∧ Multiplicative (reverseSites f)
 
 variable {G I J : Type} [Fintype G] [Fintype I] [Fintype J] {f : Evaluation}
 

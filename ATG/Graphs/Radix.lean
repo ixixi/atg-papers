@@ -129,7 +129,7 @@ theorem small_cost {d : ℝ} (hd : 0 ≤ d) (hn : 0 < n)
   push_cast at h₁
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left h₁ (by positivity)) (by linarith)
 
-theorem harmonic_power_gap {k : ℕ} {f : Evaluation} (hf : Planar f)
+theorem harmonic_power_gap {k : ℕ} {f : Evaluation} (hf : WalshRules f)
     (n : ℕ) [NeZero m] (r : Word k ≃ Fin q)
     (hs : Function.Injective (frequency (n:=n) (shifts m b r))) :
     (n:ℝ) * (k * bits (f (listTensor harmonic)) - 2*k + (3/2:ℝ)*logb 2 m) ≤
@@ -153,7 +153,7 @@ is measured from the entropy of a uniform edge of the regular graph. -/
 theorem fixed_circulant_gap (k : ℕ) (hk : 1000 ≤ k) :
     ∃ n m : ℕ, ∃ _ : NeZero m, ∃ r : Word k ≃ Fin (2^k),
       0 < n ∧ m = (2*n+1)^(2^k)-1 ∧ Function.Injective (shifts m (2*n+1) r) ∧
-      ∀ f : Evaluation, Planar f →
+      ∀ f : Evaluation, WalshRules f →
         (3/2:ℝ)*logb 2 (2*m) + k/2 + 1/2 < bits (f (circulant (shifts m (2*n+1) r))) := by
   obtain ⟨n,hn,ho⟩ := order_exists ((3/2:ℝ) * 4^k * ↑((2:ℕ)^k))
   let m := (2*n+1)^(2^k)-1

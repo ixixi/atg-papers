@@ -4,7 +4,7 @@
 
 Take a bipartite graph and label each edge by its own basis vector. Place the two endpoints and the label at the vertices of a unit equilateral triangle. Can the entropies of those three observations account for the entire tensor price?
 
-For a fixed complex planar spectral system as in the paper, **one missing corner of a rectangle forces a strict gap**. The same three-edge pattern determines the sharp coefficient in an information bound for all finite joint laws.
+**One missing corner of a rectangle forces a strict gap** for every compatible complex spectral system on the plane and every ordered unit equilateral triangle. Such systems exist. Choose the system and triangle once, before choosing any graph or law. For this price the same three-edge pattern determines the sharp coefficient in an information bound for all finite joint laws.
 
 ## The graph test
 
@@ -38,10 +38,12 @@ $$
 \ln(mn)-H(T_G)=(1/2-\alpha_H)\rho+o(\rho)
 $$
 
-with no restriction on the aspect ratio.
+with no restriction on the aspect ratio. Conversely, if $\rho$ tends to zero and $\alpha_H<1/2$, this first-order formula forces the same dispersion condition. Whether $\alpha_H$ can reach $1/2$ or depend on the price remains open.
 
 ## Lean 4 proofs
 
-The theorems take a fixed [planar system](../../ATG/Graphs/TypeGap.lean) as input, including the [Gaussian cut formula](../../ATG/A/Plane.lean) and the [local laws in both orders](../../ATG/Graphs/Dominance.lean). Existence of such a system lies outside this paper’s formalization. Given these hypotheses, the proofs assume no further unproved external theorem.
+The [full check](../../checks/Graphs/README.md) proves the existence of a planar system and the graph results in Lean 4.35.0. The [placement proof](../../checks/Graphs/ATG/Graphs/Plane/Existence.lean) applies the [spectral plane theorem used in paper A](../../checks/A/ATG/A/Planar/Existence.lean). It identifies the original price at any ordered unit equilateral triangle with the evaluation used in the graph arguments. The [simultaneous theorem](../../checks/Graphs/ATG/Graphs/Realized/Results.lean) supplies one system and triangle for the graph classification, individual laws, numerical bounds and asymptotics together.
+
+The [abstract proof](../../ATG/Graphs/Rules.lean) needs the local rules in three orders and one estimate on the standard and Walsh bases at dimension $2^{64}$. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) proves that estimate by a rectangle calculation. The [change of order](../../ATG/Graphs/Plane/Rules.lean) uses the two relevant wire lengths. It requires no symmetry of the price and no general Gaussian cut formula. The earlier hypotheses still imply these rules.
 
 The [checks](../../README.md#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. See the proofs of the [equality cases](../../ATG/Graphs/Classification.lean), [three-edge limit](../../ATG/Graphs/Alpha.lean), [sharp bound](../../ATG/Graphs/Sharp.lean) and [first-order asymptotics](../../ATG/Graphs/Near.lean).

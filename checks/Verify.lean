@@ -209,6 +209,8 @@ import all ATG.E.FixedInput
 import all ATG.E.LabelCounts
 import all ATG.E.Coverability
 import all ATG.E.Multiplicity
+import all ATG.Graphs.Rules
+import all ATG.Graphs.Plane.Rules
 import all ATG.Graphs.Alpha
 import all ATG.Graphs.Blend
 import all ATG.Graphs.BlockMass
@@ -9695,6 +9697,58 @@ import all ATG.Cancellation.WordConnected
 #print ATG.Projective.five_rate
 #print axioms ATG.Projective.five_rate
 
+#check ATG.Graphs.reverseSites
+#print ATG.Graphs.reverseSites
+#print axioms ATG.Graphs.reverseSites
+
+#check ATG.Graphs.Both
+#print ATG.Graphs.Both
+#print axioms ATG.Graphs.Both
+
+#check ATG.Graphs.middle
+#print ATG.Graphs.middle
+#print axioms ATG.Graphs.middle
+
+#check ATG.Graphs.WalshRules
+#print ATG.Graphs.WalshRules
+#print axioms ATG.Graphs.WalshRules
+
+#check ATG.Graphs.System
+#print ATG.Graphs.System
+#print axioms ATG.Graphs.System
+
+#check ATG.Graphs.walshRules_of_planar
+#print ATG.Graphs.walshRules_of_planar
+#print axioms ATG.Graphs.walshRules_of_planar
+
+#check ATG.Graphs.system_of_planar
+#print ATG.Graphs.system_of_planar
+#print axioms ATG.Graphs.system_of_planar
+
+#check ATG.Graphs.walshRules_of_ordinary
+#print ATG.Graphs.walshRules_of_ordinary
+#print axioms ATG.Graphs.walshRules_of_ordinary
+
+#check ATG.Graphs.middle_wire
+#print ATG.Graphs.middle_wire
+#print axioms ATG.Graphs.middle_wire
+
+#check ATG.Graphs.reverse_middle_wire
+#print ATG.Graphs.reverse_middle_wire
+#print axioms ATG.Graphs.reverse_middle_wire
+
+#check ATG.Graphs.both_of_wires
+#print ATG.Graphs.both_of_wires
+#print axioms ATG.Graphs.both_of_wires
+
+#check ATG.Graphs.both_of_ordinary
+#print ATG.Graphs.both_of_ordinary
+#print axioms ATG.Graphs.both_of_ordinary
+
+#check ATG.Graphs.system_of_ordinary
+#print ATG.Graphs.system_of_ordinary
+#print axioms ATG.Graphs.system_of_ordinary
+
 #check ATG.Graphs.ratios
 #print ATG.Graphs.ratios
 #print axioms ATG.Graphs.ratios
@@ -10334,14 +10388,6 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Graphs.adjusted_disclosure
 #print ATG.Graphs.adjusted_disclosure
 #print axioms ATG.Graphs.adjusted_disclosure
-
-#check ATG.Graphs.reverseSites
-#print ATG.Graphs.reverseSites
-#print axioms ATG.Graphs.reverseSites
-
-#check ATG.Graphs.Both
-#print ATG.Graphs.Both
-#print axioms ATG.Graphs.Both
 
 #check ATG.Graphs.both_reverse
 #print ATG.Graphs.both_reverse
@@ -12414,14 +12460,6 @@ import all ATG.Cancellation.WordConnected
 #check ATG.Graphs.transitive_exact
 #print ATG.Graphs.transitive_exact
 #print axioms ATG.Graphs.transitive_exact
-
-#check ATG.Graphs.middle
-#print ATG.Graphs.middle
-#print axioms ATG.Graphs.middle
-
-#check ATG.Graphs.System
-#print ATG.Graphs.System
-#print axioms ATG.Graphs.System
 
 #check ATG.Graphs.empirical_marginal
 #print ATG.Graphs.empirical_marginal

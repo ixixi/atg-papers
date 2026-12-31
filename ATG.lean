@@ -208,6 +208,8 @@ public import ATG.E.FixedInput
 public import ATG.E.LabelCounts
 public import ATG.E.Coverability
 public import ATG.E.Multiplicity
+public import ATG.Graphs.Rules
+public import ATG.Graphs.Plane.Rules
 public import ATG.Graphs.Alpha
 public import ATG.Graphs.Blend
 public import ATG.Graphs.BlockMass

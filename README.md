@@ -2,11 +2,11 @@
 
 How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
 
-The [Lean 4 proofs](FORMALIZATION.md) establish the five papers’ main results without taking any external theorem as an unproved assumption beyond the stated hypotheses. For [graph prices](papers/Graphs/README.md), those hypotheses include a planar system satisfying the Gaussian cut formula. The [checks](#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+The [Lean 4 proofs](FORMALIZATION.md) establish the five papers’ main results without taking any external theorem as an unproved assumption beyond the stated hypotheses. The [graph proofs](checks/Graphs/README.md) obtain a spectral system on the plane and apply the estimates to every compatible system and every ordered unit equilateral triangle. The [checks](#checking-the-lean-project) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Paper A v1.1.1 and the first three preprints
 
-Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. Paper A below revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
+Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
 
 **[A · Recovering principal blocks from tensor minima](papers/A/README.md)** · [PDF](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
 
@@ -26,7 +26,7 @@ These two papers and their proofs are included on this branch after v1.0.1.
 
 **[Graph prices · When is the entropy bound exact?](papers/Graphs/README.md)** · [PDF](papers/Graphs/graph-prices.pdf) · [TeX](papers/Graphs/graph-prices.tex)
 
-For a fixed planar spectral system, one missing corner of a rectangle forces a positive gap. A limit on three edges determines the sharp information bound for every finite joint law.
+One missing corner of a rectangle forces a positive gap for every compatible system and ordered unit equilateral triangle. A single system and triangle work for all graphs and laws. For each such price, a limit on three edges determines the sharp information bound for every finite joint law.
 
 **[Projective configurations · When does a catalyst cancel?](papers/Cancellation/README.md)** · [PDF](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex)
 
@@ -36,7 +36,7 @@ The [manuscripts](papers/README.md) share one Lean library. The [formalization g
 
 ## Checking the Lean project
 
-Paper A has [additional checks](checks/A/README.md) that use the same sources under Lean 4.35.0, together with the Euclidean spectral placement library. The [final audit](checks/A/Final.lean) includes the existence of a planar system and the separation theorem for the full family. The following commands check the common library.
+Paper A has [additional checks](checks/A/README.md) that use the same sources under Lean 4.35.0, together with the Euclidean spectral placement library. The [final audit](checks/A/Final.lean) includes the existence of a planar system and the separation theorem for the full family. The [full graph check](checks/Graphs/README.md) uses this same environment and proves all four families of graph estimates for one system and triangle chosen before the graphs, laws and sequences. The following commands check the common library.
 
 The [toolchain](lean-toolchain) selects Lean 4.37.1. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies. From the repository root of the revision you wish to check, with Lean and Lake available, run
 
