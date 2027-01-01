@@ -1,6 +1,6 @@
 # Equality and sharp information bounds for bipartite graph tensor prices
 
-[Read the paper](graph-prices.pdf) · [TeX](graph-prices.tex) · [Formalization guide](../../FORMALIZATION.md) · [ATG papers](../../README.md)
+[Read the paper](graph-prices.pdf) · [TeX](graph-prices.tex) · [Formalization guide](../../FORMALIZATION.md) · [Lean library](../../README.md)
 
 Take a bipartite graph and label each edge by its own basis vector. Place the two endpoints and the label at the vertices of a unit equilateral triangle. Can the entropies of those three observations account for the entire tensor price?
 
@@ -44,7 +44,7 @@ with no restriction on the aspect ratio. Conversely, if $\rho$ tends to zero and
 
 ## Lean 4 proofs
 
-The [placement proof](../../checks/Graphs/ATG/Graphs/Plane/Existence.lean) applies the [spectral plane theorem used in paper A](../../checks/A/ATG/A/Planar/Existence.lean). It identifies the original price at any ordered unit equilateral triangle with the evaluation used in the graph arguments. The [simultaneous theorem](../../checks/Graphs/ATG/Graphs/Realized/Results.lean) supplies one system and triangle for the graph classification, individual laws, numerical bounds and asymptotics together.
+The [placement proof](../../ATG/Graphs/Plane/Existence.lean) applies the [spectral plane theorem used in paper A](../../ATG/A/Planar/Existence.lean). It identifies the original price at any ordered unit equilateral triangle with the evaluation used in the graph arguments. The [simultaneous theorem](../../ATG/Graphs/Realized/Results.lean) supplies one system and triangle for the graph classification, individual laws, numerical bounds and asymptotics together.
 
 The [abstract proof](../../ATG/Graphs/Rules.lean) needs the local rules in three orders and one estimate on the standard and Walsh bases at dimension $2^{64}$. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) proves that estimate by a rectangle calculation. The [change of order](../../ATG/Graphs/Plane/Rules.lean) uses the two relevant wire lengths. It requires no symmetry of the price and no general Gaussian cut formula. The earlier hypotheses still imply these rules.
 

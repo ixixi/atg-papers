@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ATGReview.Graphs.Challenge",
+  "solution_module": "ATGReview.Graphs.Solution",
+  "theorem_names": [
+    "ATGReview.Graphs.realization",
+    "ATGReview.Graphs.classification",
+    "ATGReview.Graphs.path_gap",
+    "ATGReview.Graphs.law_equality",
+    "ATGReview.Graphs.residual_bound",
+    "ATGReview.Graphs.binary_sharp",
+    "ATGReview.Graphs.sharp",
+    "ATGReview.Graphs.first_order",
+    "ATGReview.Graphs.first_order_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

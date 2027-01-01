@@ -1,81 +1,47 @@
-# ATG papers
+# Equality and sharp information bounds for bipartite graph tensor prices
 
-How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
+[Paper](papers/Graphs/graph-prices.pdf) · [TeX](papers/Graphs/graph-prices.tex) · [Hexagon](https://hexagonmath.org/abs/2612.11454v2) · [Proof guide](FORMALIZATION.md)
 
-**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in these five papers has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+Which bipartite graph tensors have their entire price accounted for by entropy? For a nonempty finite simple graph, equality holds precisely when each component containing an edge is complete bipartite. A missing corner in one rectangle forces a strict gap. A path of three edges also determines the optimal coefficient in a bound for individual laws.
 
-The [formalization guide](FORMALIZATION.md) links the statements and their hypotheses to the proofs. The [graph proofs](checks/Graphs/README.md) establish the existence of a spectral system on the plane and apply the estimates to every compatible system and ordered unit equilateral triangle.
+**One spectral price works throughout.** The [existence proof](ATG/A/Planar/Existence.lean) applies the spectral plane theorem over the complex numbers. The [placement argument](ATG/Graphs/Plane/Existence.lean) restricts such a system to an ordered unit equilateral triangle. For every compatible system and every such triangle, [the four sets of results](ATG/Graphs/Realized/Results.lean) hold together. The price and triangle can be fixed before the graphs, finite laws and sequences.
 
-## Paper A v1.1.1 and the first three preprints
+This project extracts the full graph development from the [ATG library](https://github.com/ixixi/atg-papers/tree/f60347423bb98d2a23165f07a0997c9caa6f720b). The paper and TeX are unchanged from [R08](https://github.com/ixixi/atg-papers/tree/f71fec1ec1938dc4152d5a21d6de72246ada3987). Every theorem, lemma, proposition and corollary in the paper has a Lean proof under its stated hypotheses.
 
-Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
+## Comparator selection
 
-**[A · Recovering principal blocks from tensor minima](papers/A/README.md)** · [PDF](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
+The [Challenge](ATGReview/Graphs/Challenge.lean) states nine results using only Mathlib. The [Solution](ATGReview/Graphs/Solution.lean) applies the corresponding proved theorems. See the [configuration](ATGReview/Graphs/comparator.json) and [metadata](ATGReview/Graphs/formalization.yaml). Each name below is in the namespace `ATGReview.Graphs`.
 
-At weight $2/3$, one minimum distinguishes all positive principal block data up to seven columns. Why is eight the first collision, and which single sample works for lists of every size? Version 1.1.1 constructs the singleton quantum functional, proves the rectangle price by a weighted swap and separates planar prices. For each integer $a\ge39$, the same rational matrices $A,V$ work at every $A+\lambda V$ with $\lambda\ne0$ and for every nonempty family of spectral systems paired with ordered unit equilateral triangles. The comparison allows the system and triangle to change after perturbation.
+| Name | What is compared |
+| --- | --- |
+| `realization` | Sections 1 and 2. One evaluation satisfies the local and product rules at three orderings and inequality (W) for the standard and Walsh bases at dimension $2^{64}$. |
+| `classification` | Theorem 1.1. A maximizing law can be chosen before the evaluation. The equality criterion and the strict gap in the remaining case are uniform over the evaluations. |
+| `path_gap` | Theorem 1.1 and Corollary 16.3. An induced three-edge path gives both a degree-sensitive bound and a gap greater than $1/(12500 M^{7/3})$ for $M$ edges. |
+| `law_equality` | Theorem 14.2. The excess vanishes exactly at conditional independence given the support component. This is equivalent to the mutual information being the component entropy. |
+| `residual_bound` | Theorem 14.2. Excess and residual information decompose over components. The former is at most $\alpha$ times the latter. |
+| `binary_sharp` | Theorem 14.2. Positive laws on a three-edge path already require this coefficient. |
+| `sharp` | Theorems 12.1 and 13.2 and Corollary 16.1. A balanced path limit gives the least upper bound for all laws of positive mutual information, with $1/4300 < \alpha \le 1/2$. |
+| `first_order` | Theorem 18.1. For positive missing fraction $\rho$ and row and column mean squared defects of order $o(\rho)$, the loss divided by $\rho$ tends to $1/2-\alpha$. |
+| `first_order_iff` | Theorem 18.1. The converse assumes $\rho$ tends to zero and $\alpha<1/2$. Strict positivity of this loss coefficient remains open. |
 
-**[B · Induced paths, clique covers and cycle filtering](papers/B/README.md)** · [PDF](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
+The existence comparison asks for the [rules](ATG/Graphs/Rules.lean) used by the graph proofs. The proof obtains them from the full plane construction. With the edge last the evaluation is `f`. The graph inequalities use `middle f` and the price is $3/2$ times the natural logarithm of the evaluation. The full condition `System f` entails `Both (middle f)`. Statements taking only `Both` apply directly to that ordering. No reflection symmetry of the price is required. For the component formulas use the positive cells as outcomes, so zero cells of the joint law are allowed.
 
-Nine independent samples from a three-edge path suffice to select a uniform cycle of 128 edges. A construction on adjacent levels of the Boolean lattice also gives the second term in the clique cover number of a path complement.
-
-**[D and E · Two-term transformations and exact scheduling](papers/DE/README.md)** · [PDF](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
-
-For two inequivalent four-point configurations on a projective line, two images suffice at four digits with any shared label dimension at least two. At five digits even a returned catalyst cannot prevent a loss under the stated separation of maps.
-
-## Additional preprints
-
-These two papers and their proofs are included on this branch after v1.0.1.
-
-**[Graph prices · When is the entropy bound exact?](papers/Graphs/README.md)** · [PDF](papers/Graphs/graph-prices.pdf) · [TeX](papers/Graphs/graph-prices.tex)
-
-One missing corner of a rectangle forces a positive gap for every compatible system and ordered unit equilateral triangle. A single system and triangle work for all graphs and laws. For each such price, a limit on three edges determines the sharp information bound for every finite joint law.
-
-**[Projective configurations · When does a catalyst cancel?](papers/Cancellation/README.md)** · [PDF](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex)
-
-For every $m\ge 2$ there is a fixed pair of complex configurations for which degeneration with a GHZ catalyst of dimension $q$ is possible exactly when $m$ divides $q$.
-
-The [manuscripts](papers/README.md) share one Lean library. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
+The full plane and placement statements, the explicit optimizer, the auxiliary variable estimates, the cycle constructions and the finite sampling estimates are included in the library outside this comparison. The [paper overview](papers/Graphs/README.md) gives the main formulas.
 
 ## Checking the Lean project
 
-Paper A has [additional checks](checks/A/README.md) that use the same sources under Lean 4.35.0, together with the Euclidean spectral placement library. The [final audit](checks/A/Final.lean) includes the existence of a planar system and the separation theorem for the full family. The [full graph check](checks/Graphs/README.md) uses this same environment and proves all four families of graph estimates for one system and triangle chosen before the graphs, laws and sequences. The following commands check the common library.
-
-The [toolchain](lean-toolchain) selects Lean 4.37.1. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies. From the repository root of the revision you wish to check, with Lean and Lake available, run
+Use [Lean 4.35.0](lean-toolchain) and the [pinned dependencies](lake-manifest.json). From the project root run
 
 ~~~sh
-lake exe cache get ATG.lean
+lake exe cache get
 lake build ATG
-lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
+lake build ATGReview.Graphs.Challenge ATGReview.Graphs.Solution
 ~~~
 
-The first command fetches cached Mathlib dependencies for [ATG.lean](ATG.lean). The [audit](checks/Verify.lean) checks types, prints definitions and proof terms, and reports axiom dependencies. The [verification workflow](.github/workflows/verify.yml) also checks these reports against the allowed axioms in the formalization guide.
+The default [library](ATG.lean) includes the spectral plane proof and imports neither comparison file. Only the nine proofs in the Challenge have placeholders. The [audit](checks/Graphs/README.md) covers types, proof terms and transitive axiom dependencies. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-## Checking the finite tables independently
+The original preprint refers to a separate audit script in [the R08 project](https://github.com/ixixi/atg-papers/tree/f71fec1ec1938dc4152d5a21d6de72246ada3987/checks/Graphs). Here the placement proofs are in the same Lake project as the graph arguments. [Third-party sources](vendor/README.md) include the explicit dependencies of the spectral plane proof.
 
-With Python 3.10 or later, run
+YURI ODAGIRI directed the research and maintains the formalization. AI systems generated most of the manuscript and code. Codex agents developed the proofs, manuscript and comparison. A ChatGPT review suggested stronger information bounds for an earlier revision. Separate agents reviewed the paper and its correspondence with the Lean development before the comparison was prepared. YURI ODAGIRI checked and understood parts of the work. Only AI agents reviewed the Lean code. Priority of formalization is unknown.
 
-~~~sh
-python3 checks/DE/verify.py
-~~~
-
-The [checker](checks/DE/verify.py) uses only the standard library to verify the seven tables of schedules and weights in [the JSON certificates](checks/DE/certificates.json). It can run without Lean. The proofs of the general transformation and scheduling theorems are in the Lean library.
-
-## Selected statements for Palomar
-
-The comparison modules retain the selected statements from v1.0.1. Each row has its own [Comparator](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) configuration and metadata. The [formalization guide](FORMALIZATION.md) covers the broader library.
-
-| Paper | Compared results | Files |
-| --- | --- | --- |
-| A | Tensor lower bound, attainment under the explicit quantum functional hypotheses, and sharp recovery of positive principal blocks. The comparison statement for attainment retains its original hypotheses. Paper A v1.1.1 proves those hypotheses in the main library. | [Challenge](ATGReview/A/Challenge.lean) · [Solution](ATGReview/A/Solution.lean) · [Configuration](ATGReview/A/comparator.json) · [Metadata](ATGReview/A/formalization.yaml) |
-| B | Dense induced paths and cycles, the shift in the disjointness graph and the second term in edge clique covers of path and cycle complements. The selection ends before the filtering results. | [Challenge](ATGReview/B/Challenge.lean) · [Solution](ATGReview/B/Solution.lean) · [Configuration](ATGReview/B/comparator.json) · [Metadata](ATGReview/B/formalization.yaml) |
-| DE | The four-digit construction, the shared-index equivalence and bounds on multiplicities with and without a returned catalyst. The four-digit case with one copy and no catalyst remains open. | [Challenge](ATGReview/DE/Challenge.lean) · [Solution](ATGReview/DE/Solution.lean) · [Configuration](ATGReview/DE/comparator.json) · [Metadata](ATGReview/DE/formalization.yaml) |
-
-Each Challenge imports only Mathlib and states the selected theorems with deliberate proof placeholders. Each Solution imports the underlying proofs independently and supplies the proofs of those statements under the same axiom restrictions. The default `ATG` target and its audit import neither comparison module.
-
-On a revision containing these files, run `lake build ATGReview` to compile all three pairs. The [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical preflight separately for each pair at the selected commit. Editorial review and registration are separate steps.
-
-Yuri Odagiri directed the research and maintains the project. AI systems generated most of the work. Separate AI agents reviewed the preprints and their correspondence with the Lean library. Yuri Odagiri checked and understood parts of the work. Only AI agents reviewed the Lean code.
-
-## Licenses
-
-The code is available under the [Apache License 2.0](LICENSE). All five preprints and their TeX sources are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The original code is under [Apache 2.0](LICENSE). The paper and its TeX source are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The third-party licenses and attributions in [vendor](vendor/README.md) apply to those files.

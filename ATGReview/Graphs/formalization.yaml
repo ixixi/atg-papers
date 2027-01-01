@@ -1,0 +1,265 @@
+version: v0.4
+project:
+  name: Equality and sharp information bounds for bipartite graph tensor prices
+  description: >-
+    A compatible complex spectral system on the plane exists. For every such system
+    and every ordered unit equilateral triangle the price of a
+    nonempty finite simple bipartite graph tensor dominates the maximum of half the
+    sum of its edge and endpoint entropies. Equality holds exactly when every
+    component with an edge is complete bipartite. Otherwise the gap exceeds 1/(12500
+    M^(7/3)) for M edges. For an individual law, the type price equals its entropy
+    score exactly when the endpoints are independent given their support component.
+    The excess is at most α times the mutual information remaining after that
+    component is revealed. The optimal α is the limit of the excess divided by mutual
+    information on a path with successive masses u, 1−2u, u as u decreases to zero. We
+    have 1/4300 < α ≤ 1/2. If a fraction ρ of pairs is missing and the mean squared
+    missing fractions on both sides are o(ρ), the price loss from the complete graph
+    is (1/2−α)ρ + o(ρ), with no restriction on the aspect ratio. For ρ tending to zero
+    and α < 1/2 the converse holds.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [15A69, 05C50, 94A17]
+
+sources:
+  - title: Equality and sharp information bounds for bipartite graph tensor prices
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.11454v2
+    type: paper
+    location: Sections 1 and 2, Theorems 1.1, 12.1, 13.2, 14.2 and 18.1 and Corollaries 16.1 and 16.3
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The manuscript and its proofs were developed together. The library supplies
+      the existence of a spectral plane, a realization of the graph rules and the
+      four families of conclusions at every ordered unit equilateral triangle.
+  - title: Tensor minima, sharp recovery of principal blocks and planar price gaps
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.10399v2
+    type: paper
+    location: Plane existence, copying and the rectangle estimate for the Walsh bases
+    relationship: other
+    note: >-
+      The graph argument applies the plane construction and its Walsh bound at 64.
+      The copying bound uses the local rules in two orders of the endpoints.
+  - title: Dense induced paths in the Boolean lattice, the second term for clique covers and optimal cycle filtering
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.10400v1
+    type: paper
+    location: Lemma 11.1 and the entropy optimizer in the shared library
+    relationship: other
+    note: The graph argument reuses deterministic tests and the optimizer, without a filtering hypothesis.
+  - title: Probabilistic refinement of the asymptotic spectrum of graphs
+    authors: [P. Vrana]
+    id: https://arxiv.org/abs/1903.01857v1
+    type: paper
+    location: Lemma 3.1
+    relationship: adapts
+    note: Section 11 of the preprint applies a covering argument to joint observations.
+  - title: Universal points in the asymptotic spectrum of tensors
+    authors: [M. Christandl, P. Vrana, J. Zuiddam]
+    id: https://arxiv.org/abs/1709.07851v3
+    type: paper
+    location: Theorem 4.20
+    relationship: background
+    note: The free-support entropy formula for the equal-weight quantum functional motivates this comparison.
+  - title: Euclidean geometry in the asymptotic spectrum of tensors
+    authors: [OpenAI (with community contributions)]
+    id: https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+    type: paper
+    location: Proposition 5.2
+    relationship: background
+    note: The shared two-reader estimate specializes the copying method.
+
+related_formalizations:
+  - id: https://github.com/ixixi/atg-papers/tree/f71fec1ec1938dc4152d5a21d6de72246ada3987
+    relationship: builds-on
+    note: >-
+      R08 contains the graph arguments, the plane construction and the correspondence
+      with the paper. This extraction places the proof files in a single Lean 4.35.0
+      project and adds the comparison. Priority of formalization is unknown.
+  - id: https://github.com/ixixi/specht-rank-separation/tree/35ad9d984c700fa539bf3f60f6d5ada29ca84a7a/vendor
+    relationship: builds-on
+    note: >-
+      The spectral plane theorem is from OpenAI math at
+      0364b3e06d1c3b91010358658966a9ae79491f15. This project includes its Lean 4.35.0
+      dependencies with module headers and visibility changes. The source indexes in
+      vendor identify the original files, local changes and third-party licenses.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Agents developed the arguments, drafted the paper and wrote and checked
+        the graph arguments and placement proofs in Lean 4.35.0 with Mathlib at
+        56a005855ea17e0b0958f73ec801ae140b0a1679.
+    - method: other
+      framework: ChatGPT
+      tool_setup: >-
+        An earlier manuscript review proposed stronger information bounds and
+        arguments for the revision.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Prepared and checked the comparison modules and metadata.
+  notes: >-
+    YURI ODAGIRI directed the project and takes responsibility for it.
+    AI systems generated most of the manuscript and code. The precise model
+    versions used for the earlier work have not been established.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex, ChatGPT]
+  notes: >-
+    Separate agents reviewed the preprint and checked its correspondence with the
+    Lean library. External AI feedback covered earlier versions through R05.
+    The comparison and module conversion followed the review. YURI ODAGIRI checked and understood
+    parts of the work. Only AI agents reviewed the Lean code.
+
+fidelity:
+  divergences: >-
+    The existence statement compares the restriction needed for the graphs. Its proof
+    uses a compatible spectral plane and proves System for one evaluation, chosen before
+    all the graph and law data. The full placement statements are in the library.
+    System uses the Walsh bound at 64 and the local and product laws for three
+    orderings. Both only requires the local and product laws in each order of the
+    two endpoints with the edge in the middle. It does not assert reflection
+    invariance. In the planar results middle moves the edge from the last slot to the
+    middle. The price is 3/2 times the natural logarithm of the evaluation. The type
+    price uses regularized permutation samples followed by a limit of positive
+    approximations. For the component formulas the sample carries strictly positive
+    masses. Taking the positive cells as outcomes handles zero cells in the joint law.
+    The strict inequality α < 1/2 is open.
+
+alignment:
+  namespace: ATGReview.Graphs
+  statements:
+    - source: Sections 1 and 2, existence and inequality (W)
+      lean: ATGReview.Graphs.realization
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        A single evaluation satisfies the local and product laws and the Walsh bound.
+        The proof applies the spectral plane theorem over the complex numbers.
+    - source: Theorem 1.1
+      lean: ATGReview.Graphs.classification
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        A maximizing law is chosen before the system. For incomplete components the
+        positive gap is uniform over all such systems and all edge laws.
+    - source: Corollary 16.3 and Theorem 1.1
+      lean: ATGReview.Graphs.path_gap
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        For an induced three-edge path, the gap above a maximizing score exceeds both
+        the bound using the maximum endpoint degrees on each side and the bound
+        depending only on the edge count.
+    - source: Theorem 14.2
+      lean: ATGReview.Graphs.law_equality
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        For a positive finite sample, zero excess is equivalent both to conditional
+        independence within components and to mutual information equalling component
+        entropy.
+    - source: Theorem 14.2
+      lean: ATGReview.Graphs.residual_bound
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        The excess and residual information decompose by components. The former is
+        bounded above by α times the latter under Both.
+    - source: Theorem 14.2
+      lean: ATGReview.Graphs.binary_sharp
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        Any valid coefficient on the positive three-edge laws already dominates α.
+        Both endpoints are binary.
+    - source: Theorems 12.1 and 13.2 and Corollary 16.1
+      lean: ATGReview.Graphs.sharp
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        For each system the balanced path limit is the least upper bound over all
+        finite laws of positive mutual information. It exceeds 1/4300 and is at most
+        1/2.
+    - source: Theorem 18.1, forward implication
+      lean: ATGReview.Graphs.first_order
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        For positive missing fractions, if the sum of the row and column means of
+        squared defects divided by the missing fraction tends to zero, normalized loss
+        tends to 1/2−α.
+    - source: Theorem 18.1, conditional converse
+      lean: ATGReview.Graphs.first_order_iff
+      module: ATGReview.Graphs.Solution
+      status: proved
+      note: >-
+        The equivalence assumes that the missing fractions are positive and tend to
+        zero and that the loss coefficient is positive.
+
+status:
+  scope: >-
+    The selection covers existence, graph and individual equality, quantitative separation, the
+    sharp information coefficient and the first-order graph loss. The explicit
+    maximizing law, auxiliary-variable bounds, cycle constructions and finite sampling
+    estimates are outside this comparison.
+    Only the compared theorem proofs in the Challenge have placeholders.
+    The Solution uses the three standard axioms listed below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &standard [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ATGReview.Graphs.realization
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.classification
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.path_gap
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.law_equality
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.residual_bound
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.binary_sharp
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.sharp
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.first_order
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Graphs.first_order_iff
+      file: ATGReview/Graphs/Solution.lean
+      comparator_config: ATGReview/Graphs/comparator.json
+      sorry_count: 0
+      axioms: *standard

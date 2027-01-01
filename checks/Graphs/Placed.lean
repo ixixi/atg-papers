@@ -1,6 +1,8 @@
-import ATG.Graphs.Plane.Existence
-import ATG.Graphs.Realized.Bounds
-import ATG.Graphs.Realized.Results
+module
+
+import all ATG.Graphs.Plane.Existence
+import all ATG.Graphs.Realized.Bounds
+import all ATG.Graphs.Realized.Results
 
 #check ATG.A.Network.plane_exists
 #print ATG.A.Network.plane_exists

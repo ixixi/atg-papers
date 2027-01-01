@@ -8,15 +8,26 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "ATG"
 
 [[lean_lib]]
+name = "TrianglePrices"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor/oai"
+
+[[lean_lib]]
+name = "FixedPointTheorems"
+srcDir = "vendor/fixed-point-theorems"
+
+[[lean_lib]]
+name = "Lemmata"
+srcDir = "vendor/lemmata"
+
+[[lean_lib]]
 name = "ATGReview"
-roots = [
-  "ATGReview.A.Challenge", "ATGReview.A.Solution",
-  "ATGReview.B.Challenge", "ATGReview.B.Solution",
-  "ATGReview.DE.Challenge", "ATGReview.DE.Solution",
-]
+roots = ["ATGReview.Graphs.Challenge", "ATGReview.Graphs.Solution"]
