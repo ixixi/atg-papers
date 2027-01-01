@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ATGReview.Cancellation.Challenge",
+  "solution_module": "ATGReview.Cancellation.Solution",
+  "theorem_names": [
+    "ATGReview.Cancellation.isomorphism",
+    "ATGReview.Cancellation.bare",
+    "ATGReview.Cancellation.strict_growth",
+    "ATGReview.Cancellation.central",
+    "ATGReview.Cancellation.divisibility",
+    "ATGReview.Cancellation.parity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

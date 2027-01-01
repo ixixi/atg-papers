@@ -1,0 +1,215 @@
+version: v0.4
+project:
+  name: Catalyst cancellation and GHZ divisibility for projective configurations
+  description: >-
+    Record each nonzero column of a finite list twice by its label in a three-way
+    tensor. Over any field, adjoining a nonzero catalyst leaves reversible local
+    equivalence unchanged. With or without the catalyst this equivalence recovers the
+    unordered projective list, allowing repetitions and arbitrary mixing within each
+    grouped leg. Over the complex numbers consider limits of single local images. At
+    equal column rank, a simple target forces the source to be simple and the column
+    component count to increase strictly unless the lists agree projectively. For
+    simple lists with spanning target, a nonzero concise catalyst with only trivial
+    central projections preserves the existence of such a limit. For every m ≥ 2 a
+    fixed pair of simple spanning lists of 8m²−2 points in dimension 8m²−4m allows a
+    degeneration with a GHZ catalyst of dimension q ≥ 1 exactly when m divides q. The
+    thirty-point pair for m = 2 works in dimension two, fails in three and works in
+    four.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.RA, math.AG]
+  msc2020: [15A69, 05B35, 14L30]
+
+sources:
+  - title: Catalyst cancellation and GHZ divisibility for projective configurations
+    authors: [YURI ODAGIRI]
+    id: https://hexagonmath.org/abs/2612.11427v1
+    type: paper
+    location: Theorems 1.1, 1.2 and 8.1 and Example 7.3
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The manuscript and its proofs were developed together. This selection
+      uses the same Lean sources as the fixed preprint.
+  - title: Catalyst cancellation for projective configurations
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://github.com/ixixi/atg-papers/blob/fe6d751140d9595734f6191260e26f443d17ce9a/papers/Cancellation/projective-cancellation.tex
+    relationship: adapts
+    note: >-
+      The earlier version treated simple complex configurations with stronger hypotheses.
+      The revision adds the divisibility construction and extends reversible cancellation.
+  - title: A four-digit threshold for two-term transformations and exact scheduling on projective lines
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.10401v1
+    location: Corollary 4.2
+    relationship: background
+    note: The separation of digit and catalyst maps on the third leg in this earlier result is absent here.
+  - title: Local transformations of multiple multipartite states
+    authors: [A. Neven, D. Gunn, M. Hebenstreit, B. Kraus]
+    type: paper
+    id: https://arxiv.org/abs/2007.06256v3
+    location: Appendix A before Observation 11
+    relationship: background
+    note: Reversible catalysis motivates the question for labelled tensors.
+  - title: Division, adjoints, and dualities of bilinear maps
+    authors: [J. B. Wilson]
+    type: paper
+    id: https://arxiv.org/abs/1007.4329v2
+    relationship: background
+    note: Adjoint pairs supply the language of central projections used in the cancellation criterion.
+  - title: Matrix orbit closures
+    authors: [A. Berget, A. Fink]
+    type: paper
+    id: https://arxiv.org/abs/1306.1810v6
+    location: Proposition 3.1
+    relationship: background
+    note: The matrix orbit dimension gives context for the role of the column component count.
+
+related_formalizations:
+  - id: https://github.com/ixixi/atg-papers/tree/5c448b86f4656ecbb4e0800ebbd3e125cff7b97a
+    relationship: builds-on
+    note: >-
+      The comparison imports proofs from the library included in this repository.
+      This revision fixes the paper and proof sources. FORMALIZATION.md gives the
+      full correspondence. Priority of formalization is unknown.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Agents developed the arguments, drafted the paper and wrote and checked
+        the proofs in Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+    - method: other
+      framework: ChatGPT
+      tool_setup: >-
+        A review of an earlier manuscript proposed the divisibility construction and
+        extensions of the cancellation statements.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Prepared and checked the comparison modules and metadata.
+  notes: >-
+    YURI ODAGIRI directed the project and takes responsibility for it.
+    AI systems generated most of the manuscript and code. The precise model
+    versions used for the earlier work have not been established.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex, ChatGPT]
+  notes: >-
+    Separate agents reviewed the preprint and checked its correspondence with the
+    Lean library. External AI feedback covered earlier versions and C04.
+    The comparisons were prepared afterwards. YURI ODAGIRI checked and understood
+    parts of the work. Only AI agents reviewed the Lean code.
+
+fidelity:
+  divergences: >-
+    A tensor is represented by a bilinear map. The isomorphism statement even allows
+    the second input space of the catalyst to have arbitrary dimension. Its other
+    spaces and the configuration space are finite dimensional. The complex limit
+    statements use finite-dimensional spaces and one common sequence of linear maps
+    for all linear tests. Singular maps are allowed. Return of the catalyst is imposed
+    in the limit. The number of column components is represented by the dimension of
+    the space of eigenvalue lists of endomorphisms preserving each column line, as
+    proved in Section 4. A concise catalyst has zero input radicals and spans its
+    output. The GHZ statements include q = 0, when both grouped tensors vanish and
+    divisibility holds. The nonzero catalyst interpretation uses q ≥ 1.
+
+alignment:
+  namespace: ATGReview.Cancellation
+  statements:
+    - source: Theorem 1.1, reversible equivalence with a catalyst
+      lean: ATGReview.Cancellation.isomorphism
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        A fixed nonzero catalyst gives local equivalence precisely for projectively
+        equivalent lists of nonzero columns in the same space, without a spanning or
+        simplicity assumption.
+    - source: Theorem 1.1, bare equivalence
+      lean: ATGReview.Cancellation.bare
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        Over any field the same criterion applies to the records on their own.
+    - source: Theorem 1.1, equal-rank degeneration
+      lean: ATGReview.Cancellation.strict_growth
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        At equal column rank and with a simple target, a degeneration forces
+        simplicity of the source and either projective equivalence or strict growth of
+        the component count.
+    - source: Theorem 8.1
+      lean: ATGReview.Cancellation.central
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        For simple complex lists with spanning target, a nonzero concise catalyst with
+        only trivial central projections allows a degeneration exactly when the bare
+        records do.
+    - source: Theorem 1.2
+      lean: ATGReview.Cancellation.divisibility
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        For each divisor m ≥ 2, a single pair with 2m−1 and 4m−2 components
+        respectively has no bare degeneration. The GHZ dimension must and can be any
+        multiple of m, even with an additional bilinear pairing of any positive rank.
+    - source: Example 7.3
+      lean: ATGReview.Cancellation.parity
+      module: ATGReview.Cancellation.Solution
+      status: proved
+      note: >-
+        One pair of thirty labels in complex dimension 24 realizes exactly even GHZ
+        dimensions, in particular the success, failure and success at 2, 3 and 4.
+
+status:
+  scope: >-
+    The selection covers reversible cancellation, the simple-target alternative at
+    equal rank, the central projection criterion, the fixed pairs for arbitrary
+    divisors and the parity example. It omits the general rank inequalities, the
+    differential rank formula and the application to products of lines. All selected
+    implications are proved without external mathematical assumptions.
+    Only the compared theorem proofs in the Challenge have placeholders.
+    The Solution uses the three standard axioms listed below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &standard [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ATGReview.Cancellation.isomorphism
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Cancellation.bare
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Cancellation.strict_growth
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Cancellation.central
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Cancellation.divisibility
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: ATGReview.Cancellation.parity
+      file: ATGReview/Cancellation/Solution.lean
+      comparator_config: ATGReview/Cancellation/comparator.json
+      sorry_count: 0
+      axioms: *standard

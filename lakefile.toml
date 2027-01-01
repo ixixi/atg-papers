@@ -15,8 +15,4 @@ name = "ATG"
 
 [[lean_lib]]
 name = "ATGReview"
-roots = [
-  "ATGReview.A.Challenge", "ATGReview.A.Solution",
-  "ATGReview.B.Challenge", "ATGReview.B.Solution",
-  "ATGReview.DE.Challenge", "ATGReview.DE.Solution",
-]
+roots = ["ATGReview.Cancellation.Challenge", "ATGReview.Cancellation.Solution"]
