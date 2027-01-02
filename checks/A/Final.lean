@@ -1,5 +1,8 @@
-import ATG.A.Planar.Existence
-import ATG.A.SharpRecovery
+module
+
+import all OAI.LinearAlgebra.SpectralBooks.EveryField
+import all ATG.A.Planar.Existence
+import all ATG.A.SharpRecovery
 
 #check OAI.LinearAlgebra.SpectralBooks.matrix_spectral_plane
 #print OAI.LinearAlgebra.SpectralBooks.matrix_spectral_plane

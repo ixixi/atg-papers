@@ -1,21 +1,23 @@
-import TrianglePrices.Gate
-import TrianglePrices.Extract
-import TrianglePrices.Bounds
-import TrianglePrices.Uncross
-import TrianglePrices.Strip
-import ATG.A.Planar.Realize
-import ATG.A.Planar.Placement
-import ATG.A.Planar.Dimensions
-import ATG.A.Planar.Width
-import ATG.A.Planar.Direct
-import ATG.A.Planar.Family
-import ATG.A.Planar.Raw
-import ATG.A.Planar.Compatible
-import ATG.A.Planar.CompatPrice
-import ATG.A.Planar.Orientation
-import ATG.A.Planar.Uniform
-import ATG.A.Planar.Consequences
-import ATG.A.Planar.Individual
+module
+
+import all TrianglePrices.Gate
+import all TrianglePrices.Extract
+import all TrianglePrices.Bounds
+import all TrianglePrices.Uncross
+import all TrianglePrices.Strip
+import all ATG.A.Planar.Realize
+import all ATG.A.Planar.Placement
+import all ATG.A.Planar.Dimensions
+import all ATG.A.Planar.Width
+import all ATG.A.Planar.Direct
+import all ATG.A.Planar.Family
+import all ATG.A.Planar.Raw
+import all ATG.A.Planar.Compatible
+import all ATG.A.Planar.CompatPrice
+import all ATG.A.Planar.Orientation
+import all ATG.A.Planar.Uniform
+import all ATG.A.Planar.Consequences
+import all ATG.A.Planar.Individual
 
 #check TrianglePrices.Bit
 #print TrianglePrices.Bit

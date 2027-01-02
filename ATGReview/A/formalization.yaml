@@ -1,27 +1,32 @@
 version: v0.4
 project:
-  name: Tensor minima and sharp recovery of principal blocks
+  name: Tensor minima, sharp recovery of principal blocks and planar price gaps
   description: >-
-    Encode each column of a finite complex matrix in a three-way tensor by
-    recording its label on the first two factors. For 0 < s < 1, consider
-    evaluations that are monotone under separate linear maps, additive on
-    direct sums and multiplicative on grouped products, and that give a
-    label shared by the first two factors the value n^(1−s) for n choices.
-    On this tensor every such evaluation is at least the maximum of the sum
-    of s-th powers of the coordinates on the column matroid base polytope.
-    Under explicit hypotheses from the theory of singleton quantum
-    functionals, that bound is attained for every split of the label weight.
-    We also prove sharp recovery results for the numerical curve of these
-    maxima, independently of the quantum hypotheses. If each list has at
-    most k positive principal blocks, exact values at any 2k distinct
-    positions in [0,1], using continuous extension at the endpoints,
-    determine their sizes and rank increments. Fewer fixed rational positions
-    can fail even on rational lists with no zero columns. For each rational
-    position in (0,1) we determine the first list size permitting a collision.
-    At s = 1/3, recovery holds through seven columns per list and fails at
-    eight. One explicit irrational position works for all finite lists.
-  authors: [Yuri Odagiri]
-  responsible_maintainers: [Yuri Odagiri]
+    Encode a complex matrix as a tensor with its columns on the third factor
+    and their labels on the first two. For 0 < s < 1, consider evaluations
+    monotone under separate linear maps, additive on direct sums and
+    multiplicative on grouped products, with value q^(1−s) on a label of size q
+    shared by the first two factors. Their minimum on this tensor is the
+    maximum of the sum of s-th powers of the coordinates on the column matroid
+    base polytope. The singleton quantum functional attains it for every split
+    of the label weight. A positive principal block of size m and rank increment
+    r contributes m(r/m)^s to the minimum. Any 2k distinct exact samples in
+    [0,1], using continuous extension at the endpoints, recover up to k such
+    blocks. This count is sharp for fixed rational positions with unbounded
+    list size. We determine the first collision size at each interior rational
+    position. It is eight at s = 1/3. One explicit irrational position works
+    for all finite lists.
+    Compatible spectral systems on the Euclidean plane exist. For each integer
+    a ≥ 39 we construct a rational pencil A + tV of size 2^(64a) by 2^(65a).
+    For every nonzero complex t, the infimum price at A + tV over any nonempty
+    family of systems paired with ordered unit equilateral triangles exceeds
+    the supremum local price of A at label weight 2/3 by more than 0.15a − 5.8
+    and at most a/2 bits.
+    The bounds also hold for independently chosen planar prices at the two
+    matrices. Arbitrarily close rational realizations preserve all signs of
+    maximal minors and the equal-weight quantum price.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
   license: Apache-2.0
 
 classification:
@@ -30,61 +35,65 @@ classification:
 
 sources:
   - title: Tensor minima, sharp recovery of principal blocks and planar price gaps
-    authors: [Yuri Odagiri]
+    contributors:
+      - name: YURI ODAGIRI
+        role: Hexagon contributor
     type: paper
-    id: https://doi.org/10.5281/zenodo.25719919
-    location: Theorems 1.1 and 1.2, Sections 2–5, and the input statement on page 21
+    id: https://hexagonmath.org/abs/2612.10399v2
+    location: Theorems 1.1–1.3, Sections 2–10 and Appendices A and B
     relationship: formalizes
     license: CC-BY-4.0
     note: >-
-      The preprint and its Lean proofs were developed together from research
-      notes. This selection covers the tensor minimum and recovery questions.
-      The proof library also contains the separate planar comparison.
+      The preprint and Lean development were prepared together. The PDF and
+      TeX here are version 1.1.1, archived at https://doi.org/10.5281/zenodo.25847475.
+      Hexagon records no-human-author-claimed and credits YURI ODAGIRI as
+      contributor. The PDF byline and Zenodo creator field name YURI ODAGIRI.
+      The project fields identify the person responsible for this formalization.
   - title: Universal points in the asymptotic spectrum of tensors
     authors: [M. Christandl, P. Vrana, J. Zuiddam]
     type: paper
     id: https://arxiv.org/abs/1709.07851v3
     location: Definitions 2.1–2.3 and 3.15–3.16, Theorems 3.19, 3.30 and 3.34, Corollary 3.31
-    relationship: other
+    relationship: independently-proves
     note: >-
-      External source of the properties spelled out in QuantumInput.
-      Applying the conditional theorem to the actual quantum functionals
-      requires these results. Lean proves the implication.
+      Appendix A gives a finite-dimensional proof of the properties used here
+      for three singleton weights. Its support entropy estimate concerns
+      labelled square lists. The Lean development constructs the functional.
   - title: Euclidean geometry in the asymptotic spectrum of tensors
     authors: [OpenAI (with community contributions)]
     type: paper
     id: https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
     location: Proposition 5.2, manuscript dated 10 December 2026
     relationship: adapts
-    note: The proof of the lower bound adapts the copying argument to two readers and derives its cost from the local evaluation rules.
+    note: Section 3 adapts the copying argument to two readers and derives the cost from the local evaluation rules.
   - title: "Matroid base packings: improved dynamic matroid density and combinatorics of tree packings"
     authors: [P. Arkhipov, V. Kolmogorov]
     type: paper
     id: https://arxiv.org/abs/2511.13205v4
     location: Theorem 3.1 and page 10
     relationship: background
-    note: The common optimizer on the base polytope is known. The proof here uses basis exchange and ranks of prefixes.
+    note: The common optimizer on the base polytope is known. Section 2 uses basis exchange and ranks of prefixes.
   - title: The edge of the asymptotic spectrum of tensors
     authors: [J. Alman, B. Li, K. Pratt]
     type: paper
     id: https://arxiv.org/abs/2604.01386v2
     location: Proposition 5.1, Theorem 5.5, Corollaries 8.7–8.8
     relationship: background
-    note: For nonempty lists without zero columns the preprint compares the case of a vanishing label weight with this edge formula and the next source.
+    note: For nonempty lists without zero columns, Section 2.3 compares the case of a vanishing label weight with the edge formula and the next source.
   - title: Strassen's support functionals coincide with the quantum functionals
     authors: [K. Sakabe, M. L. Doğan, M. Walter]
     type: paper
     id: https://arxiv.org/abs/2601.21553v2
     location: Theorem I.1
     relationship: background
-    note: Equality over the complex numbers supplies the quantum interpretation of the edge formula used in the literature comparison.
+    note: Equality over the complex numbers gives the quantum interpretation of the edge formula. Appendix A proves the estimates it needs directly.
   - title: On the zeros of finite sums of exponential functions
     authors: [T. Tossavainen]
     type: paper
     id: https://www.austms.org.au/wp-content/uploads/Gazette/2006/Mar06/tossavainen.pdf
     location: Theorem 1
     relationship: independently-proves
-    note: Lemma 5.1 proves the classical zero count by induction and Rolle's theorem, including the one-term case.
+    note: Lemma 5.1 proves the zero count by induction and Rolle's theorem, including the one-term case.
   - title: On the linear independence of roots
     authors: [R. Carr, C. O'Sullivan]
     type: paper
@@ -92,95 +101,160 @@ sources:
     location: Theorem 1.1
     relationship: background
     note: The required cancellation by rational ratio classes is a consequence. Lemma 5.4 proves it directly by field traces.
+  - title: Arithmetic tensor geometry
+    authors: [OpenAI]
+    type: paper
+    id: https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+    location: Theorem 1.1, manuscript dated 9 December 2026
+    relationship: other
+    note: >-
+      The proof uses the formalized existence of a compatible spectral plane
+      over the complex numbers. Appendix B gives the normalization for the
+      shapes used here. The proof of the rectangle price avoids a general
+      Gaussian cut formula.
+  - title: The logarithmic exponent of finite Fourier transforms
+    authors: [OpenAI]
+    type: paper
+    id: https://mathcommunity.github.io/oai-math-revised/papers/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf
+    location: Theorem 2.2, Section 2.3 and Lemmas 3.1–3.2
+    relationship: adapts
+    note: >-
+      Sections 7 and 9 use the row decomposition, pairing and weighted swap
+      for the sparse starting matrix and the Walsh direction.
+  - title: Sharp exponential circuit lower bounds for the noncommutative permanent and determinant
+    contributors:
+      - name: Yilin Liu
+        role: Hexagon contributor
+    type: paper
+    id: https://hexagonmath.org/abs/2611.00994v2
+    location: Proof of Lemma 3.1, equation (4)
+    relationship: adapts
+    note: Appendix B adapts the inequality for overlapping sets to two triangles. Hexagon records no-human-author-claimed.
 
 related_formalizations:
-  - id: https://github.com/ixixi/atg-papers/tree/b2e93979b7948a1efbcab2b3499bcbf0cf20b43b
+  - id: https://github.com/ixixi/atg-papers/tree/7cb26d851bb8e768c9686876e9272e948de99a4d
     relationship: builds-on
     note: >-
-      The comparison modules reuse the proof library in this repository
-      at v1.0.1 without changes. The FORMALIZATION.md guide
-      at that revision maps the full development. No priority or first
-      formalization claim is made.
+      The published development for Paper A v1.1.1 supplies the proofs and
+      declaration guide. This extraction combines the core and placement
+      proofs in one Lake project. It updates the earlier comparison to
+      include the constructed quantum functional and the planar gap.
+  - id: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/LinearAlgebra/SpectralBooks
+    relationship: builds-on
+    note: >-
+      The proof in EveryField.lean supplies matrix_spectral_plane. The
+      application over the complex numbers is in ATG/A/Planar/Existence.lean.
+      The comparison adapts the SpectralBooks definitions of Raw, sumCoeff
+      and normalizedSpectrum to finite complex arrays. The Apache-2.0
+      sources and attribution are in vendor/oai.
+  - id: https://github.com/ixixi/specht-rank-separation/tree/35ad9d984c700fa539bf3f60f6d5ada29ca84a7a/vendor
+    relationship: builds-on
+    note: The original Paper A checks used this Lean 4.35.0 port of the spectral plane dependencies.
+  - id: https://github.com/ixixi/atg-papers/tree/cdc21b98459e2120b1ed5ab3f4df4eda04560a72/vendor
+    relationship: builds-on
+    note: >-
+      The vendor tree here uses the same Lean sources as this module-based
+      adaptation. Source indexes and third-party license notices are in vendor.
 
 automation:
   methods:
     - method: agent
       framework: OpenAI Codex
       tool_setup: >-
-        Lean 4.37.1, Lake and Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
-        Agents developed the proofs, drafted the preprint, checked references,
-        reviewed the manuscript against Lean and prepared the comparison modules.
+        Agents developed proofs, drafted and revised the paper, formalized
+        the results in Lean with Mathlib and reviewed the manuscript against
+        the Lean library.
     - method: other
       framework: ChatGPT
       models: [GPT-6.3 Astra]
-      tool_setup: Proposed recovery results and arguments and provided manuscript feedback.
+      tool_setup: Proposed recovery arguments and gave feedback on the original version.
     - method: other
       framework: Claude
       models: [Claude Fable 5.2]
-      tool_setup: Commented on the manuscript, including the relationship to prior results.
+      tool_setup: Gave feedback on the original version, including comparisons with prior work.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Prepared the comparison and documentation in a single Lean 4.35.0
+        project using Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
   notes: >-
-    Yuri Odagiri directed the project and is responsible for it. AI systems
-    generated most of the text and code and contributed candidate results.
-    The Lean implementation checks the selected mathematical claims.
+    YURI ODAGIRI directed the research and takes responsibility for this
+    formalization. AI systems contributed candidate results and generated
+    most of the manuscript and code. Priority of formalization is unknown.
 
 review:
   status: agent-reviewed
   reviewers: [OpenAI Codex, ChatGPT (GPT-6.3 Astra), Claude Fable 5.2]
   notes: >-
-    Separate Codex agents reviewed the preprint and compared its mathematical
-    statements with the underlying Lean development. Other AI comments
-    addressed earlier manuscripts. The comparison modules were added after
-    these reviews. Yuri Odagiri checked and understood parts of the paper.
-    Only AI agents reviewed the Lean content. No human peer review is claimed.
+    Separate Codex agents reviewed version 1.1.1 and checked its correspondence
+    with the proof library. ChatGPT and Claude commented on the original version.
+    The comparison and module changes followed the manuscript review.
+    YURI ODAGIRI checked and understood parts of the work. Only AI agents
+    reviewed the Lean code.
 
 fidelity:
   divergences: >-
-    The sample exponent s is b in the tensor statements and the wire
-    exponent is 1−b. The optimal loads are independent of the chosen
-    interior exponent. The profile compares multiplicities and rank increments
-    at each positive load t, equivalently in decreasing order of density 1/t.
-    Zero columns have load zero. An empty or all-zero list gives an empty
-    profile and a zero sample curve. Samples omit zero loads at every exponent.
-    The numerical formula extends to all real positions, with sharpness for
-    fixed nonnegative rational positions when the column count is unbounded.
-    Only interior samples are interpreted as tensor minima. No stability for
-    noisy samples or recovery of column names or the number of zero columns
-    is asserted. Theorem 1.3 on planar prices lies outside this selection.
+    The wire exponent is 1−b in the tensor statements. The sample position s
+    equals b when evaluating the minimum. The base polytope uses probabilities
+    of inclusion in a random basis. Positive load t equals rank increment
+    divided by block size. Increasing t orders the blocks by decreasing
+    density. Zero columns have zero load and are omitted even at s = 0.
+    Empty and all-zero lists give the zero curve. Only interior positions
+    represent tensor minima. The numerical curve extends to all real s.
+    Recovery uses exact samples and makes no claim about noise, label names
+    or the number of zero columns.
+    The quantum functional uses natural logarithms and exponentiation on
+    normalized local images in marginal eigenbases. The library also proves
+    its orbit formula. Planar prices are in bits. A system assigns the binary
+    wire its length and uses one scaled spectral point for each finite set
+    of at least two distinct sites, compatible with grouping and trivial legs.
+    The Challenge represents spectral points on arrays. Monotonicity lets
+    the Solution pass to classes under mutual restriction and back.
+    The formal log price at zero is zero. The compared gaps concern only
+    nonzero tensors. The local supremum uses wire exponent 2/3 without a
+    multiplicativity or extension requirement. No isometry invariance of
+    a particular system is assumed.
 
 alignment:
   namespace: ATGReview.A
   statements:
-    - source: Sections 2.1 and 2.2, including equation (7)
+    - source: Sections 2.1–2.2, equation (8)
       lean: ATGReview.A.optimal_loads
       module: ATGReview.A.Solution
       status: proved
-      note: An optimizer exists for every interior exponent. Every optimal distribution for any interior exponent has the same load vector.
-    - source: Section 2, Lemma 2.1 and equation (9)
+      note: For each interior exponent an optimizing distribution on bases exists. All optimizers for all interior exponents give the same loads.
+    - source: Section 2.2, equation (10)
       lean: ATGReview.A.principal_blocks
       module: ATGReview.A.Solution
       status: proved
-      note: Zero loads detect zero columns. Each positive level t has rank increment t times its size and is the largest equality set in the contracted rank bound.
-    - source: Section 5.1, equation (14)
+      note: Zero loads detect zero columns. After contracting smaller loads, every remaining set has rank at least t times its size at the next level t. The block of load t is the largest set attaining equality.
+    - source: Section 5.1, equation (15)
       lean: ATGReview.A.sample_curve
       module: ATGReview.A.Solution
       status: proved
-      note: The finite power sum is continuous on the real line. Its endpoint values are the nonzero column count and rank.
-    - source: Theorem 1.1 and Section 4.2
+      note: The sum of powers of the positive loads is continuous on the real line. At zero it counts nonzero columns. At one it gives the rank.
+    - source: Theorem 1.1, Sections 3 and 4.1–4.2
       lean: ATGReview.A.tensor_lower
       module: ATGReview.A.Solution
       status: proved
-      note: Every admissible evaluation dominates the optimal power sum. This direction requires no quantum input.
-    - source: Theorem 1.1 and Section 4.3
+      note: For 0 < b < 1 every admissible evaluation on the column tensor dominates the sample at b.
+    - source: Appendix A and Section 4.3, equation (14)
+      lean: ATGReview.A.singleton_data
+      module: ATGReview.A.Solution
+      status: proved
+      note: For x,y ≥ 0 with x+y = 1−b and 0 < b < 1, the defined quantum functional obeys the spectral laws, vanishes at zero, has the stated value on scalar marginals in nonempty dimensions and satisfies the support entropy estimate for a nonzero square list.
+    - source: Theorem 1.1, equation (2)
       lean: ATGReview.A.tensor_minimum
       module: ATGReview.A.Solution
       status: proved
-      note: Under QuantumInput for the specified weights, Q is admissible and attains both the tensor minimum and the maximum over the base polytope.
-    - source: Theorem 1.2(i) and Section 5.1
+      note: For every such split, the same quantum functional attains the minimum for every matrix. Its value equals the maximum on the base polytope and the sum of m^(1−b) r^b over positive blocks of size m and rank increment r.
+    - source: Theorem 1.2(i), Section 5.1
       lean: ATGReview.A.real_positions
       module: ATGReview.A.Solution
       status: proved
-      note: Any 2k distinct real samples suffice for profiles with at most k positive levels each, including k = 0.
-    - source: Theorem 1.2(i)
+      note: Any 2k distinct real positions suffice for lists with at most k positive blocks each, including k = 0.
+    - source: Theorem 1.2(i), Section 5.2
       lean: ATGReview.A.rational_positions
       module: ATGReview.A.Solution
       status: proved
@@ -189,51 +263,57 @@ alignment:
       lean: ATGReview.A.rational_lists
       module: ATGReview.A.Solution
       status: proved
-      note: A rational matrix realizes the prescribed load r/m on each group of m labels, for 0 ≤ r ≤ m. Empty groups contribute no labels.
-    - source: Theorem 1.2(i), Section 5.2 and Corollary 5.3
+      note: A rational matrix realizes load r/m on each group of m labels for 0 ≤ r ≤ m. Equal loads merge and empty groups contribute no labels.
+    - source: Theorem 1.2(i) and Corollary 5.3
       lean: ATGReview.A.rational_collision
       module: ATGReview.A.Solution
       status: proved
-      note: For any fixed set of fewer than 2k nonnegative rational positions, two rational lists with exactly k positive levels and no zero columns agree at every sample. Only one has level one.
+      note: At fewer than 2k fixed nonnegative rational positions two rational lists with exactly k positive blocks and no zero columns can agree at every sample. Only one has a block of load one.
     - source: Corollary 5.3
       lean: ATGReview.A.endpoints
       module: ATGReview.A.Solution
       status: proved
-      note: Known endpoints count toward the sharp sample count for rational positions.
-    - source: Theorem 1.2(ii)
+      note: Each known endpoint reduces the required number of fixed interior rational positions by one, down to zero.
+    - source: Theorem 1.2(ii), Section 5.3
       lean: ATGReview.A.sharp_size
       module: ATGReview.A.Solution
       status: proved
-      note: For reduced 0 < h/q < 1 the first collision size is the minimum of 2^q and 3^h times the ceiling of the ratio 3^(q−h) / 2^h.
-    - source: Section 5.3
+      note: For reduced 0 < h/q < 1, one sample recovers the block data for all lists of at most M columns each exactly when M is below min(2^q, 3^h ceil(3^(q−h) / 2^h)).
+    - source: Section 5.3, equation (18)
       lean: ATGReview.A.first_collision
       module: ATGReview.A.Solution
       status: proved
-      note: At that size equal-length rational lists with one positive block each can collide, allowing zero padding.
+      note: At that threshold two equal-length rational lists with one positive block each and distinct loads agree at h/q. Zero padding is allowed.
     - source: Theorem 1.2(ii) and the following paragraph
       lean: ATGReview.A.third_sample
       module: ATGReview.A.Solution
       status: proved
-      note: At h/q = 1/3 the threshold is eight, so a common size cap guarantees recovery exactly through seven.
-    - source: Theorem 1.2(iii) and Section 5.4
+      note: At h/q = 1/3 the threshold is eight, so the sample guarantees recovery exactly through seven columns per list.
+    - source: Theorem 1.2(iii), Section 5.4
       lean: ATGReview.A.generic_position
       module: ATGReview.A.Solution
       status: proved
-      note: The exceptional set of real positions for simultaneous identification of all finite lists is countable.
-    - source: Theorem 1.2(iii) and Section 5.4
+      note: The real positions at which a sample fails to identify the block data of all finite lists form a countable set.
+    - source: Theorem 1.2(iii), Section 5.4
       lean: ATGReview.A.explicit_position
       module: ATGReview.A.Solution
       status: proved
-      note: Starting at four and iterating n ↦ 2^(2^n), the reciprocals sum to a universal irrational sample position strictly between zero and one.
+      note: Start with 4 and iterate n ↦ 2^(2^n). The sum of the reciprocals is an irrational position in (0,1) that works for every finite list.
+    - source: Theorem 1.3, equations (5)–(6), Corollary 6.2, Section 10 and Appendix B
+      lean: ATGReview.A.planar_gap
+      module: ATGReview.A.Solution
+      status: proved
+      note: Placements and local evaluations exist. For each integer a ≥ 39 a uniform rational A and rational direction V of size 2^(64a) by 2^(65a) work before choosing a parameter, family, seminorm or tolerance. The stated two gaps satisfy the stronger lower bound J(gₐ) of Section 10 and exceed five bits at a = 64. The family may depend on the nonzero complex parameter. Every seminorm and positive tolerance admit a short real segment preserving all strict minor signs within that tolerance. All sufficiently small positive rational parameters give uniform matrices with unchanged equal-weight quantum price.
 
 status:
   scope: >-
-    These declarations compare the local tensor lower bound, attainment
-    conditional on QuantumInput and the recovery theorems for the numerical
-    curve. The hypotheses on Q, including the spectral laws, zero value,
-    scalar-marginal values and entropy bound, are explicit. The development
-    leaves the existence of such functionals to the cited literature.
-    The only deliberate placeholders for this selection are in Challenge.lean.
+    The comparison covers the matroid minimum, the singleton construction
+    used for attainment, sharp recovery and the uniform planar gap in
+    Paper A v1.1.1. The full library includes the intermediate results
+    listed in FORMALIZATION.md. The only proof placeholders are the deliberate
+    ones in the Challenge. The Solution requires no unproved input from the
+    literature. The original code uses Apache-2.0, the preprint and TeX use
+    CC-BY-4.0, and third-party sources retain the licenses listed in vendor.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -258,17 +338,16 @@ status:
       comparator_config: ATGReview/A/comparator.json
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ATGReview.A.singleton_data
+      file: ATGReview/A/Solution.lean
+      comparator_config: ATGReview/A/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
     - declaration: ATGReview.A.tensor_minimum
       file: ATGReview/A/Solution.lean
       comparator_config: ATGReview/A/comparator.json
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies:
-        - statement: >-
-            For the intended application a singleton quantum functional
-            exists at the stated weights and satisfies QuantumInput.
-            The verified theorem takes these properties as hypotheses.
-          source: Universal points in the asymptotic spectrum of tensors
     - declaration: ATGReview.A.real_positions
       file: ATGReview/A/Solution.lean
       comparator_config: ATGReview/A/comparator.json
@@ -315,6 +394,11 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
     - declaration: ATGReview.A.explicit_position
+      file: ATGReview/A/Solution.lean
+      comparator_config: ATGReview/A/comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ATGReview.A.planar_gap
       file: ATGReview/A/Solution.lean
       comparator_config: ATGReview/A/comparator.json
       sorry_count: 0

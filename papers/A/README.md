@@ -1,6 +1,6 @@
 # Tensor minima, sharp recovery of principal blocks and planar price gaps
 
-[Read the paper](tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex) · [Formalization guide](../../FORMALIZATION.md) · [ATG papers](../../README.md)
+[Read the paper](tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex) · [Formalization guide](../../FORMALIZATION.md) · [Lean project](../../README.md)
 
 Four independent columns and eight parallel nonzero columns both give the tensor minimum $4$ at label weight $2/3$. Is there a smaller collision? **With at most seven columns, this one number determines every positive principal block size and rank increment.**
 
@@ -38,12 +38,12 @@ The paper also constructs **one explicit irrational position** that works for al
 
 The final part constructs arbitrarily close rational matrices of size $2^{64a}\times 2^{65a}$ realizing the same uniform oriented matroid. For integers $a\ge39$, the infimum planar price after perturbation exceeds the supremum local price before it by more than $0.15a-5.8$ and at most $a/2$ bits. For each $a$ choose the rational starting matrix $A$ and direction $V$ once. The bounds hold for $A+\lambda V$ at **every nonzero complex parameter** and for **every nonempty family of pairs** consisting of a compatible spectral system and an ordered unit equilateral triangle. The family may depend on the parameter. Even for two planar prices chosen independently, the same bounds hold for the price after perturbation minus the price before it. No rotation or reflection invariance of a system is assumed. For every seminorm and positive tolerance, all sufficiently small positive rational parameters give the same signs of maximal minors and the same equal-weight quantum price as at $A$. The supremum before perturbation uses all local evaluations, including those without a planar extension.
 
-A local Walsh transformation and two long intersecting segments give the price on the rectangle independently of the Gaussian cut formula. The [proof of nonemptiness and separation](../../checks/A/ATG/A/Planar/Existence.lean) applies OpenAI’s [formalized spectral plane theorem](../../checks/A/Final.lean) over the complex numbers.
+A local Walsh transformation and two long intersecting segments give the price on the rectangle independently of the Gaussian cut formula. The [proof of nonemptiness and separation](../../ATG/A/Planar/Existence.lean) applies OpenAI’s [formalized spectral plane theorem](../../vendor/oai/OAI/LinearAlgebra/SpectralBooks/EveryField.lean) over the complex numbers.
 
 ## Lean 4 proofs
 
-For recovery, start with the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean), [first collisions](../../ATG/A/SizeCollision.lean) and [universal sample](../../ATG/A/UniversalProbe.lean). For price gaps, see the [uniform comparison](../../checks/A/ATG/A/Planar/Uniform.lean) and [independent systems](../../checks/A/ATG/A/Planar/Individual.lean).
+For recovery, start with the [minimum](../../ATG/A/Minimum.lean), [sample count](../../ATG/A/SharpRecovery.lean), [size bound](../../ATG/A/SizeRule.lean), [first collisions](../../ATG/A/SizeCollision.lean) and [universal sample](../../ATG/A/UniversalProbe.lean). For price gaps, see the [uniform comparison](../../ATG/A/Planar/Uniform.lean) and [independent systems](../../ATG/A/Planar/Individual.lean).
 
 ## Version
 
-In v1.1.1 the Lean proofs construct the [singleton quantum functional](../../ATG/A/CVZ/Existence.lean) from finite arrays and show that it satisfies the hypotheses of the minimum theorem. This version includes a [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and a [cut formula for the codes in the proof](../../ATG/A/Planar/Calibrated.lean). See [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1) and [the corresponding sources](https://github.com/ixixi/atg-papers/tree/v1.0.1/papers/A) for the earlier version.
+[Hexagon 2612.10399v2](https://hexagonmath.org/abs/2612.10399v2) and [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25847475) identify this version. Its [original Lean development](https://github.com/ixixi/atg-papers/tree/7cb26d851bb8e768c9686876e9272e948de99a4d) includes the [singleton construction](../../ATG/A/CVZ/Existence.lean), the [direct rectangle proof](../../ATG/A/Planar/Rays.lean) and the [cut formula for the codes used here](../../ATG/A/Planar/Calibrated.lean). This distribution combines the proofs in one Lake project and adds the [comparison statements](../../ATGReview/A/Challenge.lean).

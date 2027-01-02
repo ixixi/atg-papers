@@ -1,81 +1,50 @@
-# ATG papers
+# Tensor minima, sharp recovery of principal blocks and planar price gaps
 
-How much of a configuration survives when its points become the columns of a tensor? A single exact value can recover a whole list of block sizes. A transformation can become possible when an auxiliary dimension doubles, then fail when it increases by one. These five papers study what linear maps, limits and local observations can detect.
+[Paper v1.1.1](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex) · [Hexagon](https://hexagonmath.org/abs/2612.10399v2) · [Zenodo](https://doi.org/10.5281/zenodo.25847475) · [Formalization guide](FORMALIZATION.md)
 
-**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in these five papers has a Lean proof under its stated hypotheses. No external theorem is assumed without proof. The [checks](#checking-the-lean-project) cover all transitive dependencies and report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+Four independent columns and eight parallel nonzero columns both give a tensor minimum of $4$ at label weight $2/3$. **Why is eight the first collision?** The minimum depends on the sizes and rank increments of the positive principal blocks of the column matroid. Its values at selected weights recover these integers. A different question arises when the evaluation must extend to the Euclidean plane. Even arbitrarily close rational matrices with the same signs of all maximal minors can have widely separated planar prices.
 
-The [formalization guide](FORMALIZATION.md) links the statements and their hypotheses to the proofs. The [graph proofs](checks/Graphs/README.md) establish the existence of a spectral system on the plane and apply the estimates to every compatible system and ordered unit equilateral triangle.
+This is the Lean 4 project for [Paper A](papers/A/README.md). It contains the proofs of all results in the [published version](https://github.com/ixixi/atg-papers/tree/7cb26d851bb8e768c9686876e9272e948de99a4d), including the construction of the singleton quantum functional and the existence of a compatible spectral system. The PDF and TeX are unchanged. Here one Lake project builds the proofs, their dependencies and the comparison modules.
 
-## Paper A v1.1.1 and the first three preprints
+## Comparator selection
 
-Tag [v1.0.1](https://github.com/ixixi/atg-papers/tree/v1.0.1) fixes the earlier versions of A, B and DE, their Lean proofs and finite certificates. [Paper A v1.1.1](https://hexagonmath.org/abs/2612.10399v2) revises [Hexagon 2612.10399v1](https://hexagonmath.org/abs/2612.10399v1).
+The [Challenge](ATGReview/A/Challenge.lean) states the selected results using only Mathlib. The [Solution](ATGReview/A/Solution.lean) proves them from the library. The [configuration](ATGReview/A/comparator.json) lists the declarations in `ATGReview.A`. The [metadata](ATGReview/A/formalization.yaml) gives the hypotheses, source locations and scope of each comparison.
 
-**[A · Recovering principal blocks from tensor minima](papers/A/README.md)** · [PDF](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf) · [TeX](papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex)
+For a finite complex matrix $Z$ with columns $z_j$, put $T_Z=\sum_j e_j\otimes e_j\otimes z_j$. Consider evaluations that are monotone under independent linear maps, additive on direct sums, multiplicative on grouped products and equal to $q^{1-s}$ on a label of size $q$ shared by the first two factors, with $0<s<1$. If a positive principal block has size $m$ and rank increment $r$, it contributes $m(r/m)^s$ to the minimum on $T_Z$. Write $G_Z(s)$ for the sum of these contributions.
 
-At weight $2/3$, one minimum distinguishes all positive principal block data up to seven columns. Why is eight the first collision, and which single sample works for lists of every size? Version 1.1.1 constructs the singleton quantum functional, proves the rectangle price by a weighted swap and separates planar prices. For each integer $a\ge39$, the same rational matrices $A,V$ work at every $A+\lambda V$ with $\lambda\ne0$ and for every nonempty family of spectral systems paired with ordered unit equilateral triangles. The comparison allows the system and triangle to change after perturbation.
+| Result | Compared declarations |
+| --- | --- |
+| Sections 2 and 5.1. All optimizing distributions on bases have the same inclusion probabilities, called loads. The positive load levels give the blocks. The continuous curve counts nonzero columns at zero and gives the rank at one. | `optimal_loads`, `principal_blocks`, `sample_curve` |
+| Theorem 1.1 and Appendix A. Every admissible evaluation gives at least $G_Z(s)$. The [singleton quantum functional](ATG/A/CVZ/Existence.lean) attains it for every nonnegative split of $1-s$. This value also maximizes the sum of the $s$-th powers of the loads on the base polytope. | `tensor_lower`, `singleton_data`, `tensor_minimum` |
+| Theorem 1.2(i). Any $2k$ distinct exact samples in $[0,1]$ determine up to $k$ positive blocks. With unbounded list size, fewer fixed rational positions admit rational counterexamples. Each known endpoint counts once. | `real_positions`, `rational_positions`, `rational_lists`, `rational_collision`, `endpoints` |
+| Theorem 1.2(ii). At each reduced rational position in $(0,1)$ there is a [sharp size bound](papers/A/README.md#the-arithmetic-of-a-sample) and a matching pair of rational examples. At $s=1/3$ the data are determined through seven columns per list. | `sharp_size`, `first_collision`, `third_sample` |
+| Theorem 1.2(iii). A single position works for all finite lists outside a countable exceptional set. The proof gives an explicit irrational position in $(0,1)$. | `generic_position`, `explicit_position` |
+| Theorem 1.3. Compatible spectral systems exist. A single rational pencil in each stated dimension separates prices for all nonempty families of placements, and for independently chosen placements before and after perturbation. | `planar_gap` |
 
-**[B · Induced paths, clique covers and cycle filtering](papers/B/README.md)** · [PDF](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.pdf) · [TeX](papers/B/dense-induced-paths-in-the-boolean-lattice-the-second-term-for-clique-covers-and-optimal-cycle-filtering.tex)
+Samples recover the block sizes and rank increments in decreasing order of density. They omit label names and the number of zero columns. The numerical formula extends to all real positions. Its interpretation as a tensor minimum uses interior positions. Recovery assumes exact values.
 
-Nine independent samples from a three-edge path suffice to select a uniform cycle of 128 edges. A construction on adjacent levels of the Boolean lattice also gives the second term in the clique cover number of a path complement.
+### The planar gap
 
-**[D and E · Two-term transformations and exact scheduling](papers/DE/README.md)** · [PDF](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.pdf) · [TeX](papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex)
+A placement consists of a compatible spectral system on the entire plane and an ordered unit equilateral triangle. The binary wire costs its length. At every finite set of at least two distinct sites a single scaled spectral point must give the prices for all tensors, including after grouping legs and inserting trivial legs.
 
-For two inequivalent four-point configurations on a projective line, two images suffice at four digits with any shared label dimension at least two. At five digits even a returned catalyst cannot prevent a loss under the stated separation of maps.
+For each integer $a\ge39$, there are rational matrices $A,V$ with $2^{64a}$ rows and $2^{65a}$ columns satisfying the following bounds. For every nonzero complex $t$, take the infimum of the prices at $A+tV$ over any nonempty family of placements. Subtract the supremum at $A$ over all local evaluations at label weight $2/3$, where neither multiplicativity nor extension to the plane is required. The difference lies in $(0.15a-5.8,a/2]$ bits. The same bounds hold for the difference of two independently chosen planar prices. At $a=64$ the difference exceeds five bits.
 
-## Additional preprints
+The matrix $A$ is uniform. For every seminorm and every positive tolerance, a short real segment starting at $A$ preserves the strict signs of all ordered maximal minors and stays within that tolerance. At every sufficiently small positive rational parameter the matrix is rational and uniform and has the same equal-weight quantum price as $A$. The [placement proof](ATG/A/Planar/Existence.lean) uses OpenAI’s [spectral plane theorem](vendor/oai/OAI/LinearAlgebra/SpectralBooks/EveryField.lean) over the complex numbers.
 
-These two papers and their proofs are included on this branch after v1.0.1.
+## Checking the project
 
-**[Graph prices · When is the entropy bound exact?](papers/Graphs/README.md)** · [PDF](papers/Graphs/graph-prices.pdf) · [TeX](papers/Graphs/graph-prices.tex)
-
-One missing corner of a rectangle forces a positive gap for every compatible system and ordered unit equilateral triangle. A single system and triangle work for all graphs and laws. For each such price, a limit on three edges determines the sharp information bound for every finite joint law.
-
-**[Projective configurations · When does a catalyst cancel?](papers/Cancellation/README.md)** · [PDF](papers/Cancellation/projective-cancellation.pdf) · [TeX](papers/Cancellation/projective-cancellation.tex)
-
-For every $m\ge 2$ there is a fixed pair of complex configurations for which degeneration with a GHZ catalyst of dimension $q$ is possible exactly when $m$ divides $q$.
-
-The [manuscripts](papers/README.md) share one Lean library. AI systems contributed mathematical arguments, drafting, Lean formalization and checks.
-
-## Checking the Lean project
-
-Paper A has [additional checks](checks/A/README.md) that use the same sources under Lean 4.35.0, together with the Euclidean spectral placement library. The [final audit](checks/A/Final.lean) includes the existence of a planar system and the separation theorem for the full family. The [full graph check](checks/Graphs/README.md) uses this same environment and proves all four families of graph estimates for one system and triangle chosen before the graphs, laws and sequences. The following commands check the common library.
-
-The [toolchain](lean-toolchain) selects Lean 4.37.1. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies. From the repository root of the revision you wish to check, with Lean and Lake available, run
+From the project root, with the [Lean 4.35.0 toolchain](lean-toolchain) and [pinned dependencies](lake-manifest.json), run
 
 ~~~sh
-lake exe cache get ATG.lean
+lake exe cache get
 lake build ATG
-lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
+lake build ATGReview.A.Challenge ATGReview.A.Solution
 ~~~
 
-The first command fetches cached Mathlib dependencies for [ATG.lean](ATG.lean). The [audit](checks/Verify.lean) checks types, prints definitions and proof terms, and reports axiom dependencies. The [verification workflow](.github/workflows/verify.yml) also checks these reports against the allowed axioms in the formalization guide.
+The [library](ATG.lean) and its [three audit files](checks/A/README.md) import neither comparison module. The only deliberate proof placeholders are in the Challenge. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-## Checking the finite tables independently
+## Credits and licenses
 
-With Python 3.10 or later, run
+YURI ODAGIRI directed the research and maintains this formalization. AI systems generated most of the manuscript and code. OpenAI Codex developed proofs, drafted and revised the paper, and prepared the Lean implementation and comparison. Separate agents reviewed the manuscript against the proof library before this comparison was prepared. ChatGPT and Claude gave feedback on the original version. YURI ODAGIRI checked and understood parts of the work. Only AI agents reviewed the Lean code.
 
-~~~sh
-python3 checks/DE/verify.py
-~~~
-
-The [checker](checks/DE/verify.py) uses only the standard library to verify the seven tables of schedules and weights in [the JSON certificates](checks/DE/certificates.json). It can run without Lean. The proofs of the general transformation and scheduling theorems are in the Lean library.
-
-## Selected statements for Palomar
-
-The comparison modules retain the selected statements from v1.0.1. Each row has its own [Comparator](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) configuration and metadata. The [formalization guide](FORMALIZATION.md) covers the broader library.
-
-| Paper | Compared results | Files |
-| --- | --- | --- |
-| A | Tensor lower bound, attainment under the explicit quantum functional hypotheses, and sharp recovery of positive principal blocks. The comparison statement for attainment retains its original hypotheses. Paper A v1.1.1 proves those hypotheses in the main library. | [Challenge](ATGReview/A/Challenge.lean) · [Solution](ATGReview/A/Solution.lean) · [Configuration](ATGReview/A/comparator.json) · [Metadata](ATGReview/A/formalization.yaml) |
-| B | Dense induced paths and cycles, the shift in the disjointness graph and the second term in edge clique covers of path and cycle complements. The selection ends before the filtering results. | [Challenge](ATGReview/B/Challenge.lean) · [Solution](ATGReview/B/Solution.lean) · [Configuration](ATGReview/B/comparator.json) · [Metadata](ATGReview/B/formalization.yaml) |
-| DE | The four-digit construction, the shared-index equivalence and bounds on multiplicities with and without a returned catalyst. The four-digit case with one copy and no catalyst remains open. | [Challenge](ATGReview/DE/Challenge.lean) · [Solution](ATGReview/DE/Solution.lean) · [Configuration](ATGReview/DE/comparator.json) · [Metadata](ATGReview/DE/formalization.yaml) |
-
-Each Challenge imports only Mathlib and states the selected theorems with deliberate proof placeholders. Each Solution imports the underlying proofs independently and supplies the proofs of those statements under the same axiom restrictions. The default `ATG` target and its audit import neither comparison module.
-
-On a revision containing these files, run `lake build ATGReview` to compile all three pairs. The [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical preflight separately for each pair at the selected commit. Editorial review and registration are separate steps.
-
-Yuri Odagiri directed the research and maintains the project. AI systems generated most of the work. Separate AI agents reviewed the preprints and their correspondence with the Lean library. Yuri Odagiri checked and understood parts of the work. Only AI agents reviewed the Lean code.
-
-## Licenses
-
-The code is available under the [Apache License 2.0](LICENSE). All five preprints and their TeX sources are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The original code is under [Apache 2.0](LICENSE). The preprint and its TeX source are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [third-party sources](vendor/README.md) retain their own licenses and attributions.

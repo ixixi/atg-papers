@@ -6,6 +6,7 @@
     "ATGReview.A.principal_blocks",
     "ATGReview.A.sample_curve",
     "ATGReview.A.tensor_lower",
+    "ATGReview.A.singleton_data",
     "ATGReview.A.tensor_minimum",
     "ATGReview.A.real_positions",
     "ATGReview.A.rational_positions",
@@ -16,7 +17,8 @@
     "ATGReview.A.first_collision",
     "ATGReview.A.third_sample",
     "ATGReview.A.generic_position",
-    "ATGReview.A.explicit_position"
+    "ATGReview.A.explicit_position",
+    "ATGReview.A.planar_gap"
   ],
   "permitted_axioms": [
     "propext",

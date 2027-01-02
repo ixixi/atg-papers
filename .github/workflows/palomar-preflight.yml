@@ -1,33 +1,32 @@
-name: Palomar preflight
+name: ATG-A v1.1.1 Palomar preflight
+run-name: ATG-A v1.1.1 full check at ${{ github.sha }}
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - palomar/atg-a-v1.1.1
 
 permissions:
   contents: read
 
 jobs:
   palomar-preflight:
-    name: Paper ${{ matrix.paper }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - paper: A
-            request: preflight001
-          - paper: B
-            request: preflight002
-          - paper: DE
-            request: preflight003
+    if: >-
+      github.repository == 'ixixi/atg-papers' &&
+      github.ref == 'refs/heads/palomar/atg-a-v1.1.1' &&
+      github.event_name == 'push' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha &&
+      (github.event.head_commit.message == 'ATG-A v1.1.1 [palomar-full]' ||
+       github.event.head_commit.message == fromJSON('"ATG-A v1.1.1 [palomar-full]\n"'))
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: ${{ matrix.request }}
+      request_id: atga111fu001
       mode: full
       execution_profile: palomar-standard-v1
-      options: >-
-        {"comparator_config_path":"ATGReview/${{ matrix.paper }}/comparator.json",
-        "formalization_metadata_path":"ATGReview/${{ matrix.paper }}/formalization.yaml",
-        "authorization_relationship":"I am a responsible author or maintainer"}
+      options: '{"comparator_config_path":"ATGReview/A/comparator.json","formalization_metadata_path":"ATGReview/A/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
